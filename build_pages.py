@@ -8,8 +8,11 @@ B=B if B.endswith('/') else B+'/'
 idx=open('index.html',encoding='utf-8',newline='').read()
 prev=open('base.txt').read().strip() if os.path.exists('base.txt') else 'https://burrell001-max.github.io/LetterLoom/'
 idx=idx.replace(prev,B);open('index.html','w',encoding='utf-8',newline='').write(idx);open('base.txt','w').write(B)
-W=open('words.txt').read().split('\n')+['qi','za','ki','zo','fe','gi','ok','ew','da','po','te','qis','zas','kis','zos','gis'];bm=base64.b64decode(open('common.b64').read().strip())
-com={w for i,w in enumerate(W) if i>>3<len(bm) and bm[i>>3]>>(i&7)&1}
+# The common-word bitmap is indexed by position in the raw list, so it is read
+# before duplicates are removed; the extras below repeat words already present.
+W0=open('words.txt').read().split('\n')+['qi','za','ki','zo','fe','gi','ok','ew','da','po','te','qis','zas','kis','zos','gis'];bm=base64.b64decode(open('common.b64').read().strip())
+com={w for i,w in enumerate(W0) if i>>3<len(bm) and bm[i>>3]>>(i&7)&1}
+W=list(dict.fromkeys(w for w in W0 if w))
 def mk(s):
     o={}
     for g in s.split():
@@ -42,10 +45,19 @@ def rel(n):
     return '<p>Related lists: '+', '.join(out[:-1])+', and '+out[-1]+'.</p>'
 TWO='''<p>Two-letter words are the most valuable thing a Scrabble player can memorise. They fit into gaps that nothing else can reach, they let you play parallel to a word already on the board, and they are the only way to hook a long word into a tight corner. There are far fewer of them than there are longer words, which is why learning the whole list is realistic.</p><p>Every word on this page is in the ENABLE list used by the rest of LetterLoom, with its Scrabble tile value beside it. Remember that words of two letters cannot contain an S at the end or a blank standing alone: a blank played as a single tile is not a legal two-letter word in Scrabble, although it may be accepted in some other games.</p><p>If a word here is rejected by the game you are playing, that is not necessarily an error in our list. Scrabble, Words With Friends, Wordfeud and Wordscapes each maintain their own dictionary, and they disagree with ENABLE and with each other. Check the disputed word in your game's official word list before you rely on it in a tournament.</p><p>Start with the two-letter words that use common letters, since those are the ones you can play most often, and work outwards towards the ones built on J, Q, X and Z. A two-letter word containing a heavy tile is a cheap way to get that tile onto the board without opening a premium square for your opponent.</p>'''
 tool='<p>Have a rack? <a href="index.html">Use the LetterLoom word unscrambler</a> to find every playable word from your letters, with blanks, filters and points for Scrabble, Words With Friends, Wordfeud, Wordscapes and Word Cookies. The list is ENABLE, an open word list, so check disputed words in your own game.</p>'
+def facts(ws):
+    f1=Counter(w[0] for w in ws);l1=Counter(w[-1] for w in ws)
+    common=sum(1 for w in ws if w in com)
+    heav=[w for w in ws if set(w)&set('jqxz')];hb=best(heav,SC) if heav else ''
+    qnu=list(dict.fromkeys(w for w in ws if 'q' in w and 'u' not in w))
+    out=f'<p>{common:,} of these ({round(100*common/len(ws))}%) are in our everyday-words list; the rest are valid in Scrabble but rare in ordinary writing.</p>'
+    out+=f'<p>The most common first letters are {", ".join(c.upper() for c,_ in f1.most_common(3))}, and the most common last letters are {", ".join(c.upper() for c,_ in l1.most_common(3))}. {len(heav):,} words contain at least one of J, Q, X or Z'+(f', and the best of them is <b>{hb.upper()}</b> at {pt(hb,SC)} points in Scrabble' if hb else '')+'.</p>'
+    if qnu:out+=f'<p>{len(qnu):,} word'+(' contains' if len(qnu)==1 else 's contain')+' a Q with no U anywhere, for example '+', '.join(w.upper() for w in qnu[:3])+'.</p>'
+    return out
 for n in range(2,6):
     ws=[w for w in W if len(w)==n];f=f'{n}-letter-words.html'
     nav=''.join(f'<a href="{n}-letter-words-starting-with-{c}.html">{c.upper()}</a> ' for c in L if n in(4,5) and sum(1 for w in ws if w[0]==c)>=8)
-    page(f,f'{n}-Letter Words: Full List with Scrabble Points',f'All {len(ws):,} valid {n}-letter words for Scrabble, Words With Friends and Wordle, with Scrabble points and a free unscrambler for your own letters.',f'{n}-Letter Words',f'<p>There are {len(ws):,} valid {n}-letter words in our list. {stats(ws)}</p><p>'+(f'Narrow it down: {nav}' if nav else '')+(TWO if n==2 else '')+f'</p><div class="mt-4">{ch(ws)}</div>{rel(n)}{tool}')
+    page(f,f'{n}-Letter Words: Full List with Scrabble Points',f'All {len(ws):,} valid {n}-letter words for Scrabble, Words With Friends and Wordle, with Scrabble points and a free unscrambler for your own letters.',f'{n}-Letter Words',f'<p>There are {len(ws):,} valid {n}-letter words in our list. {stats(ws)}</p>{facts(ws)}<p>'+(f'Narrow it down: {nav}' if nav else '')+(TWO if n==2 else '')+f'</p><div class="mt-4">{ch(ws)}</div>{rel(n)}{tool}')
 for n in(4,5,6):
     for kind,sl,ok in(('starting-with','starting with',lambda w,c:w[0]==c),('ending-in','ending in',lambda w,c:w[-1]==c)):
         for c in L:
@@ -71,8 +83,9 @@ for i,w in enumerate(pw):
     page(f'unscramble-{w}.html',f'Unscramble {W_}: Words You Can Make',f'Unscramble {W_}: {len(an)} anagram{"s" if len(an)!=1 else ""} and {len(s):,} words you can make from the letters {W_}, with Scrabble points and definitions.',f'Unscramble {W_}',f'<p>The letters {W_} can make {len(s):,} valid words. {"The anagram"+("s" if len(an)>1 else "")+" of "+W_+" that use every letter: <b>"+", ".join(a.upper() for a in an)+"</b>." if an else ""} {stats(s)}</p>{grp(s)}<h2>More unscrambles</h2><div>{nb}</div>{tool}')
 cat={}
 for f,t in out:cat.setdefault(('Unscramble' if f.startswith('unscr') else 'Words starting with' if f.startswith('words-') else 'Letter-length lists' if f[0].isdigit() else ''),[]).append((f,t))
+nlen=sum(1 for f,t in out if f[0].isdigit());nstart=sum(1 for f,t in out if f.startswith('words-starting-with-'));nun=sum(1 for f,t in out if f.startswith('unscramble-'))
 hub=''.join(f'<h2>{k}</h2><div>'+''.join(f'<a class="chip m-1" href="{f}">{t.split(":")[0].replace("Words That Start With","Starts with")}</a>' for f,t in v)+'</div>' for k,v in cat.items())
-page('word-lists.html','Word Lists: Words by Length, Start and End','Browse word lists by length, first letter and last letter, plus unscramble pages for popular words, with Scrabble points.','Word Lists',f'<p>Browse word lists with Scrabble points, or <a href="index.html">unscramble your own letters</a>.</p>{hub}')
+page('word-lists.html','Word Lists: Words by Length, Start and End','Browse word lists by length, first letter and last letter, plus unscramble pages for popular words, with Scrabble points.','Word Lists',f'<p>LetterLoom has {len(out)+1:,} word lists: {nlen} that group words by length and by first or last letter, {nstart} by first letter across all lengths, and {nun} that unscramble a single word. Every word is shown with its Scrabble value. You can also <a href="index.html">unscramble your own letters</a>.</p>{hub}')
 ex={'404.html'};urls=[f for f in sorted(os.listdir('.')) if f.endswith('.html') and f not in ex and not f.startswith('google') and not gen(f)]
 d=datetime.date.today().isoformat()
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{B}{"" if f=="index.html" else f}</loc><lastmod>{d}</lastmod></url>' for f in urls)+'</urlset>')
