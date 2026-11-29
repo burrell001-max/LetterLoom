@@ -612,5 +612,167 @@
         "p": "[Ouvrir l'anagrammeur](/)"
       }
     ]
+  },
+  "best-wordle-starting-words": {
+    "title": "Meilleurs mots de départ pour Wordle | LetterLoom",
+    "desc": "Chaque mot courant de cinq lettres noté selon la fréquence des lettres, avec le classement complet et quoi faire après le premier essai.",
+    "h1": "Meilleurs mots de départ pour Wordle, classés par les données",
+    "updated": "Par Kent Williams · Mis à jour le 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "faq": [
+      [
+        "Quel est le meilleur premier mot pour Wordle ?",
+        "Le meilleur mot de départ couvre les lettres les plus courantes en un seul essai. Dans notre classement par fréquence, AROSE arrive en tête, suivi d'EARLS et RATES. N'importe lequel des premiers est un bon choix ; la différence entre eux est faible."
+      ],
+      [
+        "CRANE est-il un bon mot de départ pour Wordle ?",
+        "CRANE est un mot de départ solide car il utilise des lettres courantes sans en répéter aucune. Ce n'est pas magique : aucun mot ne garantit une solution en deux essais, et le deuxième essai compte plus que le premier."
+      ],
+      [
+        "Faut-il changer de mot de départ chaque jour ?",
+        "Non. Répéter le même mot de départ vous apprend comment il se comporte, donc vous lisez le deuxième essai plus vite. La variété vous coûte la familiarité et n'apporte rien en retour."
+      ]
+    ],
+    "blocks": [
+      {
+        "lead": "Le meilleur mot de départ est celui qui élimine le plus de réponses. Nous avons noté chaque mot courant de cinq lettres de notre dictionnaire selon la fréquence d'apparition de ses lettres dans ce même ensemble, puis les avons classés."
+      },
+      {
+        "h2": "Comment le classement a été établi"
+      },
+      {
+        "p": "L'ensemble compte 3 449 mots courants de cinq lettres du dictionnaire LetterLoom, la même liste que celle utilisée par le solveur Wordle. Pour chaque candidat, nous avons compté combien de fois chacune de ses lettres distinctes apparaît dans l'ensemble, puis additionné ces nombres. Les lettres répétées ne comptent qu'une fois, car une deuxième copie d'une lettre déjà testée n'apprend rien de nouveau."
+      },
+      {
+        "p": "C'est un modèle de fréquence, pas une simulation de la partie. Il récompense les mots de départ qui couvrent des lettres courantes en peu d'essais, exactement ce que vous voulez au premier tour : de l'information, pas des points."
+      },
+      {
+        "table": {
+          "head": [
+            "Mot de départ",
+            "Lettres distinctes",
+            "Score"
+          ],
+          "rows": [
+            [
+              "AROSE",
+              "AEORS",
+              "6 749"
+            ],
+            [
+              "EARLS",
+              "AELRS",
+              "6 723"
+            ],
+            [
+              "RATES",
+              "AERST",
+              "6 703"
+            ],
+            [
+              "ARISE",
+              "AEIRS",
+              "6 699"
+            ],
+            [
+              "EARNS",
+              "AENRS",
+              "6 537"
+            ],
+            [
+              "DARES",
+              "ADERS",
+              "6 529"
+            ],
+            [
+              "LEAST",
+              "AELST",
+              "6 527"
+            ],
+            [
+              "AISLE",
+              "AEILS",
+              "6 523"
+            ],
+            [
+              "LOSER",
+              "ELORS",
+              "6 391"
+            ],
+            [
+              "STORE",
+              "EORST",
+              "6 371"
+            ],
+            [
+              "ACRES",
+              "ACERS",
+              "6 363"
+            ],
+            [
+              "LANES",
+              "AELNS",
+              "6 361"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Pourquoi le haut de la liste paraît ennuyeux"
+      },
+      {
+        "p": "Presque tous les mots en tête sont bâtis avec la même poignée de lettres, parce que les mots anglais de cinq lettres le sont aussi. C'est précisément l'idée. Un mot de départ spectaculaire teste des lettres rares dès le début et vous laisse quatre essais pour trouver les courantes."
+      },
+      {
+        "p": "Les mots de départ qui dépensent toutes les voyelles sont un piège classique. ADIEU semble efficace, mais la plupart du temps trois de ces voyelles seront absentes et vous n'aurez presque rien appris sur les consonnes qui décident la réponse."
+      },
+      {
+        "h2": "Que faire après le premier essai"
+      },
+      {
+        "ul": [
+          "Gardez les vertes. Ce sont des informations fixes ; inutile de les retester.",
+          "Respectez les jaunes. Une lettre jaune est dans le mot mais pas à cette position, et elle peut apparaître deux fois.",
+          "Préférez de nouvelles lettres à de nouveaux arrangements. Un deuxième essai qui introduit cinq lettres non testées bat généralement un réarrangement du premier.",
+          "Utilisez le solveur quand vous bloquez. Saisissez les vertes, les jaunes et les grises dans le solveur Wordle : il classera les mots restants."
+        ]
+      },
+      {
+        "h2": "Le mode difficile change la réponse"
+      },
+      {
+        "p": "En mode difficile, chaque indice révélé doit être réutilisé : un mot de départ avec des lettres répétées et des voyelles rares devient donc beaucoup plus coûteux. Si vous jouez en mode difficile, choisissez un mot de départ sur lequel vous pouvez construire, pas un mot qui teste seulement bien."
+      },
+      {
+        "h2": "Questions"
+      },
+      {
+        "h3": "Quel est le meilleur premier mot pour Wordle ?"
+      },
+      {
+        "p": "Le meilleur mot de départ couvre les lettres les plus courantes en un seul essai. Dans notre classement par fréquence, AROSE arrive en tête, suivi d'EARLS et RATES. N'importe lequel des premiers est un bon choix ; la différence entre eux est faible."
+      },
+      {
+        "h3": "CRANE est-il un bon mot de départ pour Wordle ?"
+      },
+      {
+        "p": "CRANE est un mot de départ solide car il utilise des lettres courantes sans en répéter aucune. Ce n'est pas magique : aucun mot ne garantit une solution en deux essais, et le deuxième essai compte plus que le premier."
+      },
+      {
+        "h3": "Faut-il changer de mot de départ chaque jour ?"
+      },
+      {
+        "p": "Non. Répéter le même mot de départ vous apprend comment il se comporte, donc vous lisez le deuxième essai plus vite. La variété vous coûte la familiarité et n'apporte rien en retour."
+      },
+      {
+        "p": "À lire aussi : le [solveur Wordle](/wordle-solver.html), la [fréquence des lettres par position](/wordle-letter-frequency.html) et le [solveur Quordle](/quordle-solver.html)."
+      },
+      {
+        "p": "[Ouvrir le solveur Wordle](/wordle-solver.html)"
+      }
+    ]
   }
 }

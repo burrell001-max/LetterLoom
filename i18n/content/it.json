@@ -612,5 +612,167 @@
         "p": "[Apri il risolutore di parole](/)"
       }
     ]
+  },
+  "best-wordle-starting-words": {
+    "title": "Le migliori parole iniziali per Wordle | LetterLoom",
+    "desc": "Ogni parola comune di cinque lettere valutata per frequenza delle lettere, con la classifica completa e cosa fare dopo il primo tentativo.",
+    "h1": "Le migliori parole iniziali per Wordle, ordinate dai dati",
+    "updated": "Di Kent Williams · Aggiornato il 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Strumenti e guide"
+    },
+    "faq": [
+      [
+        "Qual è la migliore prima parola per Wordle?",
+        "La migliore parola iniziale copre le lettere più comuni in un solo tentativo. Nella nostra classifica per frequenza AROSE è prima, seguita da EARLS e RATES. Una qualsiasi delle prime è una buona scelta; la differenza tra loro è piccola."
+      ],
+      [
+        "CRANE è una buona parola iniziale per Wordle?",
+        "CRANE è una parola iniziale solida perché usa lettere comuni senza ripeterne nessuna. Non è magia: nessuna parola garantisce di risolvere in due tentativi, e il secondo tentativo conta più del primo."
+      ],
+      [
+        "Devo usare una parola iniziale diversa ogni giorno?",
+        "No. Ripetere la stessa parola iniziale ti insegna come si comporta, così leggi il secondo tentativo più in fretta. La varietà ti toglie familiarità e non offre nulla in cambio."
+      ]
+    ],
+    "blocks": [
+      {
+        "lead": "La migliore parola iniziale è quella che esclude più risposte. Abbiamo valutato ogni parola comune di cinque lettere del nostro dizionario in base a quanto spesso le sue lettere compaiono nello stesso insieme, e le abbiamo ordinate."
+      },
+      {
+        "h2": "Come è nata la classifica"
+      },
+      {
+        "p": "L'insieme conta 3.449 parole comuni di cinque lettere del dizionario LetterLoom, la stessa lista da cui pesca il risolutore Wordle. Per ogni candidata abbiamo contato quante volte ciascuna delle sue lettere distinte compare nell'insieme, poi abbiamo sommato quei valori. Le lettere ripetute contano una volta sola, perché una seconda copia di una lettera già testata non dice nulla di nuovo."
+      },
+      {
+        "p": "È un modello di frequenza, non una simulazione della partita. Premia le parole iniziali che coprono lettere comuni in pochi tentativi, esattamente ciò che vuoi al primo turno: informazione, non punti."
+      },
+      {
+        "table": {
+          "head": [
+            "Apertura",
+            "Lettere distinte",
+            "Punteggio"
+          ],
+          "rows": [
+            [
+              "AROSE",
+              "AEORS",
+              "6.749"
+            ],
+            [
+              "EARLS",
+              "AELRS",
+              "6.723"
+            ],
+            [
+              "RATES",
+              "AERST",
+              "6.703"
+            ],
+            [
+              "ARISE",
+              "AEIRS",
+              "6.699"
+            ],
+            [
+              "EARNS",
+              "AENRS",
+              "6.537"
+            ],
+            [
+              "DARES",
+              "ADERS",
+              "6.529"
+            ],
+            [
+              "LEAST",
+              "AELST",
+              "6.527"
+            ],
+            [
+              "AISLE",
+              "AEILS",
+              "6.523"
+            ],
+            [
+              "LOSER",
+              "ELORS",
+              "6.391"
+            ],
+            [
+              "STORE",
+              "EORST",
+              "6.371"
+            ],
+            [
+              "ACRES",
+              "ACERS",
+              "6.363"
+            ],
+            [
+              "LANES",
+              "AELNS",
+              "6.361"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Perché la cima della lista sembra noiosa"
+      },
+      {
+        "p": "Quasi tutte le parole in cima sono costruite con la stessa manciata di lettere, perché anche le parole inglesi di cinque lettere lo sono. È proprio il punto. Una parola iniziale spettacolare testa subito lettere rare e ti lascia quattro tentativi per trovare quelle comuni."
+      },
+      {
+        "p": "Le parole iniziali che spendono tutte le vocali sono una trappola comune. ADIEU sembra efficiente, ma nella maggior parte dei giorni tre di quelle vocali mancheranno e avrai imparato pochissimo sulle consonanti che decidono la risposta."
+      },
+      {
+        "h2": "Cosa fare dopo il primo tentativo"
+      },
+      {
+        "ul": [
+          "Conserva le verdi. Sono informazioni fisse; non c'è motivo di ritestarle.",
+          "Rispetta le gialle. Una lettera gialla è nella parola ma non in quella posizione, e può comparire due volte.",
+          "Preferisci lettere nuove a disposizioni nuove. Un secondo tentativo che introduce cinque lettere non testate di solito batte un riordino del primo.",
+          "Usa il risolutore quando sei bloccato. Inserisci verdi, gialle e grigie nel risolutore Wordle e ordinerà le parole rimaste."
+        ]
+      },
+      {
+        "h2": "La modalità difficile cambia la risposta"
+      },
+      {
+        "p": "In modalità difficile ogni indizio rivelato va riutilizzato, quindi una parola iniziale con lettere ripetute e vocali rare diventa molto più costosa. Se giochi in difficile, scegli una parola iniziale su cui puoi costruire, non una che si limita a testare bene."
+      },
+      {
+        "h2": "Domande"
+      },
+      {
+        "h3": "Qual è la migliore prima parola per Wordle?"
+      },
+      {
+        "p": "La migliore parola iniziale copre le lettere più comuni in un solo tentativo. Nella nostra classifica per frequenza AROSE è prima, seguita da EARLS e RATES. Una qualsiasi delle prime è una buona scelta; la differenza tra loro è piccola."
+      },
+      {
+        "h3": "CRANE è una buona parola iniziale per Wordle?"
+      },
+      {
+        "p": "CRANE è una parola iniziale solida perché usa lettere comuni senza ripeterne nessuna. Non è magia: nessuna parola garantisce di risolvere in due tentativi, e il secondo tentativo conta più del primo."
+      },
+      {
+        "h3": "Devo usare una parola iniziale diversa ogni giorno?"
+      },
+      {
+        "p": "No. Ripetere la stessa parola iniziale ti insegna come si comporta, così leggi il secondo tentativo più in fretta. La varietà ti toglie familiarità e non offre nulla in cambio."
+      },
+      {
+        "p": "Correlati: il [risolutore Wordle](/wordle-solver.html), la [frequenza delle lettere per posizione](/wordle-letter-frequency.html) e il [risolutore Quordle](/quordle-solver.html)."
+      },
+      {
+        "p": "[Apri il risolutore Wordle](/wordle-solver.html)"
+      }
+    ]
   }
 }

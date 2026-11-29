@@ -612,5 +612,167 @@
         "p": "[Open de woordzoeker](/)"
       }
     ]
+  },
+  "best-wordle-starting-words": {
+    "title": "Beste Wordle-startwoorden | LetterLoom",
+    "desc": "Elk gangbaar woord van vijf letters gescoord op letterfrequentie, met de volledige ranglijst en wat je na de eerste gok doet.",
+    "h1": "De beste Wordle-startwoorden, gerangschikt op letterdata",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "faq": [
+      [
+        "Wat is het beste eerste woord voor Wordle?",
+        "Het beste startwoord dekt de meest voorkomende letters in één gok. In onze frequentieranglijst staat AROSE bovenaan, gevolgd door EARLS en RATES. Elk van de eerste paar is een goede keuze; het verschil is klein."
+      ],
+      [
+        "Is CRANE een goed Wordle-startwoord?",
+        "CRANE is een sterk startwoord omdat het gangbare letters gebruikt zonder ze te herhalen. Het is geen magie: geen enkel woord garandeert een oplossing in twee gokken, en de tweede gok telt zwaarder dan de eerste."
+      ],
+      [
+        "Moet ik elke dag een ander startwoord gebruiken?",
+        "Nee. Eén startwoord herhalen leert je hoe het zich gedraagt, zodat je de tweede gok sneller leest. Variatie kost je vertrouwdheid en levert niets op."
+      ]
+    ],
+    "blocks": [
+      {
+        "lead": "Het beste startwoord sluit de meeste antwoorden uit. We scoorden elk gangbaar woord van vijf letters in ons woordenboek op hoe vaak de letters ervan in dezelfde verzameling voorkomen, en rangschikten ze."
+      },
+      {
+        "h2": "Hoe de ranglijst tot stand kwam"
+      },
+      {
+        "p": "De verzameling bestaat uit 3.449 gangbare woorden van vijf letters uit het LetterLoom-woordenboek, dezelfde lijst waaruit de Wordle-oplosser put. Voor elke kandidaat telden we hoe vaak elk van de verschillende letters ergens in de verzameling voorkomt, en telden die aantallen op. Herhaalde letters tellen één keer, want een tweede kopie van een letter die je al testte, leert je niets nieuws."
+      },
+      {
+        "p": "Dit is een frequentiemodel, geen simulatie van het spel. Het beloont startwoorden die gangbare letters in weinig gokken dekken, precies wat je in beurt één wilt: informatie, geen punten."
+      },
+      {
+        "table": {
+          "head": [
+            "Startwoord",
+            "Verschillende letters",
+            "Score"
+          ],
+          "rows": [
+            [
+              "AROSE",
+              "AEORS",
+              "6.749"
+            ],
+            [
+              "EARLS",
+              "AELRS",
+              "6.723"
+            ],
+            [
+              "RATES",
+              "AERST",
+              "6.703"
+            ],
+            [
+              "ARISE",
+              "AEIRS",
+              "6.699"
+            ],
+            [
+              "EARNS",
+              "AENRS",
+              "6.537"
+            ],
+            [
+              "DARES",
+              "ADERS",
+              "6.529"
+            ],
+            [
+              "LEAST",
+              "AELST",
+              "6.527"
+            ],
+            [
+              "AISLE",
+              "AEILS",
+              "6.523"
+            ],
+            [
+              "LOSER",
+              "ELORS",
+              "6.391"
+            ],
+            [
+              "STORE",
+              "EORST",
+              "6.371"
+            ],
+            [
+              "ACRES",
+              "ACERS",
+              "6.363"
+            ],
+            [
+              "LANES",
+              "AELNS",
+              "6.361"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Waarom de top saai lijkt"
+      },
+      {
+        "p": "Bijna elk woord bovenaan is opgebouwd uit hetzelfde handjevol letters, omdat Engelse woorden van vijf letters dat ook zijn. Dat is juist het punt. Een spectaculair startwoord test meteen ongewone letters en laat je vier gokken om de gangbare te vinden."
+      },
+      {
+        "p": "Startwoorden die alle klinkers opmaken zijn een veelgemaakte valkuil. ADIEU lijkt efficiënt, maar meestal ontbreken drie van die klinkers en heb je bijna niets geleerd over de medeklinkers die het antwoord bepalen."
+      },
+      {
+        "h2": "Wat je na de eerste gok doet"
+      },
+      {
+        "ul": [
+          "Houd de groene vast. Dat is vaste informatie; opnieuw testen heeft geen zin.",
+          "Respecteer de gele. Een gele letter zit in het woord maar niet op die plek, en kan twee keer voorkomen.",
+          "Kies nieuwe letters boven nieuwe rangschikkingen. Een tweede gok met vijf ongeteste letters verslaat meestal een herschikking van de eerste.",
+          "Gebruik de oplosser als je vastzit. Voer de groene, gele en grijze letters in bij de Wordle-oplosser en hij rangschikt de overgebleven woorden."
+        ]
+      },
+      {
+        "h2": "De moeilijke modus verandert het antwoord"
+      },
+      {
+        "p": "In de moeilijke modus moet elke onthulde hint opnieuw worden gebruikt, dus een startwoord met dubbele letters en ongewone klinkers wordt veel duurder. Speel je moeilijk, kies dan een startwoord waarop je kunt voortbouwen, niet een dat alleen goed test."
+      },
+      {
+        "h2": "Vragen"
+      },
+      {
+        "h3": "Wat is het beste eerste woord voor Wordle?"
+      },
+      {
+        "p": "Het beste startwoord dekt de meest voorkomende letters in één gok. In onze frequentieranglijst staat AROSE bovenaan, gevolgd door EARLS en RATES. Elk van de eerste paar is een goede keuze; het verschil is klein."
+      },
+      {
+        "h3": "Is CRANE een goed Wordle-startwoord?"
+      },
+      {
+        "p": "CRANE is een sterk startwoord omdat het gangbare letters gebruikt zonder ze te herhalen. Het is geen magie: geen enkel woord garandeert een oplossing in twee gokken, en de tweede gok telt zwaarder dan de eerste."
+      },
+      {
+        "h3": "Moet ik elke dag een ander startwoord gebruiken?"
+      },
+      {
+        "p": "Nee. Eén startwoord herhalen leert je hoe het zich gedraagt, zodat je de tweede gok sneller leest. Variatie kost je vertrouwdheid en levert niets op."
+      },
+      {
+        "p": "Gerelateerd: de [Wordle-oplosser](/wordle-solver.html), de [letterfrequentie per positie](/wordle-letter-frequency.html) en de [Quordle-oplosser](/quordle-solver.html)."
+      },
+      {
+        "p": "[Open de Wordle-oplosser](/wordle-solver.html)"
+      }
+    ]
   }
 }
