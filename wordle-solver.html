@@ -1,5 +1,28 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<!-- ll:head:start -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+</script>
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<script>
+(function(){try{
+var d=document.documentElement,LANGS=['en','nl','es'],q=new URLSearchParams(location.search).get('lang');
+var l=(q||'').toLowerCase().slice(0,2);
+if(LANGS.indexOf(l)<0&&((q||'').toLowerCase().slice(0,2)!=='en'))l='en';
+d.lang=l;d.setAttribute('data-lang',l);d.setAttribute('data-page','wordle-solver');
+if(l!=='en'&&'0'==='1')d.setAttribute('data-gate','1');
+window.__llLang=l;
+setTimeout(function(){document.documentElement.removeAttribute('data-gate');if(document.body)document.body.classList.add('ll-ready');},2500);
+}catch(e){}})();
+</script><!-- ll:head:end -->
+
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wordle Solver and Crossword Pattern Helper | LetterLoom</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="Free Wordle solver and pattern finder: enter green, yellow and gray letters and get matching words ranked by how much they narrow the field.">
 <link rel="canonical" href="https://burrell001-max.github.io/LetterLoom/wordle-solver.html"><meta property="og:type" content="website"><meta property="og:title" content="Wordle Solver and Crossword Pattern Helper"><meta property="og:description" content="Free Wordle solver and pattern finder: enter green, yellow and gray letters and get matching words ranked by how much they narrow the field."><meta property="og:url" content="https://burrell001-max.github.io/LetterLoom/wordle-solver.html"><meta property="og:site_name" content="LetterLoom">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f2b544'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='800' text-anchor='middle' font-family='Arial' fill='%232a1d00'%3EL%3C/text%3E%3C/svg%3E">
@@ -27,7 +50,7 @@ button.b{font:inherit;font-weight:700;border:0;background:var(--acc);color:#fff;
 <p class="msg" id="st">Loading dictionary…</p><div id="out"></div><div id="sug"></div>
 <h2>How to use it</h2><ol><li>Pick the word length (5 for Wordle).</li><li>Type each green letter in its box. Leave the others blank.</li><li>Type yellow letters under the position where you saw them. A yellow letter must be in the word, just not there.</li><li>Type gray letters in the last box.</li><li>Use the <b>best guesses</b> list: it ranks words by how common their letters are among the remaining candidates, so a good guess removes as many options as possible.</li></ol>
 <h2>Good to know</h2><ul><li>This also works as a <b>crossword and pattern helper</b>: fill in the letters you know and leave the rest blank.</li><li>Our list contains every word in the ENABLE dictionary, which is larger than the list of words Wordle actually uses as answers. Obscure words may appear; ranking favours common letters, not common words.</li><li>If a letter appears as both green or yellow and gray (a repeated letter in your guess), it is treated as present, and the helper does not limit how many times it appears.</li></ul>
-<p>Related: <a href="./">word unscrambler</a>, <a href="how-to-solve-anagrams.html">how to solve anagrams</a>.</p></main><footer class="ft"><nav aria-label="Footer"><a href="guides.html">Tools &amp; Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav><p style="margin-top:.6rem">&copy; 2026 LetterLoom. Not affiliated with Scrabble, Hasbro, Mattel, Words With Friends or Wordscapes; all trademarks belong to their owners.</p></footer></div><script src="tools.js"></script><script>let W=[],N=5;
+<p>Related: <a href="./">word unscrambler</a>, <a href="how-to-solve-anagrams.html">how to solve anagrams</a>.</p></main><footer class="ft"><nav aria-label="Footer"><a href="guides.html">Tools &amp; Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="word-lists.html">Word Lists</a><a href="credits.html">Credits</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookie Policy</a><a href="terms.html">Terms of Use</a></nav><p style="margin-top:.6rem">&copy; 2026 LetterLoom. Not affiliated with Scrabble, Hasbro, Mattel, Words With Friends or Wordscapes; all trademarks belong to their owners.</p></footer></div><script src="tools.js"></script><script>let W=[],N=5;
 function build(){N=+$('#len').value;$('#gr').innerHTML=Array.from({length:N},(_,i)=>`<input type="text" class="cell g" maxlength="1" data-i="${i}" aria-label="Green letter ${i+1}" autocomplete="off">`).join('');$('#yl').innerHTML=Array.from({length:N},(_,i)=>`<input type="text" class="cell y" maxlength="6" data-i="${i}" aria-label="Yellow letters not in position ${i+1}" autocomplete="off">`).join('');run()}
 const clean=s=>s.toLowerCase().replace(/[^a-z]/g,'');
 function run(){if(!W.length)return;const g=[...document.querySelectorAll('#gr input')].map(e=>clean(e.value)),y=[...document.querySelectorAll('#yl input')].map(e=>clean(e.value));
@@ -40,4 +63,4 @@ $('#st').textContent=R.length?`${R.length.toLocaleString()} word${R.length>1?'s'
 $('#sug').innerHTML=R.length?`<h2>Best guesses</h2><p class="wl">${S.slice(0,12).map(w=>chip(w)).join(' ')}</p>`+(R.length>12?`<h2>All matches (A–Z)</h2><p class="wl">${R.slice(0,400).map(w=>chip(w)).join(' ')}</p>${R.length>400?'<p class="msg">Showing first 400. Add more letters to narrow it down.</p>':''}`:''):''}
 document.addEventListener('input',e=>{if(e.target.matches('input')){const c=e.target;if(c.classList.contains('g')&&c.value&&c.nextElementSibling)c.nextElementSibling.focus();run()}});
 $('#len').onchange=build;
-words().then(w=>{W=w;build()}).catch(()=>failed('#out'))</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
+words().then(w=>{W=w;build()}).catch(()=>failed('#out'))</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script src="lang.js" defer></script></body></html>

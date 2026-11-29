@@ -1,6 +1,29 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spelling Bee Solver: Find Every Word and Pangram | LetterLoom</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="Free Spelling Bee solver. Enter the seven letters and the center letter to see every word of four or more letters, pangrams highlighted, with scores.">
+<html lang="en"><head><meta charset="utf-8">
+<!-- ll:head:start -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+</script>
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<script>
+(function(){try{
+var d=document.documentElement,LANGS=['en','nl','es'],q=new URLSearchParams(location.search).get('lang');
+var l=(q||'').toLowerCase().slice(0,2);
+if(LANGS.indexOf(l)<0&&((q||'').toLowerCase().slice(0,2)!=='en'))l='en';
+d.lang=l;d.setAttribute('data-lang',l);d.setAttribute('data-page','spelling-bee-solver');
+if(l!=='en'&&'0'==='1')d.setAttribute('data-gate','1');
+window.__llLang=l;
+setTimeout(function(){document.documentElement.removeAttribute('data-gate');if(document.body)document.body.classList.add('ll-ready');},2500);
+}catch(e){}})();
+</script><!-- ll:head:end -->
+
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spelling Bee Solver: Every Word and Pangram | LetterLoom</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="Free Spelling Bee solver. Enter the seven letters and the center letter to see every word of four or more letters, pangrams highlighted, with scores.">
 <link rel="canonical" href="https://burrell001-max.github.io/LetterLoom/spelling-bee-solver.html"><meta property="og:type" content="website"><meta property="og:title" content="Spelling Bee Solver: Find Every Word and Pangram"><meta property="og:description" content="Free Spelling Bee solver. Enter the seven letters and the center letter to see every word of four or more letters, pangrams highlighted, with scores."><meta property="og:url" content="https://burrell001-max.github.io/LetterLoom/spelling-bee-solver.html"><meta property="og:site_name" content="LetterLoom">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f2b544'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='800' text-anchor='middle' font-family='Arial' fill='%232a1d00'%3EL%3C/text%3E%3C/svg%3E">
 <script>try{var t=localStorage.t;if(t=='d'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
@@ -25,7 +48,7 @@ button.b{font:inherit;font-weight:700;border:0;background:var(--acc);color:#fff;
 <p class="msg" id="st">Loading dictionary…</p><div id="out"></div>
 <h2>How the rules work</h2><ul><li>Words must have <b>four or more letters</b>.</li><li>Every word must contain the <b>center letter</b>.</li><li>Words can only use the seven letters, and letters can repeat.</li><li>A <b>pangram</b> uses all seven letters at least once.</li><li>Typical scoring: a four-letter word is 1 point; longer words score one point per letter; a pangram earns 7 extra points. We show these scores.</li></ul>
 <h2>Likely answers and other valid words</h2><p>Our dictionary is large and contains many obscure words that the puzzle itself does not accept. We split results into <b>likely answers</b> (common words that have a definition in our dictionary) and <b>other valid words</b>. The official game uses its own curated list, so a word we show may be rejected, and a rare word it accepts may be missing.</p>
-<p>Related: <a href="./">word unscrambler</a>, <a href="wordle-solver.html">Wordle solver</a>, <a href="how-to-solve-anagrams.html">how to solve anagrams</a>.</p></main><footer class="ft"><nav aria-label="Footer"><a href="guides.html">Tools &amp; Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav><p style="margin-top:.6rem">&copy; 2026 LetterLoom. Not affiliated with Scrabble, Hasbro, Mattel, Words With Friends or Wordscapes; all trademarks belong to their owners.</p></footer></div><script src="tools.js"></script><script>let D={};
+<p>Related: <a href="./">word unscrambler</a>, <a href="wordle-solver.html">Wordle solver</a>, <a href="how-to-solve-anagrams.html">how to solve anagrams</a>.</p></main><footer class="ft"><nav aria-label="Footer"><a href="guides.html">Tools &amp; Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="word-lists.html">Word Lists</a><a href="credits.html">Credits</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookie Policy</a><a href="terms.html">Terms of Use</a></nav><p style="margin-top:.6rem">&copy; 2026 LetterLoom. Not affiliated with Scrabble, Hasbro, Mattel, Words With Friends or Wordscapes; all trademarks belong to their owners.</p></footer></div><script src="tools.js"></script><script>let D={};
 function go(){const c=$('#c').value.toLowerCase().replace(/[^a-z]/g,''),o=[...new Set($('#o').value.toLowerCase().replace(/[^a-z]/g,''))].filter(x=>x!=c).join('');
 if(!c||o.length<6){$('#out').innerHTML='';return $('#st').textContent='Enter the center letter and all six outer letters.'}
 const set=new Set(c+o),all=[...set],R=_W.filter(w=>w.length>=4&&w.includes(c)&&[...w].every(x=>set.has(x)));
@@ -36,4 +59,4 @@ const L=R.filter(w=>D[w]),O=R.filter(w=>!D[w]);
 const grp=(A)=>{const by={};A.forEach(w=>(by[w.length]=by[w.length]||[]).push(w));return Object.keys(by).map(Number).sort((a,b)=>b-a).map(k=>`<h3>${k} letters (${by[k].length})</h3><p class="wl">${by[k].map(w=>pg(w)?`<span class="wd" style="border-color:#2e9e5b">${w.toUpperCase()}<sub>${sc(w)}</sub></span>`:chip(w,sc(w))).join(' ')}</p>`).join('')};
 $('#out').innerHTML=(P.length?`<h2>Pangrams</h2><p class="wl">${P.map(w=>`<span class="wd" style="border-color:#2e9e5b">${w.toUpperCase()}<sub>${sc(w)}</sub></span>`).join(' ')}</p>`:'')+`<h2>Likely answers (${L.length})</h2>`+grp(L)+(O.length?`<h2>Other valid words (${O.length})</h2>`+grp(O):'')}
 Promise.all([words(),defs()]).then(([,d])=>{D=d;$('#st').textContent='Enter the center letter and all six outer letters.';}).catch(()=>failed('#out'));
-['c','o'].forEach(i=>$('#'+i).addEventListener('input',()=>{if(_W)go()}))</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
+['c','o'].forEach(i=>$('#'+i).addEventListener('input',()=>{if(_W)go()}))</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script src="lang.js" defer></script></body></html>

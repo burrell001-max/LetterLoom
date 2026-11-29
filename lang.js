@@ -1,0 +1,367 @@
+/* LetterLoom language layer.
+ *
+ * Supported URL form:  ?lang=en | ?lang=nl | ?lang=es
+ * English is the default and is served from the clean URL.
+ *
+ * What this file does, in order:
+ *   1. Reads the active language (set by the inline bootstrap in <head>).
+ *   2. For translated pages, swaps the visible copy and the page metadata.
+ *   3. Rewrites <title>, description, Open Graph and Twitter tags.
+ *   4. Injects hreflang alternates and the language-correct canonical.
+ *   5. Keeps ?lang= on internal links.
+ *   6. Adds a language switcher to the footer.
+ *   7. On pages that only exist in English, shows a short notice instead.
+ *
+ * English is never modified, so a visitor without ?lang= gets exactly the
+ * original page.
+ */
+(function () {
+  'use strict';
+
+  var BASE = 'https://burrell001-max.github.io/LetterLoom/';
+  var LANGS = [
+    { code: 'en', label: 'English' },
+    { code: 'nl', label: 'Nederlands' },
+    { code: 'es', label: 'Español' }
+  ];
+  var L = window.__llLang || 'en';
+  var PAGE = document.documentElement.getAttribute('data-page') || window.__llPage || 'home';
+  var T = {};
+
+  function ready(el) { if (el) el.classList.add('ll-ready'); }
+  function reveal() {
+    document.documentElement.removeAttribute('data-gate');
+    ready(document.body);
+  }
+
+  /* ---------------------------------------------------------------- copy -- */
+
+  T.nl = {
+    title: 'Gratis woordontwarner & anagramoplosser | LetterLoom',
+    desc: 'Gratis woordontwarner en anagramoplosser: typ je letters, gebruik ? voor blanco stenen en zie direct alle woorden met punten voor Scrabble en Wordfeud.',
+    h1: 'Woordontwarner & anagramoplosser',
+    sub: 'Gebruik <b>?</b> of <b>*</b> voor blanco stenen. Resultaten verschijnen terwijl je typt.',
+    notice: 'Deze pagina is alleen in het Engels beschikbaar.',
+    prose:
+      '<h2 class="text-lg font-bold" style="color:var(--fg)">Zo gebruik je de woordontwarner</h2>' +
+      '<ol class="mt-2" style="list-style:decimal;padding-left:1.2rem"><li>Typ de letters van je rekje of puzzel. Gebruik <b>?</b> of <b>*</b> voor blanco stenen.</li><li>Kies een spelltab: Scrabble, Words With Friends, Wordfeud, Wordscapes, Word Cookies of Anagrammen.</li><li>Beperk de lijst met een lengtefilter of met de vakken Begint met, Eindigt op en Bevat.</li><li>Tik op een woord om de letterwaarden en een korte betekenis te zien.</li></ol>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Hoe de oplosser werkt</h2>' +
+      '<p class="mt-2">Je letters worden in je browser vergeleken met een lijst van ongeveer 168.000 woorden. Er gaat niets naar een server en de resultaten staan er binnen enkele milliseconden. Elke blanco steen mag voor elke letter staan en levert nul punten op. De modi Scrabble en Words With Friends sorteren op letterwaarde, Wordscapes toont woorden van drie letters of meer en de anagrammodus laat alleen woorden zien die alle letters gebruiken.</p>' +
+      '<p class="mt-2">De woordenlijst is ENABLE, een open woordenboek. Hij lijkt sterk op de officiële Scrabble-lijsten, maar is niet identiek. Controleer betwiste woorden daarom in het woordenboek van je eigen spel.</p>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Tips voor meer punten</h2>' +
+      '<p class="mt-2">Let op hoogwaardige letters (J, Q, X, Z) op bonusvakken en houd een gebalanceerd rekje met klinkers en medeklinkers. Korte woorden met een Q zonder U, of tweeletterwoorden naast bestaande stenen, leveren vaak meer op dan langere woorden. Wie in Scrabble alle zeven stenen gebruikt, krijgt 50 bonuspunten; kijk dus op het tabblad Anagrammen als je rekje veelbelovend is.</p>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Scrabble- en Words With Friends-strategie in het kort</h2>' +
+      '<p class="mt-2">Houd je rekje in balans, bewaar flexibele letters zoals S, E, R en T en vermijd dubbele letters of een Q zonder U. Leg zware letters (J, X, Z, Q) op letterbonusvakken waar ze twee woorden vormen, en leer de tweeletterwoorden om parallel aan stenen op het bord te leggen. Ga voor zevenletterwoorden als je rekje het toelaat: 50 bonuspunten in Scrabble, minder in Words With Friends. Lees de volledige <a href="scrabble-strategy-guide.html" style="text-decoration:underline">Scrabble-strategiegids</a> of bekijk <a href="scrabble-vs-words-with-friends.html" style="text-decoration:underline">hoe de twee spellen verschillen</a>.</p>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Bronnen van de woordenlijst</h2><p class="mt-2">Woordenlijsten: ENABLE (publiek domein) en SCOWL, copyright 2000-2016 Kevin Atkinson. <a href="credits.html" style="text-decoration:underline">Alle bronnen en licenties</a>.</p>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Over onze woordenlijst</h2>' +
+      '<p class="mt-2">De oplosser gebruikt ENABLE, een lijst van ongeveer 168.500 woorden van twee tot vijftien letters, aangevuld met enkele moderne woorden zoals QI, ZA en OK. De lijst is groot en snel, maar niet identiek aan officiële Scrabble-woordenboeken, die recentere woorden bevatten. Het menu Woordenlijst biedt ook een lijst met alledaagse woorden en een lijst met Britse spellingen, beide gebaseerd op de gratis SCOWL-lijsten. <a href="word-list-explained.html" style="text-decoration:underline">Lees hoe onze lijst zich verhoudt</a> tot de officiële.</p>',
+    toolsTitle: 'Meer gratis woordtools',
+    guidesTitle: 'Gidsen en woordenlijsten',
+    faqTitle: 'Veelgestelde vragen',
+    tools: [
+      ['spelling-bee-solver.html', 'Spelling Bee-oplosser', 'Elk woord en pangram voor de zeven letters, met scores.'],
+      ['quordle-solver.html', 'Quordle-oplosser', 'Volg vier borden tegelijk en vind de beste gedeelde gok.'],
+      ['wordle-solver.html', 'Wordle-oplosser en kruiswoordhulp', 'Vul groene, gele en grijze letters in en krijg woorden op score.'],
+      ['word-checker.html', 'Scrabble-woordcontrole', 'Geldigheid, punten in beide spellen, betekenis, haken en anagrammen.'],
+      ['bingo-finder.html', 'Bingo-zoeker', 'Vind woorden van zeven en acht letters en welke steen ze afmaakt.'],
+      ['daily-rack.html', 'Dagelijkse rekjespuzzel', 'Elke dag een nieuw puzzelrekje van zeven stenen, met altijd een bingo.']
+    ],
+    guides: [
+      ['two-letter-words.html', 'Tweeletterwoorden voor Scrabble', 'Elk geldig tweeletterwoord in onze lijst, per beginletter met punten.'],
+      ['words-with-q-without-u.html', 'Woorden met Q zonder U', 'Elk Q-woord zonder U uit ons woordenboek, zodat een Q nooit dood ligt.'],
+      ['high-scoring-j-x-z-words.html', 'Hoog scorende J-, X- en Z-woorden', 'Korte woorden met de 8- en 10-puntstegels.'],
+      ['scrabble-strategy-guide.html', 'Scrabble-strategiegids', 'Rekbalance, bingo\u2019s, haken, bonusvakken en eindspel.'],
+      ['scrabble-vs-words-with-friends.html', 'Scrabble versus Words With Friends', 'Letterwaarden, bordindeling, bonussen en woordenboeken vergeleken.'],
+      ['how-to-solve-anagrams.html', 'Anagrammen sneller oplossen', 'Bewezen technieken om letters te ontwarren, met voorbeelden.'],
+      ['wordscapes-tips.html', 'Tips voor Wordscapes', 'Praktische manieren om levels sneller te halen en bonuswoorden te vinden.'],
+      ['word-list-explained.html', 'Onze woordenlijst uitgelegd', 'Waar ons woordenboek vandaan komt en hoe het afwijkt van officiële lijsten.'],
+      ['wordfeud-tile-values.html', 'Wordfeud-letterwaarden', 'De officiële Wordfeud-waarden naast Scrabble en Words With Friends.'],
+      ['word-cookies-guide.html', 'Tips voor Word Cookies', 'Gewoontes om levels sneller te halen en je letters te controleren.']
+    ],
+    faq: [
+      ['Hoe ontwar ik letters tot woorden?', 'Typ je letters in het vak boven aan de pagina. De oplosser vergelijkt ze met ongeveer 168.000 woorden en toont elk woord dat je kunt maken, langste en hoogste score eerst. De lijst past zich aan terwijl je typt.'],
+      ['Hoe werken blanco stenen en jokers?', 'Typ ? of * voor elke blanco steen. Een blanco mag voor elke letter staan, dus ?A? vindt woorden als CAT, BAD en EAR. In Scrabble en Words With Friends levert een blanco nul punten op, en de oplosser doet hetzelfde.'],
+      ['Wat is het verschil tussen de modi Scrabble en Words With Friends?', 'De spellen gebruiken andere letterwaarden. De Q is in beide 10 punten, maar de H is 4 in Scrabble en 3 in Words With Friends, en de U is 1 in Scrabble maar 2 in Words With Friends. Kies je spel en de punten naast elk woord veranderen mee.'],
+      ['Kan ik woorden vinden die met een bepaalde letter beginnen of eindigen?', 'Ja. Gebruik de vakken Begint met, Eindigt op en Bevat onder de spelltabs. Je kunt ook Alle letters gebruiken aanvinken om alleen echte anagrammen te zien, en op een lengtefilter tikken.'],
+      ['Welk woordenboek gebruikt de oplosser?', 'Standaard gebruikt hij ENABLE, een open lijst van ongeveer 168.000 woorden. Het menu Woordenlijst biedt ook een kleinere lijst met alledaagse woorden en een lijst met Britse spellingen. Geen daarvan is een officieel Scrabble-woordenboek, dus controleer betwiste woorden altijd zelf.'],
+      ['Werkt het ook voor Wordfeud en Word Cookies?', 'Ja. Kies het tabblad Wordfeud voor de officiële Engelse Wordfeud-waarden en de bonus van 40 punten, of Word Cookies voor woorden van drie letters of meer. Beide spellen gebruiken hun eigen woordenboek, dus een zeldzaam woord kan in het ene wel en in het andere niet gelden.'],
+      ['Wat is de lijst met alledaagse woorden?', 'Dat is een kleinere lijst met gewone Engelse woorden, gebouwd uit de gratis SCOWL-lijsten en beperkt tot woorden die ook in ENABLE staan. Handig voor losse puzzels. Schakel terug naar de volledige lijst voor Scrabble, waar obscure woorden zijn toegestaan.'],
+      ['Wat voegt de lijst met Britse spellingen toe?', 'Hij voegt Britse spellingen zoals colour, centre en realise toe aan de volledige ENABLE-lijst, met behulp van de gratis SCOWL-lijsten. Handig voor puzzels in Brits Engels. Het is niet de officiële Collins-lijst, dus controleer betwiste woorden zelf.'],
+      ['Worden mijn gegevens naar een server gestuurd?', 'Nee. Het oplossen gebeurt volledig in je browser, dus de letters die je typt worden niet geüpload. Als je op een woord tikt, kan de betekenis worden opgehaald bij een gratis woordenboekdienst van derden. Zie het Privacybeleid voor details.'],
+      ['Wat is de Wordscapes-modus?', 'Wordscapes accepteert woorden van drie letters of meer, dus deze modus verbergt tweeletterwoorden en sorteert op lengte. De anagrammodus toont alleen woorden die al je letters gebruiken.']
+    ],
+    foot: 'Niet verbonden aan Scrabble, Hasbro, Mattel, Words With Friends, Wordfeud, Word Cookies of Wordscapes; alle merken zijn eigendom van hun eigenaren.',
+    ui: {
+      'Word list': 'Woordenlijst',
+      'Full list (ENABLE, about 168,000 words)': 'Volledige lijst (ENABLE, circa 168.000 woorden)',
+      'Everyday words (common words only, smaller list)': 'Alledaagse woorden (alleen gewone woorden)',
+      'UK spellings added (ENABLE plus British spellings)': 'Britse spellingen toegevoegd (ENABLE plus Brits)',
+      'Starts with': 'Begint met',
+      'Ends with': 'Eindigt op',
+      'Contains': 'Bevat',
+      'Use all letters': 'Alle letters gebruiken',
+      'LETTERS': 'LETTERS',
+      'Search recipes…': 'Zoeken…'
+    },
+    switchLabel: 'Taal',
+    points: 'Punten',
+    length: 'Lengte',
+    az: 'A–Z'
+  };
+
+  T.es = {
+    title: 'Ordena letras y resuelve anagramas | LetterLoom',
+    desc: 'Ordenador de palabras y anagramas gratis: escribe tus letras, usa ? para comodines y ve al instante todas las palabras con puntos de Scrabble.',
+    h1: 'Ordenador de palabras y anagramas',
+    sub: 'Usa <b>?</b> o <b>*</b> para los comodines. Los resultados cambian mientras escribes.',
+    notice: 'Esta página solo está disponible en inglés.',
+    prose:
+      '<h2 class="text-lg font-bold" style="color:var(--fg)">Cómo usar el ordenador de palabras</h2>' +
+      '<ol class="mt-2" style="list-style:decimal;padding-left:1.2rem"><li>Escribe las letras de tu atril o del puzle. Usa <b>?</b> o <b>*</b> para los comodines.</li><li>Elige una pestaña de juego: Scrabble, Words With Friends, Wordfeud, Wordscapes, Word Cookies o Anagramas.</li><li>Filtra la lista por longitud o con las casillas Empieza por, Termina en y Contiene.</li><li>Toca cualquier palabra para ver sus puntos y una definición corta.</li></ol>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Cómo funciona el solucionador</h2>' +
+      '<p class="mt-2">Tus letras se comparan en tu navegador con una lista de unas 168.000 palabras, así que no se envía nada a un servidor y los resultados llegan en milisegundos. Cada comodín puede valer por cualquier letra y vale cero puntos. Los modos Scrabble y Words With Friends ordenan por valor de ficha, Wordscapes muestra palabras de tres letras o más y el modo Anagramas solo lista palabras que usan todas tus letras.</p>' +
+      '<p class="mt-2">La lista de palabras es ENABLE, un diccionario abierto. Se parece mucho a las listas oficiales de Scrabble, pero no es idéntica, así que comprueba las palabras dudosas en el diccionario de tu propio juego.</p>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Consejos para puntuar más</h2>' +
+      '<p class="mt-2">Busca las letras de alto valor (J, Q, X, Z) en casillas especiales y mantén un atril equilibrado de vocales y consonantes. Las palabras cortas con una Q sin U, o las de dos letras junto a fichas ya colocadas, suelen puntuar más que las largas. Usar las siete fichas en Scrabble da 50 puntos extra, así que mira la pestaña Anagramas cuando el atril parezca prometedor.</p>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Estrategia de Scrabble y Words With Friends en breve</h2>' +
+      '<p class="mt-2">Equilibra el atril, guarda letras flexibles como S, E, R y T y evita las letras repetidas o una Q sin U. Coloca las letras pesadas (J, X, Z, Q) en casillas de letra donde formen dos palabras y aprende las palabras de dos letras para jugar en paralelo a las fichas del tablero. Busca palabras de siete letras cuando el atril lo permita: 50 puntos extra en Scrabble y menos en Words With Friends. Lee la <a href="scrabble-strategy-guide.html" style="text-decoration:underline">guía de estrategia de Scrabble</a> o mira <a href="scrabble-vs-words-with-friends.html" style="text-decoration:underline">en qué se diferencian los dos juegos</a>.</p>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Créditos de la lista de palabras</h2><p class="mt-2">Listas de palabras: ENABLE (dominio público) y SCOWL, copyright 2000-2016 de Kevin Atkinson. <a href="credits.html" style="text-decoration:underline">Todos los créditos y licencias</a>.</p>' +
+      '<h2 class="text-lg font-bold mt-6" style="color:var(--fg)">Sobre nuestra lista de palabras</h2>' +
+      '<p class="mt-2">El solucionador usa ENABLE, una lista de unas 168.500 palabras de dos a quince letras, más algunos añadidos modernos como QI, ZA y OK. Es amplia y rápida, pero no es idéntica a los diccionarios oficiales de Scrabble, que incluyen palabras más recientes. El menú Lista de palabras también ofrece una lista de palabras de uso diario y una de grafías británicas, ambas basadas en las listas gratuitas SCOWL. <a href="word-list-explained.html" style="text-decoration:underline">Lee cómo se compara nuestra lista</a> con las oficiales.</p>',
+    toolsTitle: 'Más herramientas de palabras gratis',
+    guidesTitle: 'Guías y listas de palabras',
+    faqTitle: 'Preguntas frecuentes',
+    tools: [
+      ['spelling-bee-solver.html', 'Solucionador de Spelling Bee', 'Todas las palabras y el pangrama de las siete letras, con puntos.'],
+      ['quordle-solver.html', 'Solucionador de Quordle', 'Sigue cuatro tableros a la vez y encuentra la mejor palabra compartida.'],
+      ['wordle-solver.html', 'Solucionador de Wordle y crucigramas', 'Introduce letras verdes, amarillas y grises y recibe palabras ordenadas.'],
+      ['word-checker.html', 'Comprobador de palabras', 'Validez, puntos en los dos juegos, definición, enlaces y anagramas.'],
+      ['bingo-finder.html', 'Buscador de bingos', 'Encuentra palabras de siete y ocho letras y qué ficha las completa.'],
+      ['daily-rack.html', 'Puzle diario de atril', 'Cada día un atril nuevo de siete fichas, siempre con un bingo escondido.']
+    ],
+    guides: [
+      ['two-letter-words.html', 'Palabras de dos letras para Scrabble', 'Todas las palabras válidas de dos letras, por letra inicial y con puntos.'],
+      ['words-with-q-without-u.html', 'Palabras con Q sin U', 'Todas las palabras con Q y sin U del diccionario, para que la Q nunca sobre.'],
+      ['high-scoring-j-x-z-words.html', 'Palabras con J, X y Z de muchos puntos', 'Palabras cortas con las fichas de 8 y 10 puntos.'],
+      ['scrabble-strategy-guide.html', 'Guía de estrategia de Scrabble', 'Equilibrio del atril, bingos, enlaces, casillas especiales y final de partida.'],
+      ['scrabble-vs-words-with-friends.html', 'Scrabble frente a Words With Friends', 'Valores de ficha, tableros, bonificaciones y diccionarios comparados.'],
+      ['how-to-solve-anagrams.html', 'Resolver anagramas más rápido', 'Técnicas probadas para ordenar letras, con ejemplos reales.'],
+      ['wordscapes-tips.html', 'Trucos para Wordscapes', 'Formas prácticas de superar niveles antes y encontrar palabras extra.'],
+      ['word-list-explained.html', 'Nuestra lista de palabras explicada', 'De dónde viene nuestro diccionario y en qué se diferencia de los oficiales.'],
+      ['wordfeud-tile-values.html', 'Valores de ficha de Wordfeud', 'Los valores oficiales de Wordfeud junto a Scrabble y Words With Friends.'],
+      ['word-cookies-guide.html', 'Trucos para Word Cookies', 'Hábitos para superar niveles y comprobar qué palabras forman tus letras.']
+    ],
+    faq: [
+      ['¿Cómo ordeno las letras para formar palabras?', 'Escribe tus letras en el cuadro de la parte superior. El solucionador las compara con unas 168.000 palabras y muestra todas las que puedes formar, primero las más largas y las de más puntos. La lista se actualiza mientras escribes.'],
+      ['¿Cómo funcionan los comodines?', 'Escribe ? o * por cada comodín. Un comodín puede valer por cualquier letra, así que ?A? encuentra palabras como CAT, BAD y EAR. En Scrabble y Words With Friends un comodín vale cero puntos, y el solucionador lo refleja.'],
+      ['¿Cuál es la diferencia entre los modos Scrabble y Words With Friends?', 'Los dos juegos usan valores de ficha distintos. Por ejemplo, la Q vale 10 en ambos, pero la H vale 4 en Scrabble y 3 en Words With Friends, y la U vale 1 en Scrabble y 2 en Words With Friends. Elige tu juego y los puntos de cada palabra cambian.'],
+      ['¿Puedo buscar palabras que empiecen o terminen por una letra?', 'Sí. Usa las casillas Empieza por, Termina en y Contiene bajo las pestañas de juego. También puedes marcar Usar todas las letras para ver solo anagramas reales y tocar un filtro de longitud.'],
+      ['¿Qué diccionario usa el solucionador?', 'Por defecto usa ENABLE, una lista abierta de unas 168.000 palabras. El menú Lista de palabras también ofrece una lista de palabras de uso diario y otra de grafías británicas. Ninguna es un diccionario oficial de Scrabble, así que comprueba siempre las palabras dudosas.'],
+      ['¿Funciona para Wordfeud y Word Cookies?', 'Sí. Elige la pestaña Wordfeud para los valores oficiales de Wordfeud en inglés y la bonificación de 40 puntos, o Word Cookies para palabras de tres letras o más. Cada juego usa su propio diccionario, así que una palabra rara puede valer en uno y no en el otro.'],
+      ['¿Qué es la lista de palabras de uso diario?', 'Es una lista más corta de palabras inglesas comunes, creada a partir de las listas gratuitas SCOWL y limitada a palabras que también están en ENABLE. Sirve para puzles informales. Vuelve a la lista completa para jugar al estilo Scrabble, donde se permiten palabras poco conocidas.'],
+      ['¿Qué añade la lista de grafías británicas?', 'Añade grafías británicas como colour, centre y realise a la lista completa ENABLE, usando las listas gratuitas SCOWL. Ayuda con puzles de estilo británico. No es la lista oficial Collins, así que comprueba las palabras dudosas.'],
+      ['¿Se envían mis datos a un servidor?', 'No. Todo el cálculo ocurre en tu navegador, así que las letras que escribes no se suben. Al tocar una palabra se puede pedir su definición a un servicio de diccionario gratuito de terceros. Consulta la Política de Privacidad para más detalles.'],
+      ['¿Qué es el modo Wordscapes?', 'Los puzles de Wordscapes aceptan palabras de tres letras o más, así que este modo oculta las de dos letras y ordena por longitud. El modo Anagramas solo muestra palabras que usan todas tus letras.']
+    ],
+    foot: 'No está afiliado a Scrabble, Hasbro, Mattel, Words With Friends, Wordfeud, Word Cookies ni Wordscapes; todas las marcas pertenecen a sus propietarios.',
+    ui: {
+      'Word list': 'Lista de palabras',
+      'Full list (ENABLE, about 168,000 words)': 'Lista completa (ENABLE, unas 168.000 palabras)',
+      'Everyday words (common words only, smaller list)': 'Palabras de uso diario (solo comunes)',
+      'UK spellings added (ENABLE plus British spellings)': 'Grafías británicas añadidas (ENABLE y británico)',
+      'Starts with': 'Empieza por',
+      'Ends with': 'Termina en',
+      'Contains': 'Contiene',
+      'Use all letters': 'Usar todas las letras',
+      'LETTERS': 'LETRAS'
+    },
+    switchLabel: 'Idioma',
+    points: 'Puntos',
+    length: 'Longitud',
+    az: 'A–Z'
+  };
+
+  /* ------------------------------------------------------------- helpers -- */
+
+  function setMeta(attr, key, value) {
+    var el = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute(attr, key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', value);
+  }
+
+  function setCanonical(href) {
+    var el = document.head.querySelector('link[rel="canonical"]');
+    if (el) el.setAttribute('href', href);
+  }
+
+  function addAlternates() {
+    document.head.querySelectorAll('link[rel="alternate"][data-ll]').forEach(function (n) { n.remove(); });
+    var frag = document.createDocumentFragment();
+    LANGS.forEach(function (g) {
+      var lk = document.createElement('link');
+      lk.rel = 'alternate';
+      lk.hreflang = g.code;
+      lk.href = g.code === 'en' ? BASE : BASE + '?lang=' + g.code;
+      lk.setAttribute('data-ll', '1');
+      frag.appendChild(lk);
+    });
+    var xd = document.createElement('link');
+    xd.rel = 'alternate';
+    xd.hreflang = 'x-default';
+    xd.href = BASE;
+    xd.setAttribute('data-ll', '1');
+    frag.appendChild(xd);
+    document.head.appendChild(frag);
+  }
+
+  function cards(list) {
+    return list.map(function (c) {
+      return '<a href="' + c[0] + '" style="display:block;background:var(--card);border:1px solid var(--line);' +
+        'border-radius:12px;padding:.8rem 1rem;margin-top:.5rem;color:var(--fg)"><b>' + c[1] + '</b><br>' +
+        '<span style="color:var(--mut)">' + c[2] + '</span></a>';
+    }).join('');
+  }
+
+  function translateHome(d) {
+    var h1 = document.getElementById('ll-h1');
+    if (h1) h1.textContent = d.h1;
+    var sub = document.getElementById('ll-sub');
+    if (sub) sub.innerHTML = d.sub;
+
+    var prose = document.getElementById('ll-prose');
+    if (prose) prose.innerHTML = d.prose;
+
+    var tools = document.getElementById('ll-tools');
+    if (tools) {
+      tools.innerHTML =
+        '<h2 class="text-lg font-bold" style="color:var(--fg)">' + d.toolsTitle + '</h2>' +
+        cards(d.tools) +
+        '<h2 class="text-lg font-bold" style="color:var(--fg);margin-top:1.5rem">' + d.guidesTitle + '</h2>' +
+        cards(d.guides);
+    }
+
+    var faq = document.getElementById('ll-faq');
+    if (faq) {
+      faq.innerHTML = '<h2 class="text-lg font-bold" style="color:var(--fg)">' + d.faqTitle + '</h2>' +
+        d.faq.map(function (q) {
+          return '<details><summary>' + q[0] + '</summary>' +
+            '<p style="color:var(--mut)">' + q[1] + '</p></details>';
+        }).join('');
+    }
+
+    var ft = document.querySelector('footer.ft p');
+    if (ft) ft.textContent = '\u00A9 2026 LetterLoom. ' + d.foot;
+
+    var q = document.getElementById('q');
+    if (q) q.setAttribute('placeholder', d.ui.LETTERS);
+    document.querySelectorAll('label').forEach(function (lab) {
+      var t = lab.childNodes[0];
+      if (t && t.nodeType === 3 && d.ui[t.textContent.trim()] !== undefined) {
+        t.textContent = d.ui[t.textContent.trim()];
+      }
+    });
+    var opts = document.querySelectorAll('#k option');
+    Array.prototype.forEach.call(opts, function (o) {
+      if (d.ui[o.textContent.trim()]) o.textContent = d.ui[o.textContent.trim()];
+    });
+    var th = document.getElementById('th');
+    if (th) th.textContent = 'Thema';
+  }
+
+  function showNotice(d) {
+    var main = document.querySelector('main');
+    if (!main || document.getElementById('ll-notice')) return;
+    var p = document.createElement('p');
+    p.id = 'll-notice';
+    p.lang = 'en';
+    p.style.cssText = 'margin:1rem 0;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.9rem';
+    var a = document.createElement('a');
+    a.href = location.pathname;
+    a.setAttribute('data-nolang', '1');
+    a.textContent = 'English';
+    a.style.cssText = 'color:var(--acc);text-decoration:underline';
+    p.textContent = d.notice + ' ';
+    p.appendChild(a);
+    main.insertBefore(p, main.firstChild);
+  }
+
+  function switcher(d) {
+    var foot = document.querySelector('footer');
+    if (!foot || document.getElementById('ll-langs')) return;
+    var box = document.createElement('p');
+    box.id = 'll-langs';
+    box.style.cssText = 'margin-top:.8rem;font-size:.875rem';
+    box.setAttribute('aria-label', d.switchLabel);
+    var html = '<span style="margin-right:.5rem">' + d.switchLabel + ':</span>';
+    LANGS.forEach(function (g) {
+      var href = g.code === 'en'
+        ? location.pathname + location.hash
+        : location.pathname + '?lang=' + g.code + location.hash;
+      var on = g.code === L ? ' style="font-weight:700;text-decoration:none;margin-right:.7rem"' : ' style="margin-right:.7rem"';
+      html += g.code === L
+        ? '<span' + on + ' aria-current="true">' + g.label + '</span>'
+        : '<a href="' + href + '"' + on + '>' + g.label + '</a>';
+    });
+    box.innerHTML = html;
+    var nav = foot.querySelector('nav');
+    if (nav && nav.nextSibling) foot.insertBefore(box, nav.nextSibling);
+    else foot.appendChild(box);
+  }
+
+  function preserveLang() {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      if (a.hasAttribute('data-nolang')) return;
+      var raw = a.getAttribute('href');
+      if (!raw || /^(#|mailto:|tel:|javascript:|data:)/i.test(raw)) return;
+      var u;
+      try { u = new URL(raw, location.href); } catch (e) { return; }
+      if (u.origin !== location.origin) return;
+      if (L === 'en') {
+        if (u.searchParams.has('lang')) {
+          u.searchParams.delete('lang');
+          a.setAttribute('href', u.pathname + (u.search || '') + u.hash);
+        }
+      } else {
+        u.searchParams.set('lang', L);
+        a.setAttribute('href', u.pathname + u.search + u.hash);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------- execute -- */
+
+  if (L === 'en') {
+    reveal();
+    var cen = document.querySelector('footer');
+    if (cen) switcher({ switchLabel: 'Language' });
+    return;
+  }
+
+  var d = T[L];
+  if (!d) { reveal(); return; }
+
+  if (PAGE === 'home') {
+    document.title = d.title;
+    setMeta('name', 'description', d.desc);
+    setMeta('property', 'og:title', d.title);
+    setMeta('property', 'og:description', d.desc);
+    setMeta('property', 'og:url', BASE + '?lang=' + L);
+    setMeta('name', 'twitter:title', d.title);
+    setMeta('name', 'twitter:description', d.desc);
+    setCanonical(BASE + '?lang=' + L);
+    addAlternates();
+    translateHome(d);
+  } else {
+    /* body copy on this page is English, so the language attribute must say so */
+    document.documentElement.lang = 'en';
+    showNotice(d);
+  }
+
+  switcher(d);
+  preserveLang();
+  reveal();
+})();
