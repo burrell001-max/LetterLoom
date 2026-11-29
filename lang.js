@@ -41,28 +41,40 @@
    * shown on pages that have no translated content yet. */
   var C = {
     en: { lang: 'Language', theme: 'Theme', notice: 'This page is currently only available in English.',
+          nav: 'Footer links', themeLabel: 'Toggle dark mode',
           foot: ['Tools & Guides', 'About', 'Contact', 'Word Lists', 'Credits', 'Privacy Policy', 'Cookie Policy', 'Terms of Use'] },
     es: { lang: 'Idioma', theme: 'Tema', notice: 'Esta página solo está disponible en inglés por ahora.',
+          nav: 'Enlaces del pie de página', themeLabel: 'Cambiar el tema',
           foot: ['Herramientas y guías', 'Acerca de', 'Contacto', 'Listas de palabras', 'Créditos', 'Política de privacidad', 'Política de cookies', 'Términos de uso'] },
     fr: { lang: 'Langue', theme: 'Thème', notice: "Cette page n'est disponible qu'en anglais pour le moment.",
+          nav: 'Liens de pied de page', themeLabel: 'Changer de thème',
           foot: ['Outils et guides', 'À propos', 'Contact', 'Listes de mots', 'Crédits', 'Politique de confidentialité', 'Politique de cookies', "Conditions d'utilisation"] },
     de: { lang: 'Sprache', theme: 'Design', notice: 'Diese Seite ist derzeit nur auf Englisch verfügbar.',
+          nav: 'Links in der Fußzeile', themeLabel: 'Design wechseln',
           foot: ['Tools & Ratgeber', 'Über uns', 'Kontakt', 'Wortlisten', 'Danksagungen', 'Datenschutzerklärung', 'Cookie-Richtlinie', 'Nutzungsbedingungen'] },
     pt: { lang: 'Idioma', theme: 'Tema', notice: 'Esta página está disponível apenas em inglês por enquanto.',
+          nav: 'Ligações do rodapé', themeLabel: 'Alternar o tema',
           foot: ['Ferramentas e guias', 'Sobre', 'Contacto', 'Listas de palavras', 'Créditos', 'Política de privacidade', 'Política de cookies', 'Termos de utilização'] },
     it: { lang: 'Lingua', theme: 'Tema', notice: 'Questa pagina per ora è disponibile solo in inglese.',
+          nav: 'Link del piè di pagina', themeLabel: 'Cambia tema',
           foot: ['Strumenti e guide', 'Chi siamo', 'Contatti', 'Elenchi di parole', 'Crediti', 'Informativa sulla privacy', 'Informativa sui cookie', 'Termini di utilizzo'] },
     nl: { lang: 'Taal', theme: 'Thema', notice: 'Deze pagina is voorlopig alleen in het Engels beschikbaar.',
+          nav: 'Links in de voettekst', themeLabel: 'Thema wisselen',
           foot: ['Tools & gidsen', 'Over ons', 'Contact', 'Woordenlijsten', 'Bronnen', 'Privacybeleid', 'Cookiebeleid', 'Gebruiksvoorwaarden'] },
     ja: { lang: '言語', theme: 'テーマ', notice: 'このページは現在英語のみで提供されています。',
+          nav: 'フッターのリンク', themeLabel: 'テーマを切り替え',
           foot: ['ツールとガイド', '運営者情報', 'お問い合わせ', '単語リスト', 'クレジット', 'プライバシーポリシー', 'クッキーポリシー', '利用規約'] },
     ko: { lang: '언어', theme: '테마', notice: '이 페이지는 현재 영어로만 제공됩니다.',
+          nav: '바닥글 링크', themeLabel: '테마 전환',
           foot: ['도구 및 가이드', '소개', '문의', '단어 목록', '크레딧', '개인정보 처리방침', '쿠키 정책', '이용약관'] },
     zh: { lang: '语言', theme: '主题', notice: '此页面目前仅提供英文版本。',
+          nav: '页脚链接', themeLabel: '切换主题',
           foot: ['工具与指南', '关于我们', '联系我们', '单词列表', '致谢', '隐私政策', 'Cookie 政策', '使用条款'] },
     ar: { lang: 'اللغة', theme: 'المظهر', notice: 'هذه الصفحة متاحة بالإنجليزية فقط في الوقت الحالي.',
+          nav: 'روابط التذييل', themeLabel: 'تبديل المظهر',
           foot: ['الأدوات والأدلة', 'من نحن', 'اتصل بنا', 'قوائم الكلمات', 'الاعتمادات', 'سياسة الخصوصية', 'سياسة ملفات تعريف الارتباط', 'شروط الاستخدام'] },
     hi: { lang: 'भाषा', theme: 'थीम', notice: 'यह पृष्ठ फ़िलहाल केवल अंग्रेज़ी में उपलब्ध है।',
+          nav: 'फ़ुटर लिंक', themeLabel: 'थीम बदलें',
           foot: ['टूल और गाइड', 'हमारे बारे में', 'संपर्क', 'शब्द सूचियाँ', 'श्रेय', 'गोपनीयता नीति', 'कुकी नीति', 'उपयोग की शर्तें'] }
   };
   var L = window.__llLang || 'en';
@@ -152,8 +164,7 @@
       'Ends with': 'Eindigt op',
       'Contains': 'Bevat',
       'Use all letters': 'Alle letters gebruiken',
-      'LETTERS': 'LETTERS',
-      'Search recipes…': 'Zoeken…'
+      'LETTERS': 'LETTERS'
     },
     switchLabel: 'Taal',
     points: 'Punten',
@@ -413,6 +424,7 @@
     }
     var th = document.getElementById('th');
     if (th && c.theme) th.textContent = c.theme;
+    if (th && c.themeLabel) th.setAttribute('aria-label', c.themeLabel);
     syncLang();
   }
 

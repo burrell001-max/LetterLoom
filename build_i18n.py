@@ -150,10 +150,10 @@ def build(code, d, chrome, src, solver):
     # 8. footer, controls and labels
     foot = ' '.join(f'<a href="{h}">{chrome["foot"][i]}</a>' for i, h in enumerate(FOOT_ORDER))
     t = re.sub(r'<footer class="ft">[\s\S]*?</footer>',
-               '<footer class="ft"><nav aria-label="Footer">' + foot + '</nav>' +
+               '<footer class="ft"><nav aria-label="' + chrome['nav'] + '">' + foot + '</nav>' +
                '<p style="margin-top:.6rem">&copy; 2026 LetterLoom. ' + d['foot'] + '</p></footer>', t, count=1)
     t = t.replace('aria-label="Toggle dark mode">Theme</button>',
-                  'aria-label="Toggle dark mode">' + chrome['theme'] + '</button>', 1)
+                  'aria-label="' + chrome['themeLabel'] + '">' + chrome['theme'] + '</button>', 1)
     ui = d['ui']
     t = t.replace('placeholder="LETTERS"', 'placeholder="' + ui['LETTERS'] + '"', 1)
     t = t.replace('aria-label="Your letters"', 'aria-label="' + ui['LETTERS'] + '"', 1)
@@ -178,6 +178,7 @@ def build(code, d, chrome, src, solver):
                t, count=1)
     t = t.replace('>Loading dictionary…</p>',
                   '>' + solver['Loading dictionary…'] + '</p>', 1)
+    t = t.replace('>Definition</p>', '>' + solver['Definition'] + '</p>', 1)
     t = t.replace('aria-label="Close">Close</button>',
                   'aria-label="' + solver['Close'] + '">' + solver['Close'] + '</button>', 1)
     t = t.replace('aria-label="Clear letters" title="Clear"',
@@ -225,6 +226,8 @@ def main():
                          and 'hreflang="hi" lang="hi"' in page),
             ('no ?lang in menu', '?lang=' not in page.split('</nav>')[0]),
             ('title', html.escape(T[code]['title']) in page),
+            ('labels', C[code]['nav'] in page and C[code]['themeLabel'] in page
+                       and SOLVER[code]['Definition'] in page),
             ('solver', page.count('window.__llSolverT=') == 1
                        and SOLVER[code]['Show more'] in page
                        and SOLVER[code]['{n} letters'] in page

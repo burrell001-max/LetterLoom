@@ -29,7 +29,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud: valores oficiales en inglés (J, Q y Z valen 10, X vale 8, K vale 5, L vale 1, M vale 3). Usar las siete fichas da un bonus de 40 puntos. Los comodines valen 0. Wordfeud usa su propio diccionario, así que comprueba las palabras dudosas en la app.",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "Wordscapes acepta palabras de tres letras o más, así que las de dos letras quedan ocultas.",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies: encuentra palabras de tres letras o más con tus letras, de la más larga a la más corta. El juego no tiene puntos por ficha y usa su propia lista, así que puede rechazar palabras muy raras.",
-    "Anagrams: only words that use every letter you typed.": "Anagramas: solo palabras que usan todas las letras que escribiste."
+    "Anagrams: only words that use every letter you typed.": "Anagramas: solo palabras que usan todas las letras que escribiste.",
+    "Definition": "Definición"
   },
   "fr": {
     "Loading dictionary…": "Chargement du dictionnaire…",
@@ -61,7 +62,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud : valeurs officielles anglaises (J, Q et Z valent 10, X vaut 8, K vaut 5, L vaut 1, M vaut 3). Utiliser les sept lettres rapporte un bonus de 40 points. Les jokers valent 0. Wordfeud a son propre dictionnaire : vérifiez les mots douteux dans l'application.",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "Wordscapes accepte les mots de trois lettres ou plus : les mots de deux lettres sont donc masqués.",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies : trouve les mots de trois lettres ou plus avec vos lettres, du plus long au plus court. Le jeu n'a pas de points par lettre et utilise sa propre liste : un mot très rare peut être refusé.",
-    "Anagrams: only words that use every letter you typed.": "Anagrammes : uniquement les mots qui utilisent toutes les lettres saisies."
+    "Anagrams: only words that use every letter you typed.": "Anagrammes : uniquement les mots qui utilisent toutes les lettres saisies.",
+    "Definition": "Définition"
   },
   "de": {
     "Loading dictionary…": "Wörterbuch wird geladen…",
@@ -93,7 +95,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud: offizielle englische Steinwerte (J, Q und Z = 10, X = 8, K = 5, L = 1, M = 3). Alle sieben Steine bringen 40 Punkte Bonus. Joker zählen 0. Wordfeud nutzt ein eigenes Wörterbuch – prüfe Grenzfälle in der App.",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "Wordscapes akzeptiert Wörter ab drei Buchstaben, daher werden Zweibuchstabenwörter ausgeblendet.",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies: findet Wörter ab drei Buchstaben aus deinen Buchstaben, das längste zuerst. Das Spiel hat keine Steinpunkte und nutzt eine eigene Wortliste, daher kann ein sehr seltenes Wort abgelehnt werden.",
-    "Anagrams: only words that use every letter you typed.": "Anagramme: nur Wörter, die alle eingegebenen Buchstaben verwenden."
+    "Anagrams: only words that use every letter you typed.": "Anagramme: nur Wörter, die alle eingegebenen Buchstaben verwenden.",
+    "Definition": "Bedeutung"
   },
   "pt": {
     "Loading dictionary…": "Carregando dicionário…",
@@ -125,7 +128,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud: valores oficiais em inglês (J, Q e Z valem 10, X vale 8, K vale 5, L vale 1, M vale 3). Usar as sete letras rende um bônus de 40 pontos. Os coringas valem 0. O Wordfeud usa o próprio dicionário, então confira as palavras duvidosas no app.",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "O Wordscapes aceita palavras de três letras ou mais, por isso as de duas letras ficam ocultas.",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies: encontra palavras de três letras ou mais com as suas letras, da maior para a menor. O jogo não tem pontos por letra e usa a própria lista, então uma palavra muito rara pode ser recusada.",
-    "Anagrams: only words that use every letter you typed.": "Anagramas: apenas palavras que usam todas as letras digitadas."
+    "Anagrams: only words that use every letter you typed.": "Anagramas: apenas palavras que usam todas as letras digitadas.",
+    "Definition": "Definição"
   },
   "it": {
     "Loading dictionary…": "Caricamento dizionario…",
@@ -157,7 +161,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud: valori ufficiali inglesi (J, Q e Z valgono 10, X vale 8, K vale 5, L vale 1, M vale 3). Usare tutte e sette le lettere dà un bonus di 40 punti. I jolly valgono 0. Wordfeud usa un dizionario proprio: controlla i casi dubbi nell'app.",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "Wordscapes accetta parole di tre lettere o più, quindi le parole di due lettere sono nascoste.",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies: trova parole di tre lettere o più con le tue lettere, dalla più lunga. Il gioco non ha punti per lettera e usa un proprio elenco, quindi una parola molto rara può essere rifiutata.",
-    "Anagrams: only words that use every letter you typed.": "Anagrammi: solo parole che usano tutte le lettere digitate."
+    "Anagrams: only words that use every letter you typed.": "Anagrammi: solo parole che usano tutte le lettere digitate.",
+    "Definition": "Definizione"
   },
   "nl": {
     "Loading dictionary…": "Woordenboek laden…",
@@ -189,7 +194,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud: officiële Engelse letterwaarden (J, Q en Z zijn 10, X is 8, K is 5, L is 1, M is 3). Alle zeven letters gebruiken levert 40 bonuspunten op. Jokers tellen 0. Wordfeud gebruikt een eigen woordenboek, dus controleer twijfelgevallen in de app.",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "Wordscapes accepteert woorden van drie letters of meer, dus woorden van twee letters worden verborgen.",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies: vindt woorden van drie letters of meer met jouw letters, de langste eerst. Het spel heeft geen letterpunten en gebruikt een eigen lijst, dus een heel zeldzaam woord wordt soms niet geaccepteerd.",
-    "Anagrams: only words that use every letter you typed.": "Anagrammen: alleen woorden die alle getypte letters gebruiken."
+    "Anagrams: only words that use every letter you typed.": "Anagrammen: alleen woorden die alle getypte letters gebruiken.",
+    "Definition": "Betekenis"
   },
   "ja": {
     "Loading dictionary…": "辞書を読み込み中…",
@@ -221,7 +227,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud：英語の公式文字点数（J・Q・Zは10点、Xは8点、Kは5点、Lは1点、Mは3点）。7枚すべてを使うと40点のボーナス。ブランクは0点。Wordfeudは独自の辞書を使うため、際どい単語はアプリで確認してください。",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "Wordscapesは3文字以上の単語のみ対応するため、2文字の単語は表示されません。",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies：入力した文字から3文字以上の単語を長い順に探します。文字の点数はなく独自の単語リストを使うため、非常に珍しい単語は受け付けられないことがあります。",
-    "Anagrams: only words that use every letter you typed.": "アナグラム：入力したすべての文字を使う単語のみ。"
+    "Anagrams: only words that use every letter you typed.": "アナグラム：入力したすべての文字を使う単語のみ。",
+    "Definition": "意味"
   },
   "ko": {
     "Loading dictionary…": "사전 불러오는 중…",
@@ -253,7 +260,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud: 영어 공식 타일 점수(J·Q·Z는 10점, X는 8점, K는 5점, L은 1점, M은 3점). 일곱 개를 모두 쓰면 40점 보너스. 빈 타일은 0점. Wordfeud는 자체 사전을 쓰므로 애매한 단어는 앱에서 확인하세요.",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "Wordscapes는 세 글자 이상 단어만 지원하므로 두 글자 단어는 표시되지 않습니다.",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies: 입력한 글자로 세 글자 이상 단어를 긴 것부터 찾습니다. 타일 점수가 없고 자체 단어 목록을 쓰므로 아주 드문 단어는 인정되지 않을 수 있습니다.",
-    "Anagrams: only words that use every letter you typed.": "애너그램: 입력한 모든 글자를 쓰는 단어만 표시합니다."
+    "Anagrams: only words that use every letter you typed.": "애너그램: 입력한 모든 글자를 쓰는 단어만 표시합니다.",
+    "Definition": "뜻"
   },
   "ar": {
     "Loading dictionary…": "جارٍ تحميل القاموس…",
@@ -285,7 +293,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud: قيم الحروف الإنجليزية الرسمية (J وQ وZ تساوي 10، وX تساوي 8، وK تساوي 5، وL تساوي 1، وM تساوي 3). استخدام الأحرف السبعة يمنح مكافأة 40 نقطة. الحرف البديل يحسب 0. يستخدم Wordfeud قاموسًا خاصًا به، لذا تحقّق من الكلمات المشكوك فيها داخل التطبيق.",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "يقبل Wordscapes الكلمات من ثلاثة أحرف فأكثر، لذا تُخفى كلمات الحرفين.",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies: يجد كلمات من ثلاثة أحرف فأكثر من حروفك، الأطول أولًا. لا توجد نقاط للحروف في اللعبة وتستخدم قائمة كلمات خاصة بها، لذا قد تُرفض كلمة نادرة جدًا.",
-    "Anagrams: only words that use every letter you typed.": "أناغرام: الكلمات التي تستخدم كل الحروف المكتوبة فقط."
+    "Anagrams: only words that use every letter you typed.": "أناغرام: الكلمات التي تستخدم كل الحروف المكتوبة فقط.",
+    "Definition": "المعنى"
   },
   "zh": {
     "Loading dictionary…": "正在加载词典…",
@@ -317,7 +326,8 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud：英文官方字母分值（J、Q、Z 为 10 分，X 为 8 分，K 为 5 分，L 为 1 分，M 为 3 分）。用完七张字母可获 40 分奖励。百搭牌记 0 分。Wordfeud 使用自己的词典，拿不准的单词请在应用中核对。",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "Wordscapes 只接受三个字母及以上的单词，因此两字母单词会被隐藏。",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies：从你的字母中找出三个字母及以上的单词，最长的排在前面。该游戏没有字母分值，并使用自己的词表，因此极生僻的单词可能不被接受。",
-    "Anagrams: only words that use every letter you typed.": "字谜：只显示用上你输入的全部字母的单词。"
+    "Anagrams: only words that use every letter you typed.": "字谜：只显示用上你输入的全部字母的单词。",
+    "Definition": "释义"
   },
   "hi": {
     "Loading dictionary…": "शब्दकोश लोड हो रहा है…",
@@ -349,6 +359,7 @@
     "Wordfeud: official English tile values (J, Q and Z are 10, X is 8, K is 5, L is 1, M is 3). Using all seven tiles earns a 40-point bonus. Blanks score 0. Wordfeud uses its own dictionary, so check close calls in the app.": "Wordfeud: आधिकारिक अंग्रेज़ी अक्षर मान (J, Q और Z 10 के, X 8 का, K 5 का, L 1 का, M 3 का)। सातों अक्षर इस्तेमाल करने पर 40 अंक का बोनस। ब्लैंक के 0 अंक। Wordfeud का अपना शब्दकोश है, इसलिए करीबी शब्द ऐप में जाँचें।",
     "Wordscapes accepts words of three or more letters, so two-letter words are hidden.": "Wordscapes तीन या अधिक अक्षरों वाले शब्द स्वीकार करता है, इसलिए दो अक्षरों के शब्द छिपे रहते हैं।",
     "Word Cookies: finds words of three or more letters from your cookie letters, longest first. The game has no tile points and uses its own word list, so a very rare word may not be accepted.": "Word Cookies: आपके अक्षरों से तीन या अधिक अक्षरों वाले शब्द, सबसे लंबे पहले। इस खेल में अक्षरों के अंक नहीं हैं और यह अपनी सूची इस्तेमाल करता है, इसलिए बहुत दुर्लभ शब्द स्वीकार नहीं हो सकता।",
-    "Anagrams: only words that use every letter you typed.": "एनाग्राम: सिर्फ़ वे शब्द जिनमें आपके लिखे सभी अक्षर इस्तेमाल हों।"
+    "Anagrams: only words that use every letter you typed.": "एनाग्राम: सिर्फ़ वे शब्द जिनमें आपके लिखे सभी अक्षर इस्तेमाल हों।",
+    "Definition": "अर्थ"
   }
 }

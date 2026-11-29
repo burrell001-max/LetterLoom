@@ -50,6 +50,10 @@ Because `build_pages.py` imports `head_block()` and `process()` from
 `seo_build.py`, "build then publish" is safe on its own: a rebuild cannot strip
 AdSense, and running step 2 straight after a build changes nothing.
 
+`build_pages.py` copies the `<style>` blocks from `index.html`, so after
+changing shared CSS run step 2 before step 1, or the list pages will keep the
+old rules while the home page gets the new ones.
+
 `seo_build.py` holds the publisher ID (`PUB`) and the EEA/UK/CH region list.
 Change them there and in `ads.txt`, then re-run steps 1–4.
 
@@ -70,6 +74,28 @@ both functions in step or the dropdown will differ between page types.
 Only the home page is translated so far. Every other page is English with a
 localized header, footer and notice, and is canonicalised to English, which is
 why hreflang and the sitemap list language URLs only for the home page.
+
+Word-list options (`Full list (ENABLE…)`, `Everyday words…`,
+`UK spellings added…`) and the field labels around them are translated in each
+dictionary's `ui` block; `build_i18n.py` writes them into the static pages and
+`lang.js` translates them at runtime. Dictionary and game names (ENABLE, SCOWL,
+Scrabble, Wordfeud, …) stay in English on purpose. Solver strings — the word
+panel's definition label, `Looking up…` and the no-definition message — live in
+`i18n/solver.json`, which `build_i18n.py` injects as `window.__llSolverT`. The
+theme button and footer nav take their accessible names from the `themeLabel`
+and `nav` fields of each `C` entry in `lang.js`.
+
+## Definitions on demand
+
+`defs.txt` (about 880 KB) holds the short definitions shown in the word panel.
+It is not fetched on page load: the solver calls `loadDefs()` the first time a
+visitor taps a word, parses the file once and keeps it in memory. Words that are
+not in the file fall back to a single request to `api.dictionaryapi.dev`,
+deduplicated per word and cached for the session, so tapping the same word twice
+never re-fetches and typing letters never starts a definition request. Because
+it loads lazily, `defs.txt` is also out of the service worker's install list
+(`CORE` in `sw.js`) and is cached at runtime on first use instead. Bump `V` in
+`sw.js` whenever the precached file set changes.
 
 ## Word data files
 
