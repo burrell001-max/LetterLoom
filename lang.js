@@ -21,9 +21,50 @@
   var BASE = 'https://burrell001-max.github.io/LetterLoom/';
   var LANGS = [
     { code: 'en', label: 'English' },
+    { code: 'es', label: 'Español' },
+    { code: 'fr', label: 'Français' },
+    { code: 'de', label: 'Deutsch' },
+    { code: 'pt', label: 'Português' },
+    { code: 'it', label: 'Italiano' },
     { code: 'nl', label: 'Nederlands' },
-    { code: 'es', label: 'Español' }
+    { code: 'ja', label: '日本語' },
+    { code: 'ko', label: '한국어' },
+    { code: 'zh', label: '简体中文' },
+    { code: 'ar', label: 'العربية', dir: 'rtl' },
+    { code: 'hi', label: 'हिन्दी' }
   ];
+  /* Languages whose page content is actually translated. Everything else gets
+   * the translated chrome and a notice; see BUILD.md. */
+  var CONTENT_LANGS = ['en', 'nl', 'es'];
+
+  /* Chrome: footer navigation, theme button, language label and the notice
+   * shown on pages that have no translated content yet. */
+  var C = {
+    en: { lang: 'Language', theme: 'Theme', notice: 'This page is currently only available in English.',
+          foot: ['Tools & Guides', 'About', 'Contact', 'Word Lists', 'Credits', 'Privacy Policy', 'Cookie Policy', 'Terms of Use'] },
+    es: { lang: 'Idioma', theme: 'Tema', notice: 'Esta página solo está disponible en inglés por ahora.',
+          foot: ['Herramientas y guías', 'Acerca de', 'Contacto', 'Listas de palabras', 'Créditos', 'Política de privacidad', 'Política de cookies', 'Términos de uso'] },
+    fr: { lang: 'Langue', theme: 'Thème', notice: "Cette page n'est disponible qu'en anglais pour le moment.",
+          foot: ['Outils et guides', 'À propos', 'Contact', 'Listes de mots', 'Crédits', 'Politique de confidentialité', 'Politique de cookies', "Conditions d'utilisation"] },
+    de: { lang: 'Sprache', theme: 'Design', notice: 'Diese Seite ist derzeit nur auf Englisch verfügbar.',
+          foot: ['Tools & Ratgeber', 'Über uns', 'Kontakt', 'Wortlisten', 'Danksagungen', 'Datenschutzerklärung', 'Cookie-Richtlinie', 'Nutzungsbedingungen'] },
+    pt: { lang: 'Idioma', theme: 'Tema', notice: 'Esta página está disponível apenas em inglês por enquanto.',
+          foot: ['Ferramentas e guias', 'Sobre', 'Contacto', 'Listas de palavras', 'Créditos', 'Política de privacidade', 'Política de cookies', 'Termos de utilização'] },
+    it: { lang: 'Lingua', theme: 'Tema', notice: 'Questa pagina per ora è disponibile solo in inglese.',
+          foot: ['Strumenti e guide', 'Chi siamo', 'Contatti', 'Elenchi di parole', 'Crediti', 'Informativa sulla privacy', 'Informativa sui cookie', 'Termini di utilizzo'] },
+    nl: { lang: 'Taal', theme: 'Thema', notice: 'Deze pagina is voorlopig alleen in het Engels beschikbaar.',
+          foot: ['Tools & gidsen', 'Over ons', 'Contact', 'Woordenlijsten', 'Bronnen', 'Privacybeleid', 'Cookiebeleid', 'Gebruiksvoorwaarden'] },
+    ja: { lang: '言語', theme: 'テーマ', notice: 'このページは現在英語のみで提供されています。',
+          foot: ['ツールとガイド', '運営者情報', 'お問い合わせ', '単語リスト', 'クレジット', 'プライバシーポリシー', 'クッキーポリシー', '利用規約'] },
+    ko: { lang: '언어', theme: '테마', notice: '이 페이지는 현재 영어로만 제공됩니다.',
+          foot: ['도구 및 가이드', '소개', '문의', '단어 목록', '크레딧', '개인정보 처리방침', '쿠키 정책', '이용약관'] },
+    zh: { lang: '语言', theme: '主题', notice: '此页面目前仅提供英文版本。',
+          foot: ['工具与指南', '关于我们', '联系我们', '单词列表', '致谢', '隐私政策', 'Cookie 政策', '使用条款'] },
+    ar: { lang: 'اللغة', theme: 'المظهر', notice: 'هذه الصفحة متاحة بالإنجليزية فقط في الوقت الحالي.',
+          foot: ['الأدوات والأدلة', 'من نحن', 'اتصل بنا', 'قوائم الكلمات', 'الاعتمادات', 'سياسة الخصوصية', 'سياسة ملفات تعريف الارتباط', 'شروط الاستخدام'] },
+    hi: { lang: 'भाषा', theme: 'थीम', notice: 'यह पृष्ठ फ़िलहाल केवल अंग्रेज़ी में उपलब्ध है।',
+          foot: ['टूल और गाइड', 'हमारे बारे में', 'संपर्क', 'शब्द सूचियाँ', 'श्रेय', 'गोपनीयता नीति', 'कुकी नीति', 'उपयोग की शर्तें'] }
+  };
   var L = window.__llLang || 'en';
   var PAGE = document.documentElement.getAttribute('data-page') || window.__llPage || 'home';
   var T = {};
@@ -205,7 +246,7 @@
   function addAlternates() {
     document.head.querySelectorAll('link[rel="alternate"][data-ll]').forEach(function (n) { n.remove(); });
     var frag = document.createDocumentFragment();
-    LANGS.forEach(function (g) {
+    LANGS.filter(function (g) { return CONTENT_LANGS.indexOf(g.code) >= 0; }).forEach(function (g) {
       var lk = document.createElement('link');
       lk.rel = 'alternate';
       lk.hreflang = g.code;
@@ -273,7 +314,7 @@
       if (d.ui[o.textContent.trim()]) o.textContent = d.ui[o.textContent.trim()];
     });
     var th = document.getElementById('th');
-    if (th) th.textContent = 'Thema';
+    if (th) th.textContent = (C[L] || C.en).theme;
   }
 
   function showNotice(d) {
@@ -293,35 +334,59 @@
     main.insertBefore(p, main.firstChild);
   }
 
-  function switcher(d) {
-    var foot = document.querySelector('footer');
-    if (!foot || document.getElementById('ll-langs')) return;
-    var box = document.createElement('p');
-    box.id = 'll-langs';
-    box.style.cssText = 'margin-top:.8rem;font-size:.875rem';
-    box.setAttribute('aria-label', d.switchLabel);
-    var html = '<span style="margin-right:.5rem">' + d.switchLabel + ':</span>';
-    var dir = location.pathname.replace(/[^/]*$/, '');
-    var onHome = isTranslated(location.pathname);
-    LANGS.forEach(function (g) {
-      var href;
-      if (g.code === 'en') {
-        href = location.pathname + location.hash;
-      } else if (onHome) {
-        href = location.pathname + '?lang=' + g.code + location.hash;
-      } else {
-        /* this page has no translation, so the switcher points at the home page */
-        href = dir + '?lang=' + g.code;
-      }
-      var on = g.code === L ? ' style="font-weight:700;text-decoration:none;margin-right:.7rem"' : ' style="margin-right:.7rem"';
-      html += g.code === L
-        ? '<span' + on + ' aria-current="true">' + g.label + '</span>'
-        : '<a href="' + href + '"' + on + '>' + g.label + '</a>';
+  function switcher(c) {
+    var head = document.querySelector('header');
+    if (!head || document.getElementById('ll-lang')) return;
+    var box = document.createElement('div');
+    box.id = 'll-lang';
+    box.className = 'll-lang';
+    box.setAttribute('dir', L === 'ar' ? 'rtl' : 'ltr');
+    var g = document.createElement('span');
+    g.textContent = '\uD83C\uDF10';
+    g.setAttribute('aria-hidden', 'true');
+    var sel = document.createElement('select');
+    sel.id = 'll-sel';
+    sel.setAttribute('aria-label', c.lang);
+    LANGS.forEach(function (x) {
+      var o = document.createElement('option');
+      o.value = x.code;
+      o.textContent = x.label;
+      if (x.code === L) o.selected = true;
+      sel.appendChild(o);
     });
-    box.innerHTML = html;
-    var nav = foot.querySelector('nav');
-    if (nav && nav.nextSibling) foot.insertBefore(box, nav.nextSibling);
-    else foot.appendChild(box);
+    sel.addEventListener('change', function () {
+      var v = sel.value;
+      try { localStorage.setItem('ll-lang', v); } catch (e) {}
+      var u = new URL(location.href);
+      var keep = PAGE === 'home' && (v === 'en' || !!T[v]);
+      if (keep && v !== 'en') u.searchParams.set('lang', v);
+      else u.searchParams.delete('lang');
+      location.href = u.pathname + (u.search || '') + u.hash;
+    });
+    box.appendChild(g);
+    box.appendChild(sel);
+    head.classList.add('ll-has-lang');
+    var th = document.getElementById('th');
+    if (th && th.parentNode === head) head.insertBefore(box, th);
+    else head.appendChild(box);
+  }
+
+  /* Translate the chrome that is repeated on every page. */
+  function chrome() {
+    var c = C[L] || C.en;
+    var order = ['guides.html', 'about.html', 'contact.html', 'word-lists.html',
+                 'credits.html', 'privacy.html', 'cookies.html', 'terms.html'];
+    var nav = document.querySelector('footer nav');
+    if (nav) {
+      Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+        var h = (a.getAttribute('href') || '').split('#')[0].split('?')[0];
+        var i = order.indexOf(h);
+        if (i >= 0 && c.foot[i]) a.textContent = c.foot[i];
+      });
+    }
+    var th = document.getElementById('th');
+    if (th && c.theme) th.textContent = c.theme;
+    switcher(c);
   }
 
   function preserveLang() {
@@ -346,16 +411,22 @@
 
   /* ------------------------------------------------------------- execute -- */
 
-  if (L === 'en') {
-    var cen = document.querySelector('footer');
-    if (cen) switcher({ switchLabel: 'Language' });
-    return;
-  }
+  var st = document.createElement('style');
+  st.id = 'll-css';
+  st.textContent = 'header.ll-has-lang{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}' +
+    'header.ll-has-lang>a{margin-right:auto}' +
+    '.ll-lang{display:flex;align-items:center;gap:.35rem}' +
+    '.ll-lang select{font:inherit;font-size:.8125rem;padding:.3rem .4rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);max-width:8.5rem}' +
+    '.ll-lang span{font-size:1rem;line-height:1}' +
+    '@media(max-width:480px){.ll-lang select{max-width:5.6rem;font-size:.75rem;padding:.25rem .3rem}.ll-lang span{display:none}.ll-has-lang #th{font-size:.75rem;padding:.3rem .5rem}}';
+  document.head.appendChild(st);
+
+  chrome();
+  preserveLang();
+  if (L === 'en') return;
 
   var d = T[L];
-  if (!d) return;
-
-  if (PAGE === 'home') {
+  if (PAGE === 'home' && d) {
     document.title = d.title;
     setMeta('name', 'description', d.desc);
     setMeta('property', 'og:title', d.title);
@@ -369,9 +440,7 @@
   } else {
     /* body copy on this page is English, so the language attribute must say so */
     document.documentElement.lang = 'en';
-    showNotice(d);
+    document.documentElement.dir = 'ltr';
+    showNotice(d || { notice: (C[L] || C.en).notice });
   }
-
-  switcher(d);
-  preserveLang();
 })();

@@ -61,10 +61,13 @@ gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_person
 <script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>
 <script>
 (function(){{try{{
-var d=document.documentElement,LANGS=['en','nl','es'],q=new URLSearchParams(location.search).get('lang');
-var l=(q||'').toLowerCase().slice(0,2);
-if(LANGS.indexOf(l)<0&&((q||'').toLowerCase().slice(0,2)!=='en'))l='en';
-d.lang=l;d.setAttribute('data-lang',l);d.setAttribute('data-page','{page_id}');
+var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','ja','ko','zh','ar','hi'],LS='ll-lang';
+var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().split('-')[0];
+var s=null;try{{s=localStorage.getItem(LS)}}catch(e){{}}
+var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().split('-')[0];
+var l=(q&&A.indexOf(q)>=0)?q:((s&&A.indexOf(s)>=0)?s:(A.indexOf(n)>=0?n:'en'));
+if(q&&A.indexOf(q)>=0){{try{{localStorage.setItem(LS,q)}}catch(e){{}}}}
+d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';d.setAttribute('data-lang',l);d.setAttribute('data-page','{page_id}');
 window.__llLang=l;
 }}catch(e){{}}}})();
 </script>{END}"""
