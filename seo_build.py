@@ -72,6 +72,9 @@ FOOTER_LINKS = [
 
 def head_block(page_id):
     regions = ','.join('"%s"' % r for r in REGIONS)
+    # ?lang=xx on the home page is a legacy form; send it to the static page.
+    redirect = ("\nif(q&&A.indexOf(q)>=0&&q!=='en'){location.replace('./'+q+'/');}"
+                if page_id == 'home' else '')
     return f"""{START}
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
@@ -82,12 +85,12 @@ gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_person
 <script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>
 <script>
 (function(){{try{{
-var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','ja','ko','zh','ar','hi'],LS='ll-lang';
+var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','ja','ko','ar'],LS='ll-lang';
 var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().split('-')[0];
 var s=null;try{{s=localStorage.getItem(LS)}}catch(e){{}}
 var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().split('-')[0];
 var l=(q&&A.indexOf(q)>=0)?q:((s&&A.indexOf(s)>=0)?s:(A.indexOf(n)>=0?n:'en'));
-if(q&&A.indexOf(q)>=0){{try{{localStorage.setItem(LS,q)}}catch(e){{}}}}
+if(q&&A.indexOf(q)>=0){{try{{localStorage.setItem(LS,q)}}catch(e){{}}}}{redirect}
 d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';d.setAttribute('data-lang',l);d.setAttribute('data-page','{page_id}');
 window.__llLang=l;
 }}catch(e){{}}}})();
@@ -148,7 +151,7 @@ def tabs_html(path):
         if code == 'en':
             href, cur = (base or './'), ' aria-current="true"'
         else:
-            href, cur = (base or './') + '?lang=' + code, ''
+            href, cur = code + '/', ''
         out.append(f'<a href="{href}" hreflang="{code}" lang="{code}"{cur}>{name}</a>')
     out.append('</nav>')
     return ''.join(out)
@@ -171,7 +174,7 @@ def add_alternates(t, path):
     if os.path.basename(path) != 'index.html':
         return t
     links = ''.join(
-        f'<link rel="alternate" hreflang="{c}" href="{BASE}{"" if c == "en" else "?lang=" + c}" data-ll-hreflang="1">'
+        f'<link rel="alternate" hreflang="{c}" href="{BASE}{"" if c == "en" else c + "/"}" data-ll-hreflang="1">'
         for c in CONTENT_LANGS)
     links += (f'<link rel="alternate" hreflang="x-default" href="{BASE}" '
               'data-ll-hreflang="1">')

@@ -20,22 +20,47 @@ generator alone must never leave pages without AdSense, which is why
    replaced on each run, so tags are never duplicated. Needed for the
    hand-written pages and for anything generated outside `build_pages.py`.
 
-3. `python seo_build.py --audit`
+3. `python build_i18n.py`
+
+   Writes the nine localized home pages into `es/`, `fr/`, `de/`, `pt/`, `it/`,
+   `nl/`, `ja/`, `ko/` and `ar/`. Copy, FAQ, cards and labels come from the same
+   dictionaries `lang.js` uses (read through `i18n/extract.js`), so there is one
+   source of truth. Each page gets its own `<title>`, description, OG/Twitter
+   tags, JSON-LD, self-referencing canonical, hreflang for all ten languages plus
+   `x-default`, and a tab bar of directory links. It runs last because it reads
+   the already-normalised `index.html`, and it inserts `<base href="../">` so
+   relative links and the solver's `fetch()` calls resolve against the site root.
+   These pages carry no `lang.js`: nothing about their language depends on
+   JavaScript.
+
+4. `python seo_build.py --audit`
 
    Read-only check: AdSense meta and loader exactly once, both consent
    defaults, canonical, OG tags, one `<h1>`, title/description lengths, footer
    nav. Expect `502 pages; 0 with issues`.
 
-4. `python check_links.py`
+5. `python check_links.py`
 
-   Internal links, images and sitemap URLs.
+   Internal links (including the localized subdirectories, resolving relative
+   paths and honoring `<base>`), images and sitemap URLs.
 
 Because `build_pages.py` imports `head_block()` and `process()` from
 `seo_build.py`, "build then publish" is safe on its own: a rebuild cannot strip
 AdSense, and running step 2 straight after a build changes nothing.
 
 `seo_build.py` holds the publisher ID (`PUB`) and the EEA/UK/CH region list.
-Change them there and in `ads.txt`, then re-run steps 1–3.
+Change them there and in `ads.txt`, then re-run steps 1–4.
+
+## Languages
+
+English is the source HTML. The ten available languages live in the tab bar;
+their dictionaries are `T.*` in `lang.js` (Dutch, Spanish) and `lang-home.js`
+(the other seven). Editing a dictionary and re-running steps 1–3 updates both
+the root page's runtime translation and the static `/xx/` pages.
+
+Only the home page is translated so far. Every other page is English with a
+localized header, footer and notice, and is canonicalised to English, which is
+why hreflang and the sitemap list language URLs only for the home page.
 
 ## Word data files
 

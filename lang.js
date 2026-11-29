@@ -29,9 +29,7 @@
     { code: 'nl', label: 'Nederlands' },
     { code: 'ja', label: '日本語' },
     { code: 'ko', label: '한국어' },
-    { code: 'zh', label: '简体中文' },
-    { code: 'ar', label: 'العربية', dir: 'rtl' },
-    { code: 'hi', label: 'हिन्दी' }
+    { code: 'ar', label: 'العربية', dir: 'rtl' }
   ];
   /* Languages whose page content is actually translated. Everything else gets
    * the translated chrome and a notice; see BUILD.md. */
@@ -380,7 +378,7 @@
       var code = a.getAttribute('hreflang') || 'en';
       if (code === L) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
-      if (L !== 'en') {
+      if (L !== 'en' && !document.documentElement.hasAttribute('data-static')) {
         a.setAttribute('href', location.pathname + (code === 'en' ? '' : '?lang=' + code));
       }
     });
@@ -432,6 +430,9 @@
   /* ------------------------------------------------------------- execute -- */
 
   chrome();
+  /* Static localized pages already carry their own copy, canonical and schema;
+   * do not re-translate or rewrite their URLs. */
+  if (document.documentElement.hasAttribute('data-static')) return;
   preserveLang();
   if (L === 'en') return;
 
@@ -444,7 +445,7 @@
     setMeta('property', 'og:url', BASE + '?lang=' + L);
     setMeta('name', 'twitter:title', d.title);
     setMeta('name', 'twitter:description', d.desc);
-    setCanonical(BASE + '?lang=' + L);
+    setCanonical(BASE + L + '/');
     translateHome(d);
     translateSchema(d);
   } else {
