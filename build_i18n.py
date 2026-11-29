@@ -78,7 +78,7 @@ def section(t, sid, inner):
     return pat.sub(lambda m: f'<section id="{sid}"{m.group(1)}>' + inner + '</section>', t, count=1)
 
 
-def build(code, d, chrome, src):
+def build(code, d, chrome, src, solver):
     canon = BASE + code + '/'
     t = src
 
@@ -160,7 +160,23 @@ def build(code, d, chrome, src):
     t = t.replace('">Contains<input', '">' + ui['Contains'] + '<input', 1)
     t = t.replace(' Use all letters</label>', ' ' + ui['Use all letters'] + '</label>', 1)
 
-    # 9. nothing to do at runtime: the page is already in its language
+    # 9. the solver writes its own labels at runtime, so hand the script a
+    #    dictionary of them (keys are the English source strings) and localise
+    #    the few labels that are baked into the markup
+    blob = json.dumps(solver, ensure_ascii=False).replace('</', '<\\/')
+    t = re.sub(r'<script>(\s*)const \$=',
+               lambda m: '<script>window.__llSolverT=' + blob + ';</script><script>' + m.group(1) + 'const $=',
+               t, count=1)
+    t = t.replace('>Loading dictionary…</p>',
+                  '>' + solver['Loading dictionary…'] + '</p>', 1)
+    t = t.replace('aria-label="Close">Close</button>',
+                  'aria-label="' + solver['Close'] + '">' + solver['Close'] + '</button>', 1)
+    t = t.replace('aria-label="Clear letters" title="Clear"',
+                  'aria-label="' + solver['Clear letters'] + '" title="' + solver['Clear'] + '"', 1)
+    for key in ('Sort', 'Game', 'Word length', 'Word details'):
+        t = t.replace('aria-label="' + key + '"', 'aria-label="' + solver[key] + '"', 1)
+
+    # 10. nothing to do at runtime: the page is already in its language
     t = re.sub(r'<script src="lang(?:-home)?\.js" defer></script>', '', t)
 
     return t
@@ -175,6 +191,8 @@ def main():
         return 1
     data = json.loads(raw)
     T, C = data['T'], data['C']
+    with open(os.path.join('i18n', 'solver.json'), encoding='utf-8') as f:
+        SOLVER = json.load(f)
     with open('index.html', encoding='utf-8', newline='') as f:
         src = f.read()
 
@@ -182,7 +200,7 @@ def main():
         if code not in T:
             print('missing dictionary for', code)
             return 1
-        page = build(code, T[code], C[code], src)
+        page = build(code, T[code], C[code], src, SOLVER[code])
         outdir = code
         os.makedirs(outdir, exist_ok=True)
         with open(os.path.join(outdir, 'index.html'), 'w', encoding='utf-8', newline='') as f:
@@ -195,6 +213,10 @@ def main():
             ('tabs', page.count('aria-label="Language"') == 1),
             ('no ?lang tabs', '?lang=' not in page.split('</nav>')[0]),
             ('title', html.escape(T[code]['title']) in page),
+            ('solver', page.count('window.__llSolverT=') == 1
+                       and SOLVER[code]['Show more'] in page
+                       and SOLVER[code]['{n} letters'] in page
+                       and SOLVER[code]['Points'] in page),
         ]
         bad = [n for n, ok in checks if not ok]
         print(f'{code}: {"ok" if not bad else "ISSUES " + ",".join(bad)}')
