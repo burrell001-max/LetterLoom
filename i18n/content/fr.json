@@ -774,5 +774,1122 @@
         "p": "[Ouvrir le solveur Wordle](/wordle-solver.html)"
       }
     ]
+  },
+  "two-letter-words-by-game": {
+    "title": "Mots de deux lettres : ce que chaque jeu accepte",
+    "desc": "Les mots de deux lettres qui rapportent le plus, les différences entre les dictionnaires de Scrabble, Words With Friends et Wordfeud, et comment vérifier un mot avant de le jouer.",
+    "h1": "Mots de deux lettres : ce que chaque jeu accepte",
+    "updated": "Par Kent Williams · Mis à jour le 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "blocks": [
+      {
+        "lead": "Un mot de deux lettres permet de jouer à côté d'un mot déjà sur la grille plutôt qu'à travers lui. C'est la liste la plus rentable à apprendre, et voici la nôtre, avec ses points."
+      },
+      {
+        "h2": "Pourquoi c'est la première liste à apprendre"
+      },
+      {
+        "p": "Quand la seule ligne ouverte est bloquée, un mot de deux lettres accroché à la fin d'un mot existant marque quand même des points et fait tourner votre chevalet au lieu de vous forcer à échanger. La seconde raison est défensive : chaque mot de deux lettres que vous connaissez est un crochet que vous pouvez jouer sur le mot de l'adversaire, et chaque mot que vous ignorez est un crochet que vous venez de lui offrir. Les parties se décident par ces petits coups parallèles bien plus souvent que par des bingos spectaculaires."
+      },
+      {
+        "p": "Il n'y en a que 107 dans notre liste, donc apprendre la liste entière est réaliste. Ce n'est pas le cas des mots de trois lettres."
+      },
+      {
+        "h2": "Les mots qui portent une tuile lourde"
+      },
+      {
+        "p": "Ce sont ceux qui se rentabilisent, parce qu'ils posent un J, un Q, un X ou un Z sans ouvrir une case premium au milieu de la grille."
+      },
+      {
+        "table": {
+          "head": [
+            "Mot",
+            "Scrabble",
+            "Words With Friends"
+          ],
+          "rows": [
+            [
+              "QI",
+              "11",
+              "11"
+            ],
+            [
+              "ZA",
+              "11",
+              "11"
+            ],
+            [
+              "ZO",
+              "11",
+              "11"
+            ],
+            [
+              "AX",
+              "9",
+              "9"
+            ],
+            [
+              "EX",
+              "9",
+              "9"
+            ],
+            [
+              "JO",
+              "9",
+              "11"
+            ],
+            [
+              "OX",
+              "9",
+              "9"
+            ],
+            [
+              "XI",
+              "9",
+              "9"
+            ],
+            [
+              "XU",
+              "9",
+              "10"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Ce que chaque jeu accepte vraiment"
+      },
+      {
+        "p": "Il n'existe pas un dictionnaire officiel unique. Les tournois nord-américains utilisent le NWL, les tournois internationaux le Collins Scrabble Words, et Words With Friends, Wordfeud, Wordscapes et Word Cookies tiennent chacun leur propre liste. Elles ne concordent pas et toutes ont été révisées ces dernières années."
+      },
+      {
+        "p": "QI et ZA, les deux mots modernes les plus utiles, sont acceptés dans le jeu nord-américain actuel et dans Collins, et figurent dans notre liste. Certaines applications fondées sur des dictionnaires anciens les refusent encore : c'est pourquoi un mot peut être valable en tournoi et refusé par le jeu de votre téléphone."
+      },
+      {
+        "p": "La règle pratique : traitez notre liste comme une référence large, puis vérifiez le mot contesté dans le dictionnaire de votre jeu avant de vous y fier. Le [vérificateur de mots](/word-checker.html) affiche la définition et les points au Scrabble et à Words With Friends, ce qui suffit généralement à trancher autour de la table."
+      },
+      {
+        "h2": "Bien les jouer"
+      },
+      {
+        "ul": [
+          "<b>Jouez en parallèle, pas à travers.</b> Accrochez le mot à un mot existant pour marquer sur les deux, au lieu de gaspiller le tour sur deux tuiles isolées.",
+          "<b>Comptez le crochet.</b> Avant de jouer, demandez-vous quelle lettre l'adversaire peut ajouter pour former un mot plus long sur votre nouvelle ligne.",
+          "<b>Gardez le S.</b> Un S met la plupart des mots de deux lettres au pluriel : il vaut donc plus sur votre chevalet que sur la grille quand celle-ci est fermée.",
+          "<b>Ne dépensez pas un joker pour un mot de deux lettres.</b> Un joker joué seul ne forme pas un mot de deux lettres valable au Scrabble, et c'est presque toujours du gâchis de votre tuile la plus souple."
+        ]
+      },
+      {
+        "h2": "Quand un mot est refusé"
+      },
+      {
+        "p": "Un refus est une information, pas une erreur de la liste. Notez le mot, vérifiez-le dans le dictionnaire du jeu et ajoutez-le à votre liste mentale pour ce jeu seulement. La page de la [liste des mots de deux lettres](/two-letter-words.html) les classe par première lettre si vous voulez les réviser par ordre alphabétique."
+      }
+    ],
+    "faq": [
+      [
+        "QI est-il un mot valable au Scrabble ?",
+        "QI est accepté dans les listes nord-américaines actuelles et dans Collins, et figure dans le dictionnaire LetterLoom. Il vaut 11 points (Q 10, I 1). Les applications fondées sur des listes anciennes peuvent encore le refuser."
+      ],
+      [
+        "Combien y a-t-il de mots de deux lettres ?",
+        "LetterLoom en liste 107. Les listes officielles de tournoi diffèrent légèrement entre elles et changent d'une édition à l'autre, donc le chiffre évolue avec le temps."
+      ],
+      [
+        "Pourquoi mon mot de deux lettres a-t-il été refusé ?",
+        "Le jeu utilise un dictionnaire différent de celui que vous avez appris. Scrabble, Words With Friends et Wordfeud ne partagent pas leur liste, et chacun a ajouté et retiré des mots dans ses dernières éditions."
+      ]
+    ]
+  },
+  "bingo-stems": {
+    "title": "Les radicaux de bingo à connaître au Scrabble",
+    "desc": "Les radicaux de six lettres qui forment le plus de bingos de sept lettres dans notre dictionnaire, les bingos de chacun et comment utiliser un radical en partie.",
+    "h1": "Les radicaux de bingo à connaître au Scrabble",
+    "updated": "Par Kent Williams · Mis à jour le 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "blocks": [
+      {
+        "lead": "Un bingo, c'est poser ses sept tuiles en un tour. On ne le trouve pas en fixant son chevalet : on le trouve en reconnaissant que six de ses tuiles forment un radical connu, puis en cherchant la septième lettre."
+      },
+      {
+        "h2": "Ce que vaut un bingo"
+      },
+      {
+        "p": "Poser les sept tuiles en un tour rapporte 50 points de bonus au Scrabble et 35 à Words With Friends, en plus de la valeur des tuiles et des cases spéciales. Un bingo modeste de sept tuiles à un point fait déjà 57 au Scrabble. S'il tombe sur une case mot compte double, il peut valoir plus que le reste de la partie."
+      },
+      {
+        "h2": "Les radicaux qui forment le plus de mots de sept lettres"
+      },
+      {
+        "p": "Le tableau compte les mots de sept lettres de notre dictionnaire qui contiennent les six lettres du radical. Le radical n'a pas besoin d'être un mot, mais chaque ligne porte le nom d'un mot de six lettres formable avec ces lettres, parce que c'est ainsi que les joueurs les retiennent."
+      },
+      {
+        "table": {
+          "head": [
+            "Radical",
+            "Mots de 7 lettres",
+            "Meilleur coup"
+          ],
+          "rows": [
+            [
+              "A E I R S T",
+              "69",
+              "FAIREST (10)"
+            ],
+            [
+              "A E I N S T",
+              "67",
+              "ZANIEST (16)"
+            ],
+            [
+              "A E L R S T",
+              "57",
+              "STALKER (11)"
+            ],
+            [
+              "A E N R S T",
+              "54",
+              "RANKEST (11)"
+            ],
+            [
+              "A E I N R T",
+              "53",
+              "KERATIN (11)"
+            ],
+            [
+              "A E G I N R",
+              "48",
+              "ZINGARE (17)"
+            ],
+            [
+              "E I N R S T",
+              "47",
+              "REKNITS (11)"
+            ],
+            [
+              "A E P R S T",
+              "47",
+              "PATZERS (18)"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "Avec A E I R S T, il y a 69 mots de sept lettres, et c'est pourquoi cette combinaison mérite d'être apprise : elle apparaît bien plus souvent sur un chevalet ordinaire qu'un mot comme QUIZ. Les mots de la colonne de droite sont les plus payants, pas les plus faciles à voir."
+      },
+      {
+        "h2": "Utiliser un radical en partie"
+      },
+      {
+        "ul": [
+          "<b>Apprenez six lettres, pas sept.</b> Un radical est un ensemble fixe que vous gardez au chevalet pendant que la septième tuile change à chaque tour.",
+          "<b>Débarrassez-vous de la tuile inutile.</b> Si la septième lettre ne complète rien, jouez-la sur un mot de deux lettres et gardez le radical intact.",
+          "<b>Regardez la grille, pas seulement le chevalet.</b> La moitié des bingos ont besoin d'une lettre ouverte sur la grille pour s'accrocher. Un radical avec un crochet probable vaut mieux qu'un radical avec un joker.",
+          "<b>Entraînez-vous avec le chercheur de bingo.</b> Saisissez un chevalet et le [chercheur de bingo](/bingo-finder.html) montre tous les coups de sept et huit lettres, et la tuile qui complète chacun."
+        ]
+      },
+      {
+        "h2": "Quand abandonner le bingo"
+      },
+      {
+        "p": "Courir après un bingo pendant trois tours, c'est ainsi qu'un bon chevalet devient une défaite. Si la grille est fermée, si vous êtes derrière et devez marquer maintenant, ou si le seul bingo possible exige une lettre que vous ne pouvez pas tirer, prenez les points devant vous. Le radical sera encore là au tour suivant et les tuiles jouées restent sur la grille."
+      }
+    ],
+    "faq": [
+      [
+        "Qu'est-ce qu'un radical de bingo ?",
+        "Un ensemble de six lettres qui, avec une septième tuile, forme un mot de sept lettres. Les joueurs apprennent les radicaux pour reconnaître un bingo depuis leur chevalet au lieu de le chercher."
+      ],
+      [
+        "Quel est le meilleur radical de bingo ?",
+        "Celui qui forme le plus de mots dans votre dictionnaire. Dans LetterLoom, A E I R S T forme 69 mots de sept lettres, le total le plus élevé du tableau."
+      ],
+      [
+        "Words With Friends a-t-il des bingos ?",
+        "Oui. Poser les sept tuiles en un tour rapporte 35 points de bonus à Words With Friends, contre 50 au Scrabble."
+      ]
+    ]
+  },
+  "scrabble-hooks": {
+    "title": "Crochets au Scrabble : lettres devant et derrière",
+    "desc": "Ce qu'est un crochet, pourquoi il fait gagner des parties, et les mots de deux et trois lettres qui ont le plus de crochets devant et derrière, tirés de notre dictionnaire.",
+    "h1": "Crochets au Scrabble : lettres devant et derrière",
+    "updated": "Par Kent Williams · Mis à jour le 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "blocks": [
+      {
+        "lead": "Un crochet est une lettre que l'on ajoute devant ou derrière un mot existant pour en former un autre, valable. C'est le coup le plus rentable du Scrabble et le meilleur moyen de fermer la grille."
+      },
+      {
+        "h2": "Ce qu'est un crochet"
+      },
+      {
+        "p": "Un crochet arrière se place à la fin : CAT devient CATS, puis CATS devient CATSUP. Un crochet avant se place au début : CAT devient SCAT ou CHAT. La lettre n'a pas besoin de former un mot courant, seulement un mot valable, et c'est pourquoi les listes de crochets sont pleines de mots que vous ne diriez jamais à voix haute."
+      },
+      {
+        "p": "Les crochets comptent pour deux raisons. Ils permettent de jouer en parallèle à un mot déjà posé, en marquant pour votre mot et pour les lettres touchées. Et ils sont le principal moyen de fermer une grille : un mot sans crochet est beaucoup plus difficile à exploiter pour l'adversaire."
+      },
+      {
+        "h2": "Les mots de deux lettres ont le plus de crochets"
+      },
+      {
+        "p": "Les mots courts ont le plus de crochets par lettre, parce que presque toutes les lettres peuvent s'y ajouter quelque part. Le tableau liste les mots de deux lettres de notre dictionnaire qui ont le plus de crochets devant et derrière. Certains sont obscurs ; c'est normal, et c'est justement pour cela qu'ils valent la peine d'être connus."
+      },
+      {
+        "table": {
+          "head": [
+            "Mot",
+            "Crochets devant",
+            "Crochets derrière"
+          ],
+          "rows": [
+            [
+              "AT",
+              "B C E F G H K L M O P Q R S T V W",
+              "E T"
+            ],
+            [
+              "IN",
+              "A B D F G H J K L P R S T W Y Z",
+              "K N S"
+            ],
+            [
+              "AS",
+              "A B F G H K L M P R T V W Z",
+              "H K P S"
+            ],
+            [
+              "AW",
+              "C D H J L M N P R S T V W Y",
+              "A E L N"
+            ],
+            [
+              "AY",
+              "B C D F G H J K L M N P R S W Y",
+              "E S"
+            ],
+            [
+              "AR",
+              "B C E F G J L M O P T V W Y",
+              "B C E F K M S T"
+            ],
+            [
+              "TA",
+              "E U",
+              "B D E G J M N O P R S T U V W X"
+            ],
+            [
+              "RE",
+              "A E I O",
+              "B C D E F G I M P S T V X"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Trouver un crochet quand on est bloqué"
+      },
+      {
+        "ul": [
+          "<b>Essayez le S d'abord.</b> C'est le crochet arrière le plus courant du jeu, et c'est pour cela qu'il vaut la peine d'en garder un au chevalet.",
+          "<b>Regardez les deux bouts.</b> On cherche volontiers une lettre pour la fin et on oublie que le début du mot peut aussi s'allonger.",
+          "<b>Utilisez un joker comme crochet.</b> Un joker peut être n'importe quelle lettre : il transforme un mot sans crochet en coup qui marque.",
+          "<b>Vérifiez.</b> Le [vérificateur de mots](/word-checker.html) liste les crochets de tout mot saisi, pour vérifier avant de jouer."
+        ]
+      },
+      {
+        "h2": "Les crochets comme défense"
+      },
+      {
+        "p": "Quand vous hésitez entre deux coups de valeur proche, choisissez celui dont le mot a le moins de crochets. Offrir un S bien commode à l'adversaire, c'est ainsi qu'une avance confortable disparaît en deux tours."
+      }
+    ],
+    "faq": [
+      [
+        "Qu'est-ce qu'un crochet avant au Scrabble ?",
+        "Une lettre que l'on peut ajouter au début d'un mot pour en former un autre valable. Ajouter C à RASH donne CRASH : C est donc un crochet avant de RASH."
+      ],
+      [
+        "Quelle est la lettre la plus utile comme crochet ?",
+        "Le S, parce qu'il met la plupart des mots au pluriel. Viennent ensuite le D, le R et les lettres qui forment des préfixes courants."
+      ],
+      [
+        "Les crochets fonctionnent-ils pareil à Words With Friends ?",
+        "Le principe est le même, mais le dictionnaire diffère : certains crochets sont valables dans un jeu et pas dans l'autre. Vérifiez le mot dans le jeu auquel vous jouez."
+      ]
+    ]
+  },
+  "wordle-letter-frequency": {
+    "title": "Fréquence des lettres à Wordle, position par position",
+    "desc": "La fréquence de chaque lettre à chacune des cinq positions, comptée sur des mots courants de cinq lettres, et ce que ces chiffres signifient pour votre prochaine tentative.",
+    "h1": "Fréquence des lettres à Wordle, position par position",
+    "updated": "Par Kent Williams · Mis à jour le 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "blocks": [
+      {
+        "lead": "La fréquence des lettres ne résout pas un Wordle, mais elle choisit mieux la première tentative. Voici les chiffres de notre dictionnaire, position par position."
+      },
+      {
+        "h2": "La méthode"
+      },
+      {
+        "p": "Nous avons pris 3 449 mots courants de cinq lettres du dictionnaire LetterLoom et compté chaque lettre à chaque position. Les pourcentages sont la part des mots de ce corpus qui portent la lettre à cette position : 12 % en quatrième position signifie donc environ un mot sur huit."
+      },
+      {
+        "p": "Le corpus est un dictionnaire, pas la liste des réponses de Wordle. Wordle tire d'un ensemble trié de mots courants, donc la distribution réelle favorise un peu plus le vocabulaire quotidien. L'ordre des lettres tient bien ; les pourcentages exacts, moins."
+      },
+      {
+        "h2": "Où tombent les lettres"
+      },
+      {
+        "p": "Chaque ligne donne les huit lettres les plus fréquentes à cette position."
+      },
+      {
+        "table": {
+          "head": [
+            "Position",
+            "Lettres"
+          ],
+          "rows": [
+            [
+              "1",
+              "S 14,1 %, C 8,1 %, B 7,4 %, P 6,8 %, T 6,5 %, F 6,3 %, D 5,2 %, M 5,1 %"
+            ],
+            [
+              "2",
+              "A 16,6 %, O 15,0 %, I 11,3 %, E 10,6 %, R 9,1 %, U 8,7 %, L 7,6 %, H 5,0 %"
+            ],
+            [
+              "3",
+              "A 12,1 %, I 10,2 %, O 9,5 %, R 8,0 %, E 7,5 %, L 6,9 %, N 6,8 %, U 5,9 %"
+            ],
+            [
+              "4",
+              "E 23,2 %, T 8,3 %, N 7,5 %, L 6,9 %, R 5,5 %, A 4,6 %, S 4,3 %, C 4,3 %"
+            ],
+            [
+              "5",
+              "S 34,8 %, E 11,2 %, D 9,7 %, Y 8,8 %, T 6,6 %, R 6,1 %, L 3,9 %, H 3,6 %"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Ce que disent les chiffres"
+      },
+      {
+        "p": "Le S et le E sont les lettres les plus courantes du corpus, mais elles ne jouent pas le même rôle. Le S est la première et la dernière lettre la plus fréquente, et bien plus rare au milieu : c'est en général un pluriel, pas un remplissage. Le E fait l'inverse et domine la quatrième position, où il porte le E muet de mots comme STONE et CRANE. Le A et le O se concentrent en deuxième et troisième positions."
+      },
+      {
+        "p": "Conséquence pratique : la position compte quand vous choisissez la deuxième tentative. Si vous savez déjà que la deuxième lettre est A, tester une lettre à cet emplacement ne sert à rien ; testez plutôt la quatrième, où le E est le plus probable."
+      },
+      {
+        "h2": "Utiliser la fréquence sans surajuster"
+      },
+      {
+        "ul": [
+          "<b>Ne l'utilisez que pour les deux premières tentatives.</b> Ensuite, les réponses éliminées comptent bien plus que les fréquences de base.",
+          "<b>Faites plus confiance à la grille qu'au tableau.</b> Une lettre grise est morte ; aucun tableau ne change cela.",
+          "<b>Consultez le solveur quand la grille vous brouille.</b> Le [solveur Wordle](/wordle-solver.html) classe les mots encore possibles."
+        ]
+      },
+      {
+        "p": "J, Q, X et Z sont rares dans les mots de cinq lettres. Les tester au premier tour gaspille un emplacement qui aurait pu vérifier une lettre dix fois plus probable, et cela n'élimine même pas grand-chose, puisque leur absence était déjà l'issue attendue."
+      }
+    ],
+    "faq": [
+      [
+        "Quelle est la lettre la plus courante à Wordle ?",
+        "Le S et le E sont les plus courantes dans notre corpus de cinq lettres, suivies de A, R, O, L et T. L'ordre change un peu d'un dictionnaire à l'autre, mais le même petit groupe de lettres reste en tête."
+      ],
+      [
+        "Est-ce une bonne idée de tester le S ?",
+        "Le S est la première et la dernière lettre la plus fréquente, mais bien plus rare au milieu d'un mot. C'est une bonne ouverture et une bonne tentative finale, et un mauvais choix en deuxième ou troisième position."
+      ],
+      [
+        "La fréquence des lettres garantit-elle de gagner ?",
+        "Non. La fréquence indique quelles lettres sont probables ; elle ne dit pas laquelle de plusieurs réponses restantes est la bonne. Elle donne une meilleure première tentative, pas la solution."
+      ]
+    ]
+  },
+  "scrabble-tile-values-explained": {
+    "title": "Valeur des tuiles au Scrabble et calcul du score",
+    "desc": "Pourquoi chaque lettre vaut ce qu'elle vaut, la distribution complète des tuiles, le fonctionnement des cases multiplicatrices et un exemple de tour entièrement calculé.",
+    "h1": "Valeur des tuiles au Scrabble et calcul du score",
+    "updated": "Par Kent Williams · Mis à jour le 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "blocks": [
+      {
+        "lead": "Les valeurs des tuiles ne sont pas arbitraires : elles suivent la rareté et la difficulté d'emploi. Les comprendre change l'endroit où vous posez les lettres lourdes."
+      },
+      {
+        "h2": "Pourquoi ces valeurs"
+      },
+      {
+        "p": "Les lettres les plus fréquentes en anglais valent un point, et les quatre plus difficiles valent huit ou dix. Les valeurs reflètent aussi la difficulté à placer une lettre : le Q vaut 10 en partie parce qu'il est rare, et en partie parce qu'il a presque toujours besoin d'un U à côté."
+      },
+      {
+        "table": {
+          "head": [
+            "Lettre",
+            "Valeur",
+            "Tuiles"
+          ],
+          "rows": [
+            [
+              "A",
+              "1",
+              "9"
+            ],
+            [
+              "B",
+              "3",
+              "2"
+            ],
+            [
+              "C",
+              "3",
+              "2"
+            ],
+            [
+              "D",
+              "2",
+              "4"
+            ],
+            [
+              "E",
+              "1",
+              "12"
+            ],
+            [
+              "F",
+              "4",
+              "2"
+            ],
+            [
+              "G",
+              "2",
+              "3"
+            ],
+            [
+              "H",
+              "4",
+              "2"
+            ],
+            [
+              "I",
+              "1",
+              "9"
+            ],
+            [
+              "J",
+              "8",
+              "1"
+            ],
+            [
+              "K",
+              "5",
+              "1"
+            ],
+            [
+              "L",
+              "1",
+              "4"
+            ],
+            [
+              "M",
+              "3",
+              "2"
+            ],
+            [
+              "N",
+              "1",
+              "6"
+            ],
+            [
+              "O",
+              "1",
+              "8"
+            ],
+            [
+              "P",
+              "3",
+              "2"
+            ],
+            [
+              "Q",
+              "10",
+              "1"
+            ],
+            [
+              "R",
+              "1",
+              "6"
+            ],
+            [
+              "S",
+              "1",
+              "4"
+            ],
+            [
+              "T",
+              "1",
+              "6"
+            ],
+            [
+              "U",
+              "1",
+              "4"
+            ],
+            [
+              "V",
+              "4",
+              "2"
+            ],
+            [
+              "W",
+              "4",
+              "2"
+            ],
+            [
+              "X",
+              "8",
+              "1"
+            ],
+            [
+              "Y",
+              "4",
+              "2"
+            ],
+            [
+              "Z",
+              "10",
+              "1"
+            ],
+            [
+              "Joker",
+              "0",
+              "2"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Comment un tour est compté"
+      },
+      {
+        "ul": [
+          "Additionnez la valeur de chaque tuile posée.",
+          "Incluez la valeur des tuiles déjà présentes que votre nouveau mot traverse, car elles comptent aussi.",
+          "Appliquez les cases lettre uniquement aux tuiles posées dessus. Une case lettre compte double sous une lettre jouée double cette lettre ; elle ne fait rien pour une lettre déjà en place.",
+          "Appliquez les cases mot après avoir additionné les lettres. Deux cases mot compte double dans un même mot multiplient le total par quatre, pas par deux deux fois.",
+          "Ajoutez les 50 points de bonus si vous avez utilisé les sept tuiles."
+        ]
+      },
+      {
+        "h2": "Un exemple calculé"
+      },
+      {
+        "p": "QUARTZ, c'est Q 10, U 1, A 1, R 1, T 1, Z 10 : 24 points sur une case ordinaire. Posé sur une case mot compte double, le tour passe à 48. Intégré à un bingo de sept tuiles, vous ajoutez encore 50, plus ce que le mot traverse sur la grille."
+      },
+      {
+        "p": "La leçon : le placement compte plus que le vocabulaire. Les mêmes six lettres peuvent valoir 24 ou 48 selon la case atteinte, et c'est pourquoi les bons joueurs planifient deux tours à l'avance plutôt qu'un."
+      },
+      {
+        "h2": "Words With Friends, une autre échelle"
+      },
+      {
+        "p": "Words With Friends utilise ses propres valeurs : J vaut 10, H vaut 3, U vaut 2, et les lettres à un point sont A, E, I, O, R, S et T. Le bonus pour les sept tuiles est de 35, pas 50, et la grille a une autre disposition de cases spéciales. Wordfeud diffère encore. Un coup optimal dans un jeu est souvent médiocre dans un autre."
+      },
+      {
+        "table": {
+          "head": [
+            "Lettre",
+            "Scrabble",
+            "Words With Friends"
+          ],
+          "rows": [
+            [
+              "J",
+              "8",
+              "10"
+            ],
+            [
+              "X",
+              "8",
+              "8"
+            ],
+            [
+              "Q",
+              "10",
+              "10"
+            ],
+            [
+              "Z",
+              "10",
+              "10"
+            ],
+            [
+              "K",
+              "5",
+              "5"
+            ],
+            [
+              "H",
+              "4",
+              "3"
+            ],
+            [
+              "U",
+              "1",
+              "2"
+            ],
+            [
+              "S",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Liste rapide avant de jouer"
+      },
+      {
+        "ul": [
+          "Le mot traverse-t-il une tuile de forte valeur déjà posée ?",
+          "Touchez-vous deux cases spéciales plutôt qu'une ?",
+          "Le coup laisse-t-il des crochets à l'adversaire ?",
+          "Ce qui reste sur votre chevalet vaut-il plus que les points abandonnés ?"
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Combien rapporte un bingo au Scrabble ?",
+        "Un bingo, soit les sept tuiles en un tour, ajoute 50 points au score du mot. À Words With Friends, le bonus est de 35."
+      ],
+      [
+        "Comment se combinent deux cases mot compte double ?",
+        "Deux cases mot compte double dans le même mot multiplient le total par quatre. On applique d'abord les cases lettre, puis les cases mot, puis le bonus de bingo."
+      ],
+      [
+        "Un joker marque-t-il des points ?",
+        "Non. Un joker vaut zéro seul, mais il prend la valeur de la lettre qu'il représente une fois posé, et il peut être décisif pour atteindre une case spéciale."
+      ]
+    ]
+  },
+  "how-to-unscramble-letters": {
+    "title": "Comment remettre des lettres dans l'ordre : une méthode qui marche",
+    "desc": "Une méthode reproductible pour déchiffrer des lettres à la main, les erreurs qui cachent des mots, et quand un solveur vaut mieux que vous.",
+    "h1": "Comment remettre des lettres dans l'ordre : une méthode qui marche",
+    "updated": "Par Kent Williams · Mis à jour le 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "blocks": [
+      {
+        "lead": "Déchiffrer des lettres à la main n'est pas une question d'inspiration. Cinq étapes, toujours dans le même ordre, trouvent plus de mots que fixer son chevalet en espérant."
+      },
+      {
+        "h2": "1. Rangez les lettres"
+      },
+      {
+        "p": "Écrivez-les par ordre alphabétique avant toute autre chose. L'œil lit de l'ordre : un tas en désordre cache des mots qui deviennent évidents dès que les mêmes lettres sont alignées. Cette seule habitude rapporte plus que n'importe quelle autre astuce de cette page."
+      },
+      {
+        "h2": "2. Comptez les voyelles"
+      },
+      {
+        "p": "Deux ou trois voyelles, c'est la forme normale d'un mot anglais. Avec quatre, attendez-vous à un mot court ou à un mot avec une paire de voyelles. Avec une seule, attendez-vous à un mot plus long où un Y ou un E muet fait le travail. Le nombre de voyelles vous dit quel type de mot vous cherchez avant de le trouver."
+      },
+      {
+        "h2": "3. Cherchez des terminaisons, pas des débuts"
+      },
+      {
+        "p": "L'anglais construit les mots par la fin. Vérifiez -ING, -ED, -ER, -EST, -LY, -TION, -OUS, -NESS et -ABLE avant d'essayer des préfixes. Si deux de vos lettres forment une terminaison plausible, mettez-les de côté et déchiffrez le reste comme un problème plus petit."
+      },
+      {
+        "h2": "4. Partez du mot le plus long"
+      },
+      {
+        "p": "Essayez d'abord de placer toutes les lettres. Un mot de sept lettres vaut bien plus que le meilleur mot de six : passer trente secondes sur le chevalet complet avant de se rabattre sur un mot plus court est presque toujours le bon calcul. Ensuite six, puis cinq."
+      },
+      {
+        "h2": "5. Exploitez les répétitions"
+      },
+      {
+        "p": "Une lettre doublée est un indice, pas un obstacle. Deux E signifient souvent que le mot finit par E, ou que les deux E sont séparés dans un schéma courant comme EVERY ou LEVEL. Deux O veulent presque toujours dire un double O."
+      },
+      {
+        "h2": "Les erreurs qui cachent des mots"
+      },
+      {
+        "ul": [
+          "<b>Garder les lettres dans l'ordre de tirage.</b> L'ordre est le biais le plus fort de l'œil.",
+          "<b>Ignorer les mots courts.</b> Les mots de deux et trois lettres sont souvent le seul coup légal, surtout au Scrabble.",
+          "<b>Oublier le joker.</b> Avec un joker, essayez-le comme chaque lettre à tour de rôle plutôt que comme une tuile unique.",
+          "<b>Se contenter du premier mot.</b> Le premier mot que vous voyez est rarement le meilleur."
+        ]
+      },
+      {
+        "h2": "Quand un solveur est le meilleur outil"
+      },
+      {
+        "p": "Pour un casse-tête que vous aimez, déchiffrez à la main. Pour une partie chronométrée ou un chevalet avec un Q et pas de U, un solveur est plus rapide et plus complet que n'importe quelle méthode. Le [déchiffreur de mots](./) accepte jusqu'à quinze lettres et un point d'interrogation pour le joker, et renvoie tous les mots classés par longueur et par points."
+      }
+    ],
+    "faq": [
+      [
+        "Quelle est la façon la plus rapide de déchiffrer des lettres ?",
+        "Rangez les lettres par ordre alphabétique, comptez les voyelles et vérifiez les terminaisons courantes comme -ING et -ED avant d'essayer des mots entiers. C'est le classement qui fait fonctionner le reste de la méthode."
+      ],
+      [
+        "Comment déchiffrer des lettres avec un joker ?",
+        "Saisissez un point d'interrogation à la place du joker. Un joker peut être n'importe quelle lettre, ce qui multiplie les mots possibles ; un solveur teste toutes les possibilités d'une façon impossible à la main."
+      ],
+      [
+        "Pourquoi je ne trouve aucun mot avec mes lettres ?",
+        "Souvent le mot utilise une lettre que vous avez négligée, ou c'est un mot court que vous avez écarté. Essayez d'abord les combinaisons de deux lettres, puis montez en longueur au lieu de descendre."
+      ]
+    ]
+  },
+  "words-with-no-vowels": {
+    "title": "Mots sans voyelles : la liste et comment les jouer",
+    "desc": "Tous les mots de notre dictionnaire sans A, E, I, O ni U, avec leurs points, pourquoi le Y compte comme voyelle et quand ces mots font gagner une partie.",
+    "h1": "Mots sans voyelles : la liste et comment les jouer",
+    "updated": "Par Kent Williams · Mis à jour le 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "blocks": [
+      {
+        "lead": "Un chevalet plein de consonnes paraît injouable jusqu'à ce qu'on se rappelle que l'anglais a des mots sans aucune voyelle écrite. Ils sont peu nombreux, courts, et très utiles quand la partie se bloque."
+      },
+      {
+        "h2": "Oui, ces mots existent"
+      },
+      {
+        "p": "Un mot n'a pas besoin d'une voyelle écrite pour se prononcer : il a besoin d'un son vocalique, et en anglais ce son est souvent porté par un Y, un W ou une consonne syllabique. Notre dictionnaire contient 121 mots sans A, E, I, O ni U."
+      },
+      {
+        "p": "Les plus courts sont les plus utiles. Parmi les plus jouables : BY, MY, SH, HM, MM, TSK, CWM, CRWTH, CRYPT, GLYPH, GYM, GYPSY, HYMNS, LYNX, MYTH, NYMPH, PLY, PRY, RHYTHM, SKY, SLY, SPY, STY, TRY, WHY et WRY."
+      },
+      {
+        "h2": "Le Y fait le travail de la voyelle"
+      },
+      {
+        "p": "Presque tous les exemples connus s'appuient sur le Y : CRYPT, GYM, LYMPH, MYTH, NYMPH, RHYTHM. Au Scrabble, le Y vaut 4 points, ce qui fait de NYMPH un respectable 15 avant toute case spéciale."
+      },
+      {
+        "h2": "Des mots sans aucune voyelle, pas même un Y"
+      },
+      {
+        "p": "Un groupe plus réduit n'a ni A, E, I, O, U ni Y. Ce sont surtout des emprunts au gallois et à d'autres langues, plus quelques interjections entrées dans le dictionnaire par l'usage : CRWTH, CWM, CWTCH, TSK, PFFT, PSST, SHH, HMM, BRR et NTH."
+      },
+      {
+        "h2": "Pourquoi ils comptent en partie"
+      },
+      {
+        "ul": [
+          "<b>Ils sauvent les mauvais chevalets.</b> Une main pleine de consonnes sans voyelle semble impossible jusqu'à ce qu'on se souvienne de CRWTH, CWM ou TSK.",
+          "<b>Ils sont difficiles à crocheter.</b> Les groupes de consonnes courts laissent très peu à construire à l'adversaire.",
+          "<b>Ils valent d'être vérifiés avant un échange.</b> Un échange coûte un tour et donne des informations ; un mot de quatre lettres qui évacue trois consonnes coûte souvent moins."
+        ]
+      },
+      {
+        "h2": "Les jouer sans perdre un tour"
+      },
+      {
+        "p": "Les mots sans voyelles sont courts : leur valeur tient au placement plus qu'aux points bruts. Posez-les là où ils atteignent une case spéciale ou là où ils bloquent une ligne que l'adversaire construit. Et vérifiez le mot dans le dictionnaire de votre jeu : c'est exactement la catégorie où les listes divergent le plus, et un mot contesté vous coûte le tour."
+      },
+      {
+        "p": "Pour voir l'ensemble en contexte, la page des [listes de mots](/word-lists.html) regroupe tous les mots par longueur, et le [vérificateur de mots](/word-checker.html) confirme n'importe lequel d'entre eux."
+      }
+    ],
+    "faq": [
+      [
+        "Quel est un mot sans voyelles ?",
+        "CRYPT, GYM, MYTH, LYMPH et RHYTHM n'ont ni A, E, I, O ni U. Parmi ceux qui n'ont pas non plus de Y : CRWTH, CWM et TSK."
+      ],
+      [
+        "Le Y est-il une voyelle au Scrabble ?",
+        "Le Y est une lettre qui vaut 4 points et peut jouer le rôle d'une voyelle dans un mot. Le jeu ne classe pas les lettres en voyelles et consonnes : il vérifie seulement si le mot est dans le dictionnaire."
+      ],
+      [
+        "Les mots sans voyelles sont-ils valables à Words With Friends ?",
+        "Certains oui, d'autres non, car les dictionnaires diffèrent. Vérifiez le mot dans le jeu auquel vous jouez avant de vous y fier."
+      ]
+    ]
+  },
+  "scrabble-blank-tile-strategy": {
+    "title": "Stratégie du joker : le jouer tôt ou le garder",
+    "desc": "Ce que vaut un joker, quand le jouer et quand le garder, comment le saisir dans un solveur et les erreurs qui gâchent la meilleure tuile du sac.",
+    "h1": "Stratégie du joker : le jouer tôt ou le garder",
+    "updated": "Par Kent Williams · Mis à jour le 29 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "blocks": [
+      {
+        "lead": "Le joker vaut zéro point et reste pourtant la tuile la plus précieuse du Scrabble. Tout l'art consiste à savoir quand ce zéro est une aubaine et quand c'est du gâchis."
+      },
+      {
+        "h2": "Ce qu'est vraiment un joker"
+      },
+      {
+        "p": "Un jeu de Scrabble standard contient deux jokers. Chacun peut représenter n'importe quelle lettre, vaut zéro seul et prend la valeur de la lettre qu'il représente une fois posé. À Words With Friends, la règle est la même."
+      },
+      {
+        "p": "Comme il ne marque rien, on le sous-estime facilement. Comme il peut être n'importe quelle lettre, c'est la seule tuile capable de compléter tous les mots que vous voyez. Ces deux idées tirent en sens opposé, et l'habileté consiste à savoir laquelle compte à ce tour."
+      },
+      {
+        "h2": "Le joker vaut plus que son zéro"
+      },
+      {
+        "p": "Voyez le joker comme une lettre gratuite qui résout aussi un problème de placement. Il peut transformer un chevalet sans bingo en bingo, poser un Q sans U, ou accrocher un mot à une ligne qu'aucune autre tuile ne peut atteindre. Dans chaque cas, les points viennent du coup, pas de la tuile."
+      },
+      {
+        "h2": "Le jouer tôt ou le garder ?"
+      },
+      {
+        "p": "Jouez le joker tôt quand il débloque un bingo, quand il sauve un Q ou un Z qui resterait sur votre chevalet, ou quand la grille se ferme et que vous devez marquer maintenant. Gardez-le quand la grille est ouverte, quand votre chevalet est déjà équilibré et quand un bingo au tour suivant vaudrait plus que les points devant vous."
+      },
+      {
+        "p": "Ce qu'il ne faut pas faire, c'est dépenser un joker sur un mot de deux ou trois lettres pour une poignée de points. Cet échange ne paie presque jamais."
+      },
+      {
+        "h2": "Les trois meilleurs usages"
+      },
+      {
+        "ul": [
+          "<b>Un bingo.</b> Sept tuiles dont un joker, c'est la route la plus courante vers le bonus de 50 points.",
+          "<b>Un sauvetage.</b> Le Q et le Z valent 10 chacun ; un joker qui en amène un sur une case spéciale est souvent le coup le plus payant disponible.",
+          "<b>Un crochet.</b> Sur une grille fermée, le joker peut être la seule lettre qui relie votre mot aux tuiles existantes."
+        ]
+      },
+      {
+        "h2": "Saisir un joker dans un solveur"
+      },
+      {
+        "p": "Tapez un point d'interrogation à la place du joker. Le [déchiffreur de mots](./) et le [chercheur de bingo](/bingo-finder.html) traitent ? comme n'importe quelle lettre, ce qui vous montre ce qu'un joker peut réellement vous rapporter avant de le jouer."
+      },
+      {
+        "h2": "Les erreurs qui gâchent un joker"
+      },
+      {
+        "ul": [
+          "Le jouer comme doublon d'une lettre que vous avez déjà.",
+          "L'utiliser pour former un mot que l'adversaire peut crocheter facilement.",
+          "Garder les deux jokers jusqu'à la fin, quand la grille est fermée et qu'aucun ne peut être posé."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Combien y a-t-il de jokers au Scrabble ?",
+        "Deux. Chacun vaut zéro et peut représenter n'importe quelle lettre. Words With Friends utilise aussi deux jokers."
+      ],
+      [
+        "Dois-je garder mon joker pour un bingo ?",
+        "Seulement si le bingo est réaliste. Sur une grille ouverte avec un chevalet équilibré, le garder est raisonnable ; sur une grille qui se ferme, le dépenser pour marquer tout de suite est souvent meilleur."
+      ],
+      [
+        "Comment saisir un joker dans un solveur ?",
+        "Tapez un point d'interrogation à sa place. LetterLoom traite ? comme n'importe quelle lettre et classe les mots obtenus."
+      ]
+    ]
+  },
+  "_tools": {
+    "word-checker": {
+      "h1": "Vérificateur de mots Scrabble : ce mot est-il valable ?",
+      "desc": "Vérifiez si un mot est valable, voyez ses points au Scrabble et à Words With Friends, sa définition, ses anagrammes et les lettres qu'on peut lui ajouter.",
+      "t": {
+        "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+        "h1": "Vérificateur de mots Scrabble : ce mot est-il valable ?",
+        "p2": "Saisissez un mot pour savoir s'il figure dans notre dictionnaire, combien il rapporte dans chaque jeu, ce qu'il signifie et quelles lettres ajouter pour former de nouveaux mots.",
+        "ph": "SAISISSEZ UN MOT",
+        "aria": "Mot à vérifier",
+        "h2": "Ce que le vérificateur vous indique",
+        "ul": "<li><b>Valable ou non</b> dans le dictionnaire ENABLE utilisé par ce site.</li><li><b>Points</b> au Scrabble et à Words With Friends, avant toute case bonus.</li><li><b>Crochets</b> : lettres qu'on peut ajouter devant ou derrière pour former un autre mot valable. C'est ainsi qu'on joue à côté des mots déjà posés.</li><li><b>Anagrammes</b> : autres mots formés avec les mêmes lettres.</li>",
+        "p3": "Notre liste est proche, sans être identique, des dictionnaires officiels de Scrabble. Si un mot est donné comme invalide alors que vous le croyez valable, consultez le dictionnaire officiel de votre jeu. Voir <a href=\"word-list-explained.html\">notre liste de mots expliquée</a>."
+      },
+      "ui": {
+        "Ready.": "Prêt.",
+        "Loading dictionary…": "Chargement du dictionnaire…",
+        "Enter at least two letters.": "Saisissez au moins deux lettres.",
+        "Could not load the word list. Please reload the page.": "Impossible de charger la liste de mots. Rechargez la page.",
+        "Add a letter to the end": "Ajouter une lettre à la fin",
+        "Add a letter to the front": "Ajouter une lettre au début",
+        "Anagrams": "Anagrammes",
+        "None in our list.": "Aucun dans notre liste.",
+        "points": "points",
+        "points · Words With Friends": "points · Words With Friends"
+      },
+      "uix": [
+        [
+          "^(\\d+) letters · Scrabble$",
+          "$1 lettres · Scrabble"
+        ],
+        [
+          "^(\\S+) is a valid word$",
+          "$1 est un mot valable"
+        ],
+        [
+          "^(\\S+) is not in our dictionary$",
+          "$1 ne figure pas dans notre dictionnaire"
+        ]
+      ]
+    },
+    "wordle-solver": {
+      "h1": "Solveur Wordle et aide aux motifs de mots croisés",
+      "desc": "Filtrez le dictionnaire avec les lettres vertes, jaunes et grises que vous connaissez et classez les mots restants selon l'utilité de chaque essai.",
+      "t": {
+        "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+        "h1": "Solveur Wordle et aide aux motifs de mots croisés",
+        "p2": "Indiquez ce que vous savez du mot caché. L'aide filtre le dictionnaire et classe les mots restants selon l'utilité de chaque essai.",
+        "la": "Longueur du mot",
+        "la2": "Vert : lettres à la bonne place",
+        "la3": "Jaune : lettres présentes dans le mot mais PAS à cette place",
+        "la4": "Gris : lettres absentes du mot",
+        "ph": "ex. rtsn",
+        "p3": "Chargement du dictionnaire…",
+        "h2": "Comment l'utiliser",
+        "ol": "<li>Choisissez la longueur du mot (5 pour Wordle).</li><li>Saisissez chaque lettre verte dans sa case et laissez les autres vides.</li><li>Saisissez les lettres jaunes sous la position où vous les avez vues. Une lettre jaune est dans le mot, mais pas là.</li><li>Saisissez les lettres grises dans la dernière case.</li><li>Servez-vous de la liste des <b>meilleurs essais</b> : elle classe les mots selon la fréquence de leurs lettres parmi les candidats restants, pour éliminer le plus d'options possible.</li>",
+        "h22": "Bon à savoir",
+        "ul": "<li>Cela sert aussi d'<b>aide aux mots croisés et aux motifs</b> : remplissez les lettres connues et laissez le reste vide.</li><li>Notre liste contient tous les mots du dictionnaire ENABLE, plus vaste que la liste des réponses réellement utilisées par Wordle. Des mots obscurs peuvent apparaître ; le classement privilégie des lettres courantes, pas des mots courants.</li><li>Si une lettre apparaît à la fois en vert ou jaune et en gris (lettre répétée dans votre essai), elle est considérée comme présente et l'aide ne limite pas son nombre d'occurrences.</li>",
+        "p4": "À voir aussi : <a href=\"./\">déchiffreur de mots</a>, <a href=\"how-to-solve-anagrams.html\">comment résoudre des anagrammes</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "Chargement du dictionnaire…"
+      }
+    },
+    "bingo-finder": {
+      "h1": "Chercheur de bingo Scrabble : mots de 7 et 8 lettres",
+      "desc": "Saisissez 4 à 7 lettres, utilisez ? pour un joker et voyez les mots qui utilisent toutes vos tuiles, plus les lettres qui allongent votre chevalet.",
+      "t": {
+        "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+        "h1": "Chercheur de bingo Scrabble : mots de 7 et 8 lettres",
+        "p2": "Saisissez 4 à 7 tuiles (utilisez ? pour un joker). Voyez les mots qui emploient toutes vos tuiles et les lettres supplémentaires qui transforment votre chevalet en mot plus long.",
+        "ph": "VOTRE CHEVALET",
+        "aria": "Votre chevalet",
+        "h2": "Qu'est-ce qu'un bingo ?",
+        "p3": "Au Scrabble, poser les sept tuiles de son chevalet en un tour rapporte 50 points de bonus : c'est un bingo. Words With Friends récompense cela par un bonus plus faible. Trouver des bingos est la compétence qui sépare le plus les joueurs aguerris des occasionnels.",
+        "h22": "Comment lire les résultats",
+        "ul": "<li><b>Utilise toutes vos tuiles</b> : mots qui emploient chaque lettre du chevalet. Avec sept tuiles, ce sont des bingos.</li><li><b>Ajouter une lettre</b> : pour chaque lettre supplémentaire possible, les mots plus longs que vous pourriez former. Avec sept tuiles, cette lettre est déjà sur la grille (bingo de huit lettres joué à travers elle). Avec six tuiles, c'est celle qu'il faudrait tirer pour un bingo de sept.</li>",
+        "p4": "Saisissez un <b>?</b> pour inclure un joker. Stratégie : voir le <a href=\"scrabble-strategy-guide.html\">guide de stratégie Scrabble</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "Chargement du dictionnaire…",
+        "Enter 4 to 7 tiles.": "Saisissez 4 à 7 tuiles.",
+        "Type your tiles.": "Saisissez vos tuiles.",
+        "Eight-letter words through a board letter": "Mots de huit lettres à travers une lettre de la grille"
+      },
+      "uix": [
+        [
+          "^(\\d)-letter word$",
+          "mot de $1 lettres"
+        ]
+      ]
+    },
+    "quordle-solver": {
+      "h1": "Solveur Quordle : aide pour quatre grilles",
+      "desc": "Suivez les quatre grilles à la fois, voyez les mots qui conviennent encore à chacune et trouvez des essais utiles à plusieurs grilles en même temps.",
+      "t": {
+        "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+        "h1": "Solveur Quordle : aide pour quatre grilles",
+        "p2": "Suivez les quatre grilles à la fois. Indiquez ce que vous savez pour chacune et voyez les mots qui conviennent encore, ainsi que des essais utiles à plusieurs grilles en même temps.",
+        "p3": "Chargement du dictionnaire…",
+        "h2": "Comment l'utiliser",
+        "ol": "<li>Pour chaque grille, saisissez les lettres vertes à leur place, les jaunes sous la position où elles sont apparues et les grises dans la dernière case.</li><li>Les grilles se mettent à jour au fil de la saisie et chacune affiche combien de mots conviennent encore.</li><li>Le <b>meilleur essai partagé</b> classe les mots selon le nombre de lettres testées sur toutes les grilles non résolues : un essai sert ainsi deux fois.</li><li>Si une grille est résolue, saisissez sa réponse dans les cases vertes et elle sort du classement partagé.</li>",
+        "p4": "Le filtrage est le même que celui de notre <a href=\"wordle-solver.html\">solveur Wordle</a>. Notre dictionnaire est plus vaste que la liste de réponses du jeu, donc des mots obscurs peuvent apparaître."
+      },
+      "ui": {
+        "Loading dictionary…": "Chargement du dictionnaire…",
+        "Enter clues for your boards.": "Indiquez les indices de vos grilles.",
+        "Best shared guesses": "Meilleurs essais partagés"
+      }
+    },
+    "spelling-bee-solver": {
+      "h1": "Solveur Spelling Bee : tous les mots et le pangramme",
+      "desc": "Saisissez les sept lettres de la ruche, marquez la lettre centrale et obtenez tous les mots possibles, groupés par longueur et avec les pangrammes en évidence.",
+      "t": {
+        "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+        "h1": "Solveur Spelling Bee : tous les mots et le pangramme",
+        "p2": "Saisissez les sept lettres de la ruche et marquez la lettre centrale. Le solveur liste tous les mots qui conviennent, groupés par longueur et avec les pangrammes en évidence.",
+        "la": "Lettre centrale (obligatoire dans chaque mot)",
+        "ph": "ABCDEF",
+        "aria": "Lettres extérieures",
+        "ariac": "Lettre centrale",
+        "p3": "Chargement du dictionnaire…",
+        "h2": "Comment fonctionnent les règles",
+        "ul": "<li>Les mots doivent compter <b>quatre lettres ou plus</b>.</li><li>Chaque mot doit contenir la <b>lettre centrale</b>.</li><li>Seules les sept lettres sont autorisées, et elles peuvent se répéter.</li><li>Un <b>pangramme</b> emploie les sept lettres au moins une fois.</li><li>Barème habituel : un mot de quatre lettres vaut 1 point, les plus longs un point par lettre et un pangramme 7 points de plus. Nous affichons ces scores.</li>",
+        "h22": "Réponses probables et autres mots valables",
+        "p4": "Notre dictionnaire est vaste et contient beaucoup de mots obscurs que le jeu n'accepte pas. Nous séparons les résultats en <b>réponses probables</b> (mots courants ayant une définition dans notre dictionnaire) et <b>autres mots valables</b>. Le jeu officiel utilise sa propre liste triée, donc un mot affiché peut être refusé et un mot rare accepté peut manquer.",
+        "p5": "À voir aussi : <a href=\"./\">déchiffreur de mots</a>, <a href=\"wordle-solver.html\">solveur Wordle</a>, <a href=\"how-to-solve-anagrams.html\">comment résoudre des anagrammes</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "Chargement du dictionnaire…",
+        "Enter the center letter and all six outer letters.": "Saisissez la lettre centrale et les six lettres extérieures."
+      },
+      "uix": [
+        [
+          "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
+          "$1 mots, $2 pangrammes, $3 points au total (avant application de la liste propre au jeu)."
+        ]
+      ]
+    },
+    "daily-rack": {
+      "h1": "Chevalet du jour : une nouvelle grille Scrabble chaque jour",
+      "desc": "Sept tuiles identiques pour tout le monde chaque jour, avec au moins un bingo caché. Trouvez des mots et comparez votre score au meilleur possible.",
+      "t": {
+        "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+        "h1": "Chevalet du jour : une nouvelle grille Scrabble chaque jour",
+        "p2": "Tout le monde reçoit les mêmes sept tuiles chaque jour, et chaque chevalet cache au moins un bingo de sept lettres. À quel point approchez-vous du meilleur score ?",
+        "ph": "VOTRE MOT",
+        "aria": "Votre mot",
+        "b": "Jouer",
+        "p3": "Chargement…",
+        "b2": "Voir les meilleurs mots",
+        "b3": "Copier le résultat",
+        "h2": "Comment le score est calculé",
+        "ul": "<li>Chaque mot est compté avec les valeurs Scrabble, sans case bonus.</li><li>Utiliser les sept tuiles ajoute les 50 points du bingo.</li><li>Chaque mot compte une fois. Votre score est la somme de tous les mots trouvés.</li><li>Les mots doivent figurer dans notre dictionnaire (ENABLE). Les chevalets n'incluent jamais de joker.</li>",
+        "p5": "Un nouveau chevalet apparaît chaque jour à minuit, heure locale. Envie de vous entraîner avec vos propres lettres ? Utilisez le <a href=\"./\">déchiffreur de mots</a> ou le <a href=\"bingo-finder.html\">chercheur de bingo</a>."
+      },
+      "ui": {
+        "Loading…": "Chargement…",
+        "Find words using these tiles.": "Trouvez des mots avec ces tuiles.",
+        "Result copied.": "Résultat copié.",
+        "Highest-scoring words": "Mots les plus payants"
+      },
+      "uix": [
+        [
+          "^Puzzle for (.+)$",
+          "Grille du $1"
+        ],
+        [
+          "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
+          "Votre score : $1 sur $2 possible ($3 mots dans ce chevalet)"
+        ]
+      ]
+    }
   }
 }

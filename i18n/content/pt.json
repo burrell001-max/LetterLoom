@@ -774,5 +774,1122 @@
         "p": "[Abrir o solucionador de Wordle](/wordle-solver.html)"
       }
     ]
+  },
+  "two-letter-words-by-game": {
+    "title": "Palavras de duas letras: o que cada jogo aceita",
+    "desc": "As palavras de duas letras que mais pontuam, as diferenças entre os dicionários de Scrabble, Words With Friends e Wordfeud e como verificar uma palavra antes de a jogar.",
+    "h1": "Palavras de duas letras: o que cada jogo aceita",
+    "updated": "Por Kent Williams · Atualizado a 29 de novembro de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Ferramentas e guias"
+    },
+    "blocks": [
+      {
+        "lead": "Uma palavra de duas letras deixa-te jogar ao lado de uma palavra que já está no tabuleiro em vez de a atravessar. É a lista com melhor retorno por minuto de estudo, e aqui está a nossa, com os pontos."
+      },
+      {
+        "h2": "Porque é a primeira lista a aprender"
+      },
+      {
+        "p": "Quando a única linha aberta está bloqueada, uma palavra de duas letras encaixada no fim de outra continua a pontuar e mantém o teu suporte em movimento, em vez de te obrigar a trocar peças. O segundo motivo é defensivo: cada palavra de duas letras que conheces é um gancho que podes jogar sobre a palavra do adversário, e cada uma que não conheces é um gancho que acabaste de lhe oferecer. As partidas decidem-se por estes pequenos lances paralelos muito mais vezes do que por bingos espetaculares."
+      },
+      {
+        "p": "Só há 107 na nossa lista, por isso aprender a lista completa é realista. Com as de três letras já não é."
+      },
+      {
+        "h2": "As palavras que levam uma peça pesada"
+      },
+      {
+        "p": "Estas são as que se pagam sozinhas, porque põem um J, Q, X ou Z no tabuleiro sem abrir uma casa especial no meio."
+      },
+      {
+        "table": {
+          "head": [
+            "Palavra",
+            "Scrabble",
+            "Words With Friends"
+          ],
+          "rows": [
+            [
+              "QI",
+              "11",
+              "11"
+            ],
+            [
+              "ZA",
+              "11",
+              "11"
+            ],
+            [
+              "ZO",
+              "11",
+              "11"
+            ],
+            [
+              "AX",
+              "9",
+              "9"
+            ],
+            [
+              "EX",
+              "9",
+              "9"
+            ],
+            [
+              "JO",
+              "9",
+              "11"
+            ],
+            [
+              "OX",
+              "9",
+              "9"
+            ],
+            [
+              "XI",
+              "9",
+              "9"
+            ],
+            [
+              "XU",
+              "9",
+              "10"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "O que cada jogo aceita realmente"
+      },
+      {
+        "p": "Não existe um dicionário oficial único. Os torneios norte-americanos usam o NWL, os internacionais usam o Collins Scrabble Words, e Words With Friends, Wordfeud, Wordscapes e Word Cookies mantêm cada um a sua lista. Não coincidem entre si e todos foram revistos nos últimos anos."
+      },
+      {
+        "p": "QI e ZA, as duas palavras modernas mais úteis, são aceites no jogo norte-americano atual e no Collins e estão na nossa lista. Algumas aplicações com dicionários antigos ainda as recusam: por isso uma palavra pode ser legal num torneio e não valer no jogo do teu telemóvel."
+      },
+      {
+        "p": "A regra prática: usa a nossa lista como referência ampla e confirma a palavra discutida no dicionário do teu jogo antes de confiar nela. O [verificador de palavras](/word-checker.html) mostra a definição e os pontos em Scrabble e em Words With Friends, o que costuma bastar para resolver uma discussão à mesa."
+      },
+      {
+        "h2": "Como as jogar bem"
+      },
+      {
+        "ul": [
+          "<b>Joga em paralelo, não através.</b> Encaixa a palavra numa existente para pontuar pelas duas, em vez de gastar o turno em duas peças soltas.",
+          "<b>Conta o gancho.</b> Antes de jogar, pergunta-te que letra o adversário pode acrescentar para formar uma palavra mais longa na tua nova linha.",
+          "<b>Guarda o S.</b> Um S passa quase todas as palavras de duas letras a plural, por isso vale mais no suporte do que no tabuleiro quando o tabuleiro está fechado.",
+          "<b>Não gastes um curinga numa.</b> Um curinga jogado como peça solta não forma uma palavra de duas letras válida no Scrabble, e é quase sempre um desperdício da peça mais flexível que tens."
+        ]
+      },
+      {
+        "h2": "Quando uma palavra é recusada"
+      },
+      {
+        "p": "Uma recusa é informação, não um erro da lista. Anota a palavra, confirma-a no dicionário do jogo e junta-a à lista mental desse jogo em concreto. A página das [palavras de duas letras](/two-letter-words.html) agrupa-as pela letra inicial se quiseres revê-las por ordem alfabética."
+      }
+    ],
+    "faq": [
+      [
+        "QI é uma palavra válida no Scrabble?",
+        "QI é aceite nas listas norte-americanas atuais e no Collins e está no dicionário do LetterLoom. Vale 11 pontos (Q 10, I 1). Aplicações com listas antigas podem recusá-la."
+      ],
+      [
+        "Quantas palavras de duas letras existem?",
+        "O LetterLoom lista 107. As listas oficiais de torneio diferem ligeiramente entre si e mudam de edição para edição, por isso o número varia com o tempo."
+      ],
+      [
+        "Porque recusaram a minha palavra de duas letras?",
+        "O jogo usa um dicionário diferente do que aprendeste. Scrabble, Words With Friends e Wordfeud não partilham a lista, e cada um acrescentou e retirou palavras nas últimas edições."
+      ]
+    ]
+  },
+  "bingo-stems": {
+    "title": "Radicais de bingo que todo o jogador de Scrabble deve conhecer",
+    "desc": "Os radicais de seis letras que formam mais bingos de sete letras no nosso dicionário, os bingos de cada um e como usar um radical à mesa.",
+    "h1": "Radicais de bingo que todo o jogador de Scrabble deve conhecer",
+    "updated": "Por Kent Williams · Atualizado a 29 de novembro de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Ferramentas e guias"
+    },
+    "blocks": [
+      {
+        "lead": "Um bingo é usar as sete peças num turno. Não se encontra a olhar para o suporte: encontra-se ao reconhecer que seis peças formam um radical conhecido e ao procurar a sétima letra."
+      },
+      {
+        "h2": "Quanto vale um bingo"
+      },
+      {
+        "p": "Usar as sete peças num turno dá 50 pontos extra no Scrabble e 35 no Words With Friends, além do valor das peças e das casas especiais. Um bingo modesto de sete peças de um ponto já soma 57 no Scrabble. Se cair numa casa de palavra dupla, pode valer mais do que o resto da partida junta."
+      },
+      {
+        "h2": "Os radicais que formam mais palavras de sete letras"
+      },
+      {
+        "p": "A tabela conta as palavras de sete letras do nosso dicionário que contêm as seis letras do radical. O radical não precisa de ser uma palavra, mas cada linha tem o nome de uma palavra de seis letras que podes formar com essas letras, porque é assim que os jogadores as memorizam."
+      },
+      {
+        "table": {
+          "head": [
+            "Radical",
+            "Palavras de 7 letras",
+            "Melhor jogada"
+          ],
+          "rows": [
+            [
+              "A E I R S T",
+              "69",
+              "FAIREST (10)"
+            ],
+            [
+              "A E I N S T",
+              "67",
+              "ZANIEST (16)"
+            ],
+            [
+              "A E L R S T",
+              "57",
+              "STALKER (11)"
+            ],
+            [
+              "A E N R S T",
+              "54",
+              "RANKEST (11)"
+            ],
+            [
+              "A E I N R T",
+              "53",
+              "KERATIN (11)"
+            ],
+            [
+              "A E G I N R",
+              "48",
+              "ZINGARE (17)"
+            ],
+            [
+              "E I N R S T",
+              "47",
+              "REKNITS (11)"
+            ],
+            [
+              "A E P R S T",
+              "47",
+              "PATZERS (18)"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "Com A E I R S T há 69 palavras de sete letras, e é por isso que vale a pena memorizar esta combinação: aparece num suporte comum muito mais vezes do que uma palavra como QUIZ. As palavras da coluna da direita são as que mais pontuam, não as mais fáceis de ver."
+      },
+      {
+        "h2": "Como usar um radical à mesa"
+      },
+      {
+        "ul": [
+          "<b>Aprende seis letras, não sete.</b> Um radical é um conjunto fixo que mantém no suporte enquanto a sétima peça muda a cada turno.",
+          "<b>Livra-te da peça estranha.</b> Se a sétima letra não completa nenhuma palavra, joga-a numa palavra de duas letras e mantém o radical intacto.",
+          "<b>Olha para o tabuleiro, não só para o suporte.</b> Metade dos bingos precisa de uma letra aberta no tabuleiro para se encaixar. Um radical com um gancho provável vale mais do que um radical com um curinga.",
+          "<b>Treina com o buscador de bingos.</b> Escreve um suporte e o [buscador de bingos](/bingo-finder.html) mostra todas as jogadas de sete e oito letras e que peça completa cada uma."
+        ]
+      },
+      {
+        "h2": "Quando abandonar o bingo"
+      },
+      {
+        "p": "Andar atrás de um bingo durante três turnos é como um bom suporte se transforma numa derrota. Se o tabuleiro está fechado, se estás atrás e precisas de pontuar já, ou se o único bingo possível precisa de uma letra que não consegues tirar, fica com os pontos que tens à frente. O radical continua lá no turno seguinte e as peças que jogaste ficam no tabuleiro."
+      }
+    ],
+    "faq": [
+      [
+        "O que é um radical de bingo?",
+        "Um conjunto de seis letras que, com uma sétima peça, forma uma palavra de sete letras. Os jogadores memorizam radicais para reconhecer um bingo a partir do suporte em vez de o procurar."
+      ],
+      [
+        "Qual é o melhor radical de bingo?",
+        "O que forma mais palavras no teu dicionário. No LetterLoom, A E I R S T forma 69 palavras de sete letras, o valor mais alto da tabela."
+      ],
+      [
+        "O Words With Friends tem bingos?",
+        "Sim. Usar as sete peças num turno dá 35 pontos extra no Words With Friends, contra 50 no Scrabble."
+      ]
+    ]
+  },
+  "scrabble-hooks": {
+    "title": "Ganchos no Scrabble: letras à frente e atrás",
+    "desc": "O que é um gancho, porque ganha partidas, e as palavras de duas e três letras com mais ganchos à frente e atrás, tiradas do nosso dicionário.",
+    "h1": "Ganchos no Scrabble: letras à frente e atrás",
+    "updated": "Por Kent Williams · Atualizado a 29 de novembro de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Ferramentas e guias"
+    },
+    "blocks": [
+      {
+        "lead": "Um gancho é uma letra que acrescentas à frente ou atrás de uma palavra existente para formar outra válida. É a jogada mais rentável do Scrabble e a melhor forma de fechar o tabuleiro."
+      },
+      {
+        "h2": "O que é um gancho"
+      },
+      {
+        "p": "Um gancho traseiro vai para o fim: CAT passa a CATS e CATS passa a CATSUP. Um gancho dianteiro vai para o início: CAT passa a SCAT ou CHAT. A letra não precisa de formar uma palavra corrente, só uma válida, e é por isso que as listas de ganchos estão cheias de palavras que nunca dirias em voz alta."
+      },
+      {
+        "p": "Os ganchos importam por duas razões. Deixam-te jogar em paralelo a uma palavra que já está no tabuleiro, pontuando pela tua palavra e pelas letras que tocas. E são a principal forma de fechar um tabuleiro: uma palavra sem ganchos é muito mais difícil de aproveitar para o adversário."
+      },
+      {
+        "h2": "As palavras de duas letras têm mais ganchos"
+      },
+      {
+        "p": "As palavras curtas têm mais ganchos por letra, porque quase todas as letras se lhes podem acrescentar em algum sítio. A tabela lista as palavras de duas letras do nosso dicionário com mais ganchos à frente e atrás. Alguns são obscuros; é normal, e é por isso que vale a pena conhecê-los."
+      },
+      {
+        "table": {
+          "head": [
+            "Palavra",
+            "Ganchos à frente",
+            "Ganchos atrás"
+          ],
+          "rows": [
+            [
+              "AT",
+              "B C E F G H K L M O P Q R S T V W",
+              "E T"
+            ],
+            [
+              "IN",
+              "A B D F G H J K L P R S T W Y Z",
+              "K N S"
+            ],
+            [
+              "AS",
+              "A B F G H K L M P R T V W Z",
+              "H K P S"
+            ],
+            [
+              "AW",
+              "C D H J L M N P R S T V W Y",
+              "A E L N"
+            ],
+            [
+              "AY",
+              "B C D F G H J K L M N P R S W Y",
+              "E S"
+            ],
+            [
+              "AR",
+              "B C E F G J L M O P T V W Y",
+              "B C E F K M S T"
+            ],
+            [
+              "TA",
+              "E U",
+              "B D E G J M N O P R S T U V W X"
+            ],
+            [
+              "RE",
+              "A E I O",
+              "B C D E F G I M P S T V X"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Encontrar um gancho quando estás bloqueado"
+      },
+      {
+        "ul": [
+          "<b>Experimenta o S primeiro.</b> É o gancho traseiro mais comum do jogo, e é por isso que vale a pena guardar um no suporte.",
+          "<b>Olha para as duas pontas.</b> Tendemos a procurar uma letra para o fim e esquecemos que o início da palavra também pode crescer.",
+          "<b>Usa um curinga como gancho.</b> Um curinga pode ser qualquer letra, por isso transforma uma palavra sem ganchos numa jogada que pontua.",
+          "<b>Consulta.</b> O [verificador de palavras](/word-checker.html) lista os ganchos de qualquer palavra que escrevas, para confirmares antes de jogar."
+        ]
+      },
+      {
+        "h2": "Os ganchos como defesa"
+      },
+      {
+        "p": "Quando puderes escolher entre duas jogadas de pontos parecidos, escolhe a palavra com menos ganchos. Oferecer ao adversário um S cómodo é como uma vantagem tranquila desaparece em dois turnos."
+      }
+    ],
+    "faq": [
+      [
+        "O que é um gancho dianteiro no Scrabble?",
+        "Uma letra que se pode acrescentar ao início de uma palavra para formar outra válida. Acrescentar C a RASH dá CRASH, por isso C é um gancho dianteiro de RASH."
+      ],
+      [
+        "Qual é a letra mais útil como gancho?",
+        "O S, porque põe quase todas as palavras no plural. Seguem-se o D, o R e as letras que formam prefixos comuns."
+      ],
+      [
+        "Os ganchos funcionam da mesma forma no Words With Friends?",
+        "A ideia é a mesma, mas o dicionário é diferente, por isso alguns ganchos valem num jogo e não no outro. Confirma a palavra no jogo que estás a jogar."
+      ]
+    ]
+  },
+  "wordle-letter-frequency": {
+    "title": "Frequência de letras no Wordle, posição por posição",
+    "desc": "Com que frequência cada letra aparece em cada uma das cinco posições, contada em palavras comuns de cinco letras, e o que os números significam para a tua próxima tentativa.",
+    "h1": "Frequência de letras no Wordle, posição por posição",
+    "updated": "Por Kent Williams · Atualizado a 29 de novembro de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Ferramentas e guias"
+    },
+    "blocks": [
+      {
+        "lead": "A frequência de letras não resolve um Wordle, mas escolhe melhor a primeira tentativa. Estes são os dados do nosso dicionário, posição por posição."
+      },
+      {
+        "h2": "O método"
+      },
+      {
+        "p": "Pegámos em 3.449 palavras comuns de cinco letras do dicionário do LetterLoom e contámos cada letra em cada posição. As percentagens são a parte das palavras desse grupo que levam a letra naquela posição, por isso 12% na quarta posição significa cerca de uma em cada oito palavras."
+      },
+      {
+        "p": "O grupo é um dicionário, não a lista de respostas do Wordle. O Wordle escolhe de um conjunto curado de palavras comuns, por isso a distribuição real favorece um pouco mais o vocabulário do dia a dia. A ordem das letras mantém-se bem; as percentagens exatas, não."
+      },
+      {
+        "h2": "Onde caem as letras"
+      },
+      {
+        "p": "Cada linha apresenta as oito letras mais frequentes nessa posição."
+      },
+      {
+        "table": {
+          "head": [
+            "Posição",
+            "Letras"
+          ],
+          "rows": [
+            [
+              "1",
+              "S 14,1%, C 8,1%, B 7,4%, P 6,8%, T 6,5%, F 6,3%, D 5,2%, M 5,1%"
+            ],
+            [
+              "2",
+              "A 16,6%, O 15,0%, I 11,3%, E 10,6%, R 9,1%, U 8,7%, L 7,6%, H 5,0%"
+            ],
+            [
+              "3",
+              "A 12,1%, I 10,2%, O 9,5%, R 8,0%, E 7,5%, L 6,9%, N 6,8%, U 5,9%"
+            ],
+            [
+              "4",
+              "E 23,2%, T 8,3%, N 7,5%, L 6,9%, R 5,5%, A 4,6%, S 4,3%, C 4,3%"
+            ],
+            [
+              "5",
+              "S 34,8%, E 11,2%, D 9,7%, Y 8,8%, T 6,6%, R 6,1%, L 3,9%, H 3,6%"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "O que dizem os números"
+      },
+      {
+        "p": "O S e o E são as letras mais comuns do grupo, mas fazem trabalhos diferentes. O S é a inicial mais frequente e a final mais frequente, e é muito mais raro no meio: normalmente é um plural, não um enchimento. O E é o contrário e domina a quarta posição, onde carrega o E mudo de palavras como STONE e CRANE. O A e o O concentram-se na segunda e na terceira."
+      },
+      {
+        "p": "A consequência prática é que a posição conta ao escolher a segunda tentativa. Se já sabes que a segunda letra é A, testar uma letra nessa casa é informação desperdiçada; testa a quarta, onde o E é mais provável."
+      },
+      {
+        "h2": "Usar a frequência sem sobreajustar"
+      },
+      {
+        "ul": [
+          "<b>Usa-a só nas duas primeiras tentativas.</b> Depois disso, as respostas que eliminaste contam muito mais do que as frequências de base.",
+          "<b>Confia mais no tabuleiro do que na tabela.</b> Uma letra cinzenta está morta; nenhuma tabela muda isso.",
+          "<b>Consulta o solucionador quando o tabuleiro te confundir.</b> O [solucionador de Wordle](/wordle-solver.html) ordena as palavras que ainda são possíveis."
+        ]
+      },
+      {
+        "p": "J, Q, X e Z são raras em palavras de cinco letras. Testá-las no primeiro turno gasta uma casa que podia ter verificado uma letra dez vezes mais provável, e também não elimina muito, porque a sua ausência já era o resultado esperado."
+      }
+    ],
+    "faq": [
+      [
+        "Qual é a letra mais comum no Wordle?",
+        "O S e o E são as mais comuns no nosso grupo de cinco letras, seguidas de A, R, O, L e T. A ordem muda um pouco entre dicionários, mas o mesmo punhado de letras fica no topo."
+      ],
+      [
+        "É boa ideia testar o S?",
+        "O S é a inicial e a final mais comum, mas muito mais raro no meio de uma palavra. É uma boa abertura e uma boa tentativa final, e uma má escolha para a segunda ou a terceira posição."
+      ],
+      [
+        "A frequência de letras garante uma vitória?",
+        "Não. A frequência diz que letras são prováveis; não diz qual de várias palavras restantes é a resposta. Dá-te uma primeira tentativa melhor, não a solução."
+      ]
+    ]
+  },
+  "scrabble-tile-values-explained": {
+    "title": "Valor das peças de Scrabble e como se pontua",
+    "desc": "Porque cada letra vale o que vale, a distribuição completa de peças, como multiplicam as casas especiais e um exemplo resolvido de um turno.",
+    "h1": "Valor das peças de Scrabble e como se pontua",
+    "updated": "Por Kent Williams · Atualizado a 29 de novembro de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Ferramentas e guias"
+    },
+    "blocks": [
+      {
+        "lead": "Os valores das peças não são arbitrários: seguem a raridade e a dificuldade de uso. Entendê-los muda o sítio onde colocas as letras pesadas."
+      },
+      {
+        "h2": "Porque os valores são estes"
+      },
+      {
+        "p": "As letras mais frequentes em inglês valem um ponto e as quatro mais difíceis valem oito ou dez. Os valores refletem também a dificuldade de colocar uma letra: o Q vale 10 em parte por ser raro e em parte porque quase sempre precisa de um U ao lado."
+      },
+      {
+        "table": {
+          "head": [
+            "Letra",
+            "Valor",
+            "Peças"
+          ],
+          "rows": [
+            [
+              "A",
+              "1",
+              "9"
+            ],
+            [
+              "B",
+              "3",
+              "2"
+            ],
+            [
+              "C",
+              "3",
+              "2"
+            ],
+            [
+              "D",
+              "2",
+              "4"
+            ],
+            [
+              "E",
+              "1",
+              "12"
+            ],
+            [
+              "F",
+              "4",
+              "2"
+            ],
+            [
+              "G",
+              "2",
+              "3"
+            ],
+            [
+              "H",
+              "4",
+              "2"
+            ],
+            [
+              "I",
+              "1",
+              "9"
+            ],
+            [
+              "J",
+              "8",
+              "1"
+            ],
+            [
+              "K",
+              "5",
+              "1"
+            ],
+            [
+              "L",
+              "1",
+              "4"
+            ],
+            [
+              "M",
+              "3",
+              "2"
+            ],
+            [
+              "N",
+              "1",
+              "6"
+            ],
+            [
+              "O",
+              "1",
+              "8"
+            ],
+            [
+              "P",
+              "3",
+              "2"
+            ],
+            [
+              "Q",
+              "10",
+              "1"
+            ],
+            [
+              "R",
+              "1",
+              "6"
+            ],
+            [
+              "S",
+              "1",
+              "4"
+            ],
+            [
+              "T",
+              "1",
+              "6"
+            ],
+            [
+              "U",
+              "1",
+              "4"
+            ],
+            [
+              "V",
+              "4",
+              "2"
+            ],
+            [
+              "W",
+              "4",
+              "2"
+            ],
+            [
+              "X",
+              "8",
+              "1"
+            ],
+            [
+              "Y",
+              "4",
+              "2"
+            ],
+            [
+              "Z",
+              "10",
+              "1"
+            ],
+            [
+              "Curinga",
+              "0",
+              "2"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Como se pontua um turno"
+      },
+      {
+        "ul": [
+          "Soma o valor de cada peça que jogaste.",
+          "Inclui o valor das peças que já estavam no tabuleiro e por onde passa a tua palavra nova, porque também contam.",
+          "Aplica as casas de letra só às peças que estão em cima. Uma casa de letra dupla sob uma letra que jogaste duplica essa letra; não faz nada por uma letra que já lá estava.",
+          "Aplica as casas de palavra depois de somar as letras. Duas casas de palavra dupla na mesma palavra multiplicam o total por quatro, não por dois duas vezes.",
+          "Acrescenta os 50 pontos extra se usaste as sete peças."
+        ]
+      },
+      {
+        "h2": "Um exemplo resolvido"
+      },
+      {
+        "p": "QUARTZ é Q 10, U 1, A 1, R 1, T 1, Z 10: 24 pontos numa casa normal. Se cair sobre uma casa de palavra dupla, o turno sobe para 48. Se fizer parte de um bingo de sete peças, acrescentas outros 50, mais o que a palavra atravessar no tabuleiro."
+      },
+      {
+        "p": "A lição é que a colocação vale mais do que o vocabulário. As mesmas seis letras podem valer 24 ou 48 conforme a casa a que chegas, e é por isso que bons jogadores planeiam dois turnos à frente em vez de um."
+      },
+      {
+        "h2": "O Words With Friends é outra escala"
+      },
+      {
+        "p": "O Words With Friends usa valores próprios: J vale 10, H vale 3, U vale 2 e as letras de um ponto são A, E, I, O, R, S e T. O bónus por usar as sete peças é 35, não 50, e o tabuleiro tem outra disposição de casas especiais. O Wordfeud é diferente outra vez. Uma jogada ótima num jogo costuma ser medíocre noutro."
+      },
+      {
+        "table": {
+          "head": [
+            "Letra",
+            "Scrabble",
+            "Words With Friends"
+          ],
+          "rows": [
+            [
+              "J",
+              "8",
+              "10"
+            ],
+            [
+              "X",
+              "8",
+              "8"
+            ],
+            [
+              "Q",
+              "10",
+              "10"
+            ],
+            [
+              "Z",
+              "10",
+              "10"
+            ],
+            [
+              "K",
+              "5",
+              "5"
+            ],
+            [
+              "H",
+              "4",
+              "3"
+            ],
+            [
+              "U",
+              "1",
+              "2"
+            ],
+            [
+              "S",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Lista rápida antes de jogar"
+      },
+      {
+        "ul": [
+          "A palavra passa por uma peça de muito valor que já está no tabuleiro?",
+          "Estás a tocar em duas casas especiais em vez de uma?",
+          "A jogada deixa ganchos para o adversário?",
+          "O que fica no teu suporte vale mais do que os pontos que cedes?"
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Quantos pontos vale um bingo no Scrabble?",
+        "Um bingo, usar as sete peças num turno, acrescenta 50 pontos à pontuação da palavra. No Words With Friends o bónus é 35."
+      ],
+      [
+        "Como se combinam duas casas de palavra dupla?",
+        "Duas casas de palavra dupla na mesma palavra multiplicam o total por quatro. Primeiro aplicam-se as casas de letra, depois as de palavra e por fim o bónus do bingo."
+      ],
+      [
+        "Um curinga pontua?",
+        "Não. Um curinga vale zero por si só, mas toma o valor da letra que representa quando é jogado, e pode ser decisivo para chegar a uma casa especial."
+      ]
+    ]
+  },
+  "how-to-unscramble-letters": {
+    "title": "Como desembaralhar letras: um método que funciona",
+    "desc": "Um método repetível para desembaralhar letras à mão, os erros que escondem palavras e quando um solucionador é melhor do que tu.",
+    "h1": "Como desembaralhar letras: um método que funciona",
+    "updated": "Por Kent Williams · Atualizado a 29 de novembro de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Ferramentas e guias"
+    },
+    "blocks": [
+      {
+        "lead": "Desembaralhar letras à mão não é uma questão de inspiração. Cinco passos, sempre na mesma ordem, encontram mais palavras do que olhar para o suporte à espera."
+      },
+      {
+        "h2": "1. Ordena as letras"
+      },
+      {
+        "p": "Escreve-as por ordem alfabética antes de fazeres outra coisa. O olho lê ordem, por isso um monte desordenado esconde palavras que se tornam óbvias quando as mesmas letras estão em linha. Só este hábito rende mais do que qualquer outro truque desta página."
+      },
+      {
+        "h2": "2. Conta as vogais"
+      },
+      {
+        "p": "Duas ou três vogais é a forma normal de uma palavra inglesa. Se tiveres quatro, espera uma palavra curta ou com um par de vogais. Se tiveres uma, espera uma palavra mais longa com um Y ou um E mudo a fazer o trabalho. O número de vogais diz-te que tipo de palavra procuras antes de a encontrares."
+      },
+      {
+        "h2": "3. Procura terminações, não inícios"
+      },
+      {
+        "p": "O inglês constrói palavras pelo fim. Verifica -ING, -ED, -ER, -EST, -LY, -TION, -OUS, -NESS e -ABLE antes de tentares prefixos. Se duas das tuas letras formarem uma terminação plausível, põe-nas de lado e desembaralha as restantes como um problema mais pequeno."
+      },
+      {
+        "h2": "4. Começa pela palavra mais longa"
+      },
+      {
+        "p": "Tenta colocar todas as letras primeiro. Uma palavra de sete letras vale muito mais do que a melhor de seis, por isso gastar trinta segundos no suporte completo antes de te contentares com uma palavra menor é quase sempre a troca certa. Depois seis, depois cinco."
+      },
+      {
+        "h2": "5. Aproveita as repetições"
+      },
+      {
+        "p": "Uma letra dupla é uma pista, não um obstáculo. Dois E costumam significar que a palavra termina em E, ou que os dois E ficam separados num padrão comum como EVERY ou LEVEL. Dois O quase sempre significam um duplo O."
+      },
+      {
+        "h2": "Erros que escondem palavras"
+      },
+      {
+        "ul": [
+          "<b>Manter as letras na ordem em que saíram.</b> A ordem é o viés mais forte do olho.",
+          "<b>Ignorar as palavras curtas.</b> As de duas e três letras são muitas vezes a única jogada legal, sobretudo no Scrabble.",
+          "<b>Esquecer o curinga.</b> Se tens um curinga, experimenta-o como cada letra à vez em vez de como uma peça solta.",
+          "<b>Contentares-te demasiado cedo.</b> A primeira palavra que vês raramente é a melhor."
+        ]
+      },
+      {
+        "h2": "Quando um solucionador é a melhor ferramenta"
+      },
+      {
+        "p": "Para um passatempo de que gostas, desembaralha à mão. Para um jogo com tempo ou um suporte com um Q e sem U, um solucionador é mais rápido e mais completo do que qualquer método. O [desembaralhador de palavras](./) aceita até quinze letras e um ponto de interrogação para o curinga, e devolve todas as palavras ordenadas por comprimento e pontos."
+      }
+    ],
+    "faq": [
+      [
+        "Qual é a forma mais rápida de desembaralhar letras?",
+        "Ordena as letras alfabeticamente, conta as vogais e verifica terminações comuns como -ING e -ED antes de tentar palavras completas. A ordenação é o que faz funcionar o resto do método."
+      ],
+      [
+        "Como desembaralho letras com um curinga?",
+        "Escreve um ponto de interrogação onde vai o curinga. Um curinga pode ser qualquer letra, o que multiplica as palavras disponíveis; um solucionador testa todas as possibilidades de uma forma que à mão não consegues."
+      ],
+      [
+        "Porque não encontro nenhuma palavra com as minhas letras?",
+        "Normalmente a palavra usa uma letra que passaste ao lado, ou é uma palavra curta que descartaste. Tenta primeiro as combinações de duas letras e sobe em comprimento em vez de descer."
+      ]
+    ]
+  },
+  "words-with-no-vowels": {
+    "title": "Palavras sem vogais: a lista e como jogá-las",
+    "desc": "Todas as palavras do nosso dicionário sem A, E, I, O nem U, com pontos, porque o Y conta como vogal e quando estas palavras ganham partidas.",
+    "h1": "Palavras sem vogais: a lista e como jogá-las",
+    "updated": "Por Kent Williams · Atualizado a 29 de novembro de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Ferramentas e guias"
+    },
+    "blocks": [
+      {
+        "lead": "Um suporte cheio de consoantes parece injogável até te lembrares de que o inglês tem palavras sem nenhuma vogal escrita. São poucas, curtas e muito úteis quando a partida emperra."
+      },
+      {
+        "h2": "Sim, existem"
+      },
+      {
+        "p": "Uma palavra não precisa de uma vogal escrita para ser pronunciável: precisa de um som vocálico, e em inglês esse som é muitas vezes levado por um Y, um W ou uma consoante silábica. O nosso dicionário contém 121 palavras sem A, E, I, O nem U."
+      },
+      {
+        "p": "As curtas são as úteis. Entre as mais jogáveis estão BY, MY, SH, HM, MM, TSK, CWM, CRWTH, CRYPT, GLYPH, GYM, GYPSY, HYMNS, LYNX, MYTH, NYMPH, PLY, PRY, RHYTHM, SKY, SLY, SPY, STY, TRY, WHY e WRY."
+      },
+      {
+        "h2": "O Y faz o trabalho da vogal"
+      },
+      {
+        "p": "Quase todos os exemplos conhecidos se apoiam no Y: CRYPT, GYM, LYMPH, MYTH, NYMPH, RHYTHM. No Scrabble o Y vale 4 pontos, o que faz de NYMPH uns respeitáveis 15 antes de qualquer casa especial."
+      },
+      {
+        "h2": "Palavras sem nenhuma vogal, nem Y"
+      },
+      {
+        "p": "Um grupo mais pequeno não tem A, E, I, O, U nem Y. São sobretudo empréstimos do galês e de outras línguas, mais algumas interjeições que entraram no dicionário pelo uso comum: CRWTH, CWM, CWTCH, TSK, PFFT, PSST, SHH, HMM, BRR e NTH."
+      },
+      {
+        "h2": "Porque importam numa partida"
+      },
+      {
+        "ul": [
+          "<b>Salvam suportes maus.</b> Uma mão cheia de consoantes e sem vogal parece impossível até te lembrares de CRWTH, CWM ou TSK.",
+          "<b>São difíceis de ganchar.</b> Grupos curtos de consoantes dão muito pouco ao adversário para construir.",
+          "<b>Vale a pena confirmá-las antes de trocar.</b> Uma troca custa um turno e dá informação; uma palavra de quatro letras que limpa três consoantes costuma custar menos."
+        ]
+      },
+      {
+        "h2": "Jogá-las sem perder um turno"
+      },
+      {
+        "p": "As palavras sem vogais são curtas, por isso o seu valor está na colocação mais do que nos pontos brutos. Põe-nas onde cheguem a uma casa especial ou onde bloqueiem uma linha que o adversário está a construir. E confirma a palavra no dicionário do teu jogo: é justamente a categoria onde as listas mais divergem, e uma palavra contestada custa-te o turno."
+      },
+      {
+        "p": "Para veres o conjunto completo em contexto, a página das [listas de palavras](/word-lists.html) agrupa todas por comprimento, e o [verificador de palavras](/word-checker.html) confirma qualquer uma delas."
+      }
+    ],
+    "faq": [
+      [
+        "Qual é uma palavra sem vogais?",
+        "CRYPT, GYM, MYTH, LYMPH e RHYTHM não têm A, E, I, O nem U. Entre as que também não têm Y estão CRWTH, CWM e TSK."
+      ],
+      [
+        "O Y é uma vogal no Scrabble?",
+        "O Y é uma letra que vale 4 pontos e pode funcionar como vogal numa palavra. O jogo não classifica letras em vogais e consoantes: só verifica se a palavra está no dicionário."
+      ],
+      [
+        "As palavras sem vogais valem no Words With Friends?",
+        "Algumas sim, outras não, porque os dicionários diferem. Confirma a palavra no jogo que estás a jogar antes de contares com ela."
+      ]
+    ]
+  },
+  "scrabble-blank-tile-strategy": {
+    "title": "Estratégia do curinga: jogá-lo cedo ou guardá-lo",
+    "desc": "Quanto vale um curinga, quando jogá-lo e quando guardá-lo, como escrevê-lo num solucionador e os erros que desperdiçam a melhor peça do saco.",
+    "h1": "Estratégia do curinga: jogá-lo cedo ou guardá-lo",
+    "updated": "Por Kent Williams · Atualizado a 29 de novembro de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Ferramentas e guias"
+    },
+    "blocks": [
+      {
+        "lead": "O curinga vale zero pontos e continua a ser a peça mais valiosa do Scrabble. A perícia está em saber quando esse zero é uma pechincha e quando é desperdício."
+      },
+      {
+        "h2": "O que é realmente um curinga"
+      },
+      {
+        "p": "Um Scrabble padrão tem dois curingas. Cada um pode representar qualquer letra, vale zero por si só e toma o valor da letra que representa quando está no tabuleiro. No Words With Friends aplica-se a mesma regra."
+      },
+      {
+        "p": "Como não pontua, é fácil subvalorizá-lo. Como pode ser qualquer letra, é a única peça capaz de completar qualquer palavra que vejas. Estas duas ideias puxam em direções opostas, e a perícia está em saber qual delas importa neste turno."
+      },
+      {
+        "h2": "O curinga vale mais do que o seu zero"
+      },
+      {
+        "p": "Pensa no curinga como uma letra grátis que também resolve um problema de colocação. Pode transformar um suporte sem bingo num bingo, pôr um Q no tabuleiro sem U, ou encaixar uma palavra numa linha que nenhuma outra peça alcança. Em todos os casos os pontos vêm da jogada, não da peça."
+      },
+      {
+        "h2": "Jogá-lo cedo ou guardá-lo?"
+      },
+      {
+        "p": "Joga o curinga cedo quando desbloqueia um bingo, quando resgata um Q ou um Z que ficariam no suporte, ou quando o tabuleiro se está a fechar e precisas de pontuar já. Guarda-o quando o tabuleiro está aberto, quando o suporte já está equilibrado e quando um bingo no turno seguinte valeria mais do que os pontos à frente."
+      },
+      {
+        "p": "O que não deves fazer é gastar um curinga numa palavra de duas ou três letras por um punhado de pontos. Essa troca quase nunca compensa."
+      },
+      {
+        "h2": "Os três melhores usos"
+      },
+      {
+        "ul": [
+          "<b>Um bingo.</b> Sete peças com um curinga é o caminho mais comum para o bónus de 50 pontos.",
+          "<b>Um resgate.</b> O Q e o Z valem 10 cada; um curinga que leva um deles a uma casa especial é muitas vezes a jogada mais rentável disponível.",
+          "<b>Um gancho.</b> Num tabuleiro fechado, o curinga pode ser a única letra que liga a tua palavra às peças existentes."
+        ]
+      },
+      {
+        "h2": "Escrever um curinga num solucionador"
+      },
+      {
+        "p": "Escreve um ponto de interrogação onde vai o curinga. O [desembaralhador de palavras](./) e o [buscador de bingos](/bingo-finder.html) tratam ? como qualquer letra, que é como vês o que um curinga pode realmente comprar-te antes de o jogares."
+      },
+      {
+        "h2": "Erros que desperdiçam um curinga"
+      },
+      {
+        "ul": [
+          "Jogá-lo como duplicado de uma letra que já tens.",
+          "Usá-lo para formar uma palavra que o adversário consegue ganchar com facilidade.",
+          "Guardar os dois curingas até ao fim, quando o tabuleiro está fechado e nenhum se pode colocar."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Quantos curingas há no Scrabble?",
+        "Dois. Cada um vale zero e pode representar qualquer letra. O Words With Friends também usa dois curingas."
+      ],
+      [
+        "Devo guardar o curinga para um bingo?",
+        "Só se o bingo for realista. Com o tabuleiro aberto e um suporte equilibrado, guardá-lo é razoável; com o tabuleiro a fechar, gastá-lo para pontuar agora costuma ser melhor."
+      ],
+      [
+        "Como escrevo um curinga num solucionador?",
+        "Escreve um ponto de interrogação no seu lugar. O LetterLoom trata ? como qualquer letra e ordena as palavras que forma."
+      ]
+    ]
+  },
+  "_tools": {
+    "word-checker": {
+      "h1": "Verificador de palavras de Scrabble: é uma palavra válida?",
+      "desc": "Verifica se uma palavra é válida, vê os pontos em Scrabble e Words With Friends, o significado, os anagramas e as letras que se podem acrescentar.",
+      "t": {
+        "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+        "h1": "Verificador de palavras de Scrabble: é uma palavra válida?",
+        "p2": "Escreve uma palavra para ver se está no nosso dicionário, quanto pontua em cada jogo, o que significa e que letras podes acrescentar para formar palavras novas.",
+        "ph": "ESCREVE UMA PALAVRA",
+        "aria": "Palavra a verificar",
+        "h2": "O que o verificador te diz",
+        "ul": "<li><b>Válida ou não</b> no dicionário ENABLE que este site usa.</li><li><b>Pontos</b> em Scrabble e Words With Friends, antes de qualquer casa especial.</li><li><b>Ganchos</b>: letras que se podem acrescentar à frente ou atrás para formar outra palavra válida. É assim que se joga ao lado das palavras já colocadas.</li><li><b>Anagramas</b>: outras palavras formadas com as mesmas letras.</li>",
+        "p3": "A nossa lista aproxima-se dos dicionários oficiais de Scrabble, mas não é idêntica. Se uma palavra aparecer como inválida e achares que é válida, consulta o dicionário oficial do teu jogo. Vê <a href=\"word-list-explained.html\">a nossa lista de palavras explicada</a>."
+      },
+      "ui": {
+        "Ready.": "Pronto.",
+        "Loading dictionary…": "A carregar o dicionário…",
+        "Enter at least two letters.": "Escreve pelo menos duas letras.",
+        "Could not load the word list. Please reload the page.": "Não foi possível carregar a lista de palavras. Recarrega a página.",
+        "Add a letter to the end": "Acrescenta uma letra ao fim",
+        "Add a letter to the front": "Acrescenta uma letra ao início",
+        "Anagrams": "Anagramas",
+        "None in our list.": "Nenhuma na nossa lista.",
+        "points": "pontos",
+        "points · Words With Friends": "pontos · Words With Friends"
+      },
+      "uix": [
+        [
+          "^(\\d+) letters · Scrabble$",
+          "$1 letras · Scrabble"
+        ],
+        [
+          "^(\\S+) is a valid word$",
+          "$1 é uma palavra válida"
+        ],
+        [
+          "^(\\S+) is not in our dictionary$",
+          "$1 não está no nosso dicionário"
+        ]
+      ]
+    },
+    "wordle-solver": {
+      "h1": "Solucionador de Wordle e ajuda para padrões de palavras cruzadas",
+      "desc": "Filtra o dicionário com as letras verdes, amarelas e cinzentas que já conheces e ordena as palavras restantes pela utilidade de cada tentativa.",
+      "t": {
+        "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+        "h1": "Solucionador de Wordle e ajuda para padrões de palavras cruzadas",
+        "p2": "Escreve o que sabes sobre a palavra escondida. A ajuda filtra o dicionário e ordena as palavras restantes pela utilidade de cada tentativa.",
+        "la": "Comprimento da palavra",
+        "la2": "Verde: letras no lugar certo",
+        "la3": "Amarelo: letras que estão na palavra mas NÃO nesse lugar",
+        "la4": "Cinzento: letras que não estão na palavra",
+        "ph": "ex. rtsn",
+        "p3": "A carregar o dicionário…",
+        "h2": "Como usar",
+        "ol": "<li>Escolhe o comprimento da palavra (5 para Wordle).</li><li>Escreve cada letra verde na sua caixa e deixa as outras vazias.</li><li>Escreve as letras amarelas sob a posição onde as viste. Uma letra amarela está na palavra, mas não ali.</li><li>Escreve as letras cinzentas na última caixa.</li><li>Usa a lista das <b>melhores tentativas</b>: ordena as palavras pela frequência das suas letras entre os candidatos que restam, para eliminar o máximo de opções.</li>",
+        "h22": "Convém saber",
+        "ul": "<li>Também serve de <b>ajuda para palavras cruzadas e padrões</b>: preenche as letras que sabes e deixa o resto vazio.</li><li>A nossa lista contém todas as palavras do dicionário ENABLE, que é maior do que a lista de respostas que o Wordle usa. Podem aparecer palavras obscuras; a ordenação favorece letras comuns, não palavras comuns.</li><li>Se uma letra aparecer ao mesmo tempo como verde ou amarela e como cinzenta (letra repetida na tentativa), é tratada como presente e a ajuda não limita quantas vezes aparece.</li>",
+        "p4": "Relacionado: <a href=\"./\">desembaralhador de palavras</a>, <a href=\"how-to-solve-anagrams.html\">como resolver anagramas</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "A carregar o dicionário…"
+      }
+    },
+    "bingo-finder": {
+      "h1": "Buscador de bingos de Scrabble: palavras de 7 e 8 letras",
+      "desc": "Escreve 4 a 7 letras, usa ? para o curinga e vê as palavras que usam todas as tuas peças, mais as letras que alongam o teu suporte.",
+      "t": {
+        "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+        "h1": "Buscador de bingos de Scrabble: palavras de 7 e 8 letras",
+        "p2": "Escreve 4 a 7 peças (usa ? para o curinga). Vê as palavras que usam todas as tuas peças e as letras extra que transformam o teu suporte numa palavra mais longa.",
+        "ph": "O TEU SUPORTE",
+        "aria": "O teu suporte",
+        "h2": "O que é um bingo?",
+        "p3": "No Scrabble, jogar as sete peças do suporte num só turno dá 50 pontos extra e chama-se bingo. O Words With Friends premeia com um bónus menor. Encontrar bingos é a competência que mais separa os jogadores fortes dos ocasionais.",
+        "h22": "Como ler os resultados",
+        "ul": "<li><b>Usa todas as tuas peças</b>: palavras que empregam todas as letras do suporte. Com sete peças são bingos.</li><li><b>Acrescenta uma letra</b>: para cada letra extra possível, as palavras mais longas que poderias formar. Com sete peças essa letra já está no tabuleiro (um bingo de oito letras jogado através dela). Com seis peças é a que precisarias de tirar para um bingo de sete.</li>",
+        "p4": "Escreve um <b>?</b> para incluir um curinga. Estratégia: vê o <a href=\"scrabble-strategy-guide.html\">guia de estratégia de Scrabble</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "A carregar o dicionário…",
+        "Enter 4 to 7 tiles.": "Escreve 4 a 7 peças.",
+        "Type your tiles.": "Escreve as tuas peças.",
+        "Eight-letter words through a board letter": "Palavras de oito letras através de uma letra do tabuleiro"
+      },
+      "uix": [
+        [
+          "^(\\d)-letter word$",
+          "palavra de $1 letras"
+        ]
+      ]
+    },
+    "quordle-solver": {
+      "h1": "Solucionador de Quordle: ajuda para quatro tabuleiros",
+      "desc": "Segue os quatro tabuleiros ao mesmo tempo, vê as palavras que ainda encaixam em cada um e encontra tentativas que ajudam vários tabuleiros.",
+      "t": {
+        "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+        "h1": "Solucionador de Quordle: ajuda para quatro tabuleiros",
+        "p2": "Segue os quatro tabuleiros ao mesmo tempo. Escreve o que sabes de cada um e vê as palavras que ainda encaixam, além de tentativas que ajudam vários tabuleiros simultaneamente.",
+        "p3": "A carregar o dicionário…",
+        "h2": "Como usar",
+        "ol": "<li>Em cada tabuleiro, escreve as letras verdes na sua posição, as amarelas sob a posição onde apareceram e as cinzentas na última caixa.</li><li>Os tabuleiros atualizam-se enquanto escreves e cada um mostra quantas palavras ainda encaixam.</li><li>A <b>melhor tentativa partilhada</b> ordena as palavras por quantas letras testariam em todos os tabuleiros por resolver, para uma tentativa servir duas vezes.</li><li>Se já resolveste um tabuleiro, escreve a resposta nas caixas verdes e ele sai da classificação partilhada.</li>",
+        "p4": "Usa o mesmo filtro do nosso <a href=\"wordle-solver.html\">solucionador de Wordle</a>. O nosso dicionário é maior do que a lista de respostas do jogo, por isso podem aparecer palavras obscuras."
+      },
+      "ui": {
+        "Loading dictionary…": "A carregar o dicionário…",
+        "Enter clues for your boards.": "Escreve as pistas dos teus tabuleiros.",
+        "Best shared guesses": "Melhores tentativas partilhadas"
+      }
+    },
+    "spelling-bee-solver": {
+      "h1": "Solucionador de Spelling Bee: todas as palavras e o pangrama",
+      "desc": "Escreve as sete letras do favo, marca a central e obtém todas as palavras que encaixam, agrupadas por comprimento e com os pangramas destacados.",
+      "t": {
+        "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+        "h1": "Solucionador de Spelling Bee: todas as palavras e o pangrama",
+        "p2": "Escreve as sete letras do favo e marca a letra central. O solucionador lista todas as palavras que encaixam, agrupadas por comprimento e com os pangramas destacados.",
+        "la": "Letra central (obrigatória em todas as palavras)",
+        "ph": "ABCDEF",
+        "aria": "Letras exteriores",
+        "ariac": "Letra central",
+        "p3": "A carregar o dicionário…",
+        "h2": "Como funcionam as regras",
+        "ul": "<li>As palavras precisam de <b>quatro letras ou mais</b>.</li><li>Todas as palavras têm de conter a <b>letra central</b>.</li><li>Só se podem usar as sete letras, e podem repetir-se.</li><li>Um <b>pangrama</b> usa as sete letras pelo menos uma vez.</li><li>Pontuação habitual: uma palavra de quatro letras vale 1 ponto, as mais longas um ponto por letra e um pangrama soma 7 pontos extra. Mostramos essas pontuações.</li>",
+        "h22": "Respostas prováveis e outras palavras válidas",
+        "p4": "O nosso dicionário é grande e contém muitas palavras obscuras que o passatempo não aceita. Separamos os resultados em <b>respostas prováveis</b> (palavras comuns com definição no nosso dicionário) e <b>outras palavras válidas</b>. O jogo oficial usa a sua própria lista curada, por isso uma palavra que mostramos pode ser recusada e uma rara que ele aceita pode faltar.",
+        "p5": "Relacionado: <a href=\"./\">desembaralhador de palavras</a>, <a href=\"wordle-solver.html\">solucionador de Wordle</a>, <a href=\"how-to-solve-anagrams.html\">como resolver anagramas</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "A carregar o dicionário…",
+        "Enter the center letter and all six outer letters.": "Escreve a letra central e as seis letras exteriores."
+      },
+      "uix": [
+        [
+          "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
+          "$1 palavras, $2 pangramas, $3 pontos no total (antes de aplicar a lista própria do passatempo)."
+        ]
+      ]
+    },
+    "daily-rack": {
+      "h1": "Suporte diário: um novo passatempo de Scrabble todos os dias",
+      "desc": "As mesmas sete peças para todos, todos os dias, com pelo menos um bingo escondido. Encontra palavras e compara a tua pontuação com a melhor possível.",
+      "t": {
+        "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+        "h1": "Suporte diário: um novo passatempo de Scrabble todos os dias",
+        "p2": "Todos recebem as mesmas sete peças por dia, e cada suporte esconde pelo menos um bingo de sete letras. Quão perto ficas da melhor pontuação?",
+        "ph": "A TUA PALAVRA",
+        "aria": "A tua palavra",
+        "b": "Jogar",
+        "p3": "A carregar…",
+        "b2": "Ver as melhores palavras",
+        "b3": "Copiar resultado",
+        "h2": "Como se pontua",
+        "ul": "<li>Cada palavra é pontuada com os valores de Scrabble, sem casas especiais.</li><li>Usar as sete peças acrescenta os 50 pontos do bingo.</li><li>Cada palavra conta uma vez. A tua pontuação é o total de todas as palavras que encontrares.</li><li>As palavras têm de estar no nosso dicionário (ENABLE). Os suportes nunca incluem curingas.</li>",
+        "p5": "Todos os dias aparece um suporte novo à meia-noite, na tua hora local. Queres treinar com as tuas letras? Usa o <a href=\"./\">desembaralhador de palavras</a> ou o <a href=\"bingo-finder.html\">buscador de bingos</a>."
+      },
+      "ui": {
+        "Loading…": "A carregar…",
+        "Find words using these tiles.": "Encontra palavras com estas peças.",
+        "Result copied.": "Resultado copiado.",
+        "Highest-scoring words": "Palavras de maior pontuação"
+      },
+      "uix": [
+        [
+          "^Puzzle for (.+)$",
+          "Passatempo de $1"
+        ],
+        [
+          "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
+          "A tua pontuação: $1 de $2 possível ($3 palavras neste suporte)"
+        ]
+      ]
+    }
   }
 }

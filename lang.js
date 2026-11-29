@@ -471,18 +471,67 @@
     }, true);
   }
 
-  /* Generated list pages ship their own translated text (window.__llPT). */
+  /* Tool pages build their results with JavaScript, so the fixed phrases
+   * that arrive after load need translating too. `ui` holds exact strings and
+   * `uix` holds [regex, replacement] pairs for the sentences built from
+   * numbers; both are applied to text nodes only, never to markup. */
+  function toolPhrases(p) {
+    var U = p.ui || {}, X = p.uix || [];
+    if (!Object.keys(U).length && !X.length) return;
+    var root = document.querySelector('main') || document.body;
+    if (!root) return;
+    function pass() {
+      var it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n, t, v, i;
+      while ((n = it.nextNode())) {
+        t = n.nodeValue.trim();
+        if (!t) continue;
+        if (Object.prototype.hasOwnProperty.call(U, t)) {
+          if (U[t] !== t) n.nodeValue = n.nodeValue.replace(t, U[t]);
+          continue;
+        }
+        for (i = 0; i < X.length; i++) {
+          var re = new RegExp(X[i][0]);
+          if (!re.test(t)) continue;
+          v = t.replace(re, X[i][1]);
+          if (v !== t) n.nodeValue = n.nodeValue.replace(t, v);
+          break;
+        }
+      }
+    }
+    pass();
+    if (!window.MutationObserver) return;
+    var mo = new MutationObserver(function () {
+      mo.disconnect();
+      pass();
+      mo.observe(root, { childList: true, subtree: true, characterData: true });
+    });
+    mo.observe(root, { childList: true, subtree: true, characterData: true });
+  }
+
+  /* Generated list pages and the tool pages ship their own translated text
+   * (window.__llPT). Page dictionaries use `t` for the data-t map; the older
+   * flat list-page dictionaries keep their keys at the top level. */
   function applyPage() {
     var PT = window.__llPT, p = PT && PT[L];
     if (!p) return false;
+    var map = p.t || p;
     document.querySelectorAll('[data-t]').forEach(function (el) {
-      var v = p[el.getAttribute('data-t')];
+      var v = map[el.getAttribute('data-t')];
       if (v !== undefined && v !== null) el.innerHTML = v;
     });
+    document.querySelectorAll('[data-t-ph]').forEach(function (el) {
+      var v = map[el.getAttribute('data-t-ph')];
+      if (v) el.setAttribute('placeholder', v);
+    });
+    document.querySelectorAll('[data-t-aria]').forEach(function (el) {
+      var v = map[el.getAttribute('data-t-aria')];
+      if (v) el.setAttribute('aria-label', v);
+    });
+    toolPhrases(p);
     var plain = function (h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
-    var title = plain(p.h1) || document.title.replace(/\s*\|\s*LetterLoom$/, '');
+    var title = plain(map.h1) || document.title.replace(/\s*\|\s*LetterLoom$/, '');
     document.title = title + ' | LetterLoom';
-    var desc = plain(p.intro) || plain(p.h1);
+    var desc = plain(map.intro) || plain(map.lead) || plain(map.p2) || plain(p.h1);
     setMeta('name', 'description', desc);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', desc);

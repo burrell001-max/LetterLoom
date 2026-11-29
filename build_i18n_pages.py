@@ -97,8 +97,13 @@ def css(slug):
 
 
 def page_slugs(content):
-    """Info pages first, then guides in reading order, then anything new."""
-    present = {s for pages in content.values() for s in pages}
+    """Info pages first, then guides in reading order, then anything new.
+
+    Keys starting with an underscore (``_tools``) carry runtime dictionaries
+    for the interactive tool pages and are not pages themselves.
+    """
+    present = {s for pages in content.values() for s in pages
+               if not s.startswith('_')}
     order = INFO_SLUGS + GUIDE_SLUGS
     return [s for s in order if s in present] + sorted(present - set(order))
 
@@ -337,6 +342,50 @@ def render(code, slug, d, C, T, loc, sheet):
     return doc
 
 
+TOOL_PAGES = ['word-checker', 'wordle-solver', 'bingo-finder',
+              'quordle-solver', 'spelling-bee-solver', 'daily-rack']
+
+
+def inject_tools(content):
+    """Write each tool page's runtime dictionary into the page itself.
+
+    The tool pages are interactive apps whose scripts assume the site root, so
+    they are not duplicated per language. Instead every language's copy of
+    their prose travels with the page as window.__llPT and lang.js applies it.
+    The block is fenced by markers so a rebuild replaces it instead of adding
+    a second copy.
+    """
+    per = {}
+    for code, pages in content.items():
+        for slug, d in (pages.get('_tools') or {}).items():
+            per.setdefault(slug, {})[code] = d
+    done = []
+    for slug in TOOL_PAGES:
+        by = per.get(slug)
+        path = slug + '.html'
+        if not by or not os.path.exists(path):
+            continue
+        blob = json.dumps(by, ensure_ascii=False).replace('</', '<\\/')
+        block = ('<!-- ll:tool:start --><script>window.__llPT=%s;</script>'
+                 '<!-- ll:tool:end -->' % blob)
+        with open(path, encoding='utf-8') as f:
+            src = f.read()
+        # A function replacement, not a string: re.sub would treat the
+        # backslashes inside the JSON ("\\d" and friends) as escape syntax
+        # and quietly collapse them, breaking every regex in the dictionary.
+        src = re.sub(r'<!-- ll:tool:start -->.*?<!-- ll:tool:end -->',
+                     lambda _m: block, src, flags=re.S)
+        if 'll:tool:start' not in src:
+            assert '</body>' in src, 'no body close in ' + path
+            src = src.replace('</body>', block + '\n</body>')
+        with open(path, 'w', encoding='utf-8', newline='') as f:
+            f.write(src)
+        done.append(slug)
+    if done:
+        print('tool dictionaries: %s' % ', '.join(done))
+    return done
+
+
 def main():
     content = load_content()
     loc = manifest(content)
@@ -378,7 +427,9 @@ def main():
             bad = [n for n, ok in checks if not ok]
             print('%-30s %s' % (code + '/' + slug + '.html',
                                 'ok' if not bad else 'ISSUES ' + ','.join(bad)))
-    print('%d localized pages written; languages: %s' % (written, ', '.join(content)))
+    inject_tools(content)
+    print('%d localized pages written; languages: %s'
+          % (written, ', '.join(content)))
     return 0
 
 

@@ -25,6 +25,19 @@
   "pt",
   "zh"
  ],
+ "bingo-stems": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
  "contact": [
   "ar",
   "de",
@@ -64,7 +77,46 @@
   "pt",
   "zh"
  ],
+ "how-to-unscramble-letters": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
  "privacy": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
+ "scrabble-blank-tile-strategy": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
+ "scrabble-hooks": [
   "ar",
   "de",
   "es",
@@ -90,7 +142,59 @@
   "pt",
   "zh"
  ],
+ "scrabble-tile-values-explained": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
  "terms": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
+ "two-letter-words-by-game": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
+ "wordle-letter-frequency": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
+ "words-with-no-vowels": [
   "ar",
   "de",
   "es",

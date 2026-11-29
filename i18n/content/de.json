@@ -774,5 +774,1122 @@
         "p": "[Den Wordle-Löser öffnen](/wordle-solver.html)"
       }
     ]
+  },
+  "two-letter-words-by-game": {
+    "title": "Zweibuchstabenwörter: Was jedes Spiel akzeptiert",
+    "desc": "Die Zweibuchstabenwörter mit den meisten Punkten, die Unterschiede zwischen Scrabble, Words With Friends und Wordfeud und wie du ein Wort vor dem Zug prüfst.",
+    "h1": "Zweibuchstabenwörter: Was jedes Spiel akzeptiert",
+    "updated": "Von Kent Williams · Aktualisiert am 29. November 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Werkzeuge und Ratgeber"
+    },
+    "blocks": [
+      {
+        "lead": "Ein Zweibuchstabenwort lässt dich neben einem bereits liegenden Wort spielen statt durch es hindurch. Das ist die Liste mit dem besten Verhältnis von Lernzeit zu Ertrag, und hier ist unsere mit ihren Punkten."
+      },
+      {
+        "h2": "Warum das die erste Liste zum Lernen ist"
+      },
+      {
+        "p": "Wenn die einzige offene Linie blockiert ist, punktet ein Zweibuchstabenwort am Ende eines bestehenden Wortes trotzdem und hält dein Bänkchen in Bewegung, statt dich zum Tauschen zu zwingen. Der zweite Grund ist defensiv: Jedes Zweibuchstabenwort, das du kennst, ist ein Haken, den du am Wort des Gegners spielen kannst, und jedes, das du nicht kennst, hast du ihm gerade geschenkt. Partien entscheiden sich viel häufiger über diese kleinen Parallelzüge als über spektakuläre Bingos."
+      },
+      {
+        "p": "Es gibt in unserer Liste nur 107, deshalb ist die ganze Liste realistisch zu lernen. Bei Dreibuchstabenwörtern gilt das nicht."
+      },
+      {
+        "h2": "Die Wörter mit einem schweren Stein"
+      },
+      {
+        "p": "Diese zahlen sich selbst aus, weil sie ein J, Q, X oder Z aufs Brett bringen, ohne mittig ein Prämienfeld zu öffnen."
+      },
+      {
+        "table": {
+          "head": [
+            "Wort",
+            "Scrabble",
+            "Words With Friends"
+          ],
+          "rows": [
+            [
+              "QI",
+              "11",
+              "11"
+            ],
+            [
+              "ZA",
+              "11",
+              "11"
+            ],
+            [
+              "ZO",
+              "11",
+              "11"
+            ],
+            [
+              "AX",
+              "9",
+              "9"
+            ],
+            [
+              "EX",
+              "9",
+              "9"
+            ],
+            [
+              "JO",
+              "9",
+              "11"
+            ],
+            [
+              "OX",
+              "9",
+              "9"
+            ],
+            [
+              "XI",
+              "9",
+              "9"
+            ],
+            [
+              "XU",
+              "9",
+              "10"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Was die einzelnen Spiele wirklich akzeptieren"
+      },
+      {
+        "p": "Es gibt kein einziges offizielles Wörterbuch. Nordamerikanische Turniere nutzen das NWL, internationale Turniere Collins Scrabble Words, und Words With Friends, Wordfeud, Wordscapes und Word Cookies pflegen jeweils eine eigene Liste. Sie stimmen nicht überein, und alle wurden in den letzten Jahren überarbeitet."
+      },
+      {
+        "p": "QI und ZA, die beiden nützlichsten modernen Zweibuchstabenwörter, sind im aktuellen nordamerikanischen Spiel und bei Collins erlaubt und stehen in unserer Liste. Manche Apps auf älteren Wörterbüchern lehnen sie noch ab – deshalb kann ein Wort im Turnier gültig sein und im Spiel auf deinem Handy nicht."
+      },
+      {
+        "p": "Die praktische Regel: Nimm unsere Liste als breite Referenz und prüfe das strittige Wort im Wörterbuch deines Spiels, bevor du dich darauf verlässt. Der [Wortprüfer](/word-checker.html) zeigt Bedeutung und Punkte für Scrabble und Words With Friends, was am Tisch meist reicht, um einen Streit zu beenden."
+      },
+      {
+        "h2": "So spielst du sie gut"
+      },
+      {
+        "ul": [
+          "<b>Parallel spielen, nicht hindurch.</b> Hänge das Wort an ein bestehendes, damit du für beide zählst, statt den Zug für zwei einzelne Steine zu verbrennen.",
+          "<b>Den Haken mitzählen.</b> Frag dich vor dem Zug, welchen einzelnen Buchstaben dein Gegner an deine neue Linie anhängen kann.",
+          "<b>Das S behalten.</b> Ein S macht fast jedes Zweibuchstabenwort zum Plural, ist auf dem Bänkchen also mehr wert als auf dem Brett, wenn das Brett eng ist.",
+          "<b>Kein Blank für ein Zweibuchstabenwort.</b> Ein Blank als einzelner Stein ist im Scrabble kein gültiges Zweibuchstabenwort und fast immer Verschwendung des flexibelsten Steins, den du hast."
+        ]
+      },
+      {
+        "h2": "Wenn ein Wort abgelehnt wird"
+      },
+      {
+        "p": "Eine Ablehnung ist Information, kein Fehler in der Liste. Notiere das Wort, prüfe es im Wörterbuch des Spiels und nimm es nur für dieses Spiel in deine mentale Liste auf. Die Seite [Zweibuchstabenwörter](/two-letter-words.html) gruppiert sie nach Anfangsbuchstaben, wenn du sie alphabetisch durchgehen willst."
+      }
+    ],
+    "faq": [
+      [
+        "Ist QI ein gültiges Scrabble-Wort?",
+        "QI ist in den aktuellen nordamerikanischen und Collins-Listen erlaubt und im LetterLoom-Wörterbuch enthalten. Es zählt 11 Punkte (Q 10, I 1). Apps mit älteren Listen lehnen es teilweise noch ab."
+      ],
+      [
+        "Wie viele Zweibuchstabenwörter gibt es?",
+        "LetterLoom listet 107. Offizielle Turnierlisten unterscheiden sich leicht voneinander und ändern sich von Ausgabe zu Ausgabe, die Zahl verschiebt sich also mit der Zeit."
+      ],
+      [
+        "Warum wurde mein Zweibuchstabenwort abgelehnt?",
+        "Das Spiel nutzt ein anderes Wörterbuch als das, das du gelernt hast. Scrabble, Words With Friends und Wordfeud teilen keine Liste, und jedes hat in den letzten Ausgaben Wörter ergänzt und gestrichen."
+      ]
+    ]
+  },
+  "bingo-stems": {
+    "title": "Bingo-Stämme, die jeder Scrabble-Spieler kennen sollte",
+    "desc": "Die Sechsbuchstaben-Stämme, die in unserem Wörterbuch die meisten Siebenbuchstaben-Bingos bilden, die Bingos zu jedem Stamm und wie du einen Stamm am Tisch einsetzt.",
+    "h1": "Bingo-Stämme, die jeder Scrabble-Spieler kennen sollte",
+    "updated": "Von Kent Williams · Aktualisiert am 29. November 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Werkzeuge und Ratgeber"
+    },
+    "blocks": [
+      {
+        "lead": "Ein Bingo heißt, alle sieben Steine in einem Zug zu legen. Man findet es nicht, indem man auf sein Bänkchen starrt, sondern indem man erkennt, dass sechs Steine ein bekannter Stamm sind, und dann den siebten Buchstaben sucht."
+      },
+      {
+        "h2": "Was ein Bingo wert ist"
+      },
+      {
+        "p": "Alle sieben Steine in einem Zug bringen im Scrabble 50 Bonuspunkte und bei Words With Friends 35, zusätzlich zum Steinwert und zu den Prämienfeldern. Ein bescheidenes Bingo aus sieben Ein-Punkt-Steinen ergibt im Scrabble schon 57. Landet es auf einem Doppelwortfeld, kann es mehr wert sein als der Rest der Partie zusammen."
+      },
+      {
+        "h2": "Die Stämme mit den meisten Siebenbuchstabenwörtern"
+      },
+      {
+        "p": "Die Tabelle zählt alle Siebenbuchstabenwörter unseres Wörterbuchs, die die sechs Buchstaben des Stamms enthalten. Der Stamm selbst muss kein Wort sein, aber jede Zeile ist nach einem Sechsbuchstabenwort benannt, das sich aus diesen Buchstaben bilden lässt, weil Spieler sie so behalten."
+      },
+      {
+        "table": {
+          "head": [
+            "Stamm",
+            "Siebenbuchstabenwörter",
+            "Bester Zug"
+          ],
+          "rows": [
+            [
+              "A E I R S T",
+              "69",
+              "FAIREST (10)"
+            ],
+            [
+              "A E I N S T",
+              "67",
+              "ZANIEST (16)"
+            ],
+            [
+              "A E L R S T",
+              "57",
+              "STALKER (11)"
+            ],
+            [
+              "A E N R S T",
+              "54",
+              "RANKEST (11)"
+            ],
+            [
+              "A E I N R T",
+              "53",
+              "KERATIN (11)"
+            ],
+            [
+              "A E G I N R",
+              "48",
+              "ZINGARE (17)"
+            ],
+            [
+              "E I N R S T",
+              "47",
+              "REKNITS (11)"
+            ],
+            [
+              "A E P R S T",
+              "47",
+              "PATZERS (18)"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "Mit A E I R S T gibt es 69 Siebenbuchstabenwörter. Deshalb lohnt es sich, diese Kombination zu lernen: Sie erscheint auf einem gewöhnlichen Bänkchen viel häufiger als ein Wort wie QUIZ. Die Wörter in der rechten Spalte bringen am meisten, nicht die, die am leichtesten zu sehen sind."
+      },
+      {
+        "h2": "Einen Stamm am Tisch nutzen"
+      },
+      {
+        "ul": [
+          "<b>Sechs Buchstaben lernen, nicht sieben.</b> Ein Stamm ist eine feste Gruppe, die du auf dem Bänkchen hältst, während der siebte Stein jede Runde wechselt.",
+          "<b>Den unnötigen Stein abwerfen.</b> Wenn der siebte Buchstabe kein Wort vervollständigt, spiel ihn über ein Zweibuchstabenwort ab und halte den Stamm intakt.",
+          "<b>Das Brett ansehen, nicht nur das Bänkchen.</b> Die Hälfte aller Bingos braucht einen offenen Buchstaben auf dem Brett zum Anhängen. Ein Stamm mit wahrscheinlichem Haken ist mehr wert als ein Stamm mit Blank.",
+          "<b>Mit dem Bingo-Finder üben.</b> Gib ein Bänkchen ein, und der [Bingo-Finder](/bingo-finder.html) zeigt alle Sieben- und Achtbuchstabenzüge und welcher Stein jeden davon vervollständigt."
+        ]
+      },
+      {
+        "h2": "Wann du das Bingo aufgeben solltest"
+      },
+      {
+        "p": "Drei Runden lang einem Bingo nachzujagen ist der Weg, auf dem aus guten Bänkchen Niederlagen werden. Wenn das Brett zu ist, wenn du hinten liegst und jetzt punkten musst oder wenn das einzige Bingo einen Buchstaben braucht, den du nicht ziehen kannst, nimm die Punkte, die vor dir liegen. Der Stamm ist nächste Runde noch da, und die gelegten Steine bleiben auf dem Brett."
+      }
+    ],
+    "faq": [
+      [
+        "Was ist ein Bingo-Stamm?",
+        "Eine Gruppe aus sechs Buchstaben, die mit einem siebten Stein ein Siebenbuchstabenwort ergibt. Spieler lernen Stämme, um ein Bingo vom Bänkchen aus zu erkennen, statt danach zu suchen."
+      ],
+      [
+        "Welcher Bingo-Stamm ist der beste?",
+        "Der, der in deinem Wörterbuch die meisten Wörter bildet. Bei LetterLoom bildet A E I R S T 69 Siebenbuchstabenwörter, der höchste Wert in der Tabelle."
+      ],
+      [
+        "Gibt es Bingos auch bei Words With Friends?",
+        "Ja. Alle sieben Steine in einem Zug bringen bei Words With Friends 35 Bonuspunkte, im Scrabble sind es 50."
+      ]
+    ]
+  },
+  "scrabble-hooks": {
+    "title": "Haken im Scrabble: Buchstaben davor und dahinter",
+    "desc": "Was ein Haken ist, warum er Partien gewinnt, und die Zwei- und Dreibuchstabenwörter mit den meisten vorderen und hinteren Haken aus unserem Wörterbuch.",
+    "h1": "Haken im Scrabble: Buchstaben davor und dahinter",
+    "updated": "Von Kent Williams · Aktualisiert am 29. November 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Werkzeuge und Ratgeber"
+    },
+    "blocks": [
+      {
+        "lead": "Ein Haken ist ein Buchstabe, den du vor oder hinter ein bestehendes Wort setzt, um ein anderes gültiges Wort zu bilden. Er ist der einträglichste Zug im Scrabble und der beste Weg, das Brett zu schließen."
+      },
+      {
+        "h2": "Was ein Haken ist"
+      },
+      {
+        "p": "Ein hinterer Haken kommt ans Ende: CAT wird CATS, und CATS wird CATSUP. Ein vorderer Haken kommt an den Anfang: CAT wird SCAT oder CHAT. Der Buchstabe muss kein geläufiges Wort bilden, nur ein gültiges – deshalb stehen in Hakenlisten viele Wörter, die du nie laut sagen würdest."
+      },
+      {
+        "p": "Haken zählen aus zwei Gründen. Sie lassen dich parallel zu einem bereits liegenden Wort spielen und dabei für dein Wort und die berührten Buchstaben punkten. Und sie sind der wichtigste Weg, ein Brett zu schließen: Ein Wort ohne Haken ist für den Gegner viel schwerer auszubauen."
+      },
+      {
+        "h2": "Zweibuchstabenwörter haben die meisten Haken"
+      },
+      {
+        "p": "Kurze Wörter haben die meisten Haken pro Buchstabe, weil sich fast jeder Buchstabe irgendwo anhängen lässt. Die Tabelle zeigt die Zweibuchstabenwörter unseres Wörterbuchs mit den meisten vorderen und hinteren Haken. Manche sind obskur; das ist normal, und genau deshalb lohnt es sich, sie zu kennen."
+      },
+      {
+        "table": {
+          "head": [
+            "Wort",
+            "Vordere Haken",
+            "Hintere Haken"
+          ],
+          "rows": [
+            [
+              "AT",
+              "B C E F G H K L M O P Q R S T V W",
+              "E T"
+            ],
+            [
+              "IN",
+              "A B D F G H J K L P R S T W Y Z",
+              "K N S"
+            ],
+            [
+              "AS",
+              "A B F G H K L M P R T V W Z",
+              "H K P S"
+            ],
+            [
+              "AW",
+              "C D H J L M N P R S T V W Y",
+              "A E L N"
+            ],
+            [
+              "AY",
+              "B C D F G H J K L M N P R S W Y",
+              "E S"
+            ],
+            [
+              "AR",
+              "B C E F G J L M O P T V W Y",
+              "B C E F K M S T"
+            ],
+            [
+              "TA",
+              "E U",
+              "B D E G J M N O P R S T U V W X"
+            ],
+            [
+              "RE",
+              "A E I O",
+              "B C D E F G I M P S T V X"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Einen Haken finden, wenn du feststeckst"
+      },
+      {
+        "ul": [
+          "<b>Erst das S probieren.</b> Es ist der häufigste hintere Haken im Spiel, und deshalb lohnt es sich, eins auf dem Bänkchen zu halten.",
+          "<b>Beide Enden prüfen.</b> Man sucht gern einen Buchstaben fürs Ende und vergisst, dass sich auch der Anfang verlängern lässt.",
+          "<b>Ein Blank als Haken.</b> Ein Blank kann jeder Buchstabe sein und macht aus einem Wort ohne Haken einen punktenden Zug.",
+          "<b>Nachschlagen.</b> Der [Wortprüfer](/word-checker.html) listet die Haken jedes eingegebenen Wortes, sodass du vor dem Zug prüfen kannst."
+        ]
+      },
+      {
+        "h2": "Haken als Verteidigung"
+      },
+      {
+        "p": "Wenn du zwischen zwei Zügen mit ähnlichen Punkten wählst, nimm den, dessen Wort weniger Haken hat. Dem Gegner ein bequemes S zu schenken ist der Weg, auf dem ein komfortabler Vorsprung in zwei Runden verschwindet."
+      }
+    ],
+    "faq": [
+      [
+        "Was ist ein vorderer Haken im Scrabble?",
+        "Ein Buchstabe, der vor ein Wort gesetzt werden kann, um ein anderes gültiges Wort zu bilden. C vor RASH ergibt CRASH, also ist C ein vorderer Haken für RASH."
+      ],
+      [
+        "Welcher Hakenbuchstabe ist am nützlichsten?",
+        "Das S, weil es die meisten Wörter in den Plural setzt. Danach kommen D, R und die Buchstaben, die häufige Vorsilben bilden."
+      ],
+      [
+        "Funktionieren Haken bei Words With Friends gleich?",
+        "Das Prinzip ist gleich, das Wörterbuch aber anders, deshalb sind manche Haken in einem Spiel gültig und im anderen nicht. Prüfe das Wort in dem Spiel, das du spielst."
+      ]
+    ]
+  },
+  "wordle-letter-frequency": {
+    "title": "Wordle-Buchstabenhäufigkeit, Position für Position",
+    "desc": "Wie oft jeder Buchstabe an jeder der fünf Positionen vorkommt, gezählt über häufige Fünf-Buchstaben-Wörter, und was die Zahlen für deinen nächsten Versuch bedeuten.",
+    "h1": "Wordle-Buchstabenhäufigkeit, Position für Position",
+    "updated": "Von Kent Williams · Aktualisiert am 29. November 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Werkzeuge und Ratgeber"
+    },
+    "blocks": [
+      {
+        "lead": "Buchstabenhäufigkeit löst kein Wordle, wählt aber den ersten Versuch besser. Hier sind die Zahlen aus unserem Wörterbuch, Position für Position."
+      },
+      {
+        "h2": "Die Methode"
+      },
+      {
+        "p": "Wir haben 3.449 häufige Fünf-Buchstaben-Wörter aus dem LetterLoom-Wörterbuch genommen und jeden Buchstaben an jeder Position gezählt. Die Prozentwerte sind Anteile der Wörter in diesem Korpus, ein Wert von 12 % an vierter Position heißt also etwa jedes achte Wort."
+      },
+      {
+        "p": "Das Korpus ist ein Wörterbuch, nicht Wordles Antwortliste. Wordle zieht aus einer kuratierten Menge häufiger Wörter, die echte Verteilung begünstigt also den Alltagswortschatz etwas stärker. Die Reihenfolge der Buchstaben hält gut; die genauen Prozentwerte weniger."
+      },
+      {
+        "h2": "Wo die Buchstaben liegen"
+      },
+      {
+        "p": "Jede Zeile nennt die acht häufigsten Buchstaben dieser Position."
+      },
+      {
+        "table": {
+          "head": [
+            "Position",
+            "Buchstaben"
+          ],
+          "rows": [
+            [
+              "1",
+              "S 14,1 %, C 8,1 %, B 7,4 %, P 6,8 %, T 6,5 %, F 6,3 %, D 5,2 %, M 5,1 %"
+            ],
+            [
+              "2",
+              "A 16,6 %, O 15,0 %, I 11,3 %, E 10,6 %, R 9,1 %, U 8,7 %, L 7,6 %, H 5,0 %"
+            ],
+            [
+              "3",
+              "A 12,1 %, I 10,2 %, O 9,5 %, R 8,0 %, E 7,5 %, L 6,9 %, N 6,8 %, U 5,9 %"
+            ],
+            [
+              "4",
+              "E 23,2 %, T 8,3 %, N 7,5 %, L 6,9 %, R 5,5 %, A 4,6 %, S 4,3 %, C 4,3 %"
+            ],
+            [
+              "5",
+              "S 34,8 %, E 11,2 %, D 9,7 %, Y 8,8 %, T 6,6 %, R 6,1 %, L 3,9 %, H 3,6 %"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Was die Zahlen sagen"
+      },
+      {
+        "p": "S und E sind die häufigsten Buchstaben im Korpus, erledigen aber verschiedene Aufgaben. S ist der häufigste erste und der häufigste letzte Buchstabe und in der Mitte viel seltener: Es ist meist ein Plural, kein Füllsel. E ist das Gegenteil und dominiert die vierte Position, wo es das stumme E von Wörtern wie STONE und CRANE trägt. A und O sammeln sich auf Position zwei und drei."
+      },
+      {
+        "p": "Praktische Folge: Die Position zählt, wenn du den zweiten Versuch wählst. Wenn du schon weißt, dass der zweite Buchstabe ein A ist, ist ein Test an dieser Stelle verschwendete Information; teste stattdessen Position vier, wo E am wahrscheinlichsten ist."
+      },
+      {
+        "h2": "Häufigkeit nutzen, ohne zu überfitten"
+      },
+      {
+        "ul": [
+          "<b>Nur für die ersten beiden Versuche nutzen.</b> Danach zählen die ausgeschlossenen Antworten viel mehr als die Grundhäufigkeiten.",
+          "<b>Dem Brett mehr trauen als der Tabelle.</b> Ein grauer Buchstabe ist tot; keine Häufigkeitstabelle ändert das.",
+          "<b>Den Solver fragen, wenn das Brett unklar ist.</b> Der [Wordle-Solver](/wordle-solver.html) sortiert die noch möglichen Wörter."
+        ]
+      },
+      {
+        "p": "J, Q, X und Z sind in Fünf-Buchstaben-Wörtern selten. Sie im ersten Zug zu testen verbraucht eine Stelle, die einen zehnmal wahrscheinlicheren Buchstaben hätte prüfen können, und schließt wenig aus, weil ihr Fehlen ohnehin das erwartete Ergebnis war."
+      }
+    ],
+    "faq": [
+      [
+        "Welcher Buchstabe ist bei Wordle am häufigsten?",
+        "S und E sind in unserem Fünf-Buchstaben-Korpus am häufigsten, gefolgt von A, R, O, L und T. Die Reihenfolge verschiebt sich zwischen Wörterbüchern leicht, aber dieselbe Handvoll Buchstaben bleibt oben."
+      ],
+      [
+        "Ist S ein guter Buchstabe zum Raten?",
+        "S ist der häufigste erste und der häufigste letzte Buchstabe, in der Wortmitte aber viel seltener. Als Eröffnung und als letzter Versuch ist es stark, auf Position zwei oder drei eine schwache Wahl."
+      ],
+      [
+        "Garantiert Buchstabenhäufigkeit einen Sieg?",
+        "Nein. Häufigkeit sagt, welche Buchstaben wahrscheinlich sind; sie sagt nicht, welches von mehreren verbleibenden Wörtern die Antwort ist. Sie gibt einen besseren ersten Versuch, keine Lösung."
+      ]
+    ]
+  },
+  "scrabble-tile-values-explained": {
+    "title": "Scrabble-Steinwerte und wie gezählt wird",
+    "desc": "Warum jeder Buchstabe so viel wert ist, die vollständige Steinverteilung, wie Prämienfelder multiplizieren und ein durchgerechnetes Beispiel für einen Zug.",
+    "h1": "Scrabble-Steinwerte und wie gezählt wird",
+    "updated": "Von Kent Williams · Aktualisiert am 29. November 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Werkzeuge und Ratgeber"
+    },
+    "blocks": [
+      {
+        "lead": "Die Steinwerte sind nicht willkürlich: Sie folgen Seltenheit und Schwierigkeit. Wer sie versteht, legt schwere Buchstaben anders."
+      },
+      {
+        "h2": "Warum die Werte so sind"
+      },
+      {
+        "p": "Die häufigsten Buchstaben im Englischen sind einen Punkt wert, die vier schwierigsten acht oder zehn. Die Werte spiegeln auch, wie unpraktisch ein Buchstabe zu platzieren ist: Q zählt 10, teils weil es selten ist, teils weil fast immer ein U daneben nötig ist."
+      },
+      {
+        "table": {
+          "head": [
+            "Buchstabe",
+            "Wert",
+            "Steine"
+          ],
+          "rows": [
+            [
+              "A",
+              "1",
+              "9"
+            ],
+            [
+              "B",
+              "3",
+              "2"
+            ],
+            [
+              "C",
+              "3",
+              "2"
+            ],
+            [
+              "D",
+              "2",
+              "4"
+            ],
+            [
+              "E",
+              "1",
+              "12"
+            ],
+            [
+              "F",
+              "4",
+              "2"
+            ],
+            [
+              "G",
+              "2",
+              "3"
+            ],
+            [
+              "H",
+              "4",
+              "2"
+            ],
+            [
+              "I",
+              "1",
+              "9"
+            ],
+            [
+              "J",
+              "8",
+              "1"
+            ],
+            [
+              "K",
+              "5",
+              "1"
+            ],
+            [
+              "L",
+              "1",
+              "4"
+            ],
+            [
+              "M",
+              "3",
+              "2"
+            ],
+            [
+              "N",
+              "1",
+              "6"
+            ],
+            [
+              "O",
+              "1",
+              "8"
+            ],
+            [
+              "P",
+              "3",
+              "2"
+            ],
+            [
+              "Q",
+              "10",
+              "1"
+            ],
+            [
+              "R",
+              "1",
+              "6"
+            ],
+            [
+              "S",
+              "1",
+              "4"
+            ],
+            [
+              "T",
+              "1",
+              "6"
+            ],
+            [
+              "U",
+              "1",
+              "4"
+            ],
+            [
+              "V",
+              "4",
+              "2"
+            ],
+            [
+              "W",
+              "4",
+              "2"
+            ],
+            [
+              "X",
+              "8",
+              "1"
+            ],
+            [
+              "Y",
+              "4",
+              "2"
+            ],
+            [
+              "Z",
+              "10",
+              "1"
+            ],
+            [
+              "Blank",
+              "0",
+              "2"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Wie ein Zug gezählt wird"
+      },
+      {
+        "ul": [
+          "Addiere den Nennwert jedes gelegten Steins.",
+          "Zähle den Wert bereits liegender Steine mit, die dein neues Wort durchläuft, denn sie zählen mit.",
+          "Buchstabenprämien gelten nur für Steine, die darauf liegen. Ein Doppelbuchstabenfeld unter einem gelegten Buchstaben verdoppelt diesen; für einen schon liegenden Buchstaben tut es nichts.",
+          "Wortprämien kommen nach der Buchstabensumme. Zwei Doppelwortfelder in einem Wort vervierfachen die Summe, nicht zweimal verdoppeln.",
+          "Addiere die 50 Bonuspunkte, wenn du alle sieben Steine genutzt hast."
+        ]
+      },
+      {
+        "h2": "Ein durchgerechnetes Beispiel"
+      },
+      {
+        "p": "QUARTZ ist Q 10, U 1, A 1, R 1, T 1, Z 10: 24 Punkte auf einem normalen Feld. Auf einem Doppelwortfeld werden daraus 48. Als Teil eines Sieben-Stein-Bingos kommen 50 dazu, plus was das Wort auf dem Brett durchläuft."
+      },
+      {
+        "p": "Die Lehre: Platzierung schlägt Wortschatz. Dieselben sechs Buchstaben können 24 oder 48 wert sein, je nach Feld – deshalb planen starke Spieler zwei Züge voraus statt einen."
+      },
+      {
+        "h2": "Words With Friends ist eine andere Skala"
+      },
+      {
+        "p": "Words With Friends nutzt eigene Werte: J zählt 10, H 3, U 2, und die Ein-Punkt-Buchstaben sind A, E, I, O, R, S und T. Der Bonus für alle sieben Steine ist 35 statt 50, und das Brett hat ein anderes Prämienlayout. Wordfeud ist wieder anders. Ein Zug, der in einem Spiel optimal ist, ist im anderen oft mittelmäßig."
+      },
+      {
+        "table": {
+          "head": [
+            "Buchstabe",
+            "Scrabble",
+            "Words With Friends"
+          ],
+          "rows": [
+            [
+              "J",
+              "8",
+              "10"
+            ],
+            [
+              "X",
+              "8",
+              "8"
+            ],
+            [
+              "Q",
+              "10",
+              "10"
+            ],
+            [
+              "Z",
+              "10",
+              "10"
+            ],
+            [
+              "K",
+              "5",
+              "5"
+            ],
+            [
+              "H",
+              "4",
+              "3"
+            ],
+            [
+              "U",
+              "1",
+              "2"
+            ],
+            [
+              "S",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Kurze Checkliste vor dem Zug"
+      },
+      {
+        "ul": [
+          "Läuft das Wort durch einen bereits liegenden wertvollen Stein?",
+          "Triffst du zwei Prämienfelder statt eines?",
+          "Lässt der Zug dem Gegner Haken?",
+          "Ist der Rest auf deinem Bänkchen mehr wert als die Punkte, die du aufgibst?"
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Wie viele Punkte bringt ein Bingo im Scrabble?",
+        "Ein Bingo, also alle sieben Steine in einem Zug, addiert 50 Punkte zum Wortwert. Bei Words With Friends sind es 35."
+      ],
+      [
+        "Wie stapeln sich zwei Doppelwortfelder?",
+        "Zwei Doppelwortfelder im selben Wort vervierfachen die Summe. Zuerst gelten Buchstabenprämien, dann Wortprämien, dann der Bingo-Bonus."
+      ],
+      [
+        "Zählt ein Blank Punkte?",
+        "Nein. Ein Blank ist allein null wert, nimmt aber beim Legen den Wert des Buchstabens an, den es vertritt, und kann entscheidend sein, um ein Prämienfeld zu erreichen."
+      ]
+    ]
+  },
+  "how-to-unscramble-letters": {
+    "title": "Buchstaben entwirren: eine Methode, die funktioniert",
+    "desc": "Eine wiederholbare Methode, um Buchstaben von Hand zu entwirren, die Fehler, die Wörter verstecken, und wann ein Solver besser ist als du.",
+    "h1": "Buchstaben entwirren: eine Methode, die funktioniert",
+    "updated": "Von Kent Williams · Aktualisiert am 29. November 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Werkzeuge und Ratgeber"
+    },
+    "blocks": [
+      {
+        "lead": "Buchstaben von Hand zu entwirren ist keine Frage der Eingebung. Fünf Schritte in immer derselben Reihenfolge finden mehr Wörter, als auf das Bänkchen zu starren und zu hoffen."
+      },
+      {
+        "h2": "1. Sortiere die Buchstaben"
+      },
+      {
+        "p": "Schreib sie alphabetisch auf, bevor du etwas anderes tust. Das Auge liest Ordnung, ein unsortierter Haufen versteckt also Wörter, die offensichtlich werden, sobald dieselben Buchstaben in einer Reihe stehen. Diese eine Gewohnheit bringt mehr als jeder andere Trick auf dieser Seite."
+      },
+      {
+        "h2": "2. Zähle die Vokale"
+      },
+      {
+        "p": "Zwei oder drei Vokale sind die normale Form eines englischen Wortes. Bei vier erwarte ein kurzes Wort oder eines mit Vokalpaar. Bei einem erwarte ein längeres Wort, in dem ein Y oder ein stummes E die Arbeit macht. Die Vokalzahl sagt dir, welche Art Wort du suchst, bevor du es findest."
+      },
+      {
+        "h2": "3. Suche Endungen, nicht Anfänge"
+      },
+      {
+        "p": "Englisch baut Wörter vom Ende her. Prüfe -ING, -ED, -ER, -EST, -LY, -TION, -OUS, -NESS und -ABLE, bevor du Vorsilben probierst. Wenn zwei deiner Buchstaben eine plausible Endung bilden, leg sie beiseite und entwirre den Rest als kleineres Problem."
+      },
+      {
+        "h2": "4. Vom längsten Wort abwärts"
+      },
+      {
+        "p": "Versuch zuerst, alle Buchstaben zu platzieren. Ein Siebenbuchstabenwort ist viel mehr wert als das beste Sechsbuchstabenwort, deshalb sind dreißig Sekunden für das ganze Bänkchen fast immer der richtige Tausch. Danach sechs, dann fünf."
+      },
+      {
+        "h2": "5. Nutze die Wiederholungen"
+      },
+      {
+        "p": "Ein doppelter Buchstabe ist ein Hinweis, kein Hindernis. Zwei E bedeuten meist, dass das Wort auf E endet, oder dass beide E getrennt in einem häufigen Muster wie EVERY oder LEVEL stehen. Zwei O bedeuten fast immer ein doppeltes O."
+      },
+      {
+        "h2": "Fehler, die Wörter verstecken"
+      },
+      {
+        "ul": [
+          "<b>Buchstaben in Zieh-Reihenfolge lassen.</b> Ordnung ist die stärkste Voreingenommenheit des Auges.",
+          "<b>Kurze Wörter ignorieren.</b> Zwei- und Dreibuchstabenwörter sind oft der einzige legale Zug, besonders im Scrabble.",
+          "<b>Das Blank vergessen.</b> Mit einem Blank probier es der Reihe nach als jeden Buchstaben, nicht als einzelnen Stein.",
+          "<b>Zu früh zufrieden sein.</b> Das erste Wort, das du siehst, ist selten das beste."
+        ]
+      },
+      {
+        "h2": "Wann ein Solver das bessere Werkzeug ist"
+      },
+      {
+        "p": "Bei einem Rätsel, das dir Spaß macht, entwirre von Hand. Bei einer Partie mit Uhr oder einem Bänkchen mit Q und ohne U ist ein Solver schneller und vollständiger als jede Methode. Der [Buchstaben-Entwirrer](./) nimmt bis zu fünfzehn Buchstaben und ein Fragezeichen für das Blank und liefert alle Wörter nach Länge und Punkten sortiert."
+      }
+    ],
+    "faq": [
+      [
+        "Wie entwirre ich Buchstaben am schnellsten?",
+        "Sortiere die Buchstaben alphabetisch, zähle die Vokale und prüfe häufige Endungen wie -ING und -ED, bevor du ganze Wörter probierst. Die Sortierung ist es, die den Rest der Methode möglich macht."
+      ],
+      [
+        "Wie entwirre ich Buchstaben mit einem Blank?",
+        "Gib ein Fragezeichen dort ein, wo das Blank steht. Ein Blank kann jeder Buchstabe sein und vervielfacht damit die möglichen Wörter; ein Solver prüft alle Möglichkeiten so, wie du es von Hand nicht kannst."
+      ],
+      [
+        "Warum finde ich kein Wort aus meinen Buchstaben?",
+        "Meist nutzt das Wort einen Buchstaben, den du übersehen hast, oder es ist ein kurzes Wort, das du verworfen hast. Probier zuerst die Zweibuchstabenkombinationen und arbeite dich dann in der Länge nach oben statt nach unten."
+      ]
+    ]
+  },
+  "words-with-no-vowels": {
+    "title": "Wörter ohne Vokale: die Liste und wie man sie spielt",
+    "desc": "Alle Wörter unseres Wörterbuchs ohne A, E, I, O und U, mit Punkten, warum Y als Vokal gilt und wann diese Wörter Partien gewinnen.",
+    "h1": "Wörter ohne Vokale: die Liste und wie man sie spielt",
+    "updated": "Von Kent Williams · Aktualisiert am 29. November 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Werkzeuge und Ratgeber"
+    },
+    "blocks": [
+      {
+        "lead": "Ein Bänkchen voller Konsonanten wirkt unspielbar, bis man sich erinnert, dass Englisch Wörter ohne geschriebenen Vokal hat. Es sind wenige, sie sind kurz und sie retten jede blockierte Partie."
+      },
+      {
+        "h2": "Ja, diese Wörter gibt es"
+      },
+      {
+        "p": "Ein Wort braucht keinen geschriebenen Vokal, um aussprechbar zu sein: Es braucht einen Vokallaut, und im Englischen trägt diesen oft ein Y, ein W oder ein silbischer Konsonant. Unser Wörterbuch enthält 121 Wörter ohne A, E, I, O und U."
+      },
+      {
+        "p": "Die kurzen sind die nützlichen. Zu den spielbarsten gehören BY, MY, SH, HM, MM, TSK, CWM, CRWTH, CRYPT, GLYPH, GYM, GYPSY, HYMNS, LYNX, MYTH, NYMPH, PLY, PRY, RHYTHM, SKY, SLY, SPY, STY, TRY, WHY und WRY."
+      },
+      {
+        "h2": "Das Y übernimmt die Aufgabe des Vokals"
+      },
+      {
+        "p": "Fast alle bekannten Beispiele stützen sich auf Y: CRYPT, GYM, LYMPH, MYTH, NYMPH, RHYTHM. Im Scrabble zählt Y 4 Punkte, was NYMPH vor jedem Prämienfeld auf respektable 15 bringt."
+      },
+      {
+        "h2": "Wörter ohne jeden Vokal, auch ohne Y"
+      },
+      {
+        "p": "Eine kleinere Gruppe hat weder A, E, I, O, U noch Y. Es sind vor allem Entlehnungen aus dem Walisischen und anderen Sprachen, dazu einige Interjektionen, die durch Alltagsgebrauch ins Wörterbuch kamen: CRWTH, CWM, CWTCH, TSK, PFFT, PSST, SHH, HMM, BRR und NTH."
+      },
+      {
+        "h2": "Warum sie im Spiel zählen"
+      },
+      {
+        "ul": [
+          "<b>Sie retten schlechte Bänkchen.</b> Eine Hand voll Konsonanten ohne Vokal wirkt unmöglich, bis du dich an CRWTH, CWM oder TSK erinnerst.",
+          "<b>Sie sind schwer zu behaken.</b> Kurze Konsonantengruppen lassen dem Gegner sehr wenig zum Anbauen.",
+          "<b>Vor dem Tausch prüfen.</b> Ein Tausch kostet einen Zug und verrät Information; ein Vierbuchstabenwort, das drei Konsonanten loswird, kostet meist weniger."
+        ]
+      },
+      {
+        "h2": "Spielen, ohne einen Zug zu verschwenden"
+      },
+      {
+        "p": "Vokallose Wörter sind kurz, ihr Wert liegt also in der Platzierung, nicht in den Rohpunkten. Leg sie dorthin, wo sie ein Prämienfeld erreichen oder eine Linie blockieren, die der Gegner aufbaut. Und prüf das Wort im Wörterbuch deines Spiels: Genau in dieser Kategorie weichen Listen am stärksten voneinander ab, und ein angefochtenes Wort kostet dich den Zug."
+      },
+      {
+        "p": "Den vollständigen Satz im Zusammenhang findest du auf der Seite [Wortlisten](/word-lists.html), die alle Wörter nach Länge gruppiert, und der [Wortprüfer](/word-checker.html) bestätigt jedes davon."
+      }
+    ],
+    "faq": [
+      [
+        "Welches Wort hat keine Vokale?",
+        "CRYPT, GYM, MYTH, LYMPH und RHYTHM haben kein A, E, I, O oder U. Zu denen ohne diese Buchstaben und ohne Y gehören CRWTH, CWM und TSK."
+      ],
+      [
+        "Ist Y im Scrabble ein Vokal?",
+        "Y ist ein Buchstabe mit 4 Punkten und kann in einem Wort als Vokal wirken. Das Spiel teilt Buchstaben nicht in Vokale und Konsonanten ein; es prüft nur, ob das Wort im Wörterbuch steht."
+      ],
+      [
+        "Sind vokallose Wörter bei Words With Friends erlaubt?",
+        "Manche ja, manche nein, weil die Wörterbücher abweichen. Prüf das Wort in dem Spiel, das du spielst, bevor du dich darauf verlässt."
+      ]
+    ]
+  },
+  "scrabble-blank-tile-strategy": {
+    "title": "Blank-Strategie: früh spielen oder halten",
+    "desc": "Was ein Blank wert ist, wann du es spielst und wann du es hältst, wie du es in einem Solver eingibst und welche Fehler den besten Stein im Beutel verschwenden.",
+    "h1": "Blank-Strategie: früh spielen oder halten",
+    "updated": "Von Kent Williams · Aktualisiert am 29. November 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Werkzeuge und Ratgeber"
+    },
+    "blocks": [
+      {
+        "lead": "Das Blank zählt null Punkte und ist trotzdem der wertvollste Stein im Scrabble. Die Kunst ist zu wissen, wann diese Null ein Geschenk ist und wann Verschwendung."
+      },
+      {
+        "h2": "Was ein Blank wirklich ist"
+      },
+      {
+        "p": "Ein Standardset enthält zwei Blanks. Jedes kann jeden Buchstaben vertreten, zählt allein null und nimmt auf dem Brett den Wert des Buchstabens an, den es vertritt. Bei Words With Friends gilt dieselbe Regel."
+      },
+      {
+        "p": "Weil es nichts zählt, wird es leicht unterschätzt. Weil es jeder Buchstabe sein kann, ist es der einzige Stein, der jedes sichtbare Wort vervollständigen kann. Diese beiden Tatsachen ziehen in verschiedene Richtungen, und die Kunst ist zu erkennen, welche in diesem Zug zählt."
+      },
+      {
+        "h2": "Das Blank ist mehr wert als seine Null"
+      },
+      {
+        "p": "Sieh das Blank als kostenlosen Buchstaben, der zugleich ein Platzierungsproblem löst. Es macht aus einem Bänkchen ohne Bingo ein Bingo, bringt ein Q ohne U aufs Brett oder hakt ein Wort an eine Linie, die kein anderer Stein erreicht. In jedem Fall kommen die Punkte aus dem Zug, nicht aus dem Stein."
+      },
+      {
+        "h2": "Früh spielen oder halten?"
+      },
+      {
+        "p": "Spiel das Blank früh, wenn es ein Bingo freischaltet, wenn es ein Q oder Z rettet, das sonst auf dem Bänkchen läge, oder wenn das Brett sich schließt und du jetzt punkten musst. Halt es, wenn das Brett offen ist, wenn dein Bänkchen schon ausgeglichen ist und wenn ein Bingo in der nächsten Runde mehr wert wäre als die Punkte vor dir."
+      },
+      {
+        "p": "Was du nicht tun solltest: ein Blank für ein Zwei- oder Dreibuchstabenwort und eine Handvoll Punkte ausgeben. Dieser Tausch lohnt fast nie."
+      },
+      {
+        "h2": "Die drei besten Verwendungen"
+      },
+      {
+        "ul": [
+          "<b>Ein Bingo.</b> Sieben Steine inklusive Blank sind der häufigste Weg zum 50-Punkte-Bonus.",
+          "<b>Eine Rettung.</b> Q und Z zählen je 10; ein Blank, das eines davon auf ein Prämienfeld bringt, ist oft der punktbeste Zug überhaupt.",
+          "<b>Ein Haken.</b> Auf einem geschlossenen Brett kann das Blank der einzige Buchstabe sein, der dein Wort mit den liegenden Steinen verbindet."
+        ]
+      },
+      {
+        "h2": "Ein Blank im Solver eingeben"
+      },
+      {
+        "p": "Tippe ein Fragezeichen dorthin, wo das Blank steht. Der [Buchstaben-Entwirrer](./) und der [Bingo-Finder](/bingo-finder.html) behandeln ? als jeden Buchstaben – so siehst du vor dem Zug, was ein Blank wirklich bringt."
+      },
+      {
+        "h2": "Fehler, die ein Blank verschwenden"
+      },
+      {
+        "ul": [
+          "Es als Dublette eines Buchstabens spielen, den du schon hast.",
+          "Es nutzen, um ein Wort zu bilden, das der Gegner leicht behaken kann.",
+          "Beide Blanks bis zum Endspiel halten, wenn das Brett zu ist und keines mehr platziert werden kann."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Wie viele Blanks gibt es im Scrabble?",
+        "Zwei. Jedes zählt null und kann jeden Buchstaben vertreten. Words With Friends nutzt ebenfalls zwei Blanks."
+      ],
+      [
+        "Soll ich mein Blank für ein Bingo aufsparen?",
+        "Nur wenn ein Bingo realistisch ist. Auf einem offenen Brett mit ausgeglichenem Bänkchen ist Halten vernünftig; auf einem sich schließenden Brett ist Ausgeben zum Sofortpunkten meist besser."
+      ],
+      [
+        "Wie gebe ich ein Blank in einen Solver ein?",
+        "Tippe ein Fragezeichen an seine Stelle. LetterLoom behandelt ? als jeden Buchstaben und sortiert die entstehenden Wörter."
+      ]
+    ]
+  },
+  "_tools": {
+    "word-checker": {
+      "h1": "Scrabble-Wortprüfer: Ist das ein gültiges Wort?",
+      "desc": "Prüfe, ob ein Wort gültig ist, sieh seine Punkte in Scrabble und Words With Friends, seine Bedeutung, seine Anagramme und die Buchstaben, die sich anhängen lassen.",
+      "t": {
+        "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+        "h1": "Scrabble-Wortprüfer: Ist das ein gültiges Wort?",
+        "p2": "Gib ein Wort ein und sieh, ob es in unserem Wörterbuch steht, wie viele Punkte es in welchem Spiel bringt, was es bedeutet und welche Buchstaben du für neue Wörter anhängen kannst.",
+        "ph": "WORT EINGEBEN",
+        "aria": "Zu prüfendes Wort",
+        "h2": "Was der Prüfer dir zeigt",
+        "ul": "<li><b>Gültig oder nicht</b> im ENABLE-Wörterbuch, das diese Seite nutzt.</li><li><b>Punkte</b> in Scrabble und Words With Friends, vor allen Bonuspunkten.</li><li><b>Haken</b>: Buchstaben, die sich vorn oder hinten anhängen lassen, um ein anderes gültiges Wort zu bilden. So spielt man neben bereits liegenden Wörtern.</li><li><b>Anagramme</b>: andere Wörter aus denselben Buchstaben.</li>",
+        "p3": "Unsere Liste ähnelt den offiziellen Scrabble-Wörterbüchern, ist aber nicht identisch. Steht ein Wort als ungültig da, obwohl du es anders kennst, prüfe es im offiziellen Wörterbuch deines Spiels. Mehr dazu in <a href=\"word-list-explained.html\">unserer Worterklärung</a>."
+      },
+      "ui": {
+        "Ready.": "Bereit.",
+        "Loading dictionary…": "Wörterbuch wird geladen…",
+        "Enter at least two letters.": "Gib mindestens zwei Buchstaben ein.",
+        "Could not load the word list. Please reload the page.": "Die Wortliste konnte nicht geladen werden. Lade die Seite neu.",
+        "Add a letter to the end": "Buchstaben hinten anhängen",
+        "Add a letter to the front": "Buchstaben vorn anhängen",
+        "Anagrams": "Anagramme",
+        "None in our list.": "Keine in unserer Liste.",
+        "points": "Punkte",
+        "points · Words With Friends": "Punkte · Words With Friends"
+      },
+      "uix": [
+        [
+          "^(\\d+) letters · Scrabble$",
+          "$1 Buchstaben · Scrabble"
+        ],
+        [
+          "^(\\S+) is a valid word$",
+          "$1 ist ein gültiges Wort"
+        ],
+        [
+          "^(\\S+) is not in our dictionary$",
+          "$1 steht nicht in unserem Wörterbuch"
+        ]
+      ]
+    },
+    "wordle-solver": {
+      "h1": "Wordle-Solver und Hilfe für Kreuzwortmuster",
+      "desc": "Filtere das Wörterbuch mit den grünen, gelben und grauen Buchstaben, die du kennst, und sortiere die verbleibenden Wörter nach dem Nutzen des Versuchs.",
+      "t": {
+        "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+        "h1": "Wordle-Solver und Hilfe für Kreuzwortmuster",
+        "p2": "Gib ein, was du über das gesuchte Wort weißt. Die Hilfe filtert das Wörterbuch und sortiert die restlichen Wörter danach, wie nützlich ein Versuch ist.",
+        "la": "Wortlänge",
+        "la2": "Grün: Buchstaben an der richtigen Stelle",
+        "la3": "Gelb: Buchstaben im Wort, aber NICHT an dieser Stelle",
+        "la4": "Grau: Buchstaben nicht im Wort",
+        "ph": "z. B. rtsn",
+        "p3": "Wörterbuch wird geladen…",
+        "h2": "So geht's",
+        "ol": "<li>Wähle die Wortlänge (5 für Wordle).</li><li>Trag jeden grünen Buchstaben in sein Feld ein und lass die übrigen leer.</li><li>Trag gelbe Buchstaben unter der Stelle ein, an der du sie gesehen hast. Ein gelber Buchstabe ist im Wort, nur nicht dort.</li><li>Trag graue Buchstaben in das letzte Feld ein.</li><li>Nutze die Liste der <b>besten Versuche</b>: Sie sortiert Wörter danach, wie häufig ihre Buchstaben unter den verbleibenden Kandidaten sind, damit ein guter Versuch möglichst viele Optionen streicht.</li>",
+        "h22": "Gut zu wissen",
+        "ul": "<li>Das funktioniert auch als <b>Hilfe für Kreuzworträtsel und Muster</b>: Trag die bekannten Buchstaben ein und lass den Rest leer.</li><li>Unsere Liste enthält jedes Wort des ENABLE-Wörterbuchs, das größer ist als die Antwortliste, die Wordle tatsächlich nutzt. Seltene Wörter können auftauchen; die Sortierung bevorzugt häufige Buchstaben, nicht häufige Wörter.</li><li>Steht ein Buchstabe zugleich grün oder gelb und grau (ein wiederholter Buchstabe im Versuch), gilt er als vorhanden, und die Hilfe begrenzt seine Häufigkeit nicht.</li>",
+        "p4": "Mehr dazu: <a href=\"./\">Buchstaben-Entwirrer</a>, <a href=\"how-to-solve-anagrams.html\">Anagramme lösen</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "Wörterbuch wird geladen…"
+      }
+    },
+    "bingo-finder": {
+      "h1": "Scrabble-Bingo-Finder: Wörter mit 7 und 8 Buchstaben",
+      "desc": "Gib 4 bis 7 Steine ein, nutze ? für ein Blank und finde Wörter, die alle deine Steine nutzen, plus die Buchstaben, die dein Bänkchen verlängern.",
+      "t": {
+        "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+        "h1": "Scrabble-Bingo-Finder: Wörter mit 7 und 8 Buchstaben",
+        "p2": "Gib 4 bis 7 Steine ein (nutze ? für ein Blank). Du siehst Wörter, die alle deine Steine verwenden, und die zusätzlichen Buchstaben, die aus deinem Bänkchen ein längeres Wort machen.",
+        "ph": "DEIN BÄNKCHEN",
+        "aria": "Dein Bänkchen",
+        "h2": "Was ist ein Bingo?",
+        "p3": "Im Scrabble bringen alle sieben Steine in einem Zug 50 Bonuspunkte und heißen Bingo. Words With Friends belohnt das mit einem kleineren Bonus. Bingos zu finden ist die Fähigkeit, die starke von Gelegenheitsspielern am deutlichsten trennt.",
+        "h22": "So liest du die Ergebnisse",
+        "ul": "<li><b>Nutzt alle deine Steine</b>: Wörter, die jeden Buchstaben deines Bänkchens verwenden. Bei sieben Steinen sind das Bingos.</li><li><b>Ein Buchstabe mehr</b>: für jeden möglichen Zusatzbuchstaben die längeren Wörter. Bei sieben Steinen ist dieser Buchstabe schon auf dem Brett (ein Achtbuchstaben-Bingo durch ihn hindurch). Bei sechs Steinen ist es der Buchstabe, den du für ein Siebenbuchstaben-Bingo ziehen müsstest.</li>",
+        "p4": "Gib ein <b>?</b> ein, um ein Blank einzubeziehen. Strategie: siehe den <a href=\"scrabble-strategy-guide.html\">Scrabble-Strategieratgeber</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "Wörterbuch wird geladen…",
+        "Enter 4 to 7 tiles.": "Gib 4 bis 7 Steine ein.",
+        "Type your tiles.": "Gib deine Steine ein.",
+        "Eight-letter words through a board letter": "Achtbuchstabenwörter durch einen Brettbuchstaben"
+      },
+      "uix": [
+        [
+          "^(\\d)-letter word$",
+          "Wort mit $1 Buchstaben"
+        ]
+      ]
+    },
+    "quordle-solver": {
+      "h1": "Quordle-Solver: Hilfe für vier Bretter",
+      "desc": "Behalte alle vier Bretter im Blick, sieh die Wörter, die noch passen, und finde Versuche, die mehreren Brettern gleichzeitig helfen.",
+      "t": {
+        "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+        "h1": "Quordle-Solver: Hilfe für vier Bretter",
+        "p2": "Behalte alle vier Bretter gleichzeitig im Blick. Gib ein, was du für jedes Brett weißt, und sieh die Wörter, die noch passen, plus Versuche, die mehreren Brettern gleichzeitig helfen.",
+        "p3": "Wörterbuch wird geladen…",
+        "h2": "So geht's",
+        "ol": "<li>Trag für jedes Brett grüne Buchstaben an ihrer Stelle ein, gelbe unter der Stelle, an der sie erschienen, und graue in das letzte Feld.</li><li>Die Bretter aktualisieren sich beim Tippen, und jedes zeigt, wie viele Wörter noch passen.</li><li>Der <b>beste gemeinsame Versuch</b> sortiert Wörter danach, wie viele Buchstaben sie auf allen ungelösten Brettern prüfen würden – ein Versuch dient so doppelt.</li><li>Ist ein Brett gelöst, trag seine Lösung in die grünen Felder ein; es fällt aus der gemeinsamen Rangliste.</li>",
+        "p4": "Es filtert wie unser <a href=\"wordle-solver.html\">Wordle-Solver</a>. Unser Wörterbuch ist größer als die Antwortliste des Spiels, daher können seltene Wörter auftauchen."
+      },
+      "ui": {
+        "Loading dictionary…": "Wörterbuch wird geladen…",
+        "Enter clues for your boards.": "Gib die Hinweise für deine Bretter ein.",
+        "Best shared guesses": "Beste gemeinsame Versuche"
+      }
+    },
+    "spelling-bee-solver": {
+      "h1": "Spelling-Bee-Solver: alle Wörter und das Pangramm",
+      "desc": "Gib die sieben Buchstaben des Bienenstocks ein, markiere den Mittelbuchstaben und erhalte alle passenden Wörter, nach Länge gruppiert und mit hervorgehobenen Pangrammen.",
+      "t": {
+        "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+        "h1": "Spelling-Bee-Solver: alle Wörter und das Pangramm",
+        "p2": "Gib die sieben Buchstaben des Bienenstocks ein und markiere den Mittelbuchstaben. Der Solver listet jedes passende Wort, nach Länge gruppiert und mit hervorgehobenen Pangrammen.",
+        "la": "Mittelbuchstabe (in jedem Wort Pflicht)",
+        "ph": "ABCDEF",
+        "aria": "Äußere Buchstaben",
+        "ariac": "Mittelbuchstabe",
+        "p3": "Wörterbuch wird geladen…",
+        "h2": "Wie die Regeln funktionieren",
+        "ul": "<li>Wörter brauchen <b>vier oder mehr Buchstaben</b>.</li><li>Jedes Wort muss den <b>Mittelbuchstaben</b> enthalten.</li><li>Erlaubt sind nur die sieben Buchstaben, Wiederholungen inklusive.</li><li>Ein <b>Pangramm</b> nutzt alle sieben Buchstaben mindestens einmal.</li><li>Übliche Wertung: ein Vierbuchstabenwort zählt 1 Punkt, längere Wörter einen Punkt je Buchstabe, ein Pangramm 7 Punkte extra. Wir zeigen diese Punkte.</li>",
+        "h22": "Wahrscheinliche Antworten und andere gültige Wörter",
+        "p4": "Unser Wörterbuch ist groß und enthält viele seltene Wörter, die das Rätsel nicht akzeptiert. Wir trennen die Ergebnisse in <b>wahrscheinliche Antworten</b> (häufige Wörter mit Definition in unserem Wörterbuch) und <b>andere gültige Wörter</b>. Das offizielle Spiel nutzt seine eigene kuratierte Liste, daher kann ein gezeigtes Wort abgelehnt werden und ein seltenes, das es akzeptiert, fehlen.",
+        "p5": "Mehr dazu: <a href=\"./\">Buchstaben-Entwirrer</a>, <a href=\"wordle-solver.html\">Wordle-Solver</a>, <a href=\"how-to-solve-anagrams.html\">Anagramme lösen</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "Wörterbuch wird geladen…",
+        "Enter the center letter and all six outer letters.": "Gib den Mittelbuchstaben und alle sechs äußeren Buchstaben ein."
+      },
+      "uix": [
+        [
+          "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
+          "$1 Wörter, $2 Pangramme, $3 Punkte insgesamt (vor Anwendung der eigenen Wortliste des Rätsels)."
+        ]
+      ]
+    },
+    "daily-rack": {
+      "h1": "Tägliches Bänkchen: jeden Tag ein neues Scrabble-Rätsel",
+      "desc": "Täglich dieselben sieben Steine für alle, und jedes Bänkchen verbirgt mindestens ein Siebenbuchstaben-Bingo. Wie nah kommst du an die Bestpunktzahl?",
+      "t": {
+        "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+        "h1": "Tägliches Bänkchen: jeden Tag ein neues Scrabble-Rätsel",
+        "p2": "Alle bekommen jeden Tag dieselben sieben Steine, und jedes Bänkchen verbirgt mindestens ein Bingo aus sieben Buchstaben. Wie nah kommst du an die Bestpunktzahl?",
+        "ph": "DEIN WORT",
+        "aria": "Dein Wort",
+        "b": "Spielen",
+        "p3": "Wird geladen…",
+        "b2": "Beste Wörter zeigen",
+        "b3": "Ergebnis kopieren",
+        "h2": "So wird gewertet",
+        "ul": "<li>Jedes Wort zählt mit den Scrabble-Steinwerten, ohne Bonuspunkte.</li><li>Alle sieben Steine bringen die 50 Punkte des Bingos.</li><li>Jedes Wort zählt einmal. Deine Punktzahl ist die Summe aller gefundenen Wörter.</li><li>Wörter müssen in unserem Wörterbuch stehen (ENABLE). Bänkchen enthalten nie Blanks.</li>",
+        "p5": "Jeden Tag um Mitternacht deiner Ortszeit erscheint ein neues Bänkchen. Mit eigenen Buchstaben üben? Nutze den <a href=\"./\">Buchstaben-Entwirrer</a> oder den <a href=\"bingo-finder.html\">Bingo-Finder</a>."
+      },
+      "ui": {
+        "Loading…": "Wird geladen…",
+        "Find words using these tiles.": "Finde Wörter mit diesen Steinen.",
+        "Result copied.": "Ergebnis kopiert.",
+        "Highest-scoring words": "Punktbeste Wörter"
+      },
+      "uix": [
+        [
+          "^Puzzle for (.+)$",
+          "Rätsel vom $1"
+        ],
+        [
+          "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
+          "Deine Punktzahl: $1 von $2 möglich ($3 Wörter in diesem Bänkchen)"
+        ]
+      ]
+    }
   }
 }

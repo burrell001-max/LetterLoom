@@ -774,5 +774,1122 @@
         "p": "[Open de Wordle-oplosser](/wordle-solver.html)"
       }
     ]
+  },
+  "two-letter-words-by-game": {
+    "title": "Woorden van twee letters: wat elk spel accepteert",
+    "desc": "De woorden van twee letters die het meest opleveren, de verschillen tussen de woordenboeken van Scrabble, Words With Friends en Wordfeud en hoe je een woord controleert voordat je het speelt.",
+    "h1": "Woorden van twee letters: wat elk spel accepteert",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "Een woord van twee letters laat je naast een woord op het bord spelen in plaats van erdoorheen. Het is de lijst met de beste opbrengst per minuut studie, en dit is de onze, met de punten."
+      },
+      {
+        "h2": "Waarom dit de eerste lijst is die je leert"
+      },
+      {
+        "p": "Als de enige open lijn geblokkeerd is, levert een woord van twee letters aan het eind van een bestaand woord nog steeds punten op en blijft je rek in beweging, in plaats van je tot ruilen te dwingen. De tweede reden is defensief: elk woord van twee letters dat je kent is een haakje dat je op het woord van de tegenstander kunt spelen, en elk woord dat je niet kent heb je hem net cadeau gedaan. Partijen worden veel vaker beslist door deze kleine parallelle zetten dan door spectaculaire bingo's."
+      },
+      {
+        "p": "Er staan er maar 107 in onze lijst, dus de hele lijst leren is realistisch. Bij woorden van drie letters is dat niet zo."
+      },
+      {
+        "h2": "De woorden met een zware steen"
+      },
+      {
+        "p": "Dit zijn de woorden die zichzelf terugverdienen, omdat ze een J, Q, X of Z op het bord zetten zonder een premievak midden op het bord te openen."
+      },
+      {
+        "table": {
+          "head": [
+            "Woord",
+            "Scrabble",
+            "Words With Friends"
+          ],
+          "rows": [
+            [
+              "QI",
+              "11",
+              "11"
+            ],
+            [
+              "ZA",
+              "11",
+              "11"
+            ],
+            [
+              "ZO",
+              "11",
+              "11"
+            ],
+            [
+              "AX",
+              "9",
+              "9"
+            ],
+            [
+              "EX",
+              "9",
+              "9"
+            ],
+            [
+              "JO",
+              "9",
+              "11"
+            ],
+            [
+              "OX",
+              "9",
+              "9"
+            ],
+            [
+              "XI",
+              "9",
+              "9"
+            ],
+            [
+              "XU",
+              "9",
+              "10"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Wat elk spel echt accepteert"
+      },
+      {
+        "p": "Er is geen enkel officieel woordenboek. Noord-Amerikaanse toernooien gebruiken het NWL, internationale toernooien Collins Scrabble Words, en Words With Friends, Wordfeud, Wordscapes en Word Cookies houden elk hun eigen lijst bij. Ze verschillen van elkaar en alle zijn de laatste jaren herzien."
+      },
+      {
+        "p": "QI en ZA, de twee nuttigste moderne woorden van twee letters, zijn toegestaan in het huidige Noord-Amerikaanse spel en bij Collins en staan in onze lijst. Sommige apps met oudere woordenboeken weigeren ze nog, waardoor een woord op een toernooi geldig kan zijn en in het spel op je telefoon niet."
+      },
+      {
+        "p": "De praktische regel: gebruik onze lijst als brede referentie en controleer het betwiste woord in het woordenboek van jouw spel voordat je erop vertrouwt. De [woordenchecker](/word-checker.html) toont de betekenis en de punten in Scrabble en Words With Friends, meestal genoeg om een discussie aan tafel te beslechten."
+      },
+      {
+        "h2": "Ze goed spelen"
+      },
+      {
+        "ul": [
+          "<b>Speel parallel, niet erdoorheen.</b> Haak het woord aan een bestaand woord zodat je voor beide scoort, in plaats van de beurt aan twee losse stenen te verkwisten.",
+          "<b>Tel het haakje mee.</b> Vraag je voor de zet af welke letter de tegenstander aan je nieuwe lijn kan toevoegen.",
+          "<b>Houd de S.</b> Een S maakt bijna elk woord van twee letters meervoud, dus op een krap bord is hij meer waard op je rek dan op het bord.",
+          "<b>Verspil geen joker aan eentje.</b> Een joker als losse steen is in Scrabble geen geldig woord van twee letters en is bijna altijd weggegooid geld voor je flexibelste steen."
+        ]
+      },
+      {
+        "h2": "Als een woord wordt geweigerd"
+      },
+      {
+        "p": "Een weigering is informatie, geen fout in de lijst. Noteer het woord, controleer het in het woordenboek van het spel en voeg het alleen aan je mentale lijst voor dat spel toe. De pagina [tweeletterwoorden](/two-letter-words.html) groepeert ze op eerste letter als je ze alfabetisch wilt doornemen."
+      }
+    ],
+    "faq": [
+      [
+        "Is QI een geldig Scrabble-woord?",
+        "QI is toegestaan in de huidige Noord-Amerikaanse en Collins-lijsten en staat in het LetterLoom-woordenboek. Het is 11 punten waard (Q 10, I 1). Apps met oudere lijsten weigeren het soms nog."
+      ],
+      [
+        "Hoeveel woorden van twee letters zijn er?",
+        "LetterLoom noemt er 107. Officiële toernooilijsten verschillen licht van elkaar en veranderen per editie, dus het aantal schuift in de tijd op."
+      ],
+      [
+        "Waarom werd mijn woord van twee letters geweigerd?",
+        "Het spel gebruikt een ander woordenboek dan je hebt geleerd. Scrabble, Words With Friends en Wordfeud delen geen lijst, en elk heeft in recente edities woorden toegevoegd en geschrapt."
+      ]
+    ]
+  },
+  "bingo-stems": {
+    "title": "Bingostammen die elke Scrabble-speler zou moeten kennen",
+    "desc": "De stammen van zes letters die in ons woordenboek de meeste bingo's van zeven letters opleveren, de bingo's per stam en hoe je een stam aan tafel gebruikt.",
+    "h1": "Bingostammen die elke Scrabble-speler zou moeten kennen",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "Een bingo is al je zeven stenen in één beurt. Je vindt hem niet door naar je rek te staren, maar door te herkennen dat zes stenen een bekende stam zijn en dan de zevende letter te zoeken."
+      },
+      {
+        "h2": "Wat een bingo oplevert"
+      },
+      {
+        "p": "Alle zeven stenen in één beurt geven 50 bonuspunten in Scrabble en 35 in Words With Friends, bovenop de steenwaarden en de premievakken. Een bescheiden bingo van zeven stenen van één punt is al 57 in Scrabble. Landt hij op een dubbele-woordvak, dan kan hij meer waard zijn dan de rest van de partij bij elkaar."
+      },
+      {
+        "h2": "De stammen met de meeste woorden van zeven letters"
+      },
+      {
+        "p": "De tabel telt alle woorden van zeven letters in ons woordenboek die de zes letters van de stam bevatten. De stam hoeft zelf geen woord te zijn, maar elke rij is vernoemd naar een woord van zes letters dat je met die letters kunt maken, omdat spelers ze zo onthouden."
+      },
+      {
+        "table": {
+          "head": [
+            "Stam",
+            "Woorden van 7 letters",
+            "Beste zet"
+          ],
+          "rows": [
+            [
+              "A E I R S T",
+              "69",
+              "FAIREST (10)"
+            ],
+            [
+              "A E I N S T",
+              "67",
+              "ZANIEST (16)"
+            ],
+            [
+              "A E L R S T",
+              "57",
+              "STALKER (11)"
+            ],
+            [
+              "A E N R S T",
+              "54",
+              "RANKEST (11)"
+            ],
+            [
+              "A E I N R T",
+              "53",
+              "KERATIN (11)"
+            ],
+            [
+              "A E G I N R",
+              "48",
+              "ZINGARE (17)"
+            ],
+            [
+              "E I N R S T",
+              "47",
+              "REKNITS (11)"
+            ],
+            [
+              "A E P R S T",
+              "47",
+              "PATZERS (18)"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "Met A E I R S T zijn er 69 woorden van zeven letters, en daarom loont het deze combinatie te kennen: hij komt op een gewoon rek veel vaker voor dan een woord als QUIZ. De woorden in de rechterkolom leveren het meest op, niet de makkelijkst te zien woorden."
+      },
+      {
+        "h2": "Een stam aan tafel gebruiken"
+      },
+      {
+        "ul": [
+          "<b>Leer zes letters, niet zeven.</b> Een stam is een vaste set die je op je rek houdt terwijl de zevende steen elke beurt wisselt.",
+          "<b>Gooi de losse steen weg.</b> Maakt de zevende letter geen woord, speel hem dan af op een woord van twee letters en houd de stam intact.",
+          "<b>Kijk naar het bord, niet alleen naar je rek.</b> De helft van alle bingo's heeft een open letter op het bord nodig om aan te haken. Een stam met een waarschijnlijk haakje is meer waard dan een stam met een joker.",
+          "<b>Oefen met de bingozoeker.</b> Voer een rek in en de [bingozoeker](/bingo-finder.html) toont elke zet van zeven en acht letters en welke steen elk ervan voltooit."
+        ]
+      },
+      {
+        "h2": "Wanneer je de bingo laat varen"
+      },
+      {
+        "p": "Drie beurten achter een bingo aan jagen is hoe een goed rek een verlies wordt. Is het bord dicht, sta je achter en moet je nu scoren, of heeft de enige bingo een letter nodig die je niet kunt trekken, neem dan de punten die voor je liggen. De stam is er volgende beurt nog en de gespeelde stenen blijven op het bord."
+      }
+    ],
+    "faq": [
+      [
+        "Wat is een bingostam?",
+        "Een set van zes letters die met een zevende steen een woord van zeven letters vormt. Spelers leren stammen om een bingo vanaf hun rek te herkennen in plaats van ernaar te zoeken."
+      ],
+      [
+        "Wat is de beste bingostam?",
+        "Die met de meeste woorden in jouw woordenboek. Bij LetterLoom vormt A E I R S T 69 woorden van zeven letters, het hoogste aantal in de tabel."
+      ],
+      [
+        "Heeft Words With Friends bingo's?",
+        "Ja. Alle zeven stenen in één beurt geven 35 bonuspunten in Words With Friends, tegen 50 in Scrabble."
+      ]
+    ]
+  },
+  "scrabble-hooks": {
+    "title": "Haakjes in Scrabble: letters ervoor en erna",
+    "desc": "Wat een haakje is, waarom het partijen wint, en de woorden van twee en drie letters met de meeste voor- en achterhaakjes uit ons woordenboek.",
+    "h1": "Haakjes in Scrabble: letters ervoor en erna",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "Een haakje is een letter die je voor of achter een bestaand woord zet om een ander geldig woord te maken. Het is de meest opleverende zet in Scrabble en de beste manier om het bord dicht te leggen."
+      },
+      {
+        "h2": "Wat een haakje is"
+      },
+      {
+        "p": "Een achterhaakje komt aan het eind: CAT wordt CATS en CATS wordt CATSUP. Een voorhaakje komt aan het begin: CAT wordt SCAT of CHAT. De letter hoeft geen gewoon woord te maken, alleen een geldig woord, en daarom staan haakjeslijsten vol woorden die je nooit hardop zou zeggen."
+      },
+      {
+        "p": "Haakjes tellen om twee redenen. Ze laten je parallel aan een woord op het bord spelen, met punten voor je nieuwe woord en voor de letters die je raakt. En ze zijn de belangrijkste manier om een bord te sluiten: een woord zonder haakjes is voor de tegenstander veel moeilijker om op voort te bouwen."
+      },
+      {
+        "h2": "Woorden van twee letters hebben de meeste haakjes"
+      },
+      {
+        "p": "Korte woorden hebben de meeste haakjes per letter, omdat bijna elke letter er ergens aan kan. De tabel toont de woorden van twee letters uit ons woordenboek met de meeste voor- en achterhaakjes. Sommige zijn obscuur; dat is normaal, en juist daarom loont het ze te kennen."
+      },
+      {
+        "table": {
+          "head": [
+            "Woord",
+            "Voorhaakjes",
+            "Achterhaakjes"
+          ],
+          "rows": [
+            [
+              "AT",
+              "B C E F G H K L M O P Q R S T V W",
+              "E T"
+            ],
+            [
+              "IN",
+              "A B D F G H J K L P R S T W Y Z",
+              "K N S"
+            ],
+            [
+              "AS",
+              "A B F G H K L M P R T V W Z",
+              "H K P S"
+            ],
+            [
+              "AW",
+              "C D H J L M N P R S T V W Y",
+              "A E L N"
+            ],
+            [
+              "AY",
+              "B C D F G H J K L M N P R S W Y",
+              "E S"
+            ],
+            [
+              "AR",
+              "B C E F G J L M O P T V W Y",
+              "B C E F K M S T"
+            ],
+            [
+              "TA",
+              "E U",
+              "B D E G J M N O P R S T U V W X"
+            ],
+            [
+              "RE",
+              "A E I O",
+              "B C D E F G I M P S T V X"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Een haakje vinden als je vastzit"
+      },
+      {
+        "ul": [
+          "<b>Probeer eerst de S.</b> Dat is het meest voorkomende achterhaakje in het spel, en daarom loont het er een op je rek te houden.",
+          "<b>Kijk naar beide kanten.</b> We zoeken graag een letter voor het eind en vergeten dat het begin van het woord ook langer kan.",
+          "<b>Gebruik een joker als haakje.</b> Een joker kan elke letter zijn en maakt zo van een woord zonder haakjes een zet die scoort.",
+          "<b>Zoek het op.</b> De [woordenchecker](/word-checker.html) toont de haakjes van elk woord dat je invoert, zodat je het voor de zet kunt controleren."
+        ]
+      },
+      {
+        "h2": "Haakjes als verdediging"
+      },
+      {
+        "p": "Kies bij twee zetten met vergelijkbare punten die waarbij het woord de minste haakjes heeft. De tegenstander een handige S geven is hoe een comfortabele voorsprong in twee beurten verdwijnt."
+      }
+    ],
+    "faq": [
+      [
+        "Wat is een voorhaakje in Scrabble?",
+        "Een letter die je voor een woord kunt zetten om een ander geldig woord te maken. C voor RASH geeft CRASH, dus C is een voorhaakje voor RASH."
+      ],
+      [
+        "Welke haakjeletter is het nuttigst?",
+        "De S, omdat hij de meeste woorden meervoud maakt. Daarna komen D, R en de letters die veelvoorkomende voorvoegsels vormen."
+      ],
+      [
+        "Werken haakjes hetzelfde in Words With Friends?",
+        "Het idee is hetzelfde, maar het woordenboek is anders, dus sommige haakjes gelden in het ene spel en niet in het andere. Controleer het woord in het spel dat je speelt."
+      ]
+    ]
+  },
+  "wordle-letter-frequency": {
+    "title": "Letterfrequentie in Wordle, positie voor positie",
+    "desc": "Hoe vaak elke letter op elk van de vijf posities voorkomt, geteld over veelvoorkomende woorden van vijf letters, en wat de cijfers betekenen voor je volgende poging.",
+    "h1": "Letterfrequentie in Wordle, positie voor positie",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "Letterfrequentie lost geen Wordle op, maar kiest de eerste poging beter. Dit zijn de cijfers uit ons woordenboek, positie voor positie."
+      },
+      {
+        "h2": "De methode"
+      },
+      {
+        "p": "We namen 3.449 veelvoorkomende woorden van vijf letters uit het LetterLoom-woordenboek en telden elke letter op elke positie. De percentages zijn het aandeel woorden in die groep met de letter op die positie, dus 12% op de vierde positie betekent ongeveer één op de acht woorden."
+      },
+      {
+        "p": "De groep is een woordenboek, niet de antwoordenlijst van Wordle. Wordle put uit een samengestelde set veelvoorkomende woorden, dus de echte verdeling is iets vriendelijker voor alledaags taalgebruik. De rangorde van letters blijft goed overeind; de exacte percentages minder."
+      },
+      {
+        "h2": "Waar de letters vallen"
+      },
+      {
+        "p": "Elke rij noemt de acht meest voorkomende letters op die positie."
+      },
+      {
+        "table": {
+          "head": [
+            "Positie",
+            "Letters"
+          ],
+          "rows": [
+            [
+              "1",
+              "S 14,1%, C 8,1%, B 7,4%, P 6,8%, T 6,5%, F 6,3%, D 5,2%, M 5,1%"
+            ],
+            [
+              "2",
+              "A 16,6%, O 15,0%, I 11,3%, E 10,6%, R 9,1%, U 8,7%, L 7,6%, H 5,0%"
+            ],
+            [
+              "3",
+              "A 12,1%, I 10,2%, O 9,5%, R 8,0%, E 7,5%, L 6,9%, N 6,8%, U 5,9%"
+            ],
+            [
+              "4",
+              "E 23,2%, T 8,3%, N 7,5%, L 6,9%, R 5,5%, A 4,6%, S 4,3%, C 4,3%"
+            ],
+            [
+              "5",
+              "S 34,8%, E 11,2%, D 9,7%, Y 8,8%, T 6,6%, R 6,1%, L 3,9%, H 3,6%"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Wat de cijfers zeggen"
+      },
+      {
+        "p": "S en E zijn de meest voorkomende letters in de groep, maar doen verschillend werk. S is de meest voorkomende eerste en laatste letter en veel zeldzamer in het midden: meestal is het een meervoud, geen opvulling. E is het tegenovergestelde en domineert de vierde positie, waar hij de stomme E van woorden als STONE en CRANE draagt. A en O clusteren op de tweede en derde positie."
+      },
+      {
+        "p": "De praktische consequentie is dat positie telt bij je tweede poging. Weet je al dat de tweede letter een A is, dan is een letter op die plek testen weggegooide informatie; test dan positie vier, waar E het waarschijnlijkst is."
+      },
+      {
+        "h2": "Frequentie gebruiken zonder te overfitten"
+      },
+      {
+        "ul": [
+          "<b>Gebruik het alleen voor de eerste twee pogingen.</b> Daarna tellen de antwoorden die je hebt uitgesloten veel zwaarder dan de basiscijfers.",
+          "<b>Vertrouw het bord meer dan de tabel.</b> Een grijze letter is dood; geen enkele tabel verandert dat.",
+          "<b>Vraag de oplosser als het bord verwarrend is.</b> De [Wordle-oplosser](/wordle-solver.html) rangschikt de woorden die nog mogelijk zijn."
+        ]
+      },
+      {
+        "p": "J, Q, X en Z zijn zeldzaam in woorden van vijf letters. Ze in de eerste beurt testen verspilt een plek die een tien keer waarschijnlijkere letter had kunnen testen, en sluit weinig uit, omdat hun afwezigheid toch al de verwachte uitkomst was."
+      }
+    ],
+    "faq": [
+      [
+        "Welke letter komt het meest voor in Wordle?",
+        "S en E zijn het meest voorkomend in onze groep van vijf letters, gevolgd door A, R, O, L en T. De volgorde verschuift licht tussen woordenboeken, maar hetzelfde handjevol letters blijft bovenaan."
+      ],
+      [
+        "Is S een goede letter om te raden?",
+        "S is de meest voorkomende eerste en laatste letter, maar veel zeldzamer midden in een woord. Het is een sterke opening en een sterke laatste poging, en een zwakke keuze voor de tweede of derde positie."
+      ],
+      [
+        "Garandeert letterfrequentie de winst?",
+        "Nee. Frequentie zegt welke letters waarschijnlijk zijn; ze zegt niet welk van meerdere overgebleven woorden het antwoord is. Je krijgt een betere eerste poging, niet de oplossing."
+      ]
+    ]
+  },
+  "scrabble-tile-values-explained": {
+    "title": "Steenwaarden in Scrabble en hoe er gescoord wordt",
+    "desc": "Waarom elke letter waard is wat hij is, de volledige steenverdeling, hoe premievakken vermenigvuldigen en een uitgewerkt voorbeeld van één beurt.",
+    "h1": "Steenwaarden in Scrabble en hoe er gescoord wordt",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "De steenwaarden zijn niet willekeurig: ze volgen zeldzaamheid en moeilijkheid. Wie ze begrijpt, legt zware letters anders neer."
+      },
+      {
+        "h2": "Waarom de waarden zijn zoals ze zijn"
+      },
+      {
+        "p": "De letters die het vaakst in het Engels voorkomen zijn één punt waard en de vier moeilijkste acht of tien. De waarden weerspiegelen ook hoe onhandig een letter te plaatsen is: Q is 10 waard, deels omdat hij zeldzaam is en deels omdat er bijna altijd een U naast moet."
+      },
+      {
+        "table": {
+          "head": [
+            "Letter",
+            "Waarde",
+            "Stenen"
+          ],
+          "rows": [
+            [
+              "A",
+              "1",
+              "9"
+            ],
+            [
+              "B",
+              "3",
+              "2"
+            ],
+            [
+              "C",
+              "3",
+              "2"
+            ],
+            [
+              "D",
+              "2",
+              "4"
+            ],
+            [
+              "E",
+              "1",
+              "12"
+            ],
+            [
+              "F",
+              "4",
+              "2"
+            ],
+            [
+              "G",
+              "2",
+              "3"
+            ],
+            [
+              "H",
+              "4",
+              "2"
+            ],
+            [
+              "I",
+              "1",
+              "9"
+            ],
+            [
+              "J",
+              "8",
+              "1"
+            ],
+            [
+              "K",
+              "5",
+              "1"
+            ],
+            [
+              "L",
+              "1",
+              "4"
+            ],
+            [
+              "M",
+              "3",
+              "2"
+            ],
+            [
+              "N",
+              "1",
+              "6"
+            ],
+            [
+              "O",
+              "1",
+              "8"
+            ],
+            [
+              "P",
+              "3",
+              "2"
+            ],
+            [
+              "Q",
+              "10",
+              "1"
+            ],
+            [
+              "R",
+              "1",
+              "6"
+            ],
+            [
+              "S",
+              "1",
+              "4"
+            ],
+            [
+              "T",
+              "1",
+              "6"
+            ],
+            [
+              "U",
+              "1",
+              "4"
+            ],
+            [
+              "V",
+              "4",
+              "2"
+            ],
+            [
+              "W",
+              "4",
+              "2"
+            ],
+            [
+              "X",
+              "8",
+              "1"
+            ],
+            [
+              "Y",
+              "4",
+              "2"
+            ],
+            [
+              "Z",
+              "10",
+              "1"
+            ],
+            [
+              "Joker",
+              "0",
+              "2"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Hoe een beurt wordt geteld"
+      },
+      {
+        "ul": [
+          "Tel de waarde op van elke steen die je legt.",
+          "Neem de waarde mee van stenen die er al liggen en waar je nieuwe woord doorheen loopt, want die tellen ook.",
+          "Letterpremies gelden alleen voor de stenen die erop liggen. Een dubbele-lettervak onder een gespeelde letter verdubbelt die letter; voor een letter die er al lag doet het niets.",
+          "Woordpremies komen na de lettersom. Twee dubbele-woordvakken in één woord vermenigvuldigen het totaal met vier, niet twee keer met twee.",
+          "Tel de 50 bonuspunten erbij als je alle zeven stenen hebt gebruikt."
+        ]
+      },
+      {
+        "h2": "Een uitgewerkt voorbeeld"
+      },
+      {
+        "p": "QUARTZ is Q 10, U 1, A 1, R 1, T 1, Z 10: 24 punten op een gewoon vak. Op een dubbele-woordvak wordt de beurt 48. Als onderdeel van een bingo van zeven stenen komen er 50 bij, plus wat het woord op het bord doorloopt."
+      },
+      {
+        "p": "De les is dat plaatsing het van woordenschat wint. Dezelfde zes letters kunnen 24 of 48 waard zijn, afhankelijk van het vak dat je bereikt, en daarom plannen sterke spelers twee beurten vooruit in plaats van één."
+      },
+      {
+        "h2": "Words With Friends is een andere ladder"
+      },
+      {
+        "p": "Words With Friends gebruikt eigen waarden: J is 10, H is 3, U is 2 en de één-puntletters zijn A, E, I, O, R, S en T. De bonus voor alle zeven stenen is 35 in plaats van 50, en het bord heeft een andere indeling van premievakken. Wordfeud is weer anders. Een zet die in het ene spel optimaal is, is in het andere vaak middelmatig."
+      },
+      {
+        "table": {
+          "head": [
+            "Letter",
+            "Scrabble",
+            "Words With Friends"
+          ],
+          "rows": [
+            [
+              "J",
+              "8",
+              "10"
+            ],
+            [
+              "X",
+              "8",
+              "8"
+            ],
+            [
+              "Q",
+              "10",
+              "10"
+            ],
+            [
+              "Z",
+              "10",
+              "10"
+            ],
+            [
+              "K",
+              "5",
+              "5"
+            ],
+            [
+              "H",
+              "4",
+              "3"
+            ],
+            [
+              "U",
+              "1",
+              "2"
+            ],
+            [
+              "S",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Snelle checklist voor je zet"
+      },
+      {
+        "ul": [
+          "Loopt het woord door een al liggende steen met hoge waarde?",
+          "Raak je twee premievakken in plaats van één?",
+          "Laat de zet haakjes voor de tegenstander liggen?",
+          "Is wat op je rek achterblijft meer waard dan de punten die je opgeeft?"
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Hoeveel punten is een bingo in Scrabble?",
+        "Een bingo, alle zeven stenen in één beurt, voegt 50 punten toe aan de score van het woord. In Words With Friends is de bonus 35."
+      ],
+      [
+        "Hoe stapelen twee dubbele-woordvakken?",
+        "Twee dubbele-woordvakken in hetzelfde woord vermenigvuldigen het totaal met vier. Eerst gelden letterpremies, dan woordpremies, dan de bingobonus."
+      ],
+      [
+        "Scoort een joker punten?",
+        "Nee. Een joker is alleen nul waard, maar neemt de waarde aan van de letter die hij voorstelt zodra hij ligt, en kan beslissend zijn om een premievak te bereiken."
+      ]
+    ]
+  },
+  "how-to-unscramble-letters": {
+    "title": "Letters ontcijferen: een methode die werkt",
+    "desc": "Een herhaalbare methode om letters met de hand te ontcijferen, de fouten die woorden verbergen en wanneer een oplosser beter is dan jij.",
+    "h1": "Letters ontcijferen: een methode die werkt",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "Letters met de hand ontcijferen is geen kwestie van inspiratie. Vijf stappen, altijd in dezelfde volgorde, vinden meer woorden dan naar je rek staren en hopen."
+      },
+      {
+        "h2": "1. Sorteer de letters"
+      },
+      {
+        "p": "Schrijf ze op alfabetische volgorde voordat je iets anders doet. Je oog leest orde, dus een ongeordende berg verbergt woorden die vanzelf duidelijk worden zodra dezelfde letters op een rij staan. Alleen deze gewoonte levert meer op dan elke andere truc op deze pagina."
+      },
+      {
+        "h2": "2. Tel de klinkers"
+      },
+      {
+        "p": "Twee of drie klinkers is de normale vorm van een Engels woord. Heb je er vier, verwacht dan een kort woord of een woord met een klinkerpaar. Heb je er één, verwacht dan een langer woord waarin een Y of een stomme E het werk doet. Het aantal klinkers zegt welk soort woord je zoekt voordat je het vindt."
+      },
+      {
+        "h2": "3. Zoek uitgangen, geen begin"
+      },
+      {
+        "p": "Het Engels bouwt woorden vanaf het eind. Controleer -ING, -ED, -ER, -EST, -LY, -TION, -OUS, -NESS en -ABLE voordat je voorvoegsels probeert. Vormen twee van je letters een plausible uitgang, leg ze dan apart en ontcijfer de rest als een kleiner probleem."
+      },
+      {
+        "h2": "4. Begin bij het langste woord"
+      },
+      {
+        "p": "Probeer eerst alle letters te plaatsen. Een woord van zeven letters is veel meer waard dan het beste van zes, dus dertig seconden aan het volledige rek besteden voordat je genoegen neemt met een korter woord is bijna altijd de juiste ruil. Daarna zes, dan vijf."
+      },
+      {
+        "h2": "5. Benut de herhalingen"
+      },
+      {
+        "p": "Een dubbele letter is een aanwijzing, geen obstakel. Twee E's betekenen meestal dat het woord op E eindigt, of dat beide E's apart staan in een bekend patroon als EVERY of LEVEL. Twee O's betekenen bijna altijd een dubbele O."
+      },
+      {
+        "h2": "Fouten die woorden verbergen"
+      },
+      {
+        "ul": [
+          "<b>Letters in trekkingsvolgorde laten staan.</b> Orde is de sterkste vooringenomenheid van je oog.",
+          "<b>Korte woorden negeren.</b> Woorden van twee en drie letters zijn vaak de enige legale zet, zeker in Scrabble.",
+          "<b>De joker vergeten.</b> Heb je een joker, probeer hem dan om de beurt als elke letter in plaats van als losse steen.",
+          "<b>Te vroeg tevreden zijn.</b> Het eerste woord dat je ziet is zelden het beste."
+        ]
+      },
+      {
+        "h2": "Wanneer een oplosser het betere gereedschap is"
+      },
+      {
+        "p": "Voor een puzzel die je leuk vindt, ontcijfer je met de hand. Voor een spel met klok of een rek met een Q en geen U is een oplosser sneller en vollediger dan welke methode ook. De [woordenontcijferaar](./) accepteert tot vijftien letters en een vraagteken voor de joker, en geeft alle woorden gesorteerd op lengte en punten."
+      }
+    ],
+    "faq": [
+      [
+        "Wat is de snelste manier om letters te ontcijferen?",
+        "Sorteer de letters op alfabet, tel de klinkers en controleer veelvoorkomende uitgangen zoals -ING en -ED voordat je hele woorden probeert. Het sorteren is wat de rest van de methode laat werken."
+      ],
+      [
+        "Hoe ontcijfer ik letters met een joker?",
+        "Typ een vraagteken waar de joker staat. Een joker kan elke letter zijn en vermenigvuldigt zo de beschikbare woorden; een oplosser test alle mogelijkheden op een manier die je met de hand niet kunt."
+      ],
+      [
+        "Waarom vind ik geen woord met mijn letters?",
+        "Meestal gebruikt het woord een letter die je over het hoofd zag, of is het een kort woord dat je hebt afgedaan. Probeer eerst de combinaties van twee letters en werk dan in lengte omhoog in plaats van omlaag."
+      ]
+    ]
+  },
+  "words-with-no-vowels": {
+    "title": "Woorden zonder klinkers: de lijst en hoe je ze speelt",
+    "desc": "Alle woorden in ons woordenboek zonder A, E, I, O of U, met punten, waarom Y als klinker telt en wanneer deze woorden partijen winnen.",
+    "h1": "Woorden zonder klinkers: de lijst en hoe je ze speelt",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "Een rek vol medeklinkers lijkt onspeelbaar tot je je herinnert dat het Engels woorden heeft zonder enige geschreven klinker. Het zijn er weinig, ze zijn kort en ze redden elke vastgelopen partij."
+      },
+      {
+        "h2": "Ja, ze bestaan"
+      },
+      {
+        "p": "Een woord heeft geen geschreven klinker nodig om uitspreekbaar te zijn: het heeft een klinkerklank nodig, en in het Engels wordt die klank vaak gedragen door een Y, een W of een lettergreepvormende medeklinker. Ons woordenboek bevat 121 woorden zonder A, E, I, O of U."
+      },
+      {
+        "p": "De korte zijn de nuttige. Tot de best speelbare horen BY, MY, SH, HM, MM, TSK, CWM, CRWTH, CRYPT, GLYPH, GYM, GYPSY, HYMNS, LYNX, MYTH, NYMPH, PLY, PRY, RHYTHM, SKY, SLY, SPY, STY, TRY, WHY en WRY."
+      },
+      {
+        "h2": "De Y doet het werk van de klinker"
+      },
+      {
+        "p": "Bijna alle bekende voorbeelden leunen op de Y: CRYPT, GYM, LYMPH, MYTH, NYMPH, RHYTHM. In Scrabble is Y 4 punten waard, waardoor NYMPH een respectabele 15 is voor elk premievak."
+      },
+      {
+        "h2": "Woorden zonder enige klinker, zelfs geen Y"
+      },
+      {
+        "p": "Een kleinere groep heeft geen A, E, I, O, U en ook geen Y. Het zijn vooral ontleningen aan het Welsh en andere talen, plus een paar tussenwerpsels die via gewoon gebruik in het woordenboek kwamen: CRWTH, CWM, CWTCH, TSK, PFFT, PSST, SHH, HMM, BRR en NTH."
+      },
+      {
+        "h2": "Waarom ze in een partij tellen"
+      },
+      {
+        "ul": [
+          "<b>Ze redden slechte rekken.</b> Een hand vol medeklinkers zonder klinker lijkt onmogelijk tot je je CRWTH, CWM of TSK herinnert.",
+          "<b>Ze zijn moeilijk te behaken.</b> Korte medeklinkerclusters geven de tegenstander heel weinig om op te bouwen.",
+          "<b>Controleer ze voor je ruilt.</b> Een ruil kost een beurt en geeft informatie weg; een woord van vier letters dat drie medeklinkers kwijtmaakt kost meestal minder."
+        ]
+      },
+      {
+        "h2": "Ze spelen zonder een beurt te verliezen"
+      },
+      {
+        "p": "Woorden zonder klinkers zijn kort, dus hun waarde zit in de plaatsing, niet in de ruwe punten. Leg ze waar ze een premievak bereiken of waar ze een lijn blokkeren die de tegenstander opbouwt. En controleer het woord in het woordenboek van je spel: dit is precies de categorie waarin lijsten het meest verschillen, en een betwist woord kost je de beurt."
+      },
+      {
+        "p": "Voor de volledige set in context groepeert de pagina [woordenlijsten](/word-lists.html) alle woorden op lengte, en de [woordenchecker](/word-checker.html) bevestigt elk ervan."
+      }
+    ],
+    "faq": [
+      [
+        "Wat is een woord zonder klinkers?",
+        "CRYPT, GYM, MYTH, LYMPH en RHYTHM hebben geen A, E, I, O of U. Woorden zonder die letters én zonder Y zijn onder meer CRWTH, CWM en TSK."
+      ],
+      [
+        "Is Y een klinker in Scrabble?",
+        "Y is een letter van 4 punten en kan in een woord als klinker werken. Het spel deelt letters niet in klinkers en medeklinkers in; het controleert alleen of het woord in het woordenboek staat."
+      ],
+      [
+        "Zijn woorden zonder klinkers toegestaan in Words With Friends?",
+        "Sommige wel, sommige niet, omdat de woordenboeken verschillen. Controleer het woord in het spel dat je speelt voordat je erop vertrouwt."
+      ]
+    ]
+  },
+  "scrabble-blank-tile-strategy": {
+    "title": "Jokerstrategie: vroeg spelen of bewaren",
+    "desc": "Wat een joker waard is, wanneer je hem speelt en wanneer je hem houdt, hoe je hem in een oplosser invoert en de fouten die de beste steen uit het zakje verspillen.",
+    "h1": "Jokerstrategie: vroeg spelen of bewaren",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "De joker scoort nul punten en is toch de waardevolste steen in Scrabble. De kunst is te weten wanneer die nul een koopje is en wanneer verspilling."
+      },
+      {
+        "h2": "Wat een joker werkelijk is"
+      },
+      {
+        "p": "Een standaard Scrabble heeft twee jokers. Elk kan elke letter voorstellen, is alleen nul waard en neemt op het bord de waarde aan van de letter die hij voorstelt. In Words With Friends geldt dezelfde regel."
+      },
+      {
+        "p": "Omdat hij niets scoort, wordt hij makkelijk onderschat. Omdat hij elke letter kan zijn, is hij de enige steen die elk woord dat je ziet kan voltooien. Die twee feiten trekken verschillende kanten op, en de kunst is te weten welke deze beurt telt."
+      },
+      {
+        "h2": "De joker is meer waard dan zijn nul"
+      },
+      {
+        "p": "Zie de joker als een gratis letter die ook een plaatsingsprobleem oplost. Hij maakt van een rek zonder bingo een bingo, zet een Q op het bord zonder U, of haakt een woord aan een lijn die geen andere steen bereikt. De punten komen in elk geval uit de zet, niet uit de steen."
+      },
+      {
+        "h2": "Vroeg spelen of bewaren?"
+      },
+      {
+        "p": "Speel de joker vroeg als hij een bingo vrijmaakt, als hij een Q of Z redt die anders op je rek blijft liggen, of als het bord dichtgaat en je nu moet scoren. Houd hem als het bord open is, als je rek al in balans is en als een bingo volgende beurt meer waard zou zijn dan de punten voor je."
+      },
+      {
+        "p": "Wat je niet moet doen, is een joker uitgeven aan een woord van twee of drie letters voor een handvol punten. Die ruil loont bijna nooit."
+      },
+      {
+        "h2": "De drie beste toepassingen"
+      },
+      {
+        "ul": [
+          "<b>Een bingo.</b> Zeven stenen met een joker is de meest voorkomende route naar de bonus van 50 punten.",
+          "<b>Een redding.</b> Q en Z zijn elk 10 waard; een joker die er één op een premievak brengt is vaak de best scorende zet die beschikbaar is.",
+          "<b>Een haakje.</b> Op een gesloten bord kan de joker de enige letter zijn die je woord aan de liggende stenen verbindt."
+        ]
+      },
+      {
+        "h2": "Een joker in een oplosser invoeren"
+      },
+      {
+        "p": "Typ een vraagteken waar de joker staat. De [woordenontcijferaar](./) en de [bingozoeker](/bingo-finder.html) behandelen ? als elke letter, zodat je ziet wat een joker je echt kan opleveren voordat je hem speelt."
+      },
+      {
+        "h2": "Fouten die een joker verspillen"
+      },
+      {
+        "ul": [
+          "Hem spelen als dubbel van een letter die je al hebt.",
+          "Hem gebruiken voor een woord dat de tegenstander makkelijk kan behaken.",
+          "Beide jokers tot het eindspel bewaren, wanneer het bord dicht is en geen van beide geplaatst kan worden."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Hoeveel jokers zitten er in Scrabble?",
+        "Twee. Elk scoort nul en kan elke letter voorstellen. Words With Friends gebruikt ook twee jokers."
+      ],
+      [
+        "Moet ik mijn joker voor een bingo bewaren?",
+        "Alleen als een bingo realistisch is. Op een open bord met een gebalanceerd rek is bewaren redelijk; op een sluitend bord is hem uitgeven om nu te scoren meestal beter."
+      ],
+      [
+        "Hoe voer ik een joker in een oplosser in?",
+        "Typ een vraagteken op zijn plaats. LetterLoom behandelt ? als elke letter en rangschikt de woorden die eruit komen."
+      ]
+    ]
+  },
+  "_tools": {
+    "word-checker": {
+      "h1": "Scrabble-woordchecker: is dit een geldig woord?",
+      "desc": "Controleer of een woord geldig is, bekijk de punten bij Scrabble en Words With Friends, de betekenis, de anagrammen en de letters die je kunt aanplakken.",
+      "t": {
+        "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
+        "h1": "Scrabble-woordchecker: is dit een geldig woord?",
+        "p2": "Typ een woord en zie of het in ons woordenboek staat, hoeveel het in elk spel oplevert, wat het betekent en welke letters je kunt toevoegen om nieuwe woorden te maken.",
+        "ph": "TYP EEN WOORD",
+        "aria": "Te controleren woord",
+        "h2": "Wat de checker je vertelt",
+        "ul": "<li><b>Geldig of niet</b> in het ENABLE-woordenboek dat deze site gebruikt.</li><li><b>Punten</b> bij Scrabble en Words With Friends, vóór premievakjes.</li><li><b>Haken</b>: letters die je voor of achter het woord kunt zetten om een ander geldig woord te maken. Zo speel je naast woorden die al op het bord liggen.</li><li><b>Anagrammen</b>: andere woorden met dezelfde letters.</li>",
+        "p3": "Onze lijst lijkt op de officiële Scrabble-woordenboeken, maar is niet identiek. Staat een woord als ongeldig terwijl jij het kent, kijk dan in het officiële woordenboek van jouw spel. Zie <a href=\"word-list-explained.html\">onze woordenlijst uitgelegd</a>."
+      },
+      "ui": {
+        "Ready.": "Klaar.",
+        "Loading dictionary…": "Woordenboek laden…",
+        "Enter at least two letters.": "Typ minstens twee letters.",
+        "Could not load the word list. Please reload the page.": "De woordenlijst kon niet worden geladen. Herlaad de pagina.",
+        "Add a letter to the end": "Letter achteraan toevoegen",
+        "Add a letter to the front": "Letter vooraan toevoegen",
+        "Anagrams": "Anagrammen",
+        "None in our list.": "Geen in onze lijst.",
+        "points": "punten",
+        "points · Words With Friends": "punten · Words With Friends"
+      },
+      "uix": [
+        [
+          "^(\\d+) letters · Scrabble$",
+          "$1 letters · Scrabble"
+        ],
+        [
+          "^(\\S+) is a valid word$",
+          "$1 is een geldig woord"
+        ],
+        [
+          "^(\\S+) is not in our dictionary$",
+          "$1 staat niet in ons woordenboek"
+        ]
+      ]
+    },
+    "wordle-solver": {
+      "h1": "Wordle-oplosser en hulp bij kruiswoordpatronen",
+      "desc": "Filter het woordenboek met de groene, gele en grijze letters die je kent en rangschik de overgebleven woorden op hoe nuttig een poging is.",
+      "t": {
+        "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
+        "h1": "Wordle-oplosser en hulp bij kruiswoordpatronen",
+        "p2": "Vul in wat je over het verborgen woord weet. De hulp filtert het woordenboek en rangschikt de overgebleven woorden op hoe nuttig een poging is.",
+        "la": "Woordlengte",
+        "la2": "Groen: letters op de juiste plek",
+        "la3": "Geel: letters die in het woord zitten maar NIET op die plek",
+        "la4": "Grijs: letters die niet in het woord zitten",
+        "ph": "bijv. rtsn",
+        "p3": "Woordenboek laden…",
+        "h2": "Zo gebruik je het",
+        "ol": "<li>Kies de woordlengte (5 voor Wordle).</li><li>Zet elke groene letter in het juiste vakje en laat de andere leeg.</li><li>Zet gele letters onder de plek waar je ze zag. Een gele letter zit in het woord, maar niet daar.</li><li>Zet grijze letters in het laatste vakje.</li><li>Gebruik de lijst met <b>beste pogingen</b>: die rangschikt woorden op hoe vaak hun letters voorkomen bij de overgebleven kandidaten, zodat één poging zo veel mogelijk opties schrapt.</li>",
+        "h22": "Goed om te weten",
+        "ul": "<li>Het werkt ook als <b>hulp bij kruiswoordraadsels en patronen</b>: vul de bekende letters in en laat de rest leeg.</li><li>Onze lijst bevat elk woord uit het ENABLE-woordenboek, dat groter is dan de antwoordenlijst die Wordle echt gebruikt. Er kunnen obscure woorden opduiken; de rangschikking kiest veelvoorkomende letters, geen veelvoorkomende woorden.</li><li>Staat een letter zowel groen of geel als grijs (een herhaalde letter in je poging), dan telt hij als aanwezig en beperkt de hulp het aantal keren niet.</li>",
+        "p4": "Ook handig: <a href=\"./\">woorden ontcijferen</a>, <a href=\"how-to-solve-anagrams.html\">anagrammen oplossen</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "Woordenboek laden…"
+      }
+    },
+    "bingo-finder": {
+      "h1": "Scrabble-bingozoeker: woorden van 7 en 8 letters",
+      "desc": "Voer 4 tot 7 letters in, gebruik ? voor een joker en zie woorden die al je stenen gebruiken, plus de letters die je plank verlengen.",
+      "t": {
+        "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
+        "h1": "Scrabble-bingozoeker: woorden van 7 en 8 letters",
+        "p2": "Voer 4 tot 7 stenen in (gebruik ? voor een joker). Zie woorden die al je stenen gebruiken en de extra letters die je plank in een langer woord veranderen.",
+        "ph": "JOUW PLANK",
+        "aria": "Jouw plank",
+        "h2": "Wat is een bingo?",
+        "p3": "Bij Scrabble levert het spelen van alle zeven stenen van je plank in één beurt 50 bonuspunten op: een bingo. Words With Friends beloont dat met een kleinere bonus. Bingo's vinden is de vaardigheid die sterke spelers het duidelijkst scheidt van gelegenheidsspelers.",
+        "h22": "Zo lees je de resultaten",
+        "ul": "<li><b>Gebruikt al je stenen</b>: woorden die elke letter van je plank gebruiken. Met zeven stenen zijn dat bingo's.</li><li><b>Eén letter erbij</b>: voor elke mogelijke extra letter de langere woorden die je zou kunnen maken. Met zeven stenen staat die letter al op het bord (een bingo van acht letters dwars erdoorheen). Met zes stenen is het de letter die je zou moeten trekken voor een bingo van zeven.</li>",
+        "p4": "Voer een <b>?</b> in voor een joker. Strategie: zie de <a href=\"scrabble-strategy-guide.html\">Scrabble-strategiegids</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "Woordenboek laden…",
+        "Enter 4 to 7 tiles.": "Voer 4 tot 7 stenen in.",
+        "Type your tiles.": "Typ je stenen.",
+        "Eight-letter words through a board letter": "Woorden van acht letters door een bordletter"
+      },
+      "uix": [
+        [
+          "^(\\d)-letter word$",
+          "woord van $1 letters"
+        ]
+      ]
+    },
+    "quordle-solver": {
+      "h1": "Quordle-oplosser: hulp voor vier borden",
+      "desc": "Houd alle vier de borden tegelijk bij, zie welke woorden nog passen en vind pogingen die meerdere borden tegelijk helpen.",
+      "t": {
+        "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
+        "h1": "Quordle-oplosser: hulp voor vier borden",
+        "p2": "Houd alle vier de borden tegelijk bij. Vul per bord in wat je weet en zie welke woorden nog passen, plus pogingen die meerdere borden tegelijk helpen.",
+        "p3": "Woordenboek laden…",
+        "h2": "Zo gebruik je het",
+        "ol": "<li>Zet per bord groene letters op hun plek, gele onder de plek waar ze verschenen en grijze in het laatste vakje.</li><li>De borden verversen terwijl je typt en elk bord laat zien hoeveel woorden er nog passen.</li><li>De <b>beste gedeelde poging</b> rangschikt woorden op hoeveel letters ze op alle onopgeloste borden testen, zodat één poging dubbel werkt.</li><li>Heb je een bord opgelost, zet het antwoord in de groene vakjes; dat bord valt uit de gedeelde ranglijst.</li>",
+        "p4": "Het filtert net als onze <a href=\"wordle-solver.html\">Wordle-oplosser</a>. Ons woordenboek is groter dan de antwoordenlijst van het spel, dus obscure woorden kunnen opduiken."
+      },
+      "ui": {
+        "Loading dictionary…": "Woordenboek laden…",
+        "Enter clues for your boards.": "Voer de aanwijzingen voor je borden in.",
+        "Best shared guesses": "Beste gedeelde pogingen"
+      }
+    },
+    "spelling-bee-solver": {
+      "h1": "Spelling Bee-oplosser: alle woorden en de pangram",
+      "desc": "Voer de zeven letters van de honingraat in, markeer de middelste letter en krijg alle passende woorden, gegroepeerd op lengte en met pangrams gemarkeerd.",
+      "t": {
+        "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
+        "h1": "Spelling Bee-oplosser: alle woorden en de pangram",
+        "p2": "Voer de zeven letters van de honingraat in en markeer de middelste letter. De oplosser toont elk passend woord, gegroepeerd op lengte en met pangrams gemarkeerd.",
+        "la": "Middelste letter (verplicht in elk woord)",
+        "ph": "ABCDEF",
+        "aria": "Buitenste letters",
+        "ariac": "Middelste letter",
+        "p3": "Woordenboek laden…",
+        "h2": "Hoe de regels werken",
+        "ul": "<li>Woorden hebben <b>vier letters of meer</b>.</li><li>Elk woord moet de <b>middelste letter</b> bevatten.</li><li>Alleen de zeven letters zijn toegestaan, en ze mogen herhaald worden.</li><li>Een <b>pangram</b> gebruikt alle zeven letters minstens één keer.</li><li>Gebruikelijke puntentelling: een woord van vier letters is 1 punt, langere woorden een punt per letter en een pangram 7 extra punten. Wij tonen die scores.</li>",
+        "h22": "Waarschijnlijke antwoorden en andere geldige woorden",
+        "p4": "Ons woordenboek is groot en bevat veel obscure woorden die de puzzel niet accepteert. We splitsen de resultaten in <b>waarschijnlijke antwoorden</b> (gewone woorden met een betekenis in ons woordenboek) en <b>andere geldige woorden</b>. Het officiële spel gebruikt zijn eigen samengestelde lijst, dus een woord dat wij tonen kan geweigerd worden en een zeldzaam woord dat het wél accepteert kan ontbreken.",
+        "p5": "Ook handig: <a href=\"./\">woorden ontcijferen</a>, <a href=\"wordle-solver.html\">Wordle-oplosser</a>, <a href=\"how-to-solve-anagrams.html\">anagrammen oplossen</a>."
+      },
+      "ui": {
+        "Loading dictionary…": "Woordenboek laden…",
+        "Enter the center letter and all six outer letters.": "Voer de middelste letter en alle zes buitenste letters in."
+      },
+      "uix": [
+        [
+          "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
+          "$1 woorden, $2 pangrammen, $3 punten in totaal (voordat de eigen woordenlijst van de puzzel wordt toegepast)."
+        ]
+      ]
+    },
+    "daily-rack": {
+      "h1": "Dagelijkse plank: elke dag een nieuwe Scrabble-puzzel",
+      "desc": "Elke dag dezelfde zeven stenen voor iedereen, en elke plank verbergt minstens één bingo van zeven letters. Hoe dicht kom je bij de topscore?",
+      "t": {
+        "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
+        "h1": "Dagelijkse plank: elke dag een nieuwe Scrabble-puzzel",
+        "p2": "Iedereen krijgt elke dag dezelfde zeven stenen en elke plank verbergt minstens één bingo van zeven letters. Hoe dicht kom je bij de best mogelijke score?",
+        "ph": "JOUW WOORD",
+        "aria": "Jouw woord",
+        "b": "Spelen",
+        "p3": "Laden…",
+        "b2": "Beste woorden tonen",
+        "b3": "Resultaat kopiëren",
+        "h2": "Zo wordt er geteld",
+        "ul": "<li>Elk woord telt met de Scrabble-letterwaarden, zonder premievakjes.</li><li>Alle zeven stenen gebruiken geeft de 50 punten van een bingo.</li><li>Elk woord telt één keer. Je score is de som van alle woorden die je vindt.</li><li>Woorden moeten in ons woordenboek staan (ENABLE). Planken bevatten nooit jokers.</li>",
+        "p5": "Elke dag om middernacht (jouw tijd) verschijnt een nieuwe plank. Met je eigen letters oefenen? Gebruik de <a href=\"./\">woordenontcijferaar</a> of de <a href=\"bingo-finder.html\">bingozoeker</a>."
+      },
+      "ui": {
+        "Loading…": "Laden…",
+        "Find words using these tiles.": "Vind woorden met deze stenen.",
+        "Result copied.": "Resultaat gekopieerd.",
+        "Highest-scoring words": "Woorden met de hoogste score"
+      },
+      "uix": [
+        [
+          "^Puzzle for (.+)$",
+          "Puzzel van $1"
+        ],
+        [
+          "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
+          "Jouw score: $1 van $2 mogelijk ($3 woorden op deze plank)"
+        ]
+      ]
+    }
   }
 }
