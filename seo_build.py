@@ -47,7 +47,7 @@ TABS = [('en', 'English'), ('es', 'Español'), ('fr', 'Français'),
         ('de', 'Deutsch'), ('pt', 'Português'), ('it', 'Italiano'),
         ('nl', 'Nederlands'), ('ja', '日本語'), ('ko', '한국어'),
         ('ar', 'العربية')]
-CONTENT_LANGS = ('en', 'nl', 'es')
+CONTENT_LANGS = ('en', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar')
 
 TAB_CSS = """<style>
 .ll-tabs{display:flex;flex:1 1 100%;flex-wrap:nowrap;gap:.3rem;overflow-x:auto;max-width:100%;padding:.15rem 0 .35rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -230,9 +230,13 @@ def process(path):
     t = add_alternates(t, path)
     t = add_tabs(t, path)
 
-    # language module
+    # language module (the home-page bundle must load first so lang.js can merge it)
     if 'lang.js' not in t:
         t = t.replace('</body>', '<script src="lang.js" defer></script></body>', 1)
+    if pid == 'home' and 'lang-home.js' not in t:
+        t = t.replace('<script src="lang.js" defer></script>',
+                      '<script src="lang-home.js" defer></script>'
+                      '<script src="lang.js" defer></script>', 1)
 
     if t != orig:
         with open(path, 'w', encoding='utf-8', newline='') as f:

@@ -88,10 +88,11 @@ hub=''.join(f'<h2>{k}</h2><div>'+''.join(f'<a class="chip m-1" href="{f}">{t.spl
 page('word-lists.html','Word Lists: Words by Length, Start and End','Browse word lists by length, first letter and last letter, plus unscramble pages for popular words, with Scrabble points.','Word Lists',f'<p>LetterLoom has {len(out)+1:,} word lists: {nlen} that group words by length and by first or last letter, {nstart} by first letter across all lengths, and {nun} that unscramble a single word. Every word is shown with its Scrabble value. You can also <a href="index.html">unscramble your own letters</a>.</p>{hub}')
 ex={'404.html'};urls=[f for f in sorted(os.listdir('.')) if f.endswith('.html') and f not in ex and not f.startswith('google') and not gen(f)]
 d=datetime.date.today().isoformat()
-ALTC=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{B}{"" if c=="en" else "?lang="+c}"/>' for c in ('en','nl','es'))
+LC=seo_build.CONTENT_LANGS
+ALTC=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{B}{"" if c=="en" else "?lang="+c}"/>' for c in LC)
 HOME=f'<url><loc>{B}</loc><lastmod>{d}</lastmod>{ALTC}</url>'
 rest=''.join(f'<url><loc>{B}{f}</loc><lastmod>{d}</lastmod></url>' for f in urls if f!='index.html')
-VAR=''.join(f'<url><loc>{B}?lang={c}</loc><lastmod>{d}</lastmod>{ALTC}</url>' for c in ('nl','es'))
+VAR=''.join(f'<url><loc>{B}?lang={c}</loc><lastmod>{d}</lastmod>{ALTC}</url>' for c in LC if c!='en')
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+HOME+rest+VAR+'</urlset>')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {B}sitemap.xml\n')
 print(len(out),'pages generated;',sum(1 for f,t in out if gen(f)),'set to noindex;',len(urls),'in sitemap')

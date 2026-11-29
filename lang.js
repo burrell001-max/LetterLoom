@@ -35,7 +35,7 @@
   ];
   /* Languages whose page content is actually translated. Everything else gets
    * the translated chrome and a notice; see BUILD.md. */
-  var CONTENT_LANGS = ['en', 'nl', 'es'];
+  var CONTENT_LANGS = ['en', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar'];
 
   /* Chrome: footer navigation, theme button, language label and the notice
    * shown on pages that have no translated content yet. */
@@ -68,6 +68,13 @@
   var L = window.__llLang || 'en';
   var PAGE = document.documentElement.getAttribute('data-page') || window.__llPage || 'home';
   var T = {};
+  /* Home-page translations for the seven languages not defined below live in
+   * lang-home.js, which is loaded first on the home page only. */
+  if (window.__llHomeT) {
+    for (var hk in window.__llHomeT) {
+      if (Object.prototype.hasOwnProperty.call(window.__llHomeT, hk)) T[hk] = window.__llHomeT[hk];
+    }
+  }
 
   /* Only the home page carries a translation, so ?lang= is preserved on links
    * to it and stripped from links to every English-only page. */
@@ -243,6 +250,33 @@
     if (el) el.setAttribute('href', href);
   }
 
+  /* Replace the English strings inside the page's JSON-LD with the active
+   * language so structured data and visible copy agree. */
+  function translateSchema(d) {
+    if (!d || !d.faq) return;
+    var nodes = document.querySelectorAll('script[type="application/ld+json"]');
+    Array.prototype.forEach.call(nodes, function (s) {
+      var j;
+      try { j = JSON.parse(s.textContent); } catch (e) { return; }
+      var g = j['@graph'] || [j];
+      g.forEach(function (n) {
+        if (n['@type'] === 'FAQPage') {
+          n.mainEntity = d.faq.map(function (q) {
+            return { '@type': 'Question', name: q[0],
+                     acceptedAnswer: { '@type': 'Answer', text: q[1] } };
+          });
+          n.inLanguage = L;
+        }
+        if (n['@type'] === 'WebApplication') {
+          n.description = d.desc;
+          n.inLanguage = L;
+        }
+        if (n['@type'] === 'WebSite') n.inLanguage = L;
+      });
+      s.textContent = JSON.stringify(j);
+    });
+  }
+
   function addAlternates() {
     document.head.querySelectorAll('link[rel="alternate"][data-ll]').forEach(function (n) { n.remove(); });
     var frag = document.createDocumentFragment();
@@ -412,6 +446,7 @@
     setMeta('name', 'twitter:description', d.desc);
     setCanonical(BASE + '?lang=' + L);
     translateHome(d);
+    translateSchema(d);
   } else {
     /* body copy on this page is English, so the language attribute must say so */
     document.documentElement.lang = 'en';
