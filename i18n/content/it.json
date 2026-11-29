@@ -6,42 +6,94 @@
     "updated": "Ultimo aggiornamento: 29 novembre 2026",
     "legal": "Questa pagina è una traduzione della versione inglese. In caso di discrepanze, prevale il testo inglese.",
     "blocks": [
-      {"p": "LetterLoom è un risolutore di parole e di anagrammi gratuito. Questa informativa spiega, in parole semplici, quali informazioni vengono e non vengono raccolte quando usi il sito. Non ci sono account, iscrizioni né moduli che chiedano dati personali."},
-      {"h2": "Informazioni che raccogliamo noi"},
-      {"p": "Nessuna. Non gestiamo un archivio dei visitatori e non ti chiediamo di registrarti. Non possiamo sapere chi ha usato il sito, quali lettere ha digitato o quale modalità di gioco ha scelto."},
-      {"h2": "Le lettere che digiti restano nel tuo browser"},
-      {"p": "La ricerca avviene interamente sul tuo dispositivo. Le lettere, i filtri e le liste di parole che inserisci non vengono inviati a noi né a nessun server. La barra degli indirizzi può aggiornarsi con le tue lettere (per esempio [code]#aeinrst[/code]) per permetterti di salvare o condividere una griglia, ma quella parte dell'indirizzo resta nel browser e non viene mai trasmessa al caricamento della pagina."},
-      {"h2": "Dati salvati sul tuo dispositivo"},
-      {"ul": [
-        "<b>Preferenza del tema.</b> La scelta tra chiaro e scuro viene salvata nell'archivio locale del browser con la chiave [code]t[/code].",
-        "<b>File memorizzati.</b> Un service worker può salvare le pagine e le liste di parole perché LetterLoom si apra più rapidamente e funzioni anche offline."
-      ]},
-      {"p": "Questi dati non lasciano mai il tuo dispositivo. Puoi cancellarli in qualsiasi momento dalle impostazioni del sito del browser oppure cancellando i dati del sito per questo indirizzo."},
-      {"h2": "Definizioni delle parole"},
-      {"p": "Quando tocchi una parola, LetterLoom consulta prima le proprie definizioni, incluse nel sito. Se non c'è una definizione salvata, la pagina può richiederla al servizio gratuito di terze parti [code]api.dictionaryapi.dev[/code]. La richiesta contiene solo la parola che hai toccato e, come ogni richiesta web, il tuo indirizzo IP e i dati del browser sono visibili a quel servizio. La tua griglia completa non viene mai inviata."},
-      {"h2": "Hosting e log del server"},
-      {"p": "LetterLoom è ospitato su GitHub Pages. GitHub può conservare log standard del server, come indirizzi IP, percorsi delle richieste e informazioni sul browser, per motivi di sicurezza e operativi. Non abbiamo accesso a quei log. Vedi l'[informativa sulla privacy di GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) per i dettagli."},
-      {"h2": "Pubblicità e Google AdSense"},
-      {"p": "LetterLoom è finanziato dalla pubblicità di Google AdSense. Quando vengono mostrati annunci su questo sito:"},
-      {"ul": [
-        "Fornitori terzi, tra cui Google, usano cookie per mostrare annunci basati sulle tue visite precedenti a questo e ad altri siti.",
-        "L'uso dei cookie pubblicitari da parte di Google consente a Google e ai suoi partner di mostrarti annunci basati sulla tua visita a questo sito e ad altri siti internet.",
-        "Ai visitatori dello Spazio economico europeo, del Regno Unito e della Svizzera viene chiesto il consenso tramite il messaggio di consenso di Google pubblicato per questo sito in AdSense, prima che vengano usati cookie pubblicitari. Puoi modificare o revocare la scelta in qualsiasi momento dallo stesso messaggio.",
-        "I visitatori di alcuni stati degli Stati Uniti possono gestire le proprie scelte sulla privacy pubblicitaria tramite il messaggio privacy di Google per quegli stati, anch'esso pubblicato per questo sito.",
-        "Puoi disattivare la pubblicità personalizzata dalle [Impostazioni annunci di Google](https://adssettings.google.com) e disattivare l'uso dei cookie di alcuni fornitori terzi per la pubblicità personalizzata su [www.aboutads.info](https://www.aboutads.info).",
-        "Come Google utilizza le informazioni dei siti che usano i suoi servizi è descritto su [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)."
-      ]},
-      {"p": "Non controlliamo i cookie impostati dagli inserzionisti e non riceviamo i dati personali che usano per scegliere gli annunci. Se rifiuti i cookie pubblicitari potresti comunque vedere annunci, ma non saranno personalizzati."},
-      {"h2": "Analisi"},
-      {"p": "LetterLoom non usa Google Analytics e non carica Google Tag Manager. Non contiamo le visite con prodotti di analisi di terze parti, quindi non impostiamo cookie analitici."},
-      {"h2": "Minori"},
-      {"p": "LetterLoom è uno strumento di parole per il pubblico generale e non è rivolto a minori di 13 anni. Non raccogliamo consapevolmente informazioni personali da nessuno, compresi i minori."},
-      {"h2": "I tuoi diritti e le richieste di cancellazione"},
-      {"p": "Poiché non raccogliamo informazioni personali, di solito non c'è nulla che possiamo consultare, correggere o cancellare per tuo conto. L'archivio locale e i file memorizzati possono essere eliminati cancellando i dati del sito nel browser. Se ritieni che conserviamo informazioni su di te, o vuoi presentare una richiesta sulla protezione dei dati, scrivi a [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com) spiegando cosa vorresti eliminare. Risponderemo entro pochi giorni lavorativi indicando cosa possiamo e non possiamo fare, compreso se la richiesta va indirizzata a Google per dati pubblicitari che non riceviamo mai."},
-      {"h2": "Modifiche a questa informativa"},
-      {"p": "Possiamo aggiornare questa informativa quando cambiano il sito o i servizi che utilizza. La data in cima alla pagina indica l'ultima revisione."},
-      {"h2": "Contatti"},
-      {"p": "Domande su questa informativa? Scrivi a [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com) o usa la [pagina dei contatti](/contact.html). Per l'uso dei cookie vedi la [Cookie policy](/cookies.html)."}
+      {
+        "p": "LetterLoom è un risolutore di parole e di anagrammi gratuito. Questa informativa spiega, in parole semplici, quali informazioni vengono e non vengono raccolte quando usi il sito. Non ci sono account, iscrizioni né moduli che chiedano dati personali."
+      },
+      {
+        "h2": "Informazioni che raccogliamo noi"
+      },
+      {
+        "p": "Nessuna. Non gestiamo un archivio dei visitatori e non ti chiediamo di registrarti. Non possiamo sapere chi ha usato il sito, quali lettere ha digitato o quale modalità di gioco ha scelto."
+      },
+      {
+        "h2": "Le lettere che digiti restano nel tuo browser"
+      },
+      {
+        "p": "La ricerca avviene interamente sul tuo dispositivo. Le lettere, i filtri e le liste di parole che inserisci non vengono inviati a noi né a nessun server. La barra degli indirizzi può aggiornarsi con le tue lettere (per esempio [code]#aeinrst[/code]) per permetterti di salvare o condividere una griglia, ma quella parte dell'indirizzo resta nel browser e non viene mai trasmessa al caricamento della pagina."
+      },
+      {
+        "h2": "Dati salvati sul tuo dispositivo"
+      },
+      {
+        "ul": [
+          "<b>Preferenza del tema.</b> La scelta tra chiaro e scuro viene salvata nell'archivio locale del browser con la chiave [code]t[/code].",
+          "<b>File memorizzati.</b> Un service worker può salvare le pagine e le liste di parole perché LetterLoom si apra più rapidamente e funzioni anche offline."
+        ]
+      },
+      {
+        "p": "Questi dati non lasciano mai il tuo dispositivo. Puoi cancellarli in qualsiasi momento dalle impostazioni del sito del browser oppure cancellando i dati del sito per questo indirizzo."
+      },
+      {
+        "h2": "Definizioni delle parole"
+      },
+      {
+        "p": "Quando tocchi una parola, LetterLoom consulta prima le proprie definizioni, incluse nel sito. Se non c'è una definizione salvata, la pagina può richiederla al servizio gratuito di terze parti [code]api.dictionaryapi.dev[/code]. La richiesta contiene solo la parola che hai toccato e, come ogni richiesta web, il tuo indirizzo IP e i dati del browser sono visibili a quel servizio. La tua griglia completa non viene mai inviata."
+      },
+      {
+        "h2": "Hosting e log del server"
+      },
+      {
+        "p": "LetterLoom è ospitato su GitHub Pages. GitHub può conservare log standard del server, come indirizzi IP, percorsi delle richieste e informazioni sul browser, per motivi di sicurezza e operativi. Non abbiamo accesso a quei log. Vedi l'[informativa sulla privacy di GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) per i dettagli."
+      },
+      {
+        "h2": "Pubblicità e Google AdSense"
+      },
+      {
+        "p": "LetterLoom è finanziato dalla pubblicità di Google AdSense. Quando vengono mostrati annunci su questo sito:"
+      },
+      {
+        "ul": [
+          "Fornitori terzi, tra cui Google, usano cookie per mostrare annunci basati sulle tue visite precedenti a questo e ad altri siti.",
+          "L'uso dei cookie pubblicitari da parte di Google consente a Google e ai suoi partner di mostrarti annunci basati sulla tua visita a questo sito e ad altri siti internet.",
+          "Ai visitatori dello Spazio economico europeo, del Regno Unito e della Svizzera viene chiesto il consenso tramite il messaggio di consenso di Google pubblicato per questo sito in AdSense, prima che vengano usati cookie pubblicitari. Puoi modificare o revocare la scelta in qualsiasi momento dallo stesso messaggio.",
+          "I visitatori di alcuni stati degli Stati Uniti possono gestire le proprie scelte sulla privacy pubblicitaria tramite il messaggio privacy di Google per quegli stati, anch'esso pubblicato per questo sito.",
+          "Puoi disattivare la pubblicità personalizzata dalle [Impostazioni annunci di Google](https://adssettings.google.com) e disattivare l'uso dei cookie di alcuni fornitori terzi per la pubblicità personalizzata su [www.aboutads.info](https://www.aboutads.info).",
+          "Come Google utilizza le informazioni dei siti che usano i suoi servizi è descritto su [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)."
+        ]
+      },
+      {
+        "p": "Non controlliamo i cookie impostati dagli inserzionisti e non riceviamo i dati personali che usano per scegliere gli annunci. Se rifiuti i cookie pubblicitari potresti comunque vedere annunci, ma non saranno personalizzati."
+      },
+      {
+        "h2": "Analisi"
+      },
+      {
+        "p": "LetterLoom non usa Google Analytics e non carica Google Tag Manager. Non contiamo le visite con prodotti di analisi di terze parti, quindi non impostiamo cookie analitici."
+      },
+      {
+        "h2": "Minori"
+      },
+      {
+        "p": "LetterLoom è uno strumento di parole per il pubblico generale e non è rivolto a minori di 13 anni. Non raccogliamo consapevolmente informazioni personali da nessuno, compresi i minori."
+      },
+      {
+        "h2": "I tuoi diritti e le richieste di cancellazione"
+      },
+      {
+        "p": "Poiché non raccogliamo informazioni personali, di solito non c'è nulla che possiamo consultare, correggere o cancellare per tuo conto. L'archivio locale e i file memorizzati possono essere eliminati cancellando i dati del sito nel browser. Se ritieni che conserviamo informazioni su di te, o vuoi presentare una richiesta sulla protezione dei dati, scrivi a [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com) spiegando cosa vorresti eliminare. Risponderemo entro pochi giorni lavorativi indicando cosa possiamo e non possiamo fare, compreso se la richiesta va indirizzata a Google per dati pubblicitari che non riceviamo mai."
+      },
+      {
+        "h2": "Modifiche a questa informativa"
+      },
+      {
+        "p": "Possiamo aggiornare questa informativa quando cambiano il sito o i servizi che utilizza. La data in cima alla pagina indica l'ultima revisione."
+      },
+      {
+        "h2": "Contatti"
+      },
+      {
+        "p": "Domande su questa informativa? Scrivi a [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com) o usa la [pagina dei contatti](/contact.html). Per l'uso dei cookie vedi la [Cookie policy](/cookies.html)."
+      }
     ]
   },
   "cookies": {
@@ -51,45 +103,91 @@
     "updated": "Ultimo aggiornamento: 29 novembre 2026",
     "legal": "Questa pagina è una traduzione della versione inglese. In caso di discrepanze, prevale il testo inglese.",
     "blocks": [
-      {"p": "Questa pagina descrive i cookie e le tecnologie simili usati su LetterLoom. Va letta insieme alla nostra [Informativa sulla privacy](/privacy.html), che affronta la questione più ampia di quali dati vengono e non vengono raccolti."},
-      {"h2": "Che cos'è un cookie"},
-      {"p": "Un cookie è un piccolo file di testo che un sito chiede al browser di memorizzare. I cookie servono a ricordare impostazioni, mantenere una sessione attiva e misurare o personalizzare la pubblicità. Tra le tecnologie simili ci sono l'archivio locale, che conserva dati nel browser senza inviarli a ogni richiesta, e le cache del service worker, che salvano file per caricare il sito più rapidamente."},
-      {"h2": "Cookie impostati da noi"},
-      {"p": "LetterLoom non imposta cookie pubblicitari o analitici propri. Usiamo l'archivio locale, che non è un cookie e non viene mai trasmesso a un server, per due cose:"},
-      {"ul": [
-        "<b>Scelta del tema.</b> Un piccolo valore ricorda se preferisci l'aspetto chiaro o scuro.",
-        "<b>File offline.</b> Un service worker salva in cache le pagine e le liste di parole perché il sito si apra rapidamente e funzioni anche senza connessione."
-      ]},
-      {"p": "Cancellare i dati del sito per questo indirizzo rimuove entrambi."},
-      {"h2": "Cookie pubblicitari di Google AdSense"},
-      {"p": "LetterLoom è finanziato da annunci pubblicati tramite Google AdSense. Quando vengono mostrati annunci, Google e i suoi partner possono impostare cookie sul tuo dispositivo. Secondo le informazioni pubblicate da Google:"},
-      {"ul": [
-        "Fornitori terzi, tra cui Google, usano cookie per mostrare annunci basati sulle visite precedenti dell'utente a questo e ad altri siti.",
-        "L'uso dei cookie pubblicitari da parte di Google consente a Google e ai suoi partner di mostrare annunci agli utenti in base alla loro visita a questo sito e ad altri siti internet.",
-        "Questi cookie possono essere usati per selezionare gli annunci, limitare quante volte vedi lo stesso annuncio, misurarne il rendimento e prevenire frodi."
-      ]},
-      {"p": "Non impostiamo questi cookie e non riceviamo i dati personali su cui si basano."},
-      {"h2": "Consenso e tue scelte"},
-      {"p": "Ai visitatori dello Spazio economico europeo, del Regno Unito e della Svizzera viene mostrato il messaggio di consenso di Google per questo sito, pubblicato in AdSense, e i cookie pubblicitari che richiedono consenso vengono usati solo dopo l'accettazione. I visitatori di alcuni stati degli Stati Uniti possono gestire le proprie scelte tramite il messaggio privacy di Google per quegli stati. Entrambi i messaggi sono forniti da Google e possono essere riaperti per cambiare la scelta."},
-      {"p": "Puoi anche gestire i cookie pubblicitari direttamente:"},
-      {"ul": [
-        "Disattiva la pubblicità personalizzata dalle [Impostazioni annunci di Google](https://adssettings.google.com).",
-        "Disattiva i cookie di alcuni fornitori terzi per la pubblicità personalizzata su [www.aboutads.info](https://www.aboutads.info).",
-        "Leggi come Google utilizza le informazioni dei siti che usano i suoi servizi su [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)."
-      ]},
-      {"h2": "Come controllare i cookie nel browser"},
-      {"p": "Tutti i browser principali permettono di vedere, bloccare ed eliminare i cookie. La formulazione esatta cambia, ma le impostazioni si trovano di solito in Privacy o nelle impostazioni del sito:"},
-      {"ul": [
-        "<b>Chrome:</b> Impostazioni, poi Privacy e sicurezza, poi Cookie di terze parti. Usa «Visualizza tutti i dati e le autorizzazioni dei siti» per cancellare i dati di un singolo sito.",
-        "<b>Safari:</b> Impostazioni, poi Privacy, poi Gestisci dati siti web. Su iOS le stesse opzioni sono in Impostazioni, poi Safari.",
-        "<b>Firefox:</b> Impostazioni, poi Privacy e sicurezza, poi Cookie e dati dei siti web, poi Gestisci dati.",
-        "<b>Edge:</b> Impostazioni, poi Cookie e autorizzazioni sito, poi Gestisci ed elimina cookie e dati dei siti."
-      ]},
-      {"p": "Bloccare tutti i cookie può influire su altri siti, ma non impedisce il funzionamento del risolutore di LetterLoom, perché la ricerca avviene sul tuo dispositivo senza cookie."},
-      {"h2": "Analisi"},
-      {"p": "LetterLoom non carica Google Analytics né Google Tag Manager, quindi questo sito non imposta cookie analitici."},
-      {"h2": "Modifiche e contatti"},
-      {"p": "Se i servizi usati dal sito cambiano, questa pagina verrà aggiornata e la data sopra indicherà l'ultima revisione. Le domande sui cookie possono essere inviate a [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com); vedi anche l'[Informativa sulla privacy](/privacy.html) e la [pagina dei contatti](/contact.html)."}
+      {
+        "p": "Questa pagina descrive i cookie e le tecnologie simili usati su LetterLoom. Va letta insieme alla nostra [Informativa sulla privacy](/privacy.html), che affronta la questione più ampia di quali dati vengono e non vengono raccolti."
+      },
+      {
+        "h2": "Che cos'è un cookie"
+      },
+      {
+        "p": "Un cookie è un piccolo file di testo che un sito chiede al browser di memorizzare. I cookie servono a ricordare impostazioni, mantenere una sessione attiva e misurare o personalizzare la pubblicità. Tra le tecnologie simili ci sono l'archivio locale, che conserva dati nel browser senza inviarli a ogni richiesta, e le cache del service worker, che salvano file per caricare il sito più rapidamente."
+      },
+      {
+        "h2": "Cookie impostati da noi"
+      },
+      {
+        "p": "LetterLoom non imposta cookie pubblicitari o analitici propri. Usiamo l'archivio locale, che non è un cookie e non viene mai trasmesso a un server, per due cose:"
+      },
+      {
+        "ul": [
+          "<b>Scelta del tema.</b> Un piccolo valore ricorda se preferisci l'aspetto chiaro o scuro.",
+          "<b>File offline.</b> Un service worker salva in cache le pagine e le liste di parole perché il sito si apra rapidamente e funzioni anche senza connessione."
+        ]
+      },
+      {
+        "p": "Cancellare i dati del sito per questo indirizzo rimuove entrambi."
+      },
+      {
+        "h2": "Cookie pubblicitari di Google AdSense"
+      },
+      {
+        "p": "LetterLoom è finanziato da annunci pubblicati tramite Google AdSense. Quando vengono mostrati annunci, Google e i suoi partner possono impostare cookie sul tuo dispositivo. Secondo le informazioni pubblicate da Google:"
+      },
+      {
+        "ul": [
+          "Fornitori terzi, tra cui Google, usano cookie per mostrare annunci basati sulle visite precedenti dell'utente a questo e ad altri siti.",
+          "L'uso dei cookie pubblicitari da parte di Google consente a Google e ai suoi partner di mostrare annunci agli utenti in base alla loro visita a questo sito e ad altri siti internet.",
+          "Questi cookie possono essere usati per selezionare gli annunci, limitare quante volte vedi lo stesso annuncio, misurarne il rendimento e prevenire frodi."
+        ]
+      },
+      {
+        "p": "Non impostiamo questi cookie e non riceviamo i dati personali su cui si basano."
+      },
+      {
+        "h2": "Consenso e tue scelte"
+      },
+      {
+        "p": "Ai visitatori dello Spazio economico europeo, del Regno Unito e della Svizzera viene mostrato il messaggio di consenso di Google per questo sito, pubblicato in AdSense, e i cookie pubblicitari che richiedono consenso vengono usati solo dopo l'accettazione. I visitatori di alcuni stati degli Stati Uniti possono gestire le proprie scelte tramite il messaggio privacy di Google per quegli stati. Entrambi i messaggi sono forniti da Google e possono essere riaperti per cambiare la scelta."
+      },
+      {
+        "p": "Puoi anche gestire i cookie pubblicitari direttamente:"
+      },
+      {
+        "ul": [
+          "Disattiva la pubblicità personalizzata dalle [Impostazioni annunci di Google](https://adssettings.google.com).",
+          "Disattiva i cookie di alcuni fornitori terzi per la pubblicità personalizzata su [www.aboutads.info](https://www.aboutads.info).",
+          "Leggi come Google utilizza le informazioni dei siti che usano i suoi servizi su [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)."
+        ]
+      },
+      {
+        "h2": "Come controllare i cookie nel browser"
+      },
+      {
+        "p": "Tutti i browser principali permettono di vedere, bloccare ed eliminare i cookie. La formulazione esatta cambia, ma le impostazioni si trovano di solito in Privacy o nelle impostazioni del sito:"
+      },
+      {
+        "ul": [
+          "<b>Chrome:</b> Impostazioni, poi Privacy e sicurezza, poi Cookie di terze parti. Usa «Visualizza tutti i dati e le autorizzazioni dei siti» per cancellare i dati di un singolo sito.",
+          "<b>Safari:</b> Impostazioni, poi Privacy, poi Gestisci dati siti web. Su iOS le stesse opzioni sono in Impostazioni, poi Safari.",
+          "<b>Firefox:</b> Impostazioni, poi Privacy e sicurezza, poi Cookie e dati dei siti web, poi Gestisci dati.",
+          "<b>Edge:</b> Impostazioni, poi Cookie e autorizzazioni sito, poi Gestisci ed elimina cookie e dati dei siti."
+        ]
+      },
+      {
+        "p": "Bloccare tutti i cookie può influire su altri siti, ma non impedisce il funzionamento del risolutore di LetterLoom, perché la ricerca avviene sul tuo dispositivo senza cookie."
+      },
+      {
+        "h2": "Analisi"
+      },
+      {
+        "p": "LetterLoom non carica Google Analytics né Google Tag Manager, quindi questo sito non imposta cookie analitici."
+      },
+      {
+        "h2": "Modifiche e contatti"
+      },
+      {
+        "p": "Se i servizi usati dal sito cambiano, questa pagina verrà aggiornata e la data sopra indicherà l'ultima revisione. Le domande sui cookie possono essere inviate a [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com); vedi anche l'[Informativa sulla privacy](/privacy.html) e la [pagina dei contatti](/contact.html)."
+      }
     ]
   },
   "terms": {
@@ -99,29 +197,65 @@
     "updated": "Ultimo aggiornamento: 29 novembre 2026",
     "legal": "Questa pagina è una traduzione della versione inglese. In caso di discrepanze, prevale il testo inglese.",
     "blocks": [
-      {"p": "Questi termini si applicano a LetterLoom. Usando il sito li accetti. Se non sei d'accordo, non usare il sito."},
-      {"h2": "Uso consentito"},
-      {"p": "LetterLoom è offerto gratuitamente per uso personale. Puoi usarlo mentre giochi a un gioco di parole, insegni o risolvi un cruciverba. Ti impegni a non:"},
-      {"ul": [
-        "tentare di interrompere, sovraccaricare o accedere senza autorizzazione al sito o ai servizi da cui dipende;",
-        "estrarre o replicare i file del sito in quantità tale da danneggiare le prestazioni per altri visitatori;",
-        "copiare le guide scritte del sito e presentarle come tue;",
-        "usare il sito in modo contrario alla legge del tuo paese."
-      ]},
-      {"p": "Usare un aiuto per le parole durante una partita competitiva può violare le regole di quel gioco o le condizioni di un torneo. Rispettare quelle regole è responsabilità tua, non nostra."},
-      {"h2": "Accuratezza dei risultati e nessuna garanzia"},
-      {"p": "I risultati sono prodotti confrontando le tue lettere con la lista di parole ENABLE e applicando i valori dei tasselli pubblicati. ENABLE è diversa dai dizionari ufficiali di Scrabble, Words With Friends, Wordfeud e Wordscapes, e i giochi aggiornano periodicamente i propri dizionari. I valori dei punti sono forniti per comodità e ignorano le caselle speciali e i bonus, salvo diversa indicazione in una pagina. Una parola mostrata qui può essere rifiutata da un determinato gioco, e una parola accettata da un gioco può mancare qui."},
-      {"p": "Il sito è fornito «così com'è» e «come disponibile», senza garanzie di alcun tipo, esplicite o implicite, comprese le garanzie implicite di accuratezza o idoneità a uno scopo particolare. Nella misura massima consentita dalla legge non siamo responsabili per perdite o delusioni derivanti dall'uso del sito, compresa una partita persa, una parola contestata o un punteggio su cui hai fatto affidamento."},
-      {"h2": "Non è consulenza professionale"},
-      {"p": "Nulla in LetterLoom è consulenza legale, finanziaria, medica o di altro tipo professionale. Il sito è uno strumento per giochi di parole e per la lingua. Le definizioni sono brevi riassunti scritti per chi gioca, non voci di dizionario su cui basarsi per scopi accademici, legali o professionali."},
-      {"h2": "Marchi e affiliazione"},
-      {"p": "Scrabble, Words With Friends, Wordfeud, Wordscapes, Word Cookies, Wordle e Quordle sono marchi dei rispettivi proprietari. LetterLoom è indipendente e non è affiliato, approvato o sponsorizzato da nessuno di essi. I nomi dei giochi sono usati solo per descrivere quali valori dei tasselli o regole segue uno strumento."},
-      {"h2": "Liste di parole e servizi di terze parti"},
-      {"p": "Le liste di parole sono usate secondo le rispettive licenze, registrate nella [pagina dei crediti](/credits.html). Il sito può anche collegarsi a servizi di terze parti o richiedere loro dati, come una ricerca nel dizionario o un fornitore pubblicitario. Non controlliamo questi servizi e non siamo responsabili per i loro contenuti, la loro disponibilità o le loro pratiche."},
-      {"h2": "Modifiche a questi termini"},
-      {"p": "Questi termini possono essere aggiornati con l'evoluzione del sito. La data in cima indica l'ultima revisione. Continuare a usare il sito dopo una modifica significa accettare i termini aggiornati."},
-      {"h2": "Contatti"},
-      {"p": "Domande su questi termini possono essere inviate a [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com). Vedi anche l'[Informativa sulla privacy](/privacy.html) e la [Cookie policy](/cookies.html)."}
+      {
+        "p": "Questi termini si applicano a LetterLoom. Usando il sito li accetti. Se non sei d'accordo, non usare il sito."
+      },
+      {
+        "h2": "Uso consentito"
+      },
+      {
+        "p": "LetterLoom è offerto gratuitamente per uso personale. Puoi usarlo mentre giochi a un gioco di parole, insegni o risolvi un cruciverba. Ti impegni a non:"
+      },
+      {
+        "ul": [
+          "tentare di interrompere, sovraccaricare o accedere senza autorizzazione al sito o ai servizi da cui dipende;",
+          "estrarre o replicare i file del sito in quantità tale da danneggiare le prestazioni per altri visitatori;",
+          "copiare le guide scritte del sito e presentarle come tue;",
+          "usare il sito in modo contrario alla legge del tuo paese."
+        ]
+      },
+      {
+        "p": "Usare un aiuto per le parole durante una partita competitiva può violare le regole di quel gioco o le condizioni di un torneo. Rispettare quelle regole è responsabilità tua, non nostra."
+      },
+      {
+        "h2": "Accuratezza dei risultati e nessuna garanzia"
+      },
+      {
+        "p": "I risultati sono prodotti confrontando le tue lettere con la lista di parole ENABLE e applicando i valori dei tasselli pubblicati. ENABLE è diversa dai dizionari ufficiali di Scrabble, Words With Friends, Wordfeud e Wordscapes, e i giochi aggiornano periodicamente i propri dizionari. I valori dei punti sono forniti per comodità e ignorano le caselle speciali e i bonus, salvo diversa indicazione in una pagina. Una parola mostrata qui può essere rifiutata da un determinato gioco, e una parola accettata da un gioco può mancare qui."
+      },
+      {
+        "p": "Il sito è fornito «così com'è» e «come disponibile», senza garanzie di alcun tipo, esplicite o implicite, comprese le garanzie implicite di accuratezza o idoneità a uno scopo particolare. Nella misura massima consentita dalla legge non siamo responsabili per perdite o delusioni derivanti dall'uso del sito, compresa una partita persa, una parola contestata o un punteggio su cui hai fatto affidamento."
+      },
+      {
+        "h2": "Non è consulenza professionale"
+      },
+      {
+        "p": "Nulla in LetterLoom è consulenza legale, finanziaria, medica o di altro tipo professionale. Il sito è uno strumento per giochi di parole e per la lingua. Le definizioni sono brevi riassunti scritti per chi gioca, non voci di dizionario su cui basarsi per scopi accademici, legali o professionali."
+      },
+      {
+        "h2": "Marchi e affiliazione"
+      },
+      {
+        "p": "Scrabble, Words With Friends, Wordfeud, Wordscapes, Word Cookies, Wordle e Quordle sono marchi dei rispettivi proprietari. LetterLoom è indipendente e non è affiliato, approvato o sponsorizzato da nessuno di essi. I nomi dei giochi sono usati solo per descrivere quali valori dei tasselli o regole segue uno strumento."
+      },
+      {
+        "h2": "Liste di parole e servizi di terze parti"
+      },
+      {
+        "p": "Le liste di parole sono usate secondo le rispettive licenze, registrate nella [pagina dei crediti](/credits.html). Il sito può anche collegarsi a servizi di terze parti o richiedere loro dati, come una ricerca nel dizionario o un fornitore pubblicitario. Non controlliamo questi servizi e non siamo responsabili per i loro contenuti, la loro disponibilità o le loro pratiche."
+      },
+      {
+        "h2": "Modifiche a questi termini"
+      },
+      {
+        "p": "Questi termini possono essere aggiornati con l'evoluzione del sito. La data in cima indica l'ultima revisione. Continuare a usare il sito dopo una modifica significa accettare i termini aggiornati."
+      },
+      {
+        "h2": "Contatti"
+      },
+      {
+        "p": "Domande su questi termini possono essere inviate a [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com). Vedi anche l'[Informativa sulla privacy](/privacy.html) e la [Cookie policy](/cookies.html)."
+      }
     ]
   },
   "about": {
@@ -130,29 +264,63 @@
     "h1": "Chi siamo",
     "updated": "Di Kent Williams · Aggiornato il 29 novembre 2026",
     "blocks": [
-      {"p": "LetterLoom è un risolutore di parole, di anagrammi e un aiuto per i giochi di parole, gratuito. È pensato per chi gioca a Scrabble, Words With Friends, Wordfeud, Wordscapes e Word Cookies e per chiunque ami i giochi di lettere o debba trovare una parola per un cruciverba."},
-      {"h2": "Perché esiste il sito"},
-      {"p": "Gli aiuti per le parole sono di solito una di due cose: una pagina sepolta nella pubblicità che si ricarica a ogni lettera cambiata, oppure un'app a pagamento che chiede un account prima di mostrare una parola di sette lettere. Nessuna delle due è necessaria. Trovare le parole nascoste in una griglia è un problema informatico piccolo e ben definito, e un browser può risolverlo all'istante senza inviare nulla da nessuna parte. LetterLoom esiste per fare esattamente questo, in fretta, da telefono, senza registrazione e senza attese."},
-      {"h2": "Cosa fa il sito"},
-      {"ul": [
-        "Risolve qualsiasi insieme fino a venti lettere, compresi i jolly scritti come <b>?</b> o <b>*</b>.",
-        "Mostra i punti dei tasselli per Scrabble, Words With Friends e Wordfeud, per valutare la stessa griglia nel gioco che stai davvero giocando.",
-        "Filtra i risultati per lunghezza, lettere iniziali, lettere finali, lettere contenute o solo anagrammi esatti.",
-        "Dà una breve definizione per molte parole, con agganci, anagrammi e le lettere che allungano una parola.",
-        "Aggiunge strumenti complementari: un [verificatore di parole](/word-checker.html), un [aiuto per Wordle](/wordle-solver.html), un [cercatore di bingo](/bingo-finder.html), un [risolutore per Spelling Bee](/spelling-bee-solver.html), un [aiuto per Quordle](/quordle-solver.html) e una [griglia del giorno](/daily-rack.html)."
-      ]},
-      {"h2": "Come vengono prodotti i risultati"},
-      {"p": "Il sito include un file con la lista di parole, scaricato una volta e poi conservato nel browser. La lista predefinita è ENABLE, un dizionario aperto di circa 168.000 parole da due a quindici lettere, con qualche aggiunta moderna come QI, ZA e OK. Accanto ci sono due liste facoltative: una di «parole di tutti i giorni», con parole comuni, e una di grafie britanniche che aggiunge forme come <i>colour</i> e <i>realise</i>, entrambe derivate dalle liste libere SCOWL."},
-      {"p": "Quando digiti delle lettere, uno script le confronta con quella lista carattere per carattere. Ogni jolly può rappresentare qualsiasi lettera e non dà punti, esattamente come su un tabellone vero. I punti sono calcolati dai valori dei tasselli pubblicati per ogni gioco, ed è per questo che la stessa parola può valere somme diverse in Scrabble e in Words With Friends. I risultati sono ordinati secondo la tua scelta e limitati alle prime centinaia di parole, con un pulsante per caricarne altre. Nessuna richiesta viene inviata a un server, quindi la risposta appare tanto velocemente quanto il tuo dispositivo riesce a filtrare la lista."},
-      {"p": "Le definizioni provengono da un file incluso nel sito. Se una parola non c'è, la pagina può chiedere una definizione a un servizio di dizionario gratuito di terze parti, inviando solo quella parola. La [pagina della lista di parole](/word-list-explained.html) spiega come ENABLE si confronta con i dizionari ufficiali da torneo, e la [pagina dei crediti](/credits.html) registra ogni fonte di dati e licenza."},
-      {"h2": "Cosa resta sul tuo dispositivo"},
-      {"p": "Le tue lettere, i tuoi filtri e le parole che cerchi non vengono mai inviati. Vengono conservati solo localmente la scelta del tema chiaro o scuro e i file memorizzati che il service worker mantiene perché il sito si apra in fretta e funzioni offline. Non ci sono account, profili né cronologia delle tue griglie. L'[Informativa sulla privacy](/privacy.html) lo spiega per intero."},
-      {"h2": "Chi lo cura"},
-      {"p": "LetterLoom è scritto e curato da Kent Williams. È un progetto indipendente: una persona, un editor di testo e un sito statico. Non c'è un'azienda dietro, né una redazione, né un'agenzia pubblicitaria. Le correzioni sono davvero benvenute, soprattutto quando manca una parola o è mal punteggiata o mal definita, perché l'accuratezza delle liste è la ragione d'essere dello strumento."},
-      {"h2": "Come si finanzia il sito"},
-      {"p": "L'hosting costa poco ma non è gratuito, quindi LetterLoom ha annunci tramite Google AdSense. Gli annunci sono l'unica cosa che gli strumenti mostrano: il risolutore dà gli stessi risultati che gli annunci si carichino o no, e nessuna parola è nascosta dietro un annuncio. Ai visitatori delle regioni coperte dalle regole sul consenso di Google viene chiesto di acconsentire prima che vengano usati cookie pubblicitari."},
-      {"h2": "Come si mantiene aggiornato il contenuto"},
-      {"p": "Le pagine delle parole, gli elenchi per lettera e le guide sono generati dalla stessa lista usata dal risolutore, quindi aggiungere una parola aggiorna tutte le pagine che la citano. Le guide sono scritte a mano e riviste quando un gioco cambia dizionario o valori dei tasselli. Se trovi qualcosa di sbagliato, la [pagina dei contatti](/contact.html) spiega cosa includere perché sia corretto in fretta."}
+      {
+        "p": "LetterLoom è un risolutore di parole, di anagrammi e un aiuto per i giochi di parole, gratuito. È pensato per chi gioca a Scrabble, Words With Friends, Wordfeud, Wordscapes e Word Cookies e per chiunque ami i giochi di lettere o debba trovare una parola per un cruciverba."
+      },
+      {
+        "h2": "Perché esiste il sito"
+      },
+      {
+        "p": "Gli aiuti per le parole sono di solito una di due cose: una pagina sepolta nella pubblicità che si ricarica a ogni lettera cambiata, oppure un'app a pagamento che chiede un account prima di mostrare una parola di sette lettere. Nessuna delle due è necessaria. Trovare le parole nascoste in una griglia è un problema informatico piccolo e ben definito, e un browser può risolverlo all'istante senza inviare nulla da nessuna parte. LetterLoom esiste per fare esattamente questo, in fretta, da telefono, senza registrazione e senza attese."
+      },
+      {
+        "h2": "Cosa fa il sito"
+      },
+      {
+        "ul": [
+          "Risolve qualsiasi insieme fino a venti lettere, compresi i jolly scritti come <b>?</b> o <b>*</b>.",
+          "Mostra i punti dei tasselli per Scrabble, Words With Friends e Wordfeud, per valutare la stessa griglia nel gioco che stai davvero giocando.",
+          "Filtra i risultati per lunghezza, lettere iniziali, lettere finali, lettere contenute o solo anagrammi esatti.",
+          "Dà una breve definizione per molte parole, con agganci, anagrammi e le lettere che allungano una parola.",
+          "Aggiunge strumenti complementari: un [verificatore di parole](/word-checker.html), un [aiuto per Wordle](/wordle-solver.html), un [cercatore di bingo](/bingo-finder.html), un [risolutore per Spelling Bee](/spelling-bee-solver.html), un [aiuto per Quordle](/quordle-solver.html) e una [griglia del giorno](/daily-rack.html)."
+        ]
+      },
+      {
+        "h2": "Come vengono prodotti i risultati"
+      },
+      {
+        "p": "Il sito include un file con la lista di parole, scaricato una volta e poi conservato nel browser. La lista predefinita è ENABLE, un dizionario aperto di circa 168.000 parole da due a quindici lettere, con qualche aggiunta moderna come QI, ZA e OK. Accanto ci sono due liste facoltative: una di «parole di tutti i giorni», con parole comuni, e una di grafie britanniche che aggiunge forme come <i>colour</i> e <i>realise</i>, entrambe derivate dalle liste libere SCOWL."
+      },
+      {
+        "p": "Quando digiti delle lettere, uno script le confronta con quella lista carattere per carattere. Ogni jolly può rappresentare qualsiasi lettera e non dà punti, esattamente come su un tabellone vero. I punti sono calcolati dai valori dei tasselli pubblicati per ogni gioco, ed è per questo che la stessa parola può valere somme diverse in Scrabble e in Words With Friends. I risultati sono ordinati secondo la tua scelta e limitati alle prime centinaia di parole, con un pulsante per caricarne altre. Nessuna richiesta viene inviata a un server, quindi la risposta appare tanto velocemente quanto il tuo dispositivo riesce a filtrare la lista."
+      },
+      {
+        "p": "Le definizioni provengono da un file incluso nel sito. Se una parola non c'è, la pagina può chiedere una definizione a un servizio di dizionario gratuito di terze parti, inviando solo quella parola. La [pagina della lista di parole](/word-list-explained.html) spiega come ENABLE si confronta con i dizionari ufficiali da torneo, e la [pagina dei crediti](/credits.html) registra ogni fonte di dati e licenza."
+      },
+      {
+        "h2": "Cosa resta sul tuo dispositivo"
+      },
+      {
+        "p": "Le tue lettere, i tuoi filtri e le parole che cerchi non vengono mai inviati. Vengono conservati solo localmente la scelta del tema chiaro o scuro e i file memorizzati che il service worker mantiene perché il sito si apra in fretta e funzioni offline. Non ci sono account, profili né cronologia delle tue griglie. L'[Informativa sulla privacy](/privacy.html) lo spiega per intero."
+      },
+      {
+        "h2": "Chi lo cura"
+      },
+      {
+        "p": "LetterLoom è scritto e curato da Kent Williams. È un progetto indipendente: una persona, un editor di testo e un sito statico. Non c'è un'azienda dietro, né una redazione, né un'agenzia pubblicitaria. Le correzioni sono davvero benvenute, soprattutto quando manca una parola o è mal punteggiata o mal definita, perché l'accuratezza delle liste è la ragione d'essere dello strumento."
+      },
+      {
+        "h2": "Come si finanzia il sito"
+      },
+      {
+        "p": "L'hosting costa poco ma non è gratuito, quindi LetterLoom ha annunci tramite Google AdSense. Gli annunci sono l'unica cosa che gli strumenti mostrano: il risolutore dà gli stessi risultati che gli annunci si carichino o no, e nessuna parola è nascosta dietro un annuncio. Ai visitatori delle regioni coperte dalle regole sul consenso di Google viene chiesto di acconsentire prima che vengano usati cookie pubblicitari."
+      },
+      {
+        "h2": "Come si mantiene aggiornato il contenuto"
+      },
+      {
+        "p": "Le pagine delle parole, gli elenchi per lettera e le guide sono generati dalla stessa lista usata dal risolutore, quindi aggiungere una parola aggiorna tutte le pagine che la citano. Le guide sono scritte a mano e riviste quando un gioco cambia dizionario o valori dei tasselli. Se trovi qualcosa di sbagliato, la [pagina dei contatti](/contact.html) spiega cosa includere perché sia corretto in fretta."
+      }
     ]
   },
   "contact": {
@@ -160,23 +328,205 @@
     "desc": "Scrivi a LetterLoom per una parola mancante, un punteggio sbagliato, un errore o una questione commerciale, e scopri cosa includere per una correzione rapida.",
     "h1": "Contatti",
     "blocks": [
-      {"p": "L'unico modo per contattare LetterLoom è via e-mail. Scrivi a Kent Williams all'indirizzo [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com). Non c'è un modulo di contatto, perché un modulo significherebbe raccogliere e conservare i tuoi dati, e il sito volutamente non lo fa."},
-      {"h2": "Cosa aspettarsi"},
-      {"p": "Tutti i messaggi vengono letti. Una risposta richiede di solito qualche giorno lavorativo, e i messaggi su una parola sbagliata o un errore di punteggio hanno la precedenza perché riguardano lo strumento stesso. Il sito è curato da una sola persona che ha anche altro lavoro, quindi una risposta in giornata non è sempre possibile, ma nulla viene ignorato di proposito."},
-      {"h2": "Segnalare un problema con una parola"},
-      {"p": "Se una parola manca, è punteggiata male o è definita male, questi dati permettono di verificare la correzione rapidamente:"},
-      {"ul": [
-        "Le lettere esatte che hai digitato, compresi i jolly scritti come <b>?</b> o <b>*</b>.",
-        "La scheda del gioco selezionata, perché Scrabble, Words With Friends e Wordfeud usano valori dei tasselli diversi.",
-        "La lista di parole scelta: ENABLE completa, parole di tutti i giorni o grafie britanniche.",
-        "Cosa ti aspettavi di vedere e cosa la pagina ha mostrato davvero."
-      ]},
-      {"h2": "Segnalare un errore o un problema di visualizzazione"},
-      {"p": "Indica dispositivo, browser e, se puoi, se il problema appare solo dopo che la pagina è aperta da un po'. LetterLoom conserva i file in cache per l'uso offline, quindi sapere se un ricaricamento forzato cambia qualcosa è davvero utile. Gli screenshot sono benvenuti ma non obbligatori."},
-      {"h2": "Questioni commerciali e stampa"},
-      {"p": "Domande su pubblicità, licenze o liste di parole sono benvenute allo stesso indirizzo. LetterLoom è indipendente e non è affiliato a Hasbro, Mattel, Zynga o a qualsiasi altro editore di giochi, quindi il sito non può rispondere a nome loro."},
-      {"h2": "Privacy della tua e-mail"},
-      {"p": "Le e-mail inviate a questo indirizzo vengono lette per poter rispondere e non vengono aggiunte ad alcuna lista di distribuzione. Il modo in cui il sito tratta i dati è descritto nell'[Informativa sulla privacy](/privacy.html), e la [Cookie policy](/cookies.html) spiega i cookie pubblicitari usati sul sito."}
+      {
+        "p": "L'unico modo per contattare LetterLoom è via e-mail. Scrivi a Kent Williams all'indirizzo [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com). Non c'è un modulo di contatto, perché un modulo significherebbe raccogliere e conservare i tuoi dati, e il sito volutamente non lo fa."
+      },
+      {
+        "h2": "Cosa aspettarsi"
+      },
+      {
+        "p": "Tutti i messaggi vengono letti. Una risposta richiede di solito qualche giorno lavorativo, e i messaggi su una parola sbagliata o un errore di punteggio hanno la precedenza perché riguardano lo strumento stesso. Il sito è curato da una sola persona che ha anche altro lavoro, quindi una risposta in giornata non è sempre possibile, ma nulla viene ignorato di proposito."
+      },
+      {
+        "h2": "Segnalare un problema con una parola"
+      },
+      {
+        "p": "Se una parola manca, è punteggiata male o è definita male, questi dati permettono di verificare la correzione rapidamente:"
+      },
+      {
+        "ul": [
+          "Le lettere esatte che hai digitato, compresi i jolly scritti come <b>?</b> o <b>*</b>.",
+          "La scheda del gioco selezionata, perché Scrabble, Words With Friends e Wordfeud usano valori dei tasselli diversi.",
+          "La lista di parole scelta: ENABLE completa, parole di tutti i giorni o grafie britanniche.",
+          "Cosa ti aspettavi di vedere e cosa la pagina ha mostrato davvero."
+        ]
+      },
+      {
+        "h2": "Segnalare un errore o un problema di visualizzazione"
+      },
+      {
+        "p": "Indica dispositivo, browser e, se puoi, se il problema appare solo dopo che la pagina è aperta da un po'. LetterLoom conserva i file in cache per l'uso offline, quindi sapere se un ricaricamento forzato cambia qualcosa è davvero utile. Gli screenshot sono benvenuti ma non obbligatori."
+      },
+      {
+        "h2": "Questioni commerciali e stampa"
+      },
+      {
+        "p": "Domande su pubblicità, licenze o liste di parole sono benvenute allo stesso indirizzo. LetterLoom è indipendente e non è affiliato a Hasbro, Mattel, Zynga o a qualsiasi altro editore di giochi, quindi il sito non può rispondere a nome loro."
+      },
+      {
+        "h2": "Privacy della tua e-mail"
+      },
+      {
+        "p": "Le e-mail inviate a questo indirizzo vengono lette per poter rispondere e non vengono aggiunte ad alcuna lista di distribuzione. Il modo in cui il sito tratta i dati è descritto nell'[Informativa sulla privacy](/privacy.html), e la [Cookie policy](/cookies.html) spiega i cookie pubblicitari usati sul sito."
+      }
+    ]
+  },
+  "guides": {
+    "title": "Strumenti e guide per giochi di parole | LetterLoom",
+    "desc": "Strumenti gratuiti, liste di parole, strategie e consigli per Scrabble, Words With Friends, Wordscapes e anagrammi.",
+    "h1": "Strumenti e guide per giochi di parole",
+    "updated": "Di Kent Williams · Aggiornato il 14 novembre 2026",
+    "blocks": [
+      {
+        "lead": "Strumenti gratuiti, liste di parole, strategie e consigli per Scrabble, Words With Friends, Wordscapes e anagrammi."
+      },
+      {
+        "h2": "Strumenti gratuiti"
+      },
+      {
+        "cards": [
+          [
+            "Risolutore Spelling Bee",
+            "/spelling-bee-solver.html",
+            "Tutte le parole e i pangram per le sette lettere, con i punteggi."
+          ],
+          [
+            "Risolutore Quordle",
+            "/quordle-solver.html",
+            "Segui quattro griglie insieme e ottieni il miglior tentativo comune."
+          ],
+          [
+            "Risolutore Wordle e aiuto per cruciverba",
+            "/wordle-solver.html",
+            "Inserisci lettere verdi, gialle e grigie; ottieni le parole ordinate come migliori tentativi."
+          ],
+          [
+            "Verificatore di parole Scrabble",
+            "/word-checker.html",
+            "Validità, punti in entrambi i giochi, definizioni, agganci e anagrammi di qualsiasi parola."
+          ],
+          [
+            "Cercatore di bingo",
+            "/bingo-finder.html",
+            "Trova bingo da sette e otto lettere dalla tua griglia e quale tessera ne completa uno."
+          ],
+          [
+            "Puzzle della griglia del giorno",
+            "/daily-rack.html",
+            "Un nuovo puzzle da sette tessere ogni giorno. La stessa griglia per tutti, con un bingo sempre nascosto."
+          ]
+        ]
+      },
+      {
+        "h2": "Guide e liste di parole"
+      },
+      {
+        "cards": [
+          [
+            "Parole di due lettere per Scrabble e Words With Friends",
+            "/two-letter-words.html",
+            "Tutte le parole valide di due lettere della nostra lista, raggruppate per iniziale, con i punti."
+          ],
+          [
+            "Parole con Q senza U",
+            "/words-with-q-without-u.html",
+            "Tutte le parole con Q senza U del nostro dizionario, perché una Q bloccata non sia mai una tessera morta."
+          ],
+          [
+            "Parole di J, X e Z ad alto punteggio",
+            "/high-scoring-j-x-z-words.html",
+            "Parole brevi con J, X e Z per sfruttare le tessere da 8 e 10 punti."
+          ],
+          [
+            "Guida strategica a Scrabble: più punti in ogni partita",
+            "/scrabble-strategy-guide.html",
+            "Equilibrio della griglia, bingo, agganci, caselle premio e finali che fanno vincere."
+          ],
+          [
+            "Scrabble contro Words With Friends: le differenze chiave",
+            "/scrabble-vs-words-with-friends.html",
+            "Valori delle tessere, tabelloni, bonus e dizionari a confronto."
+          ],
+          [
+            "Risolvere gli anagrammi più in fretta",
+            "/how-to-solve-anagrams.html",
+            "Tecniche collaudate per decifrare le lettere, con esempi reali."
+          ],
+          [
+            "Trucchi e consigli per Wordscapes",
+            "/wordscapes-tips.html",
+            "Modi concreti per superare i livelli più in fretta e trovare le parole bonus."
+          ],
+          [
+            "La nostra lista di parole spiegata: cos'è ENABLE?",
+            "/word-list-explained.html",
+            "Da dove viene il nostro dizionario, quanto è grande e in cosa differisce dalle liste ufficiali."
+          ],
+          [
+            "Valori delle tessere Wordfeud contro Scrabble e Words With Friends",
+            "/wordfeud-tile-values.html",
+            "I valori ufficiali di Wordfeud accanto a quelli degli altri due giochi e cosa significano le differenze."
+          ],
+          [
+            "Consigli per Word Cookies: trovare ogni parola più in fretta",
+            "/word-cookies-guide.html",
+            "Abitudini pratiche per superare i livelli e come verificare quali parole formano le tue lettere."
+          ],
+          [
+            "Parole di due lettere: quali accetta ogni gioco",
+            "/two-letter-words-by-game.html",
+            "La lista completa con i punti, come differiscono i dizionari e come verificare una parola contestata."
+          ],
+          [
+            "Radici di bingo che ogni giocatore di Scrabble dovrebbe conoscere",
+            "/bingo-stems.html",
+            "Le radici di sei lettere che formano più parole di sette, con i bingo di ciascuna."
+          ],
+          [
+            "Le migliori parole iniziali per Wordle, ordinate dai dati",
+            "/best-wordle-starting-words.html",
+            "Ogni parola comune di cinque lettere valutata per frequenza delle lettere, e cosa fare dopo il primo tentativo."
+          ],
+          [
+            "Agganci a Scrabble: agganci davanti e dietro",
+            "/scrabble-hooks.html",
+            "Che cos'è un aggancio e le parole di due e tre lettere che ne danno di più."
+          ],
+          [
+            "Frequenza delle lettere a Wordle, posizione per posizione",
+            "/wordle-letter-frequency.html",
+            "Dove tende a cadere ogni lettera e perché la posizione conta più della lettera da sola."
+          ],
+          [
+            "Valori delle tessere Scrabble e come si calcolano i punti",
+            "/scrabble-tile-values-explained.html",
+            "La tabella completa dei valori, le caselle premio, il bonus bingo e un turno svolto."
+          ],
+          [
+            "Come decifrare le lettere: un metodo che funziona",
+            "/how-to-unscramble-letters.html",
+            "Un metodo in cinque passi per ogni griglia e le abitudini che ti nascondono le parole."
+          ],
+          [
+            "Parole senza vocali: la lista e come giocarle",
+            "/words-with-no-vowels.html",
+            "Tutte le parole senza vocali del nostro dizionario, perché la Y conta e quando rendono punti."
+          ],
+          [
+            "Strategia della tessera jolly: più di zero punti",
+            "/scrabble-blank-tile-strategy.html",
+            "Quando spendere un jolly, quando tenerlo e le giocate che lo sprecano."
+          ],
+          [
+            "Pangram di Spelling Bee e come individuarli",
+            "/spelling-bee-pangrams.html",
+            "Che cos'è un pangram, perché vale più punti e come trovarne uno con sette lettere."
+          ]
+        ]
+      },
+      {
+        "p": "[Apri il risolutore di parole](/)"
+      }
     ]
   }
 }

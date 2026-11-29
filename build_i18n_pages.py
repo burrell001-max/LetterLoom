@@ -35,7 +35,16 @@ LANGS = [('en', 'English'), ('es', 'Español'), ('fr', 'Français'),
          ('nl', 'Nederlands'), ('zh', '中文（简体）'), ('ja', '日本語'),
          ('ko', '한국어'), ('hi', 'हिन्दी'), ('ar', 'العربية')]
 RTL = {'ar'}
-SLUGS = ['privacy', 'cookies', 'terms', 'about', 'contact']
+# Info pages render first, then whatever else the content files carry. A page
+# only exists in a language when its dictionary has it, so adding a guide means
+# adding its slug to each i18n/content/<code>.json.
+INFO_SLUGS = ['privacy', 'cookies', 'terms', 'about', 'contact']
+GUIDE_SLUGS = ['guides', 'two-letter-words-by-game', 'bingo-stems',
+               'best-wordle-starting-words', 'scrabble-hooks',
+               'wordle-letter-frequency', 'scrabble-tile-values-explained',
+               'how-to-unscramble-letters', 'words-with-no-vowels',
+               'scrabble-blank-tile-strategy', 'spelling-bee-pangrams',
+               'scrabble-strategy-guide', 'word-cookies-guide']
 HOME = {'es': 'Inicio', 'fr': 'Accueil', 'de': 'Startseite', 'pt': 'Início',
         'it': 'Home', 'nl': 'Home', 'zh': '首页', 'ja': 'ホーム',
         'ko': '홈', 'hi': 'होम', 'ar': 'الرئيسية', 'en': 'Home'}
@@ -78,21 +87,37 @@ def chrome():
     return data['C'], data['T']
 
 
-def css():
-    with open('privacy.html', encoding='utf-8') as f:
+def css(slug):
+    source = 'privacy.html' if kind(slug) == 'info' else 'guides.html'
+    with open(source, encoding='utf-8') as f:
         blocks = re.findall(r'<style>(.*?)</style>', f.read(), re.S)
     sheet = blocks[-1]
     assert len(sheet) > 500 and '.ft' in sheet, 'info page stylesheet not found'
     return sheet
 
 
+def page_slugs(content):
+    """Info pages first, then guides in reading order, then anything new."""
+    present = {s for pages in content.values() for s in pages}
+    order = INFO_SLUGS + GUIDE_SLUGS
+    return [s for s in order if s in present] + sorted(present - set(order))
+
+
 def manifest(content):
     out = {}
-    for slug in SLUGS:
+    for slug in page_slugs(content):
         codes = sorted(c for c in content if slug in content[c])
         if codes:
             out[slug] = codes
     return out
+
+
+def kind(slug):
+    if slug in INFO_SLUGS:
+        return 'info'
+    if slug == 'guides':
+        return 'hub'
+    return 'guide'
 
 
 def target(href, code, loc):
@@ -152,17 +177,34 @@ def alternates(slug, loc):
 
 
 def schema(code, canon, d, slug):
-    graph = [
-        {'@type': 'WebPage', 'name': d['h1'], 'description': d['desc'],
-         'url': canon, 'inLanguage': code,
-         'isPartOf': {'@type': 'WebSite', 'name': 'LetterLoom', 'url': BASE},
-         'publisher': {'@type': 'Person', 'name': 'Kent Williams',
-                       'url': BASE + 'about.html'}},
-        {'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': HOME[code],
-             'item': BASE + code + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': d['h1'], 'item': canon}]},
-    ]
+    site = {'@type': 'WebSite', 'name': 'LetterLoom', 'url': BASE}
+    author = {'@type': 'Person', 'name': 'Kent Williams',
+              'url': BASE + 'about.html'}
+    if kind(slug) == 'guide':
+        primary = {'@type': 'Article', 'headline': d['h1'],
+                   'description': d['desc'], 'url': canon, 'inLanguage': code,
+                   'author': author, 'image': BASE + 'og-image.png',
+                   'dateModified': d.get('date', ''),
+                   'isPartOf': {'@type': 'WebSite', 'name': 'LetterLoom',
+                                'url': BASE}}
+        primary = {k: v for k, v in primary.items() if v != ''}
+    elif kind(slug) == 'hub':
+        primary = {'@type': 'CollectionPage', 'name': d['h1'],
+                   'description': d['desc'], 'url': canon, 'inLanguage': code,
+                   'isPartOf': site, 'publisher': author}
+    else:
+        primary = {'@type': 'WebPage', 'name': d['h1'],
+                   'description': d['desc'], 'url': canon, 'inLanguage': code,
+                   'isPartOf': site, 'publisher': author}
+    crumbs = [{'@type': 'ListItem', 'position': 1, 'name': HOME[code],
+               'item': BASE + code + '/'}]
+    if d.get('parent'):
+        crumbs.append({'@type': 'ListItem', 'position': 2,
+                       'name': d['parent']['label'],
+                       'item': BASE + code + '/' + d['parent']['slug'] + '.html'})
+    crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1,
+                   'name': d['h1'], 'item': canon})
+    graph = [primary, {'@type': 'BreadcrumbList', 'itemListElement': crumbs}]
     return ('<script type="application/ld+json">' +
             json.dumps({'@context': 'https://schema.org', '@graph': graph},
                        ensure_ascii=False).replace('</', '<\\/') + '</script>')
@@ -180,6 +222,14 @@ def blocks(d, code, loc):
         elif 'ul' in b:
             out.append('<ul>' + ''.join('<li>%s</li>' % inline(i, code, loc)
                                         for i in b['ul']) + '</ul>')
+        elif 'lead' in b:
+            out.append('<p class="lead">%s</p>' % inline(b['lead'], code, loc))
+        elif 'cards' in b:
+            out.append('<div class="cards">' + ''.join(
+                '<a class="cd" href="%s"><b>%s</b><span>%s</span></a>'
+                % (target(h, code, loc), inline(lab, code, loc),
+                   inline(txt, code, loc))
+                for lab, h, txt in b['cards']) + '</div>')
         else:
             raise SystemExit('unknown block in %s: %r' % (d['h1'], b))
     return ''.join(out)
@@ -188,10 +238,19 @@ def blocks(d, code, loc):
 def render(code, slug, d, C, T, loc, sheet):
     canon = BASE + code + '/' + slug + '.html'
     lang = code
+    main_tag = '<main>' if kind(slug) == 'info' else '<main class="pg">'
     header = (
         '<div class="w"><header><a class="logo" href="./"><span class="tile">L</span>'
         'LetterLoom</a>' + switcher(code, slug, loc, T[code].get('switchLabel', 'Language')) +
-        '</header>\n<main>')
+        '</header>\n' + main_tag)
+    crumb = '<a href="./">%s</a>' % HOME.get(code, 'Home')
+    if d.get('parent'):
+        pslug = d['parent']['slug']
+        crumb += (' / <a href="%s">%s</a>'
+                  % (pslug + '.html' if code in loc.get(pslug, [])
+                     else '../' + pslug + '.html?lang=' + code,
+                     html.escape(d['parent']['label'])))
+    crumb += ' / ' + html.escape(d['h1'])
     legal = ''
     if d.get('legal'):
         legal = ('<p class="mut" style="margin-top:.8rem;padding:.7rem .9rem;'
@@ -235,7 +294,7 @@ def render(code, slug, d, C, T, loc, sheet):
         '<meta name="twitter:image" content="%sog-image.png">\n'
         '%s\n%s\n<style>%s</style></head>\n'
         '<body>%s\n'
-        '<p class="mut" style="margin-top:1.2rem"><a href="./">%s</a> / %s</p>'
+        '<p class="mut" style="margin-top:1.2rem">%s</p>'
         '<h1>%s</h1>\n%s%s%s\n</main>\n'
         '<footer class="ft"><nav aria-label="%s">%s</nav>'
         '<p style="margin-top:.6rem">&copy; 2026 LetterLoom. %s</p></footer></div>\n'
@@ -248,7 +307,7 @@ def render(code, slug, d, C, T, loc, sheet):
            canon, BASE, html.escape(d['title'], quote=True),
            html.escape(d['desc'], quote=True), BASE,
            schema(code, canon, d, slug), seo_build.LANG_CSS, sheet,
-           header, HOME.get(code, 'Home'), d['h1'], d['h1'],
+           header, crumb, d['h1'],
            ('<p class="mut">%s</p>' % html.escape(d['updated'])) if d.get('updated') else '',
            legal, blocks(d, code, loc),
            html.escape(C[code]['nav']), foot, T[code].get('foot', ''))
@@ -260,7 +319,9 @@ def main():
     content = load_content()
     loc = manifest(content)
     C, T = chrome()
-    sheet = css()
+    slugs = page_slugs(content)
+    sheets = {k: css(s) for k in ('info', 'hub', 'guide') for s in slugs
+              if kind(s) == k}
     os.makedirs('i18n', exist_ok=True)
     with open(os.path.join('i18n', 'localized.json'), 'w', encoding='utf-8') as f:
         json.dump(loc, f, ensure_ascii=False, indent=1, sort_keys=True)
@@ -270,11 +331,11 @@ def main():
             print('no chrome dictionary for', code)
             return 1
         os.makedirs(code, exist_ok=True)
-        for slug in SLUGS:
+        for slug in slugs:
             if slug not in pages:
                 continue
             d = pages[slug]
-            page = render(code, slug, d, C, T, loc, sheet)
+            page = render(code, slug, d, C, T, loc, sheets[kind(slug)])
             path = os.path.join(code, slug + '.html')
             with open(path, 'w', encoding='utf-8', newline='') as f:
                 f.write(page)

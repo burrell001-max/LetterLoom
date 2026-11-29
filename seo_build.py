@@ -443,7 +443,7 @@ def audit_localized():
         if os.path.exists(slug + '.html'):
             with open(slug + '.html', encoding='utf-8') as f:
                 eng = f.read()
-        eng_main = re.search(r'<main>.*?</main>', eng, re.S)
+        eng_main = re.search(r'<main[^>]*>.*?</main>', eng, re.S)
         eng_len = len(eng_main.group(0)) if eng_main else 0
         eng_text = re.sub(r'<[^>]+>|\s+', ' ', eng_main.group(0)).strip() if eng_main else ''
         for code in codes:
@@ -457,7 +457,7 @@ def audit_localized():
             probs = []
             title = TITLE_RE.search(t)
             desc = DESC_RE.search(t)
-            main = re.search(r'<main>.*?</main>', t, re.S)
+            main = re.search(r'<main[^>]*>.*?</main>', t, re.S)
             if f'<html lang="{code}"' not in t:
                 probs.append('lang')
             if not re.search(r'<html[^>]*dir="(rtl|ltr)"', t):
