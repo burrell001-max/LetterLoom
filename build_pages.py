@@ -1,6 +1,11 @@
-# Usage: python build_pages.py [https://yourdomain.com/]   (re-run any time; also rewrites URLs in index.html)
+# Usage: python build_pages.py [https://yourdomain.com/]
+# Re-run any time: regenerates the word-list pages and their sitemap entries,
+# rewrites URLs in index.html, then runs seo_build.py so no rebuild can leave
+# pages without AdSense + Consent Mode. Build order is documented in BUILD.md.
 import re,sys,os,base64,datetime
 from collections import Counter
+import subprocess
+import seo_build
 D=os.path.dirname(os.path.abspath(__file__));os.chdir(D)
 B=sys.argv[1] if len(sys.argv)>1 else 'https://burrell001-max.github.io/LetterLoom/'
 B=B if B.endswith('/') else B+'/'
@@ -22,7 +27,7 @@ out=[];L='abcdefghijklmnopqrstuvwxyz'
 gen=lambda f:f.startswith('unscramble-') or f.startswith('words-starting-with-') or bool(re.match(r'\d-letter-words-(starting-with|ending-in)-',f))
 rb=lambda f:'noindex,follow' if gen(f) else 'index,follow'
 def page(f,title,desc,h1,body):
-    open(f,'w',encoding='utf-8').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | LetterLoom</title><meta name="description" content="{desc}"><link rel="canonical" href="{B}{f}"><meta name="robots" content="{rb(f)}">{theme}{css}</head><body class="min-h-screen"><header class="max-w-3xl mx-auto px-4 pt-4"><a href="index.html" class="flex items-center gap-2 font-extrabold text-lg"><span class="tile w-8 h-8 grid place-items-center">L</span>LetterLoom</a></header><main class="max-w-3xl mx-auto px-4 pb-20 pg"><h1 class="text-3xl font-extrabold mt-6 leading-tight">{h1}</h1>{body}{foot}</main></body></html>');out.append((f,title))
+    open(f,'w',encoding='utf-8').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{seo_build.head_block(f[:-5])}<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | LetterLoom</title><meta name="description" content="{desc}"><link rel="canonical" href="{B}{f}"><meta name="robots" content="{rb(f)}">{theme}{css}</head><body class="min-h-screen"><header class="max-w-3xl mx-auto px-4 pt-4"><a href="index.html" class="flex items-center gap-2 font-extrabold text-lg"><span class="tile w-8 h-8 grid place-items-center">L</span>LetterLoom</a></header><main class="max-w-3xl mx-auto px-4 pb-20 pg"><h1 class="text-3xl font-extrabold mt-6 leading-tight">{h1}</h1>{body}{foot}</main></body></html>');out.append((f,title))
 ch=lambda ws:''.join(f'<span class="chip m-1">{w}<sub>{pt(w)}</sub></span>' for w in ws)
 def grp(ws):
     h=''
@@ -77,3 +82,8 @@ d=datetime.date.today().isoformat()
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{B}{"" if f=="index.html" else f}</loc><lastmod>{d}</lastmod></url>' for f in urls)+'</urlset>')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {B}sitemap.xml\n')
 print(len(out),'pages generated;',sum(1 for f,t in out if gen(f)),'set to noindex;',len(urls),'in sitemap')
+
+# Safety net: the generated pages already carry the AdSense + Consent Mode head
+# block, and this finishes the job (OG tags, footer nav, lang.js) so running
+# build_pages.py alone always leaves every page AdSense-ready.
+subprocess.run([sys.executable,'seo_build.py'],check=True)

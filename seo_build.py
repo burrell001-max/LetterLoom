@@ -1,6 +1,7 @@
 """LetterLoom post-processor.
 
-Run AFTER build_pages.py (which regenerates the word-list pages):
+Run AFTER build_pages.py (which regenerates the word-list pages and now emits
+this same head block itself, then calls this script). Build order: BUILD.md.
 
     python seo_build.py           # patch every .html file
     python seo_build.py --audit   # report only, change nothing
@@ -137,16 +138,20 @@ def process(path):
     t = re.sub(r'<button[^>]*id=["\']cc-reopen["\'][^>]*>.*?</button>', '', t, flags=re.S)
     t = re.sub(r'\s*If a cookie banner is shown, we remember your answer in local storage\.', '', t)
 
-    # head injection after charset so charset stays in the first bytes
+    # head injection after charset so charset stays in the first bytes.
+    # Any whitespace between the insertion point and the next tag is dropped
+    # first, so the block always lands at exactly one newline: re-running this
+    # script (or running build_pages.py again) never accumulates blank lines.
     block = head_block(pid)
     m = CHARSET_RE.search(t)
     if m:
-        t = t[:m.end()] + '\n' + block + t[m.end():]
+        pos = m.end()
     else:
         m = HEAD_RE.search(t)
         if not m:
             return orig, 'no <head>'
-        t = t[:m.end()] + block + t[m.end():]
+        pos = m.end()
+    t = t[:pos] + '\n' + block + '\n' + re.sub(r'\A\s*', '', t[pos:])
 
     # Open Graph / Twitter
     tm, dm, cm = TITLE_RE.search(t), DESC_RE.search(t), CANON_RE.search(t)

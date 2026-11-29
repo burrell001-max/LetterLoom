@@ -1,0 +1,53 @@
+# Build order
+
+The word-list pages are generated, so the order below matters. Running the
+generator alone must never leave pages without AdSense, which is why
+`build_pages.py` writes the head block itself and then runs the post-processor.
+
+1. `python build_pages.py`
+
+   Regenerates the letter-length, starting/ending-letter, unscramble and
+   `word-lists.html` pages, plus `sitemap.xml` and `robots.txt`. Every page it
+   writes already contains the AdSense meta, the AdSense loader and the Consent
+   Mode defaults, and the script finishes by running step 2 itself.
+
+2. `python seo_build.py`
+
+   Post-processes every `.html` file: Open Graph/Twitter tags, the footer nav,
+   `lang.js`, and normalises the head block. It is idempotent — the block is
+   wrapped in `<!-- ll:head:start -->` / `<!-- ll:head:end -->` markers and
+   replaced on each run, so tags are never duplicated. Needed for the
+   hand-written pages and for anything generated outside `build_pages.py`.
+
+3. `python seo_build.py --audit`
+
+   Read-only check: AdSense meta and loader exactly once, both consent
+   defaults, canonical, OG tags, one `<h1>`, title/description lengths, footer
+   nav. Expect `502 pages; 0 with issues`.
+
+4. `python check_links.py`
+
+   Internal links, images and sitemap URLs.
+
+Because `build_pages.py` imports `head_block()` from `seo_build.py` (and calls
+the script at the end), "build then publish" is safe on its own: a rebuild
+cannot strip AdSense.
+
+`seo_build.py` holds the publisher ID (`PUB`) and the EEA/UK/CH region list.
+Change them there and in `ads.txt`, then re-run steps 1–3.
+
+## Word data files
+
+`words.txt`, `defs.txt`, `uk.txt` and `popular.txt` are stored with LF endings.
+On Windows with `core.autocrlf=true` a fresh checkout can give Python CRLF,
+which makes the solver match almost nothing. Normalise before building:
+
+    sed -i 's/\r$//' words.txt defs.txt uk.txt popular.txt
+
+This produces no diff: the repository stores LF.
+
+## Not part of this build
+
+`gen.py` is an older generator that writes a separate tree to `site/`. It is
+not what the live site is built from and it does not touch the root `.html`
+files.
