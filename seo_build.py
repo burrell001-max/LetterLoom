@@ -11,7 +11,9 @@ every run, so re-running never duplicates tags.
 What it does to every .html file
   1. Consent Mode defaults (denied for the EEA/UK/CH region list, then a
      global granted default) BEFORE any Google script.
-  2. <meta name="google-adsense-account"> plus the AdSense loader, exactly once.
+  2. On pages meant to be indexed, <meta name="google-adsense-account"> plus
+     the AdSense loader, exactly once. Pages marked noindex get no Google tag
+     at all: they are not worth a place in search, so they are not worth an ad.
   3. A tiny synchronous language bootstrap that reads ?lang= before paint.
   4. Open Graph + Twitter card tags derived from the page's own title,
      description and canonical (skipped when the page already has them).
@@ -83,20 +85,23 @@ FOOTER_LINKS = [
 ]
 
 
-def head_block(page_id):
+def head_block(page_id, ads=True):
     regions = ','.join('"%s"' % r for r in REGIONS)
     # ?lang=xx on the home page is a legacy form; send it to the static page.
     redirect = ("\nif(q&&A.indexOf(q)>=0&&q!=='en'){location.replace('./'+q+'/');}"
                 if page_id == 'home' else '')
-    return f"""{START}
-<script>
+    google = ''
+    if ads:
+        google = f"""<script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
 gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:[{regions}]}});
 gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});
 </script>
 <meta name="google-adsense-account" content="{PUB}">
 <script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>
-<script>
+"""
+    return f"""{START}
+{google}<script>
 (function(){{try{{
 var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','zh','ja','ko','hi','ar'],LS='ll-lang';
 var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().split('-')[0];
@@ -120,6 +125,7 @@ HEAD_RE = re.compile(r'<head[^>]*>', re.I)
 TITLE_RE = re.compile(r'<title>(.*?)</title>', re.I | re.S)
 DESC_RE = re.compile(r'<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']', re.I | re.S)
 CANON_RE = re.compile(r'<link\s+rel=["\']canonical["\']\s+href=["\'](.*?)["\']', re.I)
+ROBOTS_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\']([^"\']*)', re.I)
 FOOTNAV_RE = re.compile(r'<nav\s+aria-label=["\']Footer["\']\s*>.*?</nav>', re.I | re.S)
 HEADER_RE = re.compile(r'<header[^>]*>', re.I)
 
@@ -129,6 +135,20 @@ def page_id_for(path):
     if name in ('index.html',):
         return 'home'
     return name[:-5]
+
+
+def serves_ads(t, pid):
+    """Ads belong on indexed pages only.
+
+    A page we deliberately keep out of the index is a page we have judged not
+    worth a search result; serving a unit on it puts an ad in front of a reviewer
+    on the weakest content on the site. Keeping the two decisions in one place
+    means the robots tag and the ad tag cannot drift apart.
+    """
+    if pid == '404':
+        return False
+    m = ROBOTS_RE.search(t)
+    return not (m and 'noindex' in m.group(1).lower())
 
 
 def strip_head_block(t):
@@ -287,7 +307,7 @@ def process(path):
     # Any whitespace between the insertion point and the next tag is dropped
     # first, so the block always lands at exactly one newline: re-running this
     # script (or running build_pages.py again) never accumulates blank lines.
-    block = head_block(pid)
+    block = head_block(pid, serves_ads(t, pid))
     m = CHARSET_RE.search(t)
     if m:
         pos = m.end()
@@ -347,6 +367,8 @@ def audit():
             tlen=len(title.group(1)) if title else 0,
             dlen=len(desc.group(1)) if desc else 0,
             h1=len(re.findall(r'<h1[\s>]', t)),
+            noindex=bool('noindex' in (ROBOTS_RE.search(t).group(1).lower()
+                                       if ROBOTS_RE.search(t) else '')),
             ads=t.count('google-adsense-account'),
             script=t.count('pagead2.googlesyndication.com'),
             consent=t.count("gtag('consent'"),
@@ -382,12 +404,16 @@ def collections_bad(rows):
     seen_titles, seen_desc = {}, {}
     for r in rows:
         probs = []
-        if r['ads'] != 1:
-            probs.append(f"adsense={r['ads']}")
-        if r['script'] != 1:
-            probs.append(f"adsScript={r['script']}")
-        if r['consent'] != 2:
-            probs.append(f"consent={r['consent']}")
+        if r['noindex']:
+            if r['ads'] or r['script'] or r['consent']:
+                probs.append('google tag on noindex page')
+        else:
+            if r['ads'] != 1:
+                probs.append(f"adsense={r['ads']}")
+            if r['script'] != 1:
+                probs.append(f"adsScript={r['script']}")
+            if r['consent'] != 2:
+                probs.append(f"consent={r['consent']}")
         if r['file'] != '404.html' and not r['canon']:
             probs.append('no canonical')
         if r['file'] != '404.html' and r['og'] != 1:

@@ -1,18 +1,23 @@
 # Build order
 
-The word-list pages are generated, so the order below matters. Running the
-generator alone must never leave pages without AdSense, which is why
+The pages are generated, so the order below matters. Running the generators
+alone must never leave pages without a head block, which is why
 `build_pages.py` writes the head block itself and then runs the post-processor.
 
-1. `python build_pages.py`
+1. `python build_guides.py`
+
+   Writes the ten editorial guides (see "Editorial guides" below). It runs
+   first because `build_pages.py` writes `sitemap.xml` from the files on disk.
+
+2. `python build_pages.py`
 
    Regenerates the letter-length, starting/ending-letter, unscramble and
    `word-lists.html` pages, plus `sitemap.xml` and `robots.txt`. Every page it
-   writes already contains the AdSense meta, the AdSense loader, the Consent
-   Mode defaults, OG tags and `lang.js`, because the generator runs the same
-   `seo_build.process()` that step 2 runs.
+   writes already contains the head block (with the AdSense loader on indexable
+   pages only), OG tags and `lang.js`, because the generator runs the same
+   `seo_build.process()` that step 3 runs.
 
-2. `python seo_build.py`
+3. `python seo_build.py`
 
    Post-processes every `.html` file: Open Graph/Twitter tags, the footer nav,
    `lang.js`, and normalises the head block. It is idempotent — the block is
@@ -20,7 +25,7 @@ generator alone must never leave pages without AdSense, which is why
    replaced on each run, so tags are never duplicated. Needed for the
    hand-written pages and for anything generated outside `build_pages.py`.
 
-3. `python build_i18n.py`
+4. `python build_i18n.py`
 
    Writes the eleven localized home pages into `es/`, `fr/`, `de/`, `pt/`,
    `it/`, `nl/`, `zh/`, `ja/`, `ko/`, `hi/` and `ar/`. Copy, FAQ, cards and
@@ -35,27 +40,44 @@ generator alone must never leave pages without AdSense, which is why
    These pages keep `lang.js` for one job: rewriting their internal links to
    `?lang=xx` so the choice survives the next click.
 
-4. `python seo_build.py --audit`
+5. `python seo_build.py --audit`
 
-   Read-only check: AdSense meta and loader exactly once, both consent
-   defaults, canonical, OG tags, one `<h1>`, title/description lengths, footer
-   nav. Expect `502 pages; 0 with issues`.
+   Read-only check: AdSense meta and loader exactly once on every indexable
+   page, no Google tag at all on a noindex page, both consent defaults,
+   canonical, OG tags, one `<h1>`, title/description lengths, footer nav.
+   Expect `0 with issues`.
 
-5. `python check_links.py`
+6. `python check_links.py`
 
    Internal links (including the localized subdirectories, resolving relative
    paths and honoring `<base>`), images and sitemap URLs.
 
 Because `build_pages.py` imports `head_block()` and `process()` from
 `seo_build.py`, "build then publish" is safe on its own: a rebuild cannot strip
-AdSense, and running step 2 straight after a build changes nothing.
+the head block, and running step 3 straight after a build changes nothing.
 
 `build_pages.py` copies the `<style>` blocks from `index.html`, so after
 changing shared CSS run step 2 before step 1, or the list pages will keep the
 old rules while the home page gets the new ones.
 
 `seo_build.py` holds the publisher ID (`PUB`) and the EEA/UK/CH region list.
-Change them there and in `ads.txt`, then re-run steps 1–4.
+Change them there and in `ads.txt`, then re-run steps 2–5.
+
+## Editorial guides
+
+`build_guides.py` writes ten articles: the editorial layer that AdSense
+reviewers look for around a tool site. The prose is written by hand; the tables
+and counts are computed from `words.txt` and `popular.txt` at build time, so a
+figure in the copy cannot drift from the list it describes.
+
+- Each article is one entry in the `ARTICLES` list: slug, title, description,
+  lead, body HTML, FAQs, related links and a call to action.
+- `render()` supplies the shared shell: canonical, `index,follow`, the
+  stylesheet copied from `guides.html`, the header and footer (the language
+  dropdown, Open Graph and Twitter tags are added by `seo_build.py`), and
+  `Article` + `BreadcrumbList` + `FAQPage` JSON-LD.
+- Adding an article means adding an entry and a card in `guides.html`; the
+  sitemap picks the new page up on the next `build_pages.py`.
 
 ## Languages
 
@@ -160,7 +182,9 @@ It adds, once per page and idempotently:
   without a graph of its own gets `WebPage` (or `CollectionPage` for the
   word-list hubs) with `isPartOf`, `inLanguage` and a publisher;
 - the Consent Mode defaults (all denied in the EEA/UK/CH list, granted
-  elsewhere) before any Google tag, then the AdSense loader exactly once;
+  elsewhere) before any Google tag, then the AdSense loader exactly once; the
+  entire Google block is omitted from a `noindex` page, so a reviewer never
+  meets an ad on the weakest pages of the site;
 - the footer trust nav: About, Contact, Privacy Policy, Cookie Policy,
   Terms of Use, Credits.
 
@@ -203,5 +227,5 @@ submission API; the sitemap reference in `robots.txt` still covers discovery.
 - AdSense: `ads.txt` is deployed at the site root. Confirm it reads
   `google.com, pub-5783852883880667, DIRECT, f08c47fec0942fa0`.
 - AdSense Policy Center: after the first crawl, review any "low value content"
-  or consent findings. The list pages are noindexed, but they still carry ads
-  and are visible to reviewers.
+  or consent findings. The list pages are noindexed and carry no Google tag, so
+  a reviewer sees the hubs, the guides and the trust pages only.

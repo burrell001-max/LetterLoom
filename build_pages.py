@@ -44,7 +44,7 @@ def page(f,title,desc,h1,body,keys=()):
     embedded as window.__llPT for lang.js to swap in."""
     pt_={c:{i:tr(c,k,**kw) for i,k,kw in keys} for c in CODES}
     blob=json.dumps(pt_,ensure_ascii=False).replace('</','<\\/')
-    doc=(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{seo_build.head_block(f[:-5])}'
+    doc=(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{seo_build.head_block(f[:-5], not gen(f))}'
          f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | LetterLoom</title>'
          f'<meta name="description" content="{desc}"><link rel="canonical" href="{B}{f}">'
          f'<meta name="robots" content="{rb(f)}">{theme}{css}</head><body class="min-h-screen">'

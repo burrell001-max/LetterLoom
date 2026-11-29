@@ -23,8 +23,9 @@ The site is generated, so run the full chain after any change to a template,
 shared CSS, `seo_build.py` or `build_pages.py`, and commit the regenerated
 files with the source change:
 
-    python build_pages.py && python seo_build.py && python build_i18n.py \
-      && python seo_build.py && python seo_build.py --audit && python check_links.py
+    python build_guides.py && python build_pages.py && python seo_build.py \
+      && python build_i18n.py && python seo_build.py \
+      && python seo_build.py --audit && python check_links.py
 
 `seo_build.py --audit` must report 0 issues, and `check_links.py` must report 0
 broken internal links, 0 images without alt text and 0 indexable pages missing
