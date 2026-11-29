@@ -14,9 +14,7 @@ var d=document.documentElement,LANGS=['en','nl','es'],q=new URLSearchParams(loca
 var l=(q||'').toLowerCase().slice(0,2);
 if(LANGS.indexOf(l)<0&&((q||'').toLowerCase().slice(0,2)!=='en'))l='en';
 d.lang=l;d.setAttribute('data-lang',l);d.setAttribute('data-page','quordle-solver');
-if(l!=='en'&&'0'==='1')d.setAttribute('data-gate','1');
 window.__llLang=l;
-setTimeout(function(){document.documentElement.removeAttribute('data-gate');if(document.body)document.body.classList.add('ll-ready');},2500);
 }catch(e){}})();
 </script><!-- ll:head:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">

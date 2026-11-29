@@ -37,9 +37,6 @@ REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE'
 START = '<!-- ll:head:start -->'
 END = '<!-- ll:head:end -->'
 
-# Pages that carry a real translation of their visible content (see lang.js).
-TRANSLATED = {'home'}
-
 FOOTER_LINKS = [
     ('guides.html', 'Tools &amp; Guides'),
     ('about.html', 'About'),
@@ -54,7 +51,6 @@ FOOTER_LINKS = [
 
 def head_block(page_id):
     regions = ','.join('"%s"' % r for r in REGIONS)
-    gate = '1' if page_id in TRANSLATED else '0'
     return f"""{START}
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
@@ -69,9 +65,7 @@ var d=document.documentElement,LANGS=['en','nl','es'],q=new URLSearchParams(loca
 var l=(q||'').toLowerCase().slice(0,2);
 if(LANGS.indexOf(l)<0&&((q||'').toLowerCase().slice(0,2)!=='en'))l='en';
 d.lang=l;d.setAttribute('data-lang',l);d.setAttribute('data-page','{page_id}');
-if(l!=='en'&&'{gate}'==='1')d.setAttribute('data-gate','1');
 window.__llLang=l;
-setTimeout(function(){{document.documentElement.removeAttribute('data-gate');if(document.body)document.body.classList.add('ll-ready');}},2500);
 }}catch(e){{}}}})();
 </script>{END}"""
 

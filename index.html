@@ -14,9 +14,7 @@ var d=document.documentElement,LANGS=['en','nl','es'],q=new URLSearchParams(loca
 var l=(q||'').toLowerCase().slice(0,2);
 if(LANGS.indexOf(l)<0&&((q||'').toLowerCase().slice(0,2)!=='en'))l='en';
 d.lang=l;d.setAttribute('data-lang',l);d.setAttribute('data-page','home');
-if(l!=='en'&&'1'==='1')d.setAttribute('data-gate','1');
 window.__llLang=l;
-setTimeout(function(){document.documentElement.removeAttribute('data-gate');if(document.body)document.body.classList.add('ll-ready');},2500);
 }catch(e){}})();
 </script><!-- ll:head:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,7 +23,6 @@ setTimeout(function(){document.documentElement.removeAttribute('data-gate');if(d
 <link rel="canonical" href="https://burrell001-max.github.io/LetterLoom/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0e7c86">
-<style>html[data-gate] body:not(.ll-ready){visibility:hidden}</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f2b544'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='800' text-anchor='middle' font-family='Arial' fill='%232a1d00'%3EL%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:site_name" content="LetterLoom">
 <meta property="og:title" content="Word Unscrambler &amp; Anagram Solver | LetterLoom"><meta property="og:description" content="Free word unscrambler and anagram solver. Type your letters, use ? for blank tiles, and see every playable word with Scrabble and Wordfeud points."><meta property="og:url" content="https://burrell001-max.github.io/LetterLoom/">

@@ -8,7 +8,7 @@
  *   2. For translated pages, swaps the visible copy and the page metadata.
  *   3. Rewrites <title>, description, Open Graph and Twitter tags.
  *   4. Injects hreflang alternates and the language-correct canonical.
- *   5. Keeps ?lang= on internal links.
+ *   5. Keeps ?lang= on links to translated pages only.
  *   6. Adds a language switcher to the footer.
  *   7. On pages that only exist in English, shows a short notice instead.
  *
@@ -28,11 +28,15 @@
   var PAGE = document.documentElement.getAttribute('data-page') || window.__llPage || 'home';
   var T = {};
 
-  function ready(el) { if (el) el.classList.add('ll-ready'); }
-  function reveal() {
-    document.documentElement.removeAttribute('data-gate');
-    ready(document.body);
+  /* Only the home page carries a translation, so ?lang= is preserved on links
+   * to it and stripped from links to every English-only page. */
+  var TRANSLATED = { home: 1 };
+  function pageId(pathname) {
+    var seg = pathname.split('/').pop() || '';
+    if (seg === '' || seg === 'index.html') return 'home';
+    return seg.replace(/\.html$/, '');
   }
+  function isTranslated(pathname) { return TRANSLATED[pageId(pathname)] === 1; }
 
   /* ---------------------------------------------------------------- copy -- */
 
@@ -297,10 +301,18 @@
     box.style.cssText = 'margin-top:.8rem;font-size:.875rem';
     box.setAttribute('aria-label', d.switchLabel);
     var html = '<span style="margin-right:.5rem">' + d.switchLabel + ':</span>';
+    var dir = location.pathname.replace(/[^/]*$/, '');
+    var onHome = isTranslated(location.pathname);
     LANGS.forEach(function (g) {
-      var href = g.code === 'en'
-        ? location.pathname + location.hash
-        : location.pathname + '?lang=' + g.code + location.hash;
+      var href;
+      if (g.code === 'en') {
+        href = location.pathname + location.hash;
+      } else if (onHome) {
+        href = location.pathname + '?lang=' + g.code + location.hash;
+      } else {
+        /* this page has no translation, so the switcher points at the home page */
+        href = dir + '?lang=' + g.code;
+      }
       var on = g.code === L ? ' style="font-weight:700;text-decoration:none;margin-right:.7rem"' : ' style="margin-right:.7rem"';
       html += g.code === L
         ? '<span' + on + ' aria-current="true">' + g.label + '</span>'
@@ -320,29 +332,28 @@
       var u;
       try { u = new URL(raw, location.href); } catch (e) { return; }
       if (u.origin !== location.origin) return;
-      if (L === 'en') {
-        if (u.searchParams.has('lang')) {
-          u.searchParams.delete('lang');
-          a.setAttribute('href', u.pathname + (u.search || '') + u.hash);
-        }
-      } else {
+      if (L !== 'en' && isTranslated(u.pathname)) {
         u.searchParams.set('lang', L);
-        a.setAttribute('href', u.pathname + u.search + u.hash);
+      } else if (u.searchParams.has('lang')) {
+        /* English-only target: keep the clean URL so it stays canonical */
+        u.searchParams.delete('lang');
+      } else {
+        return;
       }
+      a.setAttribute('href', u.pathname + (u.search || '') + u.hash);
     });
   }
 
   /* ------------------------------------------------------------- execute -- */
 
   if (L === 'en') {
-    reveal();
     var cen = document.querySelector('footer');
     if (cen) switcher({ switchLabel: 'Language' });
     return;
   }
 
   var d = T[L];
-  if (!d) { reveal(); return; }
+  if (!d) return;
 
   if (PAGE === 'home') {
     document.title = d.title;
@@ -363,5 +374,4 @@
 
   switcher(d);
   preserveLang();
-  reveal();
 })();
