@@ -19,7 +19,15 @@ if(q&&A.indexOf(q)>=0){try{localStorage.setItem(LS,q)}catch(e){}}
 d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';d.setAttribute('data-lang',l);d.setAttribute('data-page','bingo-finder');
 window.__llLang=l;
 }catch(e){}})();
-</script><!-- ll:head:end -->
+</script>
+<style>
+.ll-tabs{display:flex;flex:1 1 100%;flex-wrap:nowrap;gap:.3rem;overflow-x:auto;max-width:100%;padding:.15rem 0 .35rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ll-tabs::-webkit-scrollbar{display:none}
+.ll-tabs a{flex:0 0 auto;font-size:.75rem;line-height:1.2;padding:.28rem .5rem;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;background:var(--card);white-space:nowrap}
+.ll-tabs a[aria-current="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ll-tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{flex-wrap:wrap}
+</style><!-- ll:head:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scrabble Bingo Finder: 7 and 8-Letter Words | LetterLoom</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="Find every bingo from your Scrabble rack, and see which tile you would need to draw or play through for an even longer word.">
 <link rel="canonical" href="https://burrell001-max.github.io/LetterLoom/bingo-finder.html"><meta property="og:type" content="website"><meta property="og:title" content="Scrabble Bingo Finder: 7 and 8-Letter Words"><meta property="og:description" content="Find every bingo from your Scrabble rack, and see which tile you would need to draw or play through for an even longer word."><meta property="og:url" content="https://burrell001-max.github.io/LetterLoom/bingo-finder.html"><meta property="og:site_name" content="LetterLoom">
@@ -39,7 +47,7 @@ table{border-collapse:collapse;width:100%;margin-top:.8rem;font-size:.92rem;back
 .big{font-size:1.6rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.row{display:flex;gap:.4rem;margin-top:.5rem}.row>*{flex:1;min-width:0}
 .cell{text-align:center;text-transform:uppercase;font-weight:800;padding:.5rem .2rem!important}.g{border-color:#2e9e5b!important}.y{border-color:#d9a21b!important}
 button.b{font:inherit;font-weight:700;border:0;background:var(--acc);color:#fff;padding:.6rem 1rem;border-radius:10px;cursor:pointer}button.b.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
-.lab{display:block;margin-top:1rem;font-weight:700;font-size:.9rem}.msg{color:var(--mut);margin-top:.8rem}.rk{display:flex;gap:.4rem;margin-top:1rem;flex-wrap:wrap}.rk .tile{width:2.8rem;height:2.8rem;font-size:1.5rem;font-weight:800}.ok{color:#2e9e5b;font-weight:700}.no{color:#c0392b;font-weight:700}</style></head><body><div class="w"><header><a class="logo" href="./"><span class="tile">W</span>LetterLoom</a></header>
+.lab{display:block;margin-top:1rem;font-weight:700;font-size:.9rem}.msg{color:var(--mut);margin-top:.8rem}.rk{display:flex;gap:.4rem;margin-top:1rem;flex-wrap:wrap}.rk .tile{width:2.8rem;height:2.8rem;font-size:1.5rem;font-weight:800}.ok{color:#2e9e5b;font-weight:700}.no{color:#c0392b;font-weight:700}</style></head><body><div class="w"><header><nav class="ll-tabs" aria-label="Language"><a href="bingo-finder.html" hreflang="en" lang="en" aria-current="true">English</a><a href="bingo-finder.html?lang=es" hreflang="es" lang="es">Español</a><a href="bingo-finder.html?lang=fr" hreflang="fr" lang="fr">Français</a><a href="bingo-finder.html?lang=de" hreflang="de" lang="de">Deutsch</a><a href="bingo-finder.html?lang=pt" hreflang="pt" lang="pt">Português</a><a href="bingo-finder.html?lang=it" hreflang="it" lang="it">Italiano</a><a href="bingo-finder.html?lang=nl" hreflang="nl" lang="nl">Nederlands</a><a href="bingo-finder.html?lang=ja" hreflang="ja" lang="ja">日本語</a><a href="bingo-finder.html?lang=ko" hreflang="ko" lang="ko">한국어</a><a href="bingo-finder.html?lang=ar" hreflang="ar" lang="ar">العربية</a></nav><a class="logo" href="./"><span class="tile">W</span>LetterLoom</a></header>
 <main class="pg"><p class="meta" style="margin-top:1.2rem"><a href="./">Home</a> / <a href="guides.html">Tools &amp; Guides</a></p><h1>Scrabble Bingo Finder: 7 and 8-Letter Words</h1><p class="lead">Enter 4 to 7 tiles (use ? for a blank). See words that use every tile, and the extra letters that turn your rack into a longer word.</p>
 <input type="text" id="q" class="big" maxlength="7" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="YOUR RACK" disabled aria-label="Your rack">
 <div id="out" class="msg">Loading dictionary…</div>

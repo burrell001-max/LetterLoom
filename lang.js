@@ -334,41 +334,27 @@
     main.insertBefore(p, main.firstChild);
   }
 
-  function switcher(c) {
-    var head = document.querySelector('header');
-    if (!head || document.getElementById('ll-lang')) return;
-    var box = document.createElement('div');
-    box.id = 'll-lang';
-    box.className = 'll-lang';
-    box.setAttribute('dir', L === 'ar' ? 'rtl' : 'ltr');
-    var g = document.createElement('span');
-    g.textContent = '\uD83C\uDF10';
-    g.setAttribute('aria-hidden', 'true');
-    var sel = document.createElement('select');
-    sel.id = 'll-sel';
-    sel.setAttribute('aria-label', c.lang);
-    LANGS.forEach(function (x) {
-      var o = document.createElement('option');
-      o.value = x.code;
-      o.textContent = x.label;
-      if (x.code === L) o.selected = true;
-      sel.appendChild(o);
+  /* The tab bar itself is rendered as real <a> links by seo_build.py, so it
+   * works (and is crawlable) without JavaScript. This only marks the active
+   * tab, keeps the listener for the localStorage preference, and points each
+   * tab at the current page. */
+  function syncTabs() {
+    var tabs = document.querySelector('.ll-tabs');
+    if (!tabs) return;
+    tabs.setAttribute('dir', L === 'ar' ? 'rtl' : 'ltr');
+    Array.prototype.forEach.call(tabs.querySelectorAll('a'), function (a) {
+      var code = a.getAttribute('hreflang') || 'en';
+      if (code === L) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+      if (L !== 'en') {
+        a.setAttribute('href', location.pathname + (code === 'en' ? '' : '?lang=' + code));
+      }
     });
-    sel.addEventListener('change', function () {
-      var v = sel.value;
-      try { localStorage.setItem('ll-lang', v); } catch (e) {}
-      var u = new URL(location.href);
-      var keep = PAGE === 'home' && (v === 'en' || !!T[v]);
-      if (keep && v !== 'en') u.searchParams.set('lang', v);
-      else u.searchParams.delete('lang');
-      location.href = u.pathname + (u.search || '') + u.hash;
+    tabs.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      try { localStorage.setItem('ll-lang', a.getAttribute('hreflang') || 'en'); } catch (err) {}
     });
-    box.appendChild(g);
-    box.appendChild(sel);
-    head.classList.add('ll-has-lang');
-    var th = document.getElementById('th');
-    if (th && th.parentNode === head) head.insertBefore(box, th);
-    else head.appendChild(box);
   }
 
   /* Translate the chrome that is repeated on every page. */
@@ -386,12 +372,12 @@
     }
     var th = document.getElementById('th');
     if (th && c.theme) th.textContent = c.theme;
-    switcher(c);
+    syncTabs();
   }
 
   function preserveLang() {
     document.querySelectorAll('a[href]').forEach(function (a) {
-      if (a.hasAttribute('data-nolang')) return;
+      if (a.hasAttribute('data-nolang') || (a.closest && a.closest('.ll-tabs'))) return;
       var raw = a.getAttribute('href');
       if (!raw || /^(#|mailto:|tel:|javascript:|data:)/i.test(raw)) return;
       var u;
@@ -411,16 +397,6 @@
 
   /* ------------------------------------------------------------- execute -- */
 
-  var st = document.createElement('style');
-  st.id = 'll-css';
-  st.textContent = 'header.ll-has-lang{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}' +
-    'header.ll-has-lang>a{margin-right:auto}' +
-    '.ll-lang{display:flex;align-items:center;gap:.35rem}' +
-    '.ll-lang select{font:inherit;font-size:.8125rem;padding:.3rem .4rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);max-width:8.5rem}' +
-    '.ll-lang span{font-size:1rem;line-height:1}' +
-    '@media(max-width:480px){.ll-lang select{max-width:5.6rem;font-size:.75rem;padding:.25rem .3rem}.ll-lang span{display:none}.ll-has-lang #th{font-size:.75rem;padding:.3rem .5rem}}';
-  document.head.appendChild(st);
-
   chrome();
   preserveLang();
   if (L === 'en') return;
@@ -435,7 +411,6 @@
     setMeta('name', 'twitter:title', d.title);
     setMeta('name', 'twitter:description', d.desc);
     setCanonical(BASE + '?lang=' + L);
-    addAlternates();
     translateHome(d);
   } else {
     /* body copy on this page is English, so the language attribute must say so */

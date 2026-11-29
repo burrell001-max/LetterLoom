@@ -19,7 +19,15 @@ if(q&&A.indexOf(q)>=0){try{localStorage.setItem(LS,q)}catch(e){}}
 d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';d.setAttribute('data-lang',l);d.setAttribute('data-page','quordle-solver');
 window.__llLang=l;
 }catch(e){}})();
-</script><!-- ll:head:end -->
+</script>
+<style>
+.ll-tabs{display:flex;flex:1 1 100%;flex-wrap:nowrap;gap:.3rem;overflow-x:auto;max-width:100%;padding:.15rem 0 .35rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ll-tabs::-webkit-scrollbar{display:none}
+.ll-tabs a{flex:0 0 auto;font-size:.75rem;line-height:1.2;padding:.28rem .5rem;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;background:var(--card);white-space:nowrap}
+.ll-tabs a[aria-current="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ll-tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{flex-wrap:wrap}
+</style><!-- ll:head:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quordle Solver: Four-Board Word Helper | LetterLoom</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="Free Quordle helper. Enter green, yellow and gray letters for each of the four boards and get matching words plus the best shared guess.">
 <link rel="canonical" href="https://burrell001-max.github.io/LetterLoom/quordle-solver.html"><meta property="og:type" content="website"><meta property="og:title" content="Quordle Solver: Four-Board Word Helper"><meta property="og:description" content="Free Quordle helper. Enter green, yellow and gray letters for each of the four boards and get matching words plus the best shared guess."><meta property="og:url" content="https://burrell001-max.github.io/LetterLoom/quordle-solver.html"><meta property="og:site_name" content="LetterLoom">
@@ -39,7 +47,7 @@ table{border-collapse:collapse;width:100%;margin-top:.8rem;font-size:.92rem;back
 .big{font-size:1.6rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.row{display:flex;gap:.4rem;margin-top:.5rem}.row>*{flex:1;min-width:0}
 .cell{text-align:center;text-transform:uppercase;font-weight:800;padding:.5rem .2rem!important}.g{border-color:#2e9e5b!important}.y{border-color:#d9a21b!important}
 button.b{font:inherit;font-weight:700;border:0;background:var(--acc);color:#fff;padding:.6rem 1rem;border-radius:10px;cursor:pointer}button.b.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
-.lab{display:block;margin-top:1rem;font-weight:700;font-size:.9rem}.msg{color:var(--mut);margin-top:.8rem}.rk{display:flex;gap:.4rem;margin-top:1rem;flex-wrap:wrap}.rk .tile{width:2.8rem;height:2.8rem;font-size:1.5rem;font-weight:800}.ok{color:#2e9e5b;font-weight:700}.no{color:#c0392b;font-weight:700}</style></head><body><div class="w"><header><a class="logo" href="./"><span class="tile">W</span>LetterLoom</a></header>
+.lab{display:block;margin-top:1rem;font-weight:700;font-size:.9rem}.msg{color:var(--mut);margin-top:.8rem}.rk{display:flex;gap:.4rem;margin-top:1rem;flex-wrap:wrap}.rk .tile{width:2.8rem;height:2.8rem;font-size:1.5rem;font-weight:800}.ok{color:#2e9e5b;font-weight:700}.no{color:#c0392b;font-weight:700}</style></head><body><div class="w"><header><nav class="ll-tabs" aria-label="Language"><a href="quordle-solver.html" hreflang="en" lang="en" aria-current="true">English</a><a href="quordle-solver.html?lang=es" hreflang="es" lang="es">Español</a><a href="quordle-solver.html?lang=fr" hreflang="fr" lang="fr">Français</a><a href="quordle-solver.html?lang=de" hreflang="de" lang="de">Deutsch</a><a href="quordle-solver.html?lang=pt" hreflang="pt" lang="pt">Português</a><a href="quordle-solver.html?lang=it" hreflang="it" lang="it">Italiano</a><a href="quordle-solver.html?lang=nl" hreflang="nl" lang="nl">Nederlands</a><a href="quordle-solver.html?lang=ja" hreflang="ja" lang="ja">日本語</a><a href="quordle-solver.html?lang=ko" hreflang="ko" lang="ko">한국어</a><a href="quordle-solver.html?lang=ar" hreflang="ar" lang="ar">العربية</a></nav><a class="logo" href="./"><span class="tile">W</span>LetterLoom</a></header>
 <main class="pg"><p class="meta" style="margin-top:1.2rem"><a href="./">Home</a> / <a href="guides.html">Tools &amp; Guides</a></p><h1>Quordle Solver: Four-Board Word Helper</h1><p class="lead">Track all four boards at once. Enter what you know for each board and see the words that still fit, plus guesses that help several boards at the same time.</p>
 <div id="boards"></div><p class="msg" id="st">Loading dictionary…</p><div id="sug"></div>
 <h2>How to use it</h2><ol><li>For each board, type green letters in their positions, yellow letters under the position where they appeared, and gray letters in the last box.</li><li>Boards update as you type, and each shows how many words still fit.</li><li>The <b>best shared guess</b> ranks words by how many letters they would test across all unsolved boards, so one guess does double duty.</li><li>If you have solved a board, type its answer in the green boxes and it drops out of the shared ranking.</li></ol>

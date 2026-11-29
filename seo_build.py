@@ -37,6 +37,27 @@ REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE'
 START = '<!-- ll:head:start -->'
 END = '<!-- ll:head:end -->'
 
+BASE = 'https://burrell001-max.github.io/LetterLoom/'
+
+# Languages in the top tab bar. Only en/nl/es have translated page content at
+# the moment; the others resolve to the English page with localized chrome and
+# are canonicalised to it (see BUILD.md), so they are crawlable but not
+# duplicate-indexed.
+TABS = [('en', 'English'), ('es', 'Español'), ('fr', 'Français'),
+        ('de', 'Deutsch'), ('pt', 'Português'), ('it', 'Italiano'),
+        ('nl', 'Nederlands'), ('ja', '日本語'), ('ko', '한국어'),
+        ('ar', 'العربية')]
+CONTENT_LANGS = ('en', 'nl', 'es')
+
+TAB_CSS = """<style>
+.ll-tabs{display:flex;flex:1 1 100%;flex-wrap:nowrap;gap:.3rem;overflow-x:auto;max-width:100%;padding:.15rem 0 .35rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ll-tabs::-webkit-scrollbar{display:none}
+.ll-tabs a{flex:0 0 auto;font-size:.75rem;line-height:1.2;padding:.28rem .5rem;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;background:var(--card);white-space:nowrap}
+.ll-tabs a[aria-current="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ll-tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{flex-wrap:wrap}
+</style>"""
+
 FOOTER_LINKS = [
     ('guides.html', 'Tools &amp; Guides'),
     ('about.html', 'About'),
@@ -70,7 +91,8 @@ if(q&&A.indexOf(q)>=0){{try{{localStorage.setItem(LS,q)}}catch(e){{}}}}
 d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';d.setAttribute('data-lang',l);d.setAttribute('data-page','{page_id}');
 window.__llLang=l;
 }}catch(e){{}}}})();
-</script>{END}"""
+</script>
+{TAB_CSS}{END}"""
 
 
 CHARSET_RE = re.compile(r'<meta[^>]+charset[^>]*>', re.I)
@@ -79,6 +101,7 @@ TITLE_RE = re.compile(r'<title>(.*?)</title>', re.I | re.S)
 DESC_RE = re.compile(r'<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']', re.I | re.S)
 CANON_RE = re.compile(r'<link\s+rel=["\']canonical["\']\s+href=["\'](.*?)["\']', re.I)
 FOOTNAV_RE = re.compile(r'<nav\s+aria-label=["\']Footer["\']\s*>.*?</nav>', re.I | re.S)
+HEADER_RE = re.compile(r'<header[^>]*>', re.I)
 
 
 def page_id_for(path):
@@ -115,6 +138,50 @@ def add_og(t, title, desc, canon):
         f'<meta name="twitter:image" content="{OG_IMAGE}">'
     )
     return t.replace('</head>', block + '</head>', 1)
+
+
+def tabs_html(path):
+    base = os.path.basename(path)
+    base = '' if base == 'index.html' else base
+    out = ['<nav class="ll-tabs" aria-label="Language">']
+    for code, name in TABS:
+        if code == 'en':
+            href, cur = (base or './'), ' aria-current="true"'
+        else:
+            href, cur = (base or './') + '?lang=' + code, ''
+        out.append(f'<a href="{href}" hreflang="{code}" lang="{code}"{cur}>{name}</a>')
+    out.append('</nav>')
+    return ''.join(out)
+
+
+def add_tabs(t, path):
+    t = re.sub(r'<nav class="ll-tabs".*?</nav>', '', t, flags=re.S)
+    m = HEADER_RE.search(t)
+    if not m:
+        return t
+    return t[:m.end()] + tabs_html(path) + t[m.end():]
+
+
+def add_alternates(t, path):
+    # Drop alternates from an earlier run, then repair the canonical tag so a
+    # previously mangled insertion can never accumulate.
+    t = re.sub(r'<link[^>]*data-ll-hreflang="1"[^>]*>', '', t)
+    t = re.sub(r'<link\s+rel="canonical"\s+href="([^"]*)"[^>]*>',
+               lambda m: f'<link rel="canonical" href="{m.group(1)}">', t, count=1)
+    if os.path.basename(path) != 'index.html':
+        return t
+    links = ''.join(
+        f'<link rel="alternate" hreflang="{c}" href="{BASE}{"" if c == "en" else "?lang=" + c}" data-ll-hreflang="1">'
+        for c in CONTENT_LANGS)
+    links += (f'<link rel="alternate" hreflang="x-default" href="{BASE}" '
+              'data-ll-hreflang="1">')
+    m = CANON_RE.search(t)
+    if not m:
+        return t
+    pos = t.find('>', m.end())
+    if pos < 0:
+        return t
+    return t[:pos + 1] + links + t[pos + 1:]
 
 
 def canonical_footer():
@@ -158,6 +225,10 @@ def process(path):
     # footer nav
     if FOOTNAV_RE.search(t):
         t = FOOTNAV_RE.sub(canonical_footer(), t, count=1)
+
+    # language tab bar (real links, no JS needed) and hreflang for translated pages
+    t = add_alternates(t, path)
+    t = add_tabs(t, path)
 
     # language module
     if 'lang.js' not in t:
