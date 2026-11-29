@@ -127,8 +127,11 @@ gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_person
 <meta name="google-adsense-account" content="{PUB}">
 <script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>
 """
+    # The bootstrap runs before the AdSense loader on purpose: when it redirects
+    # to a translated page, the loader is never requested, so the abandoned
+    # document cannot leave a half-initialised ad script behind.
     return f"""{START}
-{google}<script>
+<script>
 (function(){{try{{
 {mapjs}
 var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','zh','ja','ko','hi','ar'],LS='ll-lang';
@@ -142,7 +145,7 @@ if(l!=='en'){{d.classList.add('ll-pending');setTimeout(function(){{d.classList.r
 window.__llLang=l;
 }}catch(e){{}}}})();
 </script>
-{LANG_CSS}<script>
+{google}{LANG_CSS}<script>
 document.addEventListener('click',function(e){{var o=document.querySelectorAll('details.ll-lang[open]');for(var i=0;i<o.length;i++){{if(!o[i].contains(e.target))o[i].open=false}}}});
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{var d=document.querySelector('details.ll-lang[open]');if(d){{d.open=false;var s=d.querySelector('summary');if(s)s.focus()}}}}}});
 </script>{END}"""
