@@ -205,6 +205,11 @@ def schema(code, canon, d, slug):
     crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1,
                    'name': d['h1'], 'item': canon})
     graph = [primary, {'@type': 'BreadcrumbList', 'itemListElement': crumbs}]
+    if d.get('faq'):
+        graph.append({'@type': 'FAQPage', 'inLanguage': code, 'mainEntity': [
+            {'@type': 'Question', 'name': q,
+             'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+            for q, a in d['faq']]})
     return ('<script type="application/ld+json">' +
             json.dumps({'@context': 'https://schema.org', '@graph': graph},
                        ensure_ascii=False).replace('</', '<\\/') + '</script>')
@@ -224,6 +229,16 @@ def blocks(d, code, loc):
                                         for i in b['ul']) + '</ul>')
         elif 'lead' in b:
             out.append('<p class="lead">%s</p>' % inline(b['lead'], code, loc))
+        elif 'table' in b:
+            tb = b['table']
+            out.append('<table><thead><tr>'
+                       + ''.join('<th>%s</th>' % inline(h, code, loc)
+                                 for h in tb['head'])
+                       + '</tr></thead><tbody>'
+                       + ''.join('<tr>' + ''.join('<td>%s</td>' % inline(c, code, loc)
+                                                  for c in row) + '</tr>'
+                                 for row in tb['rows'])
+                       + '</tbody></table>')
         elif 'cards' in b:
             out.append('<div class="cards">' + ''.join(
                 '<a class="cd" href="%s"><b>%s</b><span>%s</span></a>'

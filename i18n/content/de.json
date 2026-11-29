@@ -528,5 +528,89 @@
         "p": "[Den Wortentschlüssler öffnen](/)"
       }
     ]
+  },
+  "scrabble-strategy-guide": {
+    "title": "Scrabble-Strategie: mehr Punkte in jedem Spiel",
+    "desc": "Acht Gewohnheiten, die Scrabble-Spiele gewinnen: was im Rack bleibt, Bingos, Bonussfelder, Hooks, Kachelkontrolle und das Endspiel.",
+    "h1": "Scrabble-Strategieratgeber: mehr Punkte in jedem Spiel",
+    "updated": "Von Kent Williams · Aktualisiert am 14. November 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Werkzeuge und Ratgeber"
+    },
+    "blocks": [
+      {
+        "lead": "Scrabble belohnt Wortschatz, aber wer regelmäßig gewinnt, verwaltet auch Rack und Brett. Diese Ideen gelten genauso für Words With Friends und andere Kachelspiele."
+      },
+      {
+        "h2": "1. Denk daran, was du behältst, nicht nur an die Punkte"
+      },
+      {
+        "p": "Die Kacheln, die nach einem Zug übrig bleiben, sind dein Rest. Ein Zug mit 20 Punkten, der ein ausgeglichenes Rack hinterlässt, ist oft besser als einer mit 24, der dir vier Vokale lässt. Strebe etwa drei Konsonanten auf zwei Vokale an."
+      },
+      {
+        "ul": [
+          "Gute Kacheln zum Behalten: das S, der Joker und flexible Buchstaben wie E, R, T, N, A, I.",
+          "Kacheln, die man nicht doppelt will: zwei oder mehr desselben Buchstabens, besonders V, W, I, U.",
+          "Q ohne U: spielen oder tauschen. Sieh dir die [Wörter mit Q ohne U](/words-with-q-without-u.html) an."
+        ]
+      },
+      {
+        "h2": "2. Suche nach Bingos"
+      },
+      {
+        "p": "Alle sieben Kacheln in einem Zug zu nutzen bringt bei Scrabble 50 Bonuspunkte. Häufige Wörter mit sieben und acht Buchstaben entstehen aus Rackresten mit Endungen wie -ING, -ER, -ED, -IES und -ENT. Ist dein Rack stark, spiele ein paar schwache Kacheln ab und behalte einen Rest mit hoher Trefferchance. Der Anagramm-Tab des Lösers zeigt, ob deine sieben Kacheln ein Wort ergeben."
+      },
+      {
+        "h2": "3. Respektiere die Bonussfelder"
+      },
+      {
+        "ul": [
+          "Der erste Zug deckt den Mittelstern, der das Wort verdoppelt.",
+          "Dreifach-Wortfelder liegen an den Rändern. Öffne keines für den Gegner ohne guten Grund.",
+          "Ein Doppel-Doppel (zwei Doppel-Wortfelder in einem Zug) ist viermal das Grundwort wert.",
+          "Lege schwere Buchstaben auf Buchstabenfelder, die zugleich ein zweites Wort bilden."
+        ]
+      },
+      {
+        "h2": "4. Nutze Hooks und parallele Züge"
+      },
+      {
+        "p": "Ein Hook ist ein Buchstabe, der vor oder hinter ein bestehendes Wort gelegt wird, meist S, D, R oder Y. Ein Wort, das anlegt und dabei ein neues bildet, zählt beide. Bei parallelen Zügen liegen mehrere Kacheln neben Kacheln auf dem Brett, und alle entstehenden Zweibuchstabenwörter zählen. Lerne die [vollständige Liste der Zweibuchstabenwörter](/two-letter-words.html)."
+      },
+      {
+        "h2": "5. Verfolge die Kacheln"
+      },
+      {
+        "p": "Das Set hat 100 Kacheln, darunter zwei Joker. J, K, Q, X und Z gibt es je einmal, das E zwölfmal. Zu wissen, was gespielt wurde, verrät dir, was der Gegner wahrscheinlich hält, und hilft im Endspiel."
+      },
+      {
+        "h2": "6. Spiel das Endspiel sorgfältig"
+      },
+      {
+        "p": "Ist der Beutel leer, bringt es dir die Summe der restlichen Kachelwerte deines Gegners, wenn du zuerst ausspielst, und er verliert diesen Betrag. Plane deine letzten zwei oder drei Züge so, dass du ausspielen kannst, und lass keine wertvollen Kacheln im Rack festsitzen."
+      },
+      {
+        "h2": "7. Verteidigung zählt"
+      },
+      {
+        "p": "Frag dich vor jedem Zug, was du öffnest. Ein Wort, das mit einem Buchstaben endet, an den ein S passt, neben einem Dreifach-Wortfeld, schenkt deinem Gegner einen großen Zug. Manchmal ist ein kleinerer, geschlossener Zug besser."
+      },
+      {
+        "h2": "8. Wisse, wann du tauschst"
+      },
+      {
+        "p": "Ist dein Rack schlecht ausbalanciert und nichts bringt akzeptable Punkte, tausche Kacheln. Einen guten Rest behalten und frisch zu ziehen ist besser, als einen schwachen Zug zu erzwingen."
+      },
+      {
+        "h2": "Üben"
+      },
+      {
+        "p": "Lerne zuerst kurze Wörter, dann die häufigen Endungen. Vergleiche nach einer Partie deine Racks mit dem Löser, um zu sehen, was du übersehen hast. Denk daran, dass unsere Wortliste nicht mit dem offiziellen Scrabble-Wörterbuch identisch ist: prüfe strittige Wörter in deinem."
+      },
+      {
+        "p": "[Den Wortentschlüssler öffnen](/)"
+      }
+    ]
   }
 }

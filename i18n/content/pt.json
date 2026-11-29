@@ -528,5 +528,89 @@
         "p": "[Abrir o desbloqueador de palavras](/)"
       }
     ]
+  },
+  "scrabble-strategy-guide": {
+    "title": "Guia de estratégia de Scrabble: pontue mais em cada partida",
+    "desc": "Oito hábitos que ganham partidas de Scrabble: o que guardar no cavalete, bingos, casas especiais, ganchos, controlo de peças e finais.",
+    "h1": "Guia de estratégia de Scrabble: pontue mais em cada partida",
+    "updated": "Por Kent Williams · Atualizado a 14 de novembro de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Ferramentas e guias"
+    },
+    "blocks": [
+      {
+        "lead": "O Scrabble premeia o vocabulário, mas quem ganha com regularidade também gere o cavalete e o tabuleiro. Estas ideias valem igualmente para Words With Friends e outros jogos de peças."
+      },
+      {
+        "h2": "1. Pense no que guarda, não apenas no que pontua"
+      },
+      {
+        "p": "As peças que sobram depois de uma jogada são o seu resto. Uma jogada que soma 20 e deixa um cavalete equilibrado costuma ser melhor do que uma que soma 24 e o deixa com quatro vogais. Procure cerca de três consoantes por cada duas vogais."
+      },
+      {
+        "ul": [
+          "Boas peças para guardar: o S, o coringa e letras flexíveis como E, R, T, N, A, I.",
+          "Peças que convém não duplicar: duas ou mais da mesma letra, sobretudo V, W, I, U.",
+          "Q sem U: jogue-a ou troque-a. Veja as [palavras com Q sem U](/words-with-q-without-u.html)."
+        ]
+      },
+      {
+        "h2": "2. Procure bingos"
+      },
+      {
+        "p": "Usar as sete peças numa só jogada vale 50 pontos extra no Scrabble. As palavras habituais de sete e oito letras saem de restos terminados em -ING, -ER, -ED, -IES ou -ENT. Quando o cavalete estiver forte, jogue algumas peças fracas e guarde um resto com muitas probabilidades. Use o separador de anagramas do solucionador para ver se as suas sete peças formam uma palavra."
+      },
+      {
+        "h2": "3. Respeite as casas especiais"
+      },
+      {
+        "ul": [
+          "A primeira jogada cobre a estrela central, que duplica a palavra.",
+          "As casas de palavra tripla ficam nas margens. Não abra uma ao adversário sem uma boa razão.",
+          "Um duplo-duplo (duas casas de palavra dupla na mesma jogada) vale quatro vezes a palavra base.",
+          "Coloque as letras pesadas em casas de letra que também formem uma segunda palavra."
+        ]
+      },
+      {
+        "h2": "4. Use ganchos e jogadas paralelas"
+      },
+      {
+        "p": "Um gancho é uma letra acrescentada à frente ou atrás de uma palavra existente, normalmente S, D, R ou Y. Jogar uma palavra que engata e forma outra pontua as duas. As jogadas paralelas, com várias peças junto a peças do tabuleiro, pontuam todas as palavras de duas letras que formam. Aprenda a [lista completa de palavras de duas letras](/two-letter-words.html)."
+      },
+      {
+        "h2": "5. Controle as peças"
+      },
+      {
+        "p": "O jogo tem 100 peças, incluindo dois coringas. Há uma de cada J, K, Q, X e Z e doze E. Saber o que já foi jogado diz-lhe o que o adversário poderá ter e ajuda no final."
+      },
+      {
+        "h2": "6. Jogue o final com cuidado"
+      },
+      {
+        "p": "Quando o saco está vazio, sair primeiro dá-lhe a soma das peças que restam ao adversário, e ele perde esse valor. Planeie os seus dois ou três últimos turnos para poder sair e evite ficar com peças de muito valor presas no cavalete."
+      },
+      {
+        "h2": "7. A defesa conta"
+      },
+      {
+        "p": "Antes de jogar, pergunte-se o que está a abrir. Uma palavra que termina numa letra a que se acrescenta um S junto a uma casa de palavra tripla dá ao adversário um turno enorme. Por vezes uma jogada mais pequena e fechada é melhor."
+      },
+      {
+        "h2": "8. Saiba quando trocar"
+      },
+      {
+        "p": "Se o cavalete está mal equilibrado e nada pontua de forma aceitável, troque peças. Manter um bom resto e tirar peças novas é melhor do que forçar uma jogada fraca."
+      },
+      {
+        "h2": "Pratique"
+      },
+      {
+        "p": "Estude primeiro as palavras curtas e depois as terminações habituais. Depois de uma partida, compare os seus cavaletes com o solucionador para ver o que lhe escapou. Lembre-se de que a nossa lista de palavras não é idêntica ao dicionário oficial de Scrabble: verifique as palavras discutidas no seu."
+      },
+      {
+        "p": "[Abrir o desbloqueador de palavras](/)"
+      }
+    ]
   }
 }

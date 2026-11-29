@@ -528,5 +528,89 @@
         "p": "[Apri il risolutore di parole](/)"
       }
     ]
+  },
+  "scrabble-strategy-guide": {
+    "title": "Guida strategica a Scrabble: più punti in ogni partita",
+    "desc": "Otto abitudini che fanno vincere a Scrabble: cosa tenere sulla griglia, bingo, caselle premio, agganci, controllo delle tessere e finale.",
+    "h1": "Guida strategica a Scrabble: più punti in ogni partita",
+    "updated": "Di Kent Williams · Aggiornato il 14 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Strumenti e guide"
+    },
+    "blocks": [
+      {
+        "lead": "Scrabble premia il vocabolario, ma chi vince con continuità gestisce anche la griglia e il tabellone. Queste idee valgono allo stesso modo per Words With Friends e gli altri giochi di tessere."
+      },
+      {
+        "h2": "1. Pensa a cosa tieni, non solo a quanto segni"
+      },
+      {
+        "p": "Le tessere che restano dopo una giocata sono il tuo resto. Una giocata da 20 punti che lascia una griglia equilibrata è spesso migliore di una da 24 che ti lascia quattro vocali. Punta a circa tre consonanti ogni due vocali."
+      },
+      {
+        "ul": [
+          "Tessere buone da tenere: la S, il jolly e lettere flessibili come E, R, T, N, A, I.",
+          "Tessere da non duplicare: due o più della stessa lettera, soprattutto V, W, I, U.",
+          "Q senza U: giocala o scambiala. Vedi le [parole con Q senza U](/words-with-q-without-u.html)."
+        ]
+      },
+      {
+        "h2": "2. Cerca i bingo"
+      },
+      {
+        "p": "Usare tutte e sette le tessere in un turno vale 50 punti bonus a Scrabble. Le parole comuni di sette e otto lettere nascono da resti che terminano in -ING, -ER, -ED, -IES ed -ENT. Quando la griglia è forte, gioca qualche tessera debole e conserva un resto con molte probabilità. La scheda anagrammi del risolutore mostra se le tue sette tessere formano una parola."
+      },
+      {
+        "h2": "3. Rispetta le caselle premio"
+      },
+      {
+        "ul": [
+          "La prima giocata copre la stella centrale, che raddoppia la parola.",
+          "Le caselle parola Triplo stanno sui bordi. Non aprirne una all'avversario senza un buon motivo.",
+          "Un doppio-doppio (due caselle parola Doppio nella stessa giocata) vale quattro volte la parola base.",
+          "Metti le lettere pesanti su caselle lettera che formano anche una seconda parola."
+        ]
+      },
+      {
+        "h2": "4. Usa agganci e giocate parallele"
+      },
+      {
+        "p": "Un aggancio è una lettera aggiunta davanti o dietro a una parola esistente, di solito S, D, R o Y. Giocare una parola che si aggancia e ne forma un'altra segna entrambe. Le giocate parallele, con più tessere accanto a tessere sul tabellone, segnano tutte le parole di due lettere che formano. Impara la [lista completa delle parole di due lettere](/two-letter-words.html)."
+      },
+      {
+        "h2": "5. Tieni il conto delle tessere"
+      },
+      {
+        "p": "Il gioco ha 100 tessere, compresi due jolly. Ce n'è una di J, K, Q, X e Z e dodici di E. Sapere cosa è stato giocato ti dice cosa può avere l'avversario e aiuta nel finale."
+      },
+      {
+        "h2": "6. Gioca il finale con attenzione"
+      },
+      {
+        "p": "Quando il sacchetto è vuoto, uscire per primo ti dà la somma delle tessere rimaste all'avversario, che le perde. Pianifica gli ultimi due o tre turni per poter uscire ed evita di tenere tessere di alto valore bloccate sulla griglia."
+      },
+      {
+        "h2": "7. La difesa conta"
+      },
+      {
+        "p": "Prima di giocare, chiediti cosa stai aprendo. Una parola che finisce con una lettera a cui si aggiunge una S accanto a una casella parola Triplo regala un turno enorme all'avversario. A volte una giocata più piccola e chiusa è meglio."
+      },
+      {
+        "h2": "8. Sapere quando scambiare"
+      },
+      {
+        "p": "Se la griglia è sbilanciata e nulla segna in modo accettabile, scambia tessere. Tenere un buon resto e pescare tessere nuove batte forzare una giocata debole."
+      },
+      {
+        "h2": "Esercitati"
+      },
+      {
+        "p": "Studia prima le parole corte, poi le desinenze comuni. Dopo una partita confronta le tue griglie con il risolutore per vedere cosa ti è sfuggito. Ricorda che la nostra lista di parole non è identica al dizionario ufficiale di Scrabble: controlla le parole contestate nel tuo."
+      },
+      {
+        "p": "[Apri il risolutore di parole](/)"
+      }
+    ]
   }
 }

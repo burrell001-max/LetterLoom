@@ -528,5 +528,89 @@
         "p": "[Ouvrir l'anagrammeur](/)"
       }
     ]
+  },
+  "scrabble-strategy-guide": {
+    "title": "Guide de stratégie Scrabble : marquez plus à chaque partie",
+    "desc": "Huit habitudes qui font gagner au Scrabble : ce qu'il faut garder sur le chevalet, les bingos, les cases bonus, les crochets et la fin de partie.",
+    "h1": "Guide de stratégie Scrabble : marquez plus à chaque partie",
+    "updated": "Par Kent Williams · Mis à jour le 14 novembre 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Outils et guides"
+    },
+    "blocks": [
+      {
+        "lead": "Le Scrabble récompense le vocabulaire, mais ceux qui gagnent régulièrement gèrent aussi leur chevalet et le plateau. Ces idées valent autant pour Words With Friends et les autres jeux de tuiles."
+      },
+      {
+        "h2": "1. Pensez à ce que vous gardez, pas seulement à ce que vous marquez"
+      },
+      {
+        "p": "Les tuiles qui vous restent après un coup forment votre reliquat. Un coup qui rapporte 20 points et laisse un chevalet équilibré vaut souvent mieux qu'un coup à 24 qui vous laisse quatre voyelles. Visez environ trois consonnes pour deux voyelles."
+      },
+      {
+        "ul": [
+          "Bonnes tuiles à garder : le S, le joker et des lettres souples comme E, R, T, N, A, I.",
+          "Tuiles à éviter en double : deux exemplaires ou plus de la même lettre, surtout V, W, I, U.",
+          "Q sans U : jouez-la ou échangez-la. Voir les [mots avec Q sans U](/words-with-q-without-u.html)."
+        ]
+      },
+      {
+        "h2": "2. Cherchez les bingos"
+      },
+      {
+        "p": "Utiliser les sept tuiles en un seul coup rapporte 50 points de bonus au Scrabble. Les mots courants de sept et huit lettres viennent de reliquats terminés par -ING, -ER, -ED, -IES ou -ENT. Quand votre chevalet est fort, jouez quelques tuiles faibles et gardez un reliquat à forte probabilité. L'onglet anagrammes du solveur indique si vos sept tuiles forment un mot."
+      },
+      {
+        "h2": "3. Respectez les cases bonus"
+      },
+      {
+        "ul": [
+          "Le premier coup couvre l'étoile centrale, qui double le mot.",
+          "Les cases mot compte triple sont sur les bords. N'en ouvrez pas une à votre adversaire sans bonne raison.",
+          "Un double-double (deux cases mot compte double dans le même coup) vaut quatre fois le mot de base.",
+          "Placez les lettres lourdes sur des cases lettre qui forment aussi un second mot."
+        ]
+      },
+      {
+        "h2": "4. Utilisez les crochets et les coups parallèles"
+      },
+      {
+        "p": "Un crochet est une lettre ajoutée devant ou derrière un mot existant, souvent S, D, R ou Y. Jouer un mot qui crochète et en forme un autre marque les deux. Les coups parallèles, où plusieurs tuiles longent des tuiles du plateau, marquent tous les mots de deux lettres qu'ils forment. Apprenez la [liste complète des mots de deux lettres](/two-letter-words.html)."
+      },
+      {
+        "h2": "5. Suivez les tuiles"
+      },
+      {
+        "p": "Le jeu compte 100 tuiles, dont deux jokers. Il y a un J, un K, un Q, un X et un Z, et douze E. Savoir ce qui a été joué vous dit ce que votre adversaire peut tenir et aide en fin de partie."
+      },
+      {
+        "h2": "6. Soignez la fin de partie"
+      },
+      {
+        "p": "Quand le sac est vide, sortir le premier vous rapporte la somme des tuiles restantes de votre adversaire, qui les perd. Préparez vos deux ou trois derniers coups pour pouvoir sortir, et évitez de garder des tuiles de forte valeur bloquées sur votre chevalet."
+      },
+      {
+        "h2": "7. La défense compte"
+      },
+      {
+        "p": "Avant de jouer, demandez-vous ce que vous ouvrez. Un mot finissant par une lettre qui accepte un S à côté d'une case mot compte triple offre un gros coup à votre adversaire. Un coup plus petit et fermé est parfois préférable."
+      },
+      {
+        "h2": "8. Sachez quand échanger"
+      },
+      {
+        "p": "Si votre chevalet est mal équilibré et que rien ne marque correctement, échangez des tuiles. Garder un bon reliquat et piocher de nouvelles tuiles vaut mieux que forcer un coup faible."
+      },
+      {
+        "h2": "Entraînez-vous"
+      },
+      {
+        "p": "Étudiez d'abord les mots courts, puis les terminaisons courantes. Après une partie, comparez vos chevalets au solveur pour voir ce qui vous a échappé. Rappelez-vous que notre liste de mots n'est pas identique au dictionnaire officiel du Scrabble : vérifiez les mots contestés dans le vôtre."
+      },
+      {
+        "p": "[Ouvrir l'anagrammeur](/)"
+      }
+    ]
   }
 }

@@ -528,5 +528,89 @@
         "p": "[Abrir el desordenador de palabras](/)"
       }
     ]
+  },
+  "scrabble-strategy-guide": {
+    "title": "Guía de estrategia de Scrabble: puntúa más en cada partida",
+    "desc": "Ocho hábitos que ganan partidas de Scrabble: qué guardar en el atril, bingos, casillas especiales, ganchos, control de fichas y finales.",
+    "h1": "Guía de estrategia de Scrabble: puntúa más en cada partida",
+    "updated": "Por Kent Williams · Actualizado el 14 de noviembre de 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Herramientas y guías"
+    },
+    "blocks": [
+      {
+        "lead": "El Scrabble premia el vocabulario, pero quien gana con regularidad también gestiona su atril y el tablero. Estas ideas valen igual para Words With Friends y otros juegos de fichas."
+      },
+      {
+        "h2": "1. Piensa en lo que guardas, no solo en lo que puntúas"
+      },
+      {
+        "p": "Las fichas que te quedan tras jugar son tu resto. Una jugada que suma 20 y deja un atril equilibrado suele ser mejor que otra que suma 24 y te deja con cuatro vocales. Busca unas tres consonantes por cada dos vocales."
+      },
+      {
+        "ul": [
+          "Buenas fichas para guardar: la S, el comodín y letras flexibles como E, R, T, N, A, I.",
+          "Fichas que conviene no duplicar: dos o más de la misma letra, sobre todo V, W, I, U.",
+          "Q sin U: juégala o cámbiala. Consulta las [palabras con Q sin U](/words-with-q-without-u.html)."
+        ]
+      },
+      {
+        "h2": "2. Busca bingos"
+      },
+      {
+        "p": "Usar las siete fichas en un turno da 50 puntos extra en Scrabble. Las palabras habituales de siete y ocho letras salen de restos que terminan en -ING, -ER, -ED, -IES o -ENT. Cuando tu atril sea fuerte, juega unas fichas débiles y conserva un resto con muchas probabilidades. Usa la pestaña de anagramas del solucionador para ver si tus siete fichas forman una palabra."
+      },
+      {
+        "h2": "3. Respeta las casillas especiales"
+      },
+      {
+        "ul": [
+          "La primera jugada cubre la estrella central, que duplica la palabra.",
+          "Las casillas de triple palabra están en los bordes. No abras una al rival sin una buena razón.",
+          "Un doble-doble (dos casillas de doble palabra en la misma jugada) vale cuatro veces la palabra base.",
+          "Coloca las letras pesadas en casillas de letra que además formen una segunda palabra."
+        ]
+      },
+      {
+        "h2": "4. Usa ganchos y jugadas paralelas"
+      },
+      {
+        "p": "Un gancho es una letra que se añade delante o detrás de una palabra existente, normalmente S, D, R o Y. Jugar una palabra que engancha y forma otra puntúa las dos. Las jugadas paralelas, con varias fichas junto a fichas del tablero, puntúan todas las palabras de dos letras que forman. Apréndete la [lista completa de palabras de dos letras](/two-letter-words.html)."
+      },
+      {
+        "h2": "5. Controla las fichas"
+      },
+      {
+        "p": "El juego tiene 100 fichas, incluidas dos en blanco. Hay una de cada una de J, K, Q, X y Z, y doce es. Saber qué se ha jugado te dice qué puede tener tu rival y ayuda en el final."
+      },
+      {
+        "h2": "6. Juega el final con cuidado"
+      },
+      {
+        "p": "Cuando la bolsa está vacía, salir primero te da la suma de las fichas que le quedan a tu rival, y él pierde esa cantidad. Planifica tus dos o tres últimos turnos para poder salir y evita que las fichas de mucho valor se te queden atascadas en el atril."
+      },
+      {
+        "h2": "7. La defensa importa"
+      },
+      {
+        "p": "Antes de jugar, pregúntate qué estás abriendo. Una palabra que termina en una letra a la que se le puede añadir una S junto a una casilla de triple palabra le da a tu rival un turno enorme. A veces es mejor una jugada más pequeña y cerrada."
+      },
+      {
+        "h2": "8. Saber cuándo cambiar"
+      },
+      {
+        "p": "Si tu atril está mal equilibrado y nada puntúa de forma aceptable, cambia fichas. Conservar un buen resto y robar fichas nuevas supera a forzar una jugada floja."
+      },
+      {
+        "h2": "Practica"
+      },
+      {
+        "p": "Estudia primero las palabras cortas y luego las terminaciones habituales. Después de una partida, compara tus atriles con el solucionador para ver qué se te escapó. Recuerda que nuestra lista de palabras no es idéntica al diccionario oficial de Scrabble: comprueba las palabras discutidas en el tuyo."
+      },
+      {
+        "p": "[Abrir el desordenador de palabras](/)"
+      }
+    ]
   }
 }
