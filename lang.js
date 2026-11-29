@@ -9,7 +9,7 @@
  *   3. Rewrites <title>, description, Open Graph and Twitter tags.
  *   4. Injects hreflang alternates and the language-correct canonical.
  *   5. Keeps ?lang= on links to translated pages only.
- *   6. Adds a language switcher to the footer.
+ *   6. Labels the header language dropdown for the active language.
  *   7. On pages that only exist in English, shows a short notice instead.
  *
  * English is never modified, so a visitor without ?lang= gets exactly the
@@ -27,13 +27,15 @@
     { code: 'pt', label: 'Português' },
     { code: 'it', label: 'Italiano' },
     { code: 'nl', label: 'Nederlands' },
+    { code: 'zh', label: '中文（简体）' },
     { code: 'ja', label: '日本語' },
     { code: 'ko', label: '한국어' },
+    { code: 'hi', label: 'हिन्दी' },
     { code: 'ar', label: 'العربية', dir: 'rtl' }
   ];
   /* Languages whose page content is actually translated. Everything else gets
    * the translated chrome and a notice; see BUILD.md. */
-  var CONTENT_LANGS = ['en', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar'];
+  var CONTENT_LANGS = ['en', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'zh', 'ja', 'ko', 'hi', 'ar'];
 
   /* Chrome: footer navigation, theme button, language label and the notice
    * shown on pages that have no translated content yet. */
@@ -366,15 +368,20 @@
     main.insertBefore(p, main.firstChild);
   }
 
-  /* The tab bar itself is rendered as real <a> links by seo_build.py, so it
-   * works (and is crawlable) without JavaScript. This only marks the active
-   * tab, keeps the listener for the localStorage preference, and points each
-   * tab at the current page. */
-  function syncTabs() {
-    var tabs = document.querySelector('.ll-tabs');
-    if (!tabs) return;
-    tabs.setAttribute('dir', L === 'ar' ? 'rtl' : 'ltr');
-    Array.prototype.forEach.call(tabs.querySelectorAll('a'), function (a) {
+  /* The switcher itself is a <details> menu of real <a> links, written by the
+   * build scripts, so it opens, closes and navigates without JavaScript. This
+   * only labels the button for the active language, marks the current choice
+   * and points the links at the current page. */
+  function syncLang() {
+    var box = document.querySelector('.ll-lang');
+    if (!box) return;
+    var label = 'English';
+    LANGS.forEach(function (g) { if (g.code === L) label = g.label; });
+    var cur = box.querySelector('.ll-cur');
+    if (cur) { cur.textContent = label; cur.setAttribute('lang', L); }
+    var sr = box.querySelector('.ll-sr');
+    if (sr) sr.textContent = (C[L] || C.en).lang;
+    Array.prototype.forEach.call(box.querySelectorAll('.ll-lang-menu a'), function (a) {
       var code = a.getAttribute('hreflang') || 'en';
       if (code === L) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
@@ -382,7 +389,9 @@
         a.setAttribute('href', location.pathname + (code === 'en' ? '' : '?lang=' + code));
       }
     });
-    tabs.addEventListener('click', function (e) {
+    if (box.getAttribute('data-ll-bound')) return;
+    box.setAttribute('data-ll-bound', '1');
+    box.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a') : null;
       if (!a) return;
       try { localStorage.setItem('ll-lang', a.getAttribute('hreflang') || 'en'); } catch (err) {}
@@ -404,12 +413,12 @@
     }
     var th = document.getElementById('th');
     if (th && c.theme) th.textContent = c.theme;
-    syncTabs();
+    syncLang();
   }
 
   function preserveLang() {
     document.querySelectorAll('a[href]').forEach(function (a) {
-      if (a.hasAttribute('data-nolang') || (a.closest && a.closest('.ll-tabs'))) return;
+      if (a.hasAttribute('data-nolang') || (a.closest && a.closest('.ll-lang'))) return;
       var raw = a.getAttribute('href');
       if (!raw || /^(#|mailto:|tel:|javascript:|data:)/i.test(raw)) return;
       var u;

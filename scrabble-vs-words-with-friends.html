@@ -10,7 +10,7 @@ gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_persona
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
 <script>
 (function(){try{
-var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','ja','ko','ar'],LS='ll-lang';
+var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','zh','ja','ko','hi','ar'],LS='ll-lang';
 var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().split('-')[0];
 var s=null;try{s=localStorage.getItem(LS)}catch(e){}
 var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().split('-')[0];
@@ -21,13 +21,25 @@ window.__llLang=l;
 }catch(e){}})();
 </script>
 <style>
-.ll-tabs{display:flex;flex:1 1 100%;flex-wrap:nowrap;gap:.3rem;overflow-x:auto;max-width:100%;padding:.15rem 0 .35rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.ll-tabs::-webkit-scrollbar{display:none}
-.ll-tabs a{flex:0 0 auto;font-size:.75rem;line-height:1.2;padding:.28rem .5rem;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;background:var(--card);white-space:nowrap}
-.ll-tabs a[aria-current="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
-.ll-tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{flex-wrap:wrap}
-</style><!-- ll:head:end -->
+.ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+header{display:flex;align-items:center;gap:.5rem}
+.ll-lang{position:relative;margin-left:auto;z-index:40}
+.ll-lang>summary{display:inline-flex;align-items:center;gap:.35rem;list-style:none;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);white-space:nowrap}
+.ll-lang>summary::-webkit-details-marker{display:none}
+.ll-lang>summary::marker{content:""}
+.ll-lang>summary:hover,.ll-lang[open]>summary{border-color:var(--acc)}
+.ll-lang>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ll-arrow{width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .15s}
+.ll-lang[open] .ll-arrow{transform:rotate(-135deg) translate(-1px,-1px)}
+.ll-lang-menu{position:absolute;top:calc(100% + .35rem);right:0;min-width:11.5rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.ll-lang-menu a{display:block;padding:.45rem .6rem;border-radius:8px;font-size:.875rem;line-height:1.25;color:var(--fg);text-decoration:none;white-space:nowrap}
+.ll-lang-menu a:hover,.ll-lang-menu a:focus-visible{background:var(--bg)}
+.ll-lang-menu a[aria-current="true"]{background:var(--acc);color:#fff;font-weight:700}
+@media(max-width:380px){.ll-brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+</style><script>
+document.addEventListener('click',function(e){var o=document.querySelectorAll('details.ll-lang[open]');for(var i=0;i<o.length;i++){if(!o[i].contains(e.target))o[i].open=false}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('details.ll-lang[open]');if(d){d.open=false;var s=d.querySelector('summary');if(s)s.focus()}}});
+</script><!-- ll:head:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scrabble vs Words With Friends: Key Differences | LetterLoom</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="How Scrabble and Words With Friends differ in tile values, bonuses, board layout and dictionary, with a table of the changed points.">
 <link rel="canonical" href="https://burrell001-max.github.io/LetterLoom/scrabble-vs-words-with-friends.html"><meta property="og:type" content="article"><meta property="og:title" content="Scrabble vs Words With Friends: Key Differences"><meta property="og:description" content="How Scrabble and Words With Friends differ in tile values, bonuses, board layout and dictionary, with a table of the changed points."><meta property="og:url" content="https://burrell001-max.github.io/LetterLoom/scrabble-vs-words-with-friends.html"><meta property="og:site_name" content="LetterLoom">
@@ -43,7 +55,7 @@ h1{font-size:2rem;line-height:1.2;margin:1.5rem 0 0}.pg h2{font-size:1.2rem;marg
 table{border-collapse:collapse;width:100%;margin-top:.8rem;font-size:.92rem;background:var(--card)}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left}th{background:var(--bg)}
 .cta{display:inline-block;margin-top:1.2rem;background:var(--acc);color:#fff!important;text-decoration:none!important;padding:.6rem 1rem;border-radius:10px;font-weight:700}
 .cards{display:grid;gap:.8rem;margin-top:1rem}.cd{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none!important;color:var(--fg)!important}.cd b{display:block}.cd span{color:var(--mut);font-size:.92rem}
-.ft{margin-top:3rem;padding:1.5rem 0;border-top:1px solid var(--line);font-size:.875rem;color:var(--mut)}.ft a{margin-right:1rem;color:inherit}</style></head><body><div class="w"><header><nav class="ll-tabs" aria-label="Language"><a href="scrabble-vs-words-with-friends.html" hreflang="en" lang="en" aria-current="true">English</a><a href="es/" hreflang="es" lang="es">Español</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="pt/" hreflang="pt" lang="pt">Português</a><a href="it/" hreflang="it" lang="it">Italiano</a><a href="nl/" hreflang="nl" lang="nl">Nederlands</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="ko/" hreflang="ko" lang="ko">한국어</a><a href="ar/" hreflang="ar" lang="ar">العربية</a></nav><a class="logo" href="./"><span class="tile">W</span>LetterLoom</a></header>
+.ft{margin-top:3rem;padding:1.5rem 0;border-top:1px solid var(--line);font-size:.875rem;color:var(--mut)}.ft a{margin-right:1rem;color:inherit}</style></head><body><div class="w"><header><a class="logo" href="./"><span class="tile">W</span>LetterLoom</a><details class="ll-lang"><summary><span class="ll-sr">Language</span><span class="ll-cur" lang="en">English</span><span class="ll-arrow" aria-hidden="true"></span></summary><nav class="ll-lang-menu" aria-label="Language"><a href="scrabble-vs-words-with-friends.html" hreflang="en" lang="en" aria-current="true">English</a><a href="es/" hreflang="es" lang="es">Español</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="pt/" hreflang="pt" lang="pt">Português</a><a href="it/" hreflang="it" lang="it">Italiano</a><a href="nl/" hreflang="nl" lang="nl">Nederlands</a><a href="zh/" hreflang="zh" lang="zh">中文（简体）</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="ko/" hreflang="ko" lang="ko">한국어</a><a href="hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="ar/" hreflang="ar" lang="ar">العربية</a></nav></details></header>
 <main class="pg"><p class="meta" style="margin-top:1.2rem"><a href="./">Home</a> / <a href="guides.html">Tools &amp; Guides</a></p><h1>Scrabble vs Words With Friends: Key Differences</h1>
 <p class="meta">By Kent Williams &middot; Updated November 14, 2026</p>
 <p class="lead">The two games look alike and share most of their rules, but a few differences change which words are best. Playing Words With Friends with Scrabble habits can cost you points.</p>
@@ -53,4 +65,4 @@ table{border-collapse:collapse;width:100%;margin-top:.8rem;font-size:.92rem;back
 <h2>Other differences</h2><ul><li><b>Board layout.</b> The premium squares are arranged differently, so triple word squares are in other positions than in Scrabble. Learn the layout of the game you play.</li><li><b>Bingo bonus.</b> Scrabble pays 50 points for using all seven tiles. Words With Friends pays a smaller bonus, usually reported as 35 points, so long plays are slightly less decisive.</li><li><b>Invalid words.</b> Scrabble players can challenge a word, and a wrong challenge or play costs a turn or points. Words With Friends checks the dictionary automatically and rejects invalid plays, so you can test words freely.</li><li><b>Dictionary.</b> Each game uses its own word list, so a word can be valid in one and not in the other.</li><li><b>Format.</b> Scrabble is usually played face to face or on a single board, while Words With Friends is asynchronous, with games lasting days.</li></ul>
 <p>The exact details of each game can change with updates, so check the in-game rules for the current bonuses and dictionary.</p>
 <h2>Strategy changes</h2><p>Because you cannot be penalised for trying an invalid word, test unusual plays in Words With Friends. Because the bingo bonus is smaller, a solid 40-point play can beat fishing for seven-letter words. Keep the tips from the <a href="scrabble-strategy-guide.html">Scrabble strategy guide</a> on rack balance and hooks.</p>
-<p><a class="cta" href="./">Open the word unscrambler</a></p></main><footer class="ft"><nav aria-label="Footer"><a href="guides.html">Tools &amp; Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="word-lists.html">Word Lists</a><a href="credits.html">Credits</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookie Policy</a><a href="terms.html">Terms of Use</a></nav><p style="margin-top:.6rem">&copy; 2026 LetterLoom. Not affiliated with Scrabble, Hasbro, Mattel, Words With Friends or Wordscapes; all trademarks belong to their owners.</p></footer></div><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script src="lang.js" defer></script></body></html>
+<p><a class="cta" href="./">Open the word unscrambler</a></p></main><footer class="ft"><nav aria-label="Footer"><a href="guides.html">Tools &amp; Guides</a> <a href="about.html">About</a> <a href="contact.html">Contact</a> <a href="word-lists.html">Word Lists</a> <a href="credits.html">Credits</a> <a href="privacy.html">Privacy Policy</a> <a href="cookies.html">Cookie Policy</a> <a href="terms.html">Terms of Use</a></nav><p style="margin-top:.6rem">&copy; 2026 LetterLoom. Not affiliated with Scrabble, Hasbro, Mattel, Words With Friends or Wordscapes; all trademarks belong to their owners.</p></footer></div><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script src="lang.js" defer></script></body></html>

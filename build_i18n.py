@@ -1,8 +1,9 @@
 """Generate static localized home pages at /es/, /fr/, ... /ar/.
 
 Each page is fully rendered HTML (copy, FAQ, cards, metadata and JSON-LD), with
-a self-referencing canonical, hreflang for all ten languages plus x-default, and
-a tab bar of directory links, so no JavaScript is needed to see the language.
+a self-referencing canonical, hreflang for all twelve languages plus x-default,
+and a language dropdown of directory links, so no JavaScript is needed to see or
+change the language.
 
 Translations come from the same dictionaries lang.js uses (via i18n/extract.js),
 so there is one source of truth. Run after seo_build.py:
@@ -19,8 +20,8 @@ import sys
 BASE = 'https://burrell001-max.github.io/LetterLoom/'
 LANGS = [('en', 'English'), ('es', 'Español'), ('fr', 'Français'),
          ('de', 'Deutsch'), ('pt', 'Português'), ('it', 'Italiano'),
-         ('nl', 'Nederlands'), ('ja', '日本語'), ('ko', '한국어'),
-         ('ar', 'العربية')]
+         ('nl', 'Nederlands'), ('zh', '中文（简体）'), ('ja', '日本語'),
+         ('ko', '한국어'), ('hi', 'हिन्दी'), ('ar', 'العربية')]
 CODES = [c for c, _ in LANGS if c != 'en']
 FOOT_ORDER = ['guides.html', 'about.html', 'contact.html', 'word-lists.html',
               'credits.html', 'privacy.html', 'cookies.html', 'terms.html']
@@ -36,13 +37,21 @@ def cards(items):
         '<span style="color:var(--mut)">%s</span></a>' % (h, t, s) for h, t, s in items)
 
 
-def tabs(code):
-    out = ['<nav class="ll-tabs" aria-label="Language"' + (' dir="rtl"' if code in RTL else '') + '>']
-    for c, label in LANGS:
+def lang_dd(code, d):
+    """The header language dropdown, matching seo_build.lang_html() but with the
+    page's own language on the button and marked as current."""
+    label = dict(LANGS)[code]
+    lab = html.escape(d['switchLabel'])
+    out = ['<details class="ll-lang">',
+           '<summary><span class="ll-sr">' + lab + '</span>'
+           '<span class="ll-cur" lang="' + code + '">' + label + '</span>'
+           '<span class="ll-arrow" aria-hidden="true"></span></summary>',
+           '<nav class="ll-lang-menu" aria-label="' + lab + '">']
+    for c, name in LANGS:
         href = './' if c == 'en' else f'{c}/'
         cur = ' aria-current="true"' if c == code else ''
-        out.append(f'<a href="{href}" hreflang="{c}" lang="{c}"{cur}>{label}</a>')
-    out.append('</nav>')
+        out.append(f'<a href="{href}" hreflang="{c}" lang="{c}"{cur}>{name}</a>')
+    out.append('</nav></details>')
     return ''.join(out)
 
 
@@ -119,8 +128,8 @@ def build(code, d, chrome, src, solver):
     t = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>',
                schema(code, canon, d), t, count=1)
 
-    # 6. tab bar
-    t = re.sub(r'<nav class="ll-tabs"[\s\S]*?</nav>', tabs(code), t, count=1)
+    # 6. language dropdown
+    t = re.sub(r'<details class="ll-lang">[\s\S]*?</details>', lang_dd(code, d), t, count=1)
 
     # 7. visible copy
     t = re.sub(r'(<h1 id="ll-h1"[^>]*>)[\s\S]*?(</h1>)',
@@ -139,7 +148,7 @@ def build(code, d, chrome, src, solver):
                         for q, a in d['faq']))
 
     # 8. footer, controls and labels
-    foot = ''.join(f'<a href="{h}">{chrome["foot"][i]}</a>' for i, h in enumerate(FOOT_ORDER))
+    foot = ' '.join(f'<a href="{h}">{chrome["foot"][i]}</a>' for i, h in enumerate(FOOT_ORDER))
     t = re.sub(r'<footer class="ft">[\s\S]*?</footer>',
                '<footer class="ft"><nav aria-label="Footer">' + foot + '</nav>' +
                '<p style="margin-top:.6rem">&copy; 2026 LetterLoom. ' + d['foot'] + '</p></footer>', t, count=1)
@@ -210,8 +219,11 @@ def main():
             ('lang', f'<html lang="{code}"' in page),
             ('canonical', f'<link rel="canonical" href="{canon}">' in page),
             ('hreflang', page.count('data-ll-hreflang="1"') == len(LANGS) + 1),
-            ('tabs', page.count('aria-label="Language"') == 1),
-            ('no ?lang tabs', '?lang=' not in page.split('</nav>')[0]),
+            ('switcher', page.count('class="ll-lang"') == 1
+                         and f'hreflang="{code}" lang="{code}" aria-current="true"' in page
+                         and 'hreflang="zh" lang="zh"' in page
+                         and 'hreflang="hi" lang="hi"' in page),
+            ('no ?lang in menu', '?lang=' not in page.split('</nav>')[0]),
             ('title', html.escape(T[code]['title']) in page),
             ('solver', page.count('window.__llSolverT=') == 1
                        and SOLVER[code]['Show more'] in page

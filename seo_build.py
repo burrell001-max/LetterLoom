@@ -15,7 +15,8 @@ What it does to every .html file
   3. A tiny synchronous language bootstrap that reads ?lang= before paint.
   4. Open Graph + Twitter card tags derived from the page's own title,
      description and canonical (skipped when the page already has them).
-  5. A consistent footer nav (About, Contact, Privacy, Cookie Policy, Terms).
+  5. The header language dropdown (real links, no JS needed) and a consistent
+     footer nav (About, Contact, Privacy, Cookie Policy, Terms).
   6. <script src="lang.js" defer>.
   7. Removal of the retired custom consent banner (consent.js).
 """
@@ -39,23 +40,33 @@ END = '<!-- ll:head:end -->'
 
 BASE = 'https://burrell001-max.github.io/LetterLoom/'
 
-# Languages in the top tab bar. Only en/nl/es have translated page content at
-# the moment; the others resolve to the English page with localized chrome and
-# are canonicalised to it (see BUILD.md), so they are crawlable but not
-# duplicate-indexed.
+# Languages in the header dropdown, in menu order. Every entry except English
+# has a static translated home page at /<code>/; inner pages stay English with
+# localized chrome and a notice, and are canonicalised to English (see
+# BUILD.md), so they are crawlable but not duplicate-indexed.
 TABS = [('en', 'English'), ('es', 'Español'), ('fr', 'Français'),
         ('de', 'Deutsch'), ('pt', 'Português'), ('it', 'Italiano'),
-        ('nl', 'Nederlands'), ('ja', '日本語'), ('ko', '한국어'),
-        ('ar', 'العربية')]
-CONTENT_LANGS = ('en', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'ko', 'ar')
+        ('nl', 'Nederlands'), ('zh', '中文（简体）'), ('ja', '日本語'),
+        ('ko', '한국어'), ('hi', 'हिन्दी'), ('ar', 'العربية')]
+CONTENT_LANGS = ('en', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'zh', 'ja', 'ko',
+                 'hi', 'ar')
 
-TAB_CSS = """<style>
-.ll-tabs{display:flex;flex:1 1 100%;flex-wrap:nowrap;gap:.3rem;overflow-x:auto;max-width:100%;padding:.15rem 0 .35rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.ll-tabs::-webkit-scrollbar{display:none}
-.ll-tabs a{flex:0 0 auto;font-size:.75rem;line-height:1.2;padding:.28rem .5rem;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;background:var(--card);white-space:nowrap}
-.ll-tabs a[aria-current="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
-.ll-tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{flex-wrap:wrap}
+LANG_CSS = """<style>
+.ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+header{display:flex;align-items:center;gap:.5rem}
+.ll-lang{position:relative;margin-left:auto;z-index:40}
+.ll-lang>summary{display:inline-flex;align-items:center;gap:.35rem;list-style:none;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);white-space:nowrap}
+.ll-lang>summary::-webkit-details-marker{display:none}
+.ll-lang>summary::marker{content:""}
+.ll-lang>summary:hover,.ll-lang[open]>summary{border-color:var(--acc)}
+.ll-lang>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ll-arrow{width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .15s}
+.ll-lang[open] .ll-arrow{transform:rotate(-135deg) translate(-1px,-1px)}
+.ll-lang-menu{position:absolute;top:calc(100% + .35rem);right:0;min-width:11.5rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.ll-lang-menu a{display:block;padding:.45rem .6rem;border-radius:8px;font-size:.875rem;line-height:1.25;color:var(--fg);text-decoration:none;white-space:nowrap}
+.ll-lang-menu a:hover,.ll-lang-menu a:focus-visible{background:var(--bg)}
+.ll-lang-menu a[aria-current="true"]{background:var(--acc);color:#fff;font-weight:700}
+@media(max-width:380px){.ll-brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 </style>"""
 
 FOOTER_LINKS = [
@@ -85,7 +96,7 @@ gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_person
 <script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>
 <script>
 (function(){{try{{
-var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','ja','ko','ar'],LS='ll-lang';
+var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','zh','ja','ko','hi','ar'],LS='ll-lang';
 var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().split('-')[0];
 var s=null;try{{s=localStorage.getItem(LS)}}catch(e){{}}
 var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().split('-')[0];
@@ -95,7 +106,10 @@ d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';d.setAttribute('data-lang',l);d.setAttribu
 window.__llLang=l;
 }}catch(e){{}}}})();
 </script>
-{TAB_CSS}{END}"""
+{LANG_CSS}<script>
+document.addEventListener('click',function(e){{var o=document.querySelectorAll('details.ll-lang[open]');for(var i=0;i<o.length;i++){{if(!o[i].contains(e.target))o[i].open=false}}}});
+document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{var d=document.querySelector('details.ll-lang[open]');if(d){{d.open=false;var s=d.querySelector('summary');if(s)s.focus()}}}}}});
+</script>{END}"""
 
 
 CHARSET_RE = re.compile(r'<meta[^>]+charset[^>]*>', re.I)
@@ -143,26 +157,42 @@ def add_og(t, title, desc, canon):
     return t.replace('</head>', block + '</head>', 1)
 
 
-def tabs_html(path):
+def lang_html(path):
+    """The header language menu: a <details> disclosure of real <a> links, so it
+    opens, closes and navigates without JavaScript, and every language stays
+    crawlable."""
     base = os.path.basename(path)
     base = '' if base == 'index.html' else base
-    out = ['<nav class="ll-tabs" aria-label="Language">']
+    out = ['<details class="ll-lang">',
+           '<summary><span class="ll-sr">Language</span>'
+           '<span class="ll-cur" lang="en">English</span>'
+           '<span class="ll-arrow" aria-hidden="true"></span></summary>',
+           '<nav class="ll-lang-menu" aria-label="Language">']
     for code, name in TABS:
         if code == 'en':
             href, cur = (base or './'), ' aria-current="true"'
         else:
             href, cur = code + '/', ''
         out.append(f'<a href="{href}" hreflang="{code}" lang="{code}"{cur}>{name}</a>')
-    out.append('</nav>')
+    out.append('</nav></details>')
     return ''.join(out)
 
 
-def add_tabs(t, path):
-    t = re.sub(r'<nav class="ll-tabs".*?</nav>', '', t, flags=re.S)
+def add_lang(t, path):
+    # drop a switcher left by an earlier run (the old pill bar too)
+    t = re.sub(r'<nav class="ll-tabs"[\s\S]*?</nav>', '', t)
+    t = re.sub(r'<details class="ll-lang">[\s\S]*?</details>', '', t)
     m = HEADER_RE.search(t)
     if not m:
         return t
-    return t[:m.end()] + tabs_html(path) + t[m.end():]
+    end = t.find('</header>', m.end())
+    if end < 0:
+        return t
+    # sit just before the theme toggle when the page has one, so the header
+    # reads brand, language, theme
+    th = re.search(r'<button[^>]*id="th"', t[m.end():end])
+    pos = m.end() + th.start() if th else end
+    return t[:pos] + lang_html(path) + t[pos:]
 
 
 def add_alternates(t, path):
@@ -188,7 +218,9 @@ def add_alternates(t, path):
 
 
 def canonical_footer():
-    links = ''.join(f'<a href="{h}">{n}</a>' for h, n in FOOTER_LINKS)
+    # the space between anchors is a line-break opportunity: without it the row
+    # is one unbreakable run and scrolls the page sideways on narrow screens
+    links = ' '.join(f'<a href="{h}">{n}</a>' for h, n in FOOTER_LINKS)
     return f'<nav aria-label="Footer">{links}</nav>'
 
 
@@ -231,7 +263,7 @@ def process(path):
 
     # language tab bar (real links, no JS needed) and hreflang for translated pages
     t = add_alternates(t, path)
-    t = add_tabs(t, path)
+    t = add_lang(t, path)
 
     # language module (the home-page bundle must load first so lang.js can merge it)
     if 'lang.js' not in t:

@@ -22,12 +22,14 @@ generator alone must never leave pages without AdSense, which is why
 
 3. `python build_i18n.py`
 
-   Writes the nine localized home pages into `es/`, `fr/`, `de/`, `pt/`, `it/`,
-   `nl/`, `ja/`, `ko/` and `ar/`. Copy, FAQ, cards and labels come from the same
+   Writes the eleven localized home pages into `es/`, `fr/`, `de/`, `pt/`,
+   `it/`, `nl/`, `zh/`, `ja/`, `ko/`, `hi/` and `ar/`. Copy, FAQ, cards and
+   labels come from the same
    dictionaries `lang.js` uses (read through `i18n/extract.js`), so there is one
    source of truth. Each page gets its own `<title>`, description, OG/Twitter
-   tags, JSON-LD, self-referencing canonical, hreflang for all ten languages plus
-   `x-default`, and a tab bar of directory links. It runs last because it reads
+   tags, JSON-LD, self-referencing canonical, hreflang for all twelve languages
+   plus `x-default`, and a language dropdown of directory links. It runs last
+   because it reads
    the already-normalised `index.html`, and it inserts `<base href="../">` so
    relative links and the solver's `fetch()` calls resolve against the site root.
    These pages carry no `lang.js`: nothing about their language depends on
@@ -53,10 +55,17 @@ Change them there and in `ads.txt`, then re-run steps 1–4.
 
 ## Languages
 
-English is the source HTML. The ten available languages live in the tab bar;
-their dictionaries are `T.*` in `lang.js` (Dutch, Spanish) and `lang-home.js`
-(the other seven). Editing a dictionary and re-running steps 1–3 updates both
-the root page's runtime translation and the static `/xx/` pages.
+English is the source HTML. The twelve available languages live in the header
+dropdown; their dictionaries are `T.*` in `lang.js` (Dutch, Spanish) and
+`lang-home.js` (the other nine: French, German, Portuguese, Italian, Chinese,
+Japanese, Korean, Hindi, Arabic). Editing a dictionary and re-running steps 1–3
+updates both the root page's runtime translation and the static `/xx/` pages.
+
+The switcher itself is a `<details>` disclosure of real `<a>` links, generated
+by `seo_build.lang_html()` (English pages) and `build_i18n.lang_dd()` (localized
+pages). It opens, closes and navigates with no JavaScript; `lang.js` only labels
+it for the active language and marks the current choice. Keep the markup from
+both functions in step or the dropdown will differ between page types.
 
 Only the home page is translated so far. Every other page is English with a
 localized header, footer and notice, and is canonicalised to English, which is
