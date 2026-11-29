@@ -20,6 +20,7 @@ What it does to every .html file
   6. <script src="lang.js" defer>.
   7. Removal of the retired custom consent banner (consent.js).
 """
+import json
 import os
 import re
 import sys
@@ -139,24 +140,68 @@ def strip_head_block(t):
 
 
 def add_og(t, title, desc, canon):
-    if re.search(r'property=["\']og:title["\']', t, re.I):
-        return t
+    """Complete the social block, adding only what a page is missing.
+
+    Hand-built pages carry their own partial Open Graph set, so each tag is
+    checked individually: a missing og:url, og:image or Twitter card is added
+    without duplicating the ones already there.
+    """
+    def has(prop):
+        return re.search(r'property=["\']og:%s["\']' % prop, t, re.I)
+
     kind = 'article' if not canon.endswith('/') else 'website'
-    block = (
-        f'<meta property="og:type" content="{kind}">'
-        f'<meta property="og:site_name" content="{SITE}">'
-        f'<meta property="og:title" content="{escape(title, quote=True)}">'
-        f'<meta property="og:description" content="{escape(desc, quote=True)}">'
-        f'<meta property="og:url" content="{escape(canon, quote=True)}">'
-        f'<meta property="og:image" content="{OG_IMAGE}">'
-        f'<meta property="og:image:width" content="1200">'
-        f'<meta property="og:image:height" content="630">'
-        f'<meta name="twitter:card" content="summary_large_image">'
-        f'<meta name="twitter:title" content="{escape(title, quote=True)}">'
-        f'<meta name="twitter:description" content="{escape(desc, quote=True)}">'
-        f'<meta name="twitter:image" content="{OG_IMAGE}">'
-    )
-    return t.replace('</head>', block + '</head>', 1)
+    add = []
+    if not has('title'):
+        add += [f'<meta property="og:type" content="{kind}">',
+                f'<meta property="og:site_name" content="{SITE}">',
+                f'<meta property="og:title" content="{escape(title, quote=True)}">',
+                f'<meta property="og:description" content="{escape(desc, quote=True)}">']
+    if not has('url'):
+        add.append(f'<meta property="og:url" content="{escape(canon, quote=True)}">')
+    if not has('image'):
+        add += [f'<meta property="og:image" content="{OG_IMAGE}">',
+                '<meta property="og:image:width" content="1200">',
+                '<meta property="og:image:height" content="630">']
+    if 'name="twitter:card"' not in t:
+        add += ['<meta name="twitter:card" content="summary_large_image">',
+                f'<meta name="twitter:title" content="{escape(title, quote=True)}">',
+                f'<meta name="twitter:description" content="{escape(desc, quote=True)}">',
+                f'<meta name="twitter:image" content="{OG_IMAGE}">']
+    if not add:
+        return t
+    return t.replace('</head>', ''.join(add) + '</head>', 1)
+
+
+COLLECTION_RE = re.compile(r'^(word-lists|words-|unscramble-|[2-6]-letter-words)')
+
+
+def add_schema(t, title, desc, canon, pid):
+    """Structured data for pages that do not carry their own JSON-LD.
+
+    The hand-written guides and the home page publish richer graphs (Article,
+    WebApplication, FAQPage). Everything else gets a WebPage node, or a
+    CollectionPage node for the generated word-list hubs, so every indexable
+    URL declares what it is and which site it belongs to.
+    """
+    if 'application/ld+json' in t:
+        return t
+    kind = 'CollectionPage' if COLLECTION_RE.match(pid) else 'WebPage'
+    lm = re.search(r'<html[^>]*\blang=["\']([A-Za-z-]+)["\']', t)
+    lang = lm.group(1).lower() if lm else 'en'
+    data = {
+        '@context': 'https://schema.org',
+        '@type': kind,
+        'name': title,
+        'description': desc,
+        'url': canon,
+        'inLanguage': lang,
+        'isPartOf': {'@type': 'WebSite', 'name': SITE, 'url': BASE},
+        'publisher': {'@type': 'Person', 'name': 'Kent Williams',
+                      'url': BASE + 'about.html'},
+    }
+    blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    tag = f'<script type="application/ld+json">{blob}</script>'
+    return t.replace('</head>', tag + '</head>', 1)
 
 
 def lang_html(path):
@@ -253,11 +298,15 @@ def process(path):
         pos = m.end()
     t = t[:pos] + '\n' + block + '\n' + re.sub(r'\A\s*', '', t[pos:])
 
-    # Open Graph / Twitter
+    # Open Graph / Twitter, then structured data for pages without their own
     tm, dm, cm = TITLE_RE.search(t), DESC_RE.search(t), CANON_RE.search(t)
     if tm and dm and cm:
-        t = add_og(t, re.sub(r'<[^>]+>', '', tm.group(1)).strip(),
-                   re.sub(r'<[^>]+>', '', dm.group(1)).strip(), cm.group(1).strip())
+        title = re.sub(r'<[^>]+>', '', tm.group(1)).strip()
+        desc = re.sub(r'<[^>]+>', '', dm.group(1)).strip()
+        canon = cm.group(1).strip()
+        t = add_og(t, title, desc, canon)
+        if pid != '404':
+            t = add_schema(t, title, desc, canon, pid)
 
     # footer nav
     if FOOTNAV_RE.search(t):
@@ -303,6 +352,8 @@ def audit():
             consent=t.count("gtag('consent'"),
             canon=bool(CANON_RE.search(t)),
             og=t.count('og:title'),
+            schemas=t.count('application/ld+json'),
+            ogurl=bool(re.search(r'property=["\']og:url["\']', t)),
             lang='lang.js' in t,
             foot='aria-label="Footer"' in t and 'cookies.html' in t,
         ))
@@ -341,6 +392,10 @@ def collections_bad(rows):
             probs.append('no canonical')
         if r['file'] != '404.html' and r['og'] != 1:
             probs.append(f"og={r['og']}")
+        if r['file'] != '404.html' and not r['ogurl']:
+            probs.append('no og:url')
+        if r['file'] != '404.html' and not r['schemas']:
+            probs.append('no json-ld')
         if not r['lang']:
             probs.append('no lang.js')
         if r['file'] != '404.html':

@@ -143,3 +143,65 @@ This produces no diff: the repository stores LF.
 `gen.py` is an older generator that writes a separate tree to `site/`. It is
 not what the live site is built from and it does not touch the root `.html`
 files.
+
+## Search engines, AdSense and IndexNow
+
+`seo_build.py` is the single place that shapes the head of every page, so the
+crawl and policy signals cannot drift between hand-built and generated pages.
+It adds, once per page and idempotently:
+
+- a self-referencing `<link rel="canonical">` (English pages canonicalise to
+  themselves; `/xx/` homes canonicalise to the translation, inner pages to
+  English because their body copy is English);
+- a complete Open Graph set plus a Twitter card, filling in only the tags a
+  hand-built page is missing;
+- JSON-LD: the guides keep their `Article` and `BreadcrumbList` graphs, the
+  home page keeps `WebSite` + `WebApplication` + `FAQPage`, and every page
+  without a graph of its own gets `WebPage` (or `CollectionPage` for the
+  word-list hubs) with `isPartOf`, `inLanguage` and a publisher;
+- the Consent Mode defaults (all denied in the EEA/UK/CH list, granted
+  elsewhere) before any Google tag, then the AdSense loader exactly once;
+- the footer trust nav: About, Contact, Privacy Policy, Cookie Policy,
+  Terms of Use, Credits.
+
+`robots.txt` allows every crawler, and names `AdsBot-Google` and
+`Mediapartners-Google` explicitly so ad review is never blocked, then points at
+`sitemap.xml`. The sitemap lists the 40 indexable URLs (29 English pages and 11
+translated home pages) with `<lastmod>` and the full hreflang cluster for the
+homes. The 472 per-letter and per-word pages are `noindex, follow` on purpose:
+they stay reachable from the lists and keep the site free of near-duplicate
+pages in the index, but they do not compete with the hubs.
+
+### IndexNow (Bing, Yahoo, Yandex, Seznam, Naver)
+
+Bing powers Yahoo, and IndexNow tells all participating engines about a change
+in one request instead of waiting for a recrawl.
+
+- The key file is `3d3373d76eb000c90de7efb08a4c5a2c.txt` in the site root and
+  contains the key itself. Commit it: it has to be publicly readable.
+- After a deploy, submit everything in the sitemap, or just the pages that
+  changed:
+
+      python indexnow.py
+      python indexnow.py about.html word-lists.html
+
+GitHub Pages serves this project from a sub-path, so the key is not at the host
+root. `indexnow.py` sends `keyLocation` for that reason. If an engine rejects
+the sub-path, verify the host in Bing Webmaster Tools and use its URL
+submission API; the sitemap reference in `robots.txt` still covers discovery.
+
+### Manual steps outside the repo
+
+- Google Search Console: the `googled…html` verification file is already in the
+  root. Confirm the property, submit `sitemap.xml`, and check Pages indexing.
+- Bing Webmaster Tools: add the site (import from Search Console is fastest),
+  submit `sitemap.xml`, and confirm the IndexNow key is accepted.
+- Google AdSense: in Privacy & messaging, publish the GDPR message for the
+  EEA/UK/CH and the US state message. The code denies ad storage in those
+  regions until a certified CMP records consent, so ads will not personalise
+  there until that message is live.
+- AdSense: `ads.txt` is deployed at the site root. Confirm it reads
+  `google.com, pub-5783852883880667, DIRECT, f08c47fec0942fa0`.
+- AdSense Policy Center: after the first crawl, review any "low value content"
+  or consent findings. The list pages are noindexed, but they still carry ads
+  and are visible to reviewers.

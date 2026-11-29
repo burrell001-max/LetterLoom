@@ -195,5 +195,9 @@ HOME=f'<url><loc>{B}</loc><lastmod>{d}</lastmod>{ALTC}</url>'
 rest=''.join(f'<url><loc>{B}{f}</loc><lastmod>{d}</lastmod></url>' for f in urls if f!='index.html')
 VAR=''.join(f'<url><loc>{B}{c}/</loc><lastmod>{d}</lastmod>{ALTC}</url>' for c in LC if c!='en')
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+HOME+rest+VAR+'</urlset>')
-open('robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {B}sitemap.xml\n')
+open('robots.txt','w').write(
+    'User-agent: *\nAllow: /\n\n'
+    'User-agent: AdsBot-Google\nAllow: /\n\n'
+    'User-agent: Mediapartners-Google\nAllow: /\n\n'
+    f'Sitemap: {B}sitemap.xml\n')
 print(len(out),'pages generated;',sum(1 for f,t in out if gen(f)),'set to noindex;',len(urls),'in sitemap')
