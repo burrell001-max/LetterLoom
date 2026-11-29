@@ -236,7 +236,7 @@ def render(code, slug, d, C, T, loc, sheet):
         '%s\n%s\n<style>%s</style></head>\n'
         '<body>%s\n'
         '<p class="mut" style="margin-top:1.2rem"><a href="./">%s</a> / %s</p>'
-        '<h1>%s</h1>\n%s%s%s\n'
+        '<h1>%s</h1>\n%s%s%s\n</main>\n'
         '<footer class="ft"><nav aria-label="%s">%s</nav>'
         '<p style="margin-top:.6rem">&copy; 2026 LetterLoom. %s</p></footer></div>\n'
         '</body></html>\n'

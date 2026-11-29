@@ -87,9 +87,10 @@ figure in the copy cannot drift from the list it describes.
 ## Localized pages
 
 A translation is only offered where the page really exists in that language.
-Spanish, French and German currently cover `privacy`, `cookies`, `terms`,
-`about` and `contact`; other pages and languages still show the translated
-chrome plus the short notice, and are added in the same way.
+All eleven non-English languages (es, fr, de, pt, it, nl, zh, ja, ko, hi, ar)
+cover `privacy`, `cookies`, `terms`, `about` and `contact`; every other page
+still shows the translated chrome plus the short notice, and joins them in the
+same way once its prose is in `i18n/content/<code>.json`.
 
 - `i18n/content/<code>.json` holds the prose per page: `title`, `desc`, `h1`,
   `updated`, an optional `legal` note and a list of blocks (`h2`, `p`, `ul`).
@@ -108,6 +109,13 @@ chrome plus the short notice, and are added in the same way.
 - On a localized page every internal link is already language-correct. `lang.js`
   only rewrites links that leave the `/xx/` directory, because stripping the
   prefix there would bounce the visitor back to English.
+- `seo_build.py --audit` checks the localized pages as well as the root ones:
+  each page must exist for every code in the manifest, carry the right `lang`
+  and `dir` (including RTL), a self-canonical, the full hreflang cluster, one
+  `<h1>`, valid JSON-LD with `inLanguage`, one ad loader, the footer and
+  switcher, no English-only notice, no unrendered markup, a closed `<main>`, a
+  body substantial enough for its language, and body text that differs from
+  the English page. A missing or half-translated page fails the build check.
 
 ## Languages
 

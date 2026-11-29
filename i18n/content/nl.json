@@ -1,0 +1,182 @@
+{
+  "privacy": {
+    "title": "Privacybeleid | LetterLoom",
+    "desc": "Wat LetterLoom verzamelt, wat je apparaat nooit verlaat, hoe de cookies van Google AdSense werken en hoe je je privacykeuzes uitoefent.",
+    "h1": "Privacybeleid",
+    "updated": "Laatst bijgewerkt: 29 november 2026",
+    "legal": "Deze pagina is een vertaling van de Engelse versie. Bij verschillen is de Engelse tekst leidend.",
+    "blocks": [
+      {"p": "LetterLoom is een gratis hulpmiddel om woorden te vinden en anagrammen op te lossen. Dit beleid legt in gewone taal uit welke gegevens wel en niet worden verzameld als je de site gebruikt. Er zijn geen accounts, aanmeldingen of formulieren die om persoonsgegevens vragen."},
+      {"h2": "Gegevens die wij zelf verzamelen"},
+      {"p": "Geen. We houden geen bezoekersdatabase bij en vragen je niet om je te registreren. We kunnen niet zien wie de site heeft gebruikt, welke letters iemand heeft getypt of welke spelmodus is gekozen."},
+      {"h2": "De letters die je typt blijven in je browser"},
+      {"p": "Het zoeken gebeurt volledig op je eigen apparaat. De letters, filters en woordenlijsten die je invoert, worden niet naar ons of naar een server gestuurd. De adresbalk kan je letters tonen (bijvoorbeeld [code]#aeinrst[/code]) zodat je een rek kunt bewaren of delen, maar dat deel van het adres blijft in je browser en wordt bij het laden van de pagina nooit verstuurd."},
+      {"h2": "Gegevens op je apparaat"},
+      {"ul": [
+        "<b>Themavoorkeur.</b> Je keuze voor licht of donker wordt opgeslagen in de lokale opslag van je browser onder de sleutel [code]t[/code].",
+        "<b>Bestanden in de cache.</b> Een service worker kan de pagina's en woordenlijsten opslaan, zodat LetterLoom sneller laadt en ook offline blijft werken."
+      ]},
+      {"p": "Deze gegevens verlaten je apparaat nooit. Je kunt ze op elk moment wissen via de site-instellingen van je browser of door de sitegegevens voor dit adres te verwijderen."},
+      {"h2": "Woordbetekenissen"},
+      {"p": "Als je op een woord tikt, kijkt LetterLoom eerst in zijn eigen betekenissen, die met de site worden meegestuurd. Staat een woord er niet in, dan kan de pagina er een opvragen bij de gratis dienst van derden [code]api.dictionaryapi.dev[/code]. Dat verzoek bevat alleen het woord waarop je hebt getikt en, zoals bij elk webverzoek, zijn je IP-adres en browsergegevens zichtbaar voor die dienst. Je volledige rek wordt nooit verstuurd."},
+      {"h2": "Hosting en serverlogboeken"},
+      {"p": "LetterLoom wordt gehost op GitHub Pages. GitHub kan standaard serverlogboeken bewaren, zoals IP-adressen, opgevraagde paden en browserinformatie, voor beveiliging en bedrijfsvoering. Wij hebben geen toegang tot die logboeken. Zie de [privacyverklaring van GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) voor details."},
+      {"h2": "Advertenties en Google AdSense"},
+      {"p": "LetterLoom wordt betaald uit advertenties via Google AdSense. Wanneer er op deze site advertenties worden getoond:"},
+      {"ul": [
+        "Externe leveranciers, waaronder Google, gebruiken cookies om advertenties te tonen op basis van je eerdere bezoeken aan deze en andere websites.",
+        "Door het gebruik van advertentiecookies door Google kunnen Google en zijn partners advertenties aan je tonen op basis van je bezoek aan deze site en aan andere sites op internet.",
+        "Bezoekers in de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland wordt via de consentmelding van Google, die voor deze site in AdSense is gepubliceerd, om toestemming gevraagd voordat advertentiecookies worden gebruikt. Je kunt die keuze op elk moment via dezelfde melding wijzigen of intrekken.",
+        "Bezoekers in sommige Amerikaanse staten kunnen hun advertentieprivacykeuzes beheren via de privacymelding van Google voor die staten, die ook voor deze site is gepubliceerd.",
+        "Je kunt gepersonaliseerde advertenties uitzetten via [Google Advertentie-instellingen](https://adssettings.google.com) en het gebruik van cookies door sommige externe leveranciers voor gepersonaliseerde advertenties uitzetten via [www.aboutads.info](https://www.aboutads.info).",
+        "Hoe Google gegevens gebruikt van sites die zijn diensten gebruiken, staat op [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)."
+      ]},
+      {"p": "Wij beheren de cookies van adverteerders niet en ontvangen de persoonsgegevens die zij gebruiken om advertenties te kiezen niet. Als je advertentiecookies weigert, kun je nog steeds advertenties zien, maar dan zijn ze niet gepersonaliseerd."},
+      {"h2": "Analytics"},
+      {"p": "LetterLoom gebruikt geen Google Analytics en laadt Google Tag Manager niet. We tellen bezoeken niet met een analysedienst van derden, dus wij plaatsen geen analysecookies."},
+      {"h2": "Kinderen"},
+      {"p": "LetterLoom is een woordhulpmiddel voor een algemeen publiek en is niet gericht op kinderen onder de 13 jaar. We verzamelen bewust van niemand persoonsgegevens, ook niet van kinderen."},
+      {"h2": "Je rechten en verzoeken om gegevens te wissen"},
+      {"p": "Omdat we zelf geen persoonsgegevens verzamelen, valt er meestal niets voor ons in te zien, te corrigeren of te verwijderen. Lokale opslag en bestanden in de cache kun je wissen door de sitegegevens in je browser te verwijderen. Denk je dat we gegevens over je hebben, of wil je een verzoek over gegevensbescherming doen, mail dan naar [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com) en beschrijf wat je verwijderd wilt hebben. We reageren binnen enkele werkdagen en laten weten wat we wel en niet kunnen doen, ook of het verzoek naar Google moet voor advertentiegegevens die wij nooit ontvangen."},
+      {"h2": "Wijzigingen in dit beleid"},
+      {"p": "We kunnen dit beleid bijwerken wanneer de site of de gebruikte diensten veranderen. De datum bovenaan de pagina geeft de laatste herziening aan."},
+      {"h2": "Contact"},
+      {"p": "Vragen over dit beleid? Mail naar [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com) of gebruik de [contactpagina](/contact.html). Voor het gebruik van cookies zie het [Cookiebeleid](/cookies.html)."}
+    ]
+  },
+  "cookies": {
+    "title": "Cookiebeleid | LetterLoom",
+    "desc": "Welke cookies LetterLoom gebruikt, hoe de advertentiecookies van Google AdSense werken en hoe je ze in je browser beheert of verwijdert.",
+    "h1": "Cookiebeleid",
+    "updated": "Laatst bijgewerkt: 29 november 2026",
+    "legal": "Deze pagina is een vertaling van de Engelse versie. Bij verschillen is de Engelse tekst leidend.",
+    "blocks": [
+      {"p": "Deze pagina legt de cookies en vergelijkbare technieken uit die op LetterLoom worden gebruikt. Lees hem samen met ons [Privacybeleid](/privacy.html), dat ingaat op de bredere vraag welke gegevens wel en niet worden verzameld."},
+      {"h2": "Wat is een cookie"},
+      {"p": "Een cookie is een klein tekstbestand dat een site je browser vraagt op te slaan. Cookies onthouden instellingen, houden een sessie in leven en meten of personaliseren advertenties. Vergelijkbare technieken zijn lokale opslag, dat gegevens in de browser bewaart zonder ze bij elk verzoek mee te sturen, en de caches van een service worker, die bestanden opslaan zodat de site sneller laadt."},
+      {"h2": "Cookies die wij zelf plaatsen"},
+      {"p": "LetterLoom plaatst geen eigen advertentie- of analysecookies. We gebruiken lokale opslag, wat geen cookie is en nooit naar een server wordt gestuurd, voor twee dingen:"},
+      {"ul": [
+        "<b>Themakeuze.</b> Een kleine waarde onthoudt of je de lichte of donkere weergave wilt.",
+        "<b>Offlinebestanden.</b> Een service worker bewaart pagina's en woordenlijsten, zodat de site snel opent en ook zonder verbinding werkt."
+      ]},
+      {"p": "Sitegegevens voor dit adres wissen verwijdert beide."},
+      {"h2": "Advertentiecookies van Google AdSense"},
+      {"p": "LetterLoom wordt betaald uit advertenties die via Google AdSense worden getoond. Wanneer er advertenties verschijnen, kunnen Google en zijn partners cookies op je apparaat plaatsen. Volgens de informatie die Google publiceert:"},
+      {"ul": [
+        "Externe leveranciers, waaronder Google, gebruiken cookies om advertenties te tonen op basis van eerdere bezoeken van de gebruiker aan deze en andere sites.",
+        "Door het gebruik van advertentiecookies door Google kunnen Google en zijn partners advertenties tonen op basis van het bezoek aan deze site en aan andere sites op internet.",
+        "Deze cookies kunnen worden gebruikt om advertenties te kiezen, te beperken hoe vaak je dezelfde advertentie ziet, de prestaties te meten en fraude te voorkomen."
+      ]},
+      {"p": "Wij plaatsen deze cookies niet en ontvangen de persoonsgegevens waarop ze zijn gebaseerd niet."},
+      {"h2": "Toestemming en je keuzes"},
+      {"p": "Bezoekers in de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland zien de consentmelding van Google voor deze site, gepubliceerd in AdSense, en advertentiecookies die toestemming vereisen, worden pas gebruikt nadat je hebt ingestemd. Bezoekers in sommige Amerikaanse staten kunnen hun advertentieprivacykeuzes beheren via de privacymelding van Google voor die staten. Beide meldingen worden door Google geleverd en kunnen opnieuw worden geopend om je keuze te wijzigen."},
+      {"p": "Je kunt advertentiecookies ook rechtstreeks beheren:"},
+      {"ul": [
+        "Zet gepersonaliseerde advertenties uit via [Google Advertentie-instellingen](https://adssettings.google.com).",
+        "Zet cookies van sommige externe leveranciers voor gepersonaliseerde advertenties uit via [www.aboutads.info](https://www.aboutads.info).",
+        "Lees hoe Google gegevens gebruikt van sites die zijn diensten gebruiken op [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)."
+      ]},
+      {"h2": "Cookies beheren in je browser"},
+      {"p": "Alle grote browsers laten je cookies bekijken, blokkeren en verwijderen. De exacte woorden verschillen, maar de instellingen staan meestal onder Privacy of bij de site-instellingen:"},
+      {"ul": [
+        "<b>Chrome:</b> Instellingen, dan Privacy en beveiliging, dan Cookies van derden. Gebruik 'Alle sitegegevens en -machtigingen bekijken' om gegevens van één site te wissen.",
+        "<b>Safari:</b> Instellingen, dan Privacy, dan Websitegegevens beheren. Op iOS staan dezelfde opties onder Instellingen, dan Safari.",
+        "<b>Firefox:</b> Instellingen, dan Privacy en beveiliging, dan Cookies en websitegegevens, dan Gegevens beheren.",
+        "<b>Edge:</b> Instellingen, dan Cookies en sitemachtigingen, dan Cookies en sitegegevens beheren en verwijderen."
+      ]},
+      {"p": "Alle cookies blokkeren kan andere sites beïnvloeden, maar de woordzoeker van LetterLoom blijft werken, omdat het zoeken op je eigen apparaat gebeurt zonder cookies."},
+      {"h2": "Analytics"},
+      {"p": "LetterLoom laadt geen Google Analytics en geen Google Tag Manager, dus deze site plaatst geen analysecookies."},
+      {"h2": "Wijzigingen en contact"},
+      {"p": "Als de diensten die de site gebruikt veranderen, wordt deze pagina bijgewerkt en geeft de datum hierboven de laatste herziening aan. Vragen over cookies kun je sturen naar [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com); zie ook het [Privacybeleid](/privacy.html) en de [contactpagina](/contact.html)."}
+    ]
+  },
+  "terms": {
+    "title": "Gebruiksvoorwaarden | LetterLoom",
+    "desc": "De regels voor het gebruik van LetterLoom, de nauwkeurigheid van woordenlijsten en scores en de grenzen van de garantie op dit gratis hulpmiddel.",
+    "h1": "Gebruiksvoorwaarden",
+    "updated": "Laatst bijgewerkt: 29 november 2026",
+    "legal": "Deze pagina is een vertaling van de Engelse versie. Bij verschillen is de Engelse tekst leidend.",
+    "blocks": [
+      {"p": "Deze voorwaarden gelden voor LetterLoom. Door de site te gebruiken, ga je ermee akkoord. Ben je het er niet mee eens, gebruik de site dan niet."},
+      {"h2": "Toegestaan gebruik"},
+      {"p": "LetterLoom wordt gratis aangeboden voor persoonlijk gebruik. Je kunt het gebruiken tijdens een woordspel, bij lesgeven of bij het oplossen van een puzzel. Je komt overeen niet:"},
+      {"ul": [
+        "te proberen de site of de diensten waarvan hij afhankelijk is te verstoren, te overbelasten of er zonder toestemming toegang toe te krijgen;",
+        "de bestanden van de site te oogsten of te kopiëren in een mate die de prestaties voor andere bezoekers schaadt;",
+        "de geschreven gidsen van de site te kopiëren en als je eigen werk te presenteren;",
+        "de site te gebruiken op een manier die de wet van jouw land overtreedt."
+      ]},
+      {"p": "Een woordhulpmiddel gebruiken tijdens een wedstrijd kan de regels van dat spel of de voorwaarden van een toernooi overtreden. Die regels naleven is jouw verantwoordelijkheid, niet de onze."},
+      {"h2": "Nauwkeurigheid van resultaten en geen garantie"},
+      {"p": "Resultaten ontstaan door je letters te vergelijken met de woordenlijst ENABLE en de gepubliceerde letterwaarden toe te passen. ENABLE verschilt van de officiële woordenboeken van Scrabble, Words With Friends, Wordfeud en Wordscapes, en spellen herzien hun woordenboeken van tijd tot tijd. De puntwaarden worden voor het gemak gegeven en houden geen rekening met bonusvakken en premies, tenzij een pagina anders vermeldt. Een woord dat hier wordt getoond, kan door een bepaald spel worden geweigerd, en een woord dat een spel accepteert, kan hier ontbreken."},
+      {"p": "De site wordt geleverd 'zoals hij is' en 'zoals beschikbaar', zonder enige garantie, uitdrukkelijk of stilzwijgend, inclusief enige stilzwijgende garantie van nauwkeurigheid of geschiktheid voor een bepaald doel. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor verlies of teleurstelling door het gebruik van de site, waaronder een verloren pot, een betwist woord of een score waarop je bent afgegaan."},
+      {"h2": "Geen professioneel advies"},
+      {"p": "Niets op LetterLoom is juridisch, financieel, medisch of ander professioneel advies. De site is een hulpmiddel voor woordspellen en voor taal. De betekenissen zijn korte samenvattingen voor spellers, geen woordenboekartikelen om op te vertrouwen voor studie, juridische of professionele doeleinden."},
+      {"h2": "Merken en verbondenheid"},
+      {"p": "Scrabble, Words With Friends, Wordfeud, Wordscapes, Word Cookies, Wordle en Quordle zijn merken van hun respectieve eigenaren. LetterLoom is onafhankelijk en is niet verbonden met, goedgekeurd door of gesponsord door een van hen. Spelnamen worden alleen gebruikt om te beschrijven welke letterwaarden of regels een hulpmiddel volgt."},
+      {"h2": "Woordenlijsten en diensten van derden"},
+      {"p": "Woordenlijsten worden gebruikt onder hun eigen licenties, die op de [pagina met bronvermeldingen](/credits.html) staan. De site kan ook verbinding maken met diensten van derden of hun gegevens vragen, zoals een woordenboekopzoeking of een advertentiepartner. Wij beheren die diensten niet en zijn niet verantwoordelijk voor hun inhoud, beschikbaarheid of werkwijze."},
+      {"h2": "Wijzigingen in deze voorwaarden"},
+      {"p": "Deze voorwaarden kunnen worden bijgewerkt wanneer de site verandert. De datum bovenaan geeft de laatste herziening aan. Als je de site na een wijziging blijft gebruiken, accepteer je de herziene voorwaarden."},
+      {"h2": "Contact"},
+      {"p": "Vragen over deze voorwaarden kun je sturen naar [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com). Zie ook het [Privacybeleid](/privacy.html) en het [Cookiebeleid](/cookies.html)."}
+    ]
+  },
+  "about": {
+    "title": "Over LetterLoom | Woordzoeker",
+    "desc": "Waarom LetterLoom bestaat, wie het onderhoudt, hoe de woordzoeker resultaten uit de ENABLE-lijst haalt en hoe de site wordt betaald.",
+    "h1": "Over LetterLoom",
+    "updated": "Door Kent Williams · Bijgewerkt op 29 november 2026",
+    "blocks": [
+      {"p": "LetterLoom is een gratis woordzoeker, anagramoplosser en hulpmiddel voor woordspellen. Het is gemaakt voor wie Scrabble, Words With Friends, Wordfeud, Wordscapes en Word Cookies speelt, en voor iedereen die van letterpuzzels houdt of een woord zoekt bij een cryptogramaanwijzing."},
+      {"h2": "Waarom de site bestaat"},
+      {"p": "Woordhulpmiddelen zijn meestal een van twee dingen: een pagina bedolven onder advertenties die herlaadt zodra je een letter wijzigt, of een betaalde app die een account eist voordat hij een woord van zeven letters laat zien. Geen van beide is nodig. De woorden in een rek vinden is een klein, goed afgebakend rekenprobleem, en een browser kan dat direct oplossen zonder iets ergens heen te sturen. LetterLoom bestaat om precies dat te doen: snel, op een telefoon, zonder registratie en zonder wachten."},
+      {"h2": "Wat de site doet"},
+      {"ul": [
+        "Lost elke set tot twintig letters op, inclusief jokers die je als <b>?</b> of <b>*</b> schrijft.",
+        "Toont letterwaarden voor Scrabble, Words With Friends en Wordfeud, zodat je hetzelfde rek kunt beoordelen in het spel dat je echt speelt.",
+        "Filtert resultaten op lengte, beginletters, eindletters, letters die erin zitten of alleen exacte anagrammen.",
+        "Geeft een korte betekenis bij veel woorden, met haakwoorden, anagrammen en de letters die een woord verlengen.",
+        "Voegt hulpmiddelen toe: een [woordchecker](/word-checker.html), een [Wordle-hulp](/wordle-solver.html), een [bingozoeker](/bingo-finder.html), een [Spelling Bee-oplosser](/spelling-bee-solver.html), een [Quordle-hulp](/quordle-solver.html) en een [rek van de dag](/daily-rack.html)."
+      ]},
+      {"h2": "Hoe de resultaten tot stand komen"},
+      {"p": "De site bevat een bestand met de woordenlijst, dat één keer wordt gedownload en daarna in de browser blijft staan. De standaardlijst is ENABLE, een open woordenboek van ongeveer 168.000 woorden van twee tot vijftien letters, met enkele moderne toevoegingen zoals QI, ZA en OK. Daarnaast zijn er twee optionele lijsten: een met 'gewone woorden' en een met Britse spellingen die vormen als <i>colour</i> en <i>realise</i> toevoegt, beide afgeleid van de vrije SCOWL-lijsten."},
+      {"p": "Als je letters typt, vergelijkt een script ze teken voor teken met die lijst. Elke joker mag elke letter zijn en levert geen punten op, precies zoals op een echt bord. De punten komen uit de gepubliceerde letterwaarden per spel, en daarom kan hetzelfde woord bij Scrabble en Words With Friends verschillend scoren. Resultaten worden gesorteerd zoals jij kiest en beperkt tot de eerste paar honderd woorden, met een knop om meer te laden. Er gaat geen verzoek naar een server, dus het antwoord verschijnt zo snel als je apparaat de lijst kan filteren."},
+      {"p": "De betekenissen komen uit een bestand dat met de site wordt meegestuurd. Staat een woord er niet in, dan kan de pagina een betekenis opvragen bij een gratis woordenboekdienst van derden, waarbij alleen dat woord wordt verstuurd. De [pagina over de woordenlijst](/word-list-explained.html) legt uit hoe ENABLE zich verhoudt tot de officiële toernooiwoordenboeken, en de [pagina met bronvermeldingen](/credits.html) vermeldt elke databron en licentie."},
+      {"h2": "Wat op je apparaat blijft"},
+      {"p": "Je letters, je filters en de woorden die je opzoekt worden nooit verstuurd. Alleen je keuze voor licht of donker en de bestanden die de service worker bewaart om de site snel en offline te laten werken, staan lokaal opgeslagen. Er is geen account, profiel of geschiedenis van je rekken. Het [Privacybeleid](/privacy.html) legt dit volledig uit."},
+      {"h2": "Wie het onderhoudt"},
+      {"p": "LetterLoom wordt geschreven en onderhouden door Kent Williams. Het is een onafhankelijk project: één persoon, een teksteditor en een statische site. Er zit geen bedrijf achter, geen redactie en geen reclamebureau. Correcties zijn oprecht welkom, vooral wanneer een woord ontbreekt of verkeerd is gescoord of uitgelegd, want de nauwkeurigheid van de lijsten is het bestaansrecht van het hulpmiddel."},
+      {"h2": "Hoe de site wordt betaald"},
+      {"p": "Hosting is goedkoop maar niet gratis, dus LetterLoom toont advertenties via Google AdSense. Advertenties zijn het enige dat de hulpmiddelen tonen: de woordzoeker geeft dezelfde resultaten of de advertenties nu laden of niet, en geen enkel woord zit achter een advertentie verborgen. Bezoekers in regio's die onder de consentregels van Google vallen, wordt om toestemming gevraagd voordat advertentiecookies worden gebruikt."},
+      {"h2": "Hoe de inhoud actueel blijft"},
+      {"p": "De woordpagina's, de lijsten per letter en de gidsen worden gegenereerd uit dezelfde lijst die de oplosser gebruikt, dus een woord toevoegen werkt elke pagina bij die het noemt. De gidsen worden met de hand geschreven en herzien wanneer een spel zijn woordenboek of letterwaarden wijzigt. Zie je iets fout, dan staat op de [contactpagina](/contact.html) wat je kunt meesturen om het snel te laten herstellen."}
+    ]
+  },
+  "contact": {
+    "title": "Contact | LetterLoom",
+    "desc": "Mail LetterLoom over een ontbrekend woord, een verkeerde score, een fout of een zakelijke vraag, en lees wat je meestuurt voor een snelle correctie.",
+    "h1": "Contact",
+    "blocks": [
+      {"p": "De enige manier om LetterLoom te bereiken is per e-mail. Mail Kent Williams op [LetterLoom@outlook.com](mailto:LetterLoom@outlook.com). Er is geen contactformulier, want een formulier zou betekenen dat je gegevens worden verzameld en bewaard, en dat doet de site bewust niet."},
+      {"h2": "Wat je kunt verwachten"},
+      {"p": "Elk bericht wordt gelezen. Een antwoord duurt meestal een paar werkdagen, en berichten over een verkeerd woord of een rekenfout gaan voor, omdat ze het hulpmiddel zelf raken. De site wordt door één persoon naast ander werk onderhouden, dus het lukt niet altijd om dezelfde dag te antwoorden, maar niets wordt bewust genegeerd."},
+      {"h2": "Een probleem met een woord melden"},
+      {"p": "Ontbreekt een woord, of is het verkeerd gescoord of uitgelegd, dan kunnen we het met deze gegevens snel controleren:"},
+      {"ul": [
+        "De exacte letters die je hebt getypt, inclusief jokers als <b>?</b> of <b>*</b>.",
+        "Het spelletje dat je had gekozen, omdat Scrabble, Words With Friends en Wordfeud andere letterwaarden gebruiken.",
+        "De gekozen woordenlijst: volledige ENABLE, gewone woorden of Britse spellingen.",
+        "Wat je verwachtte te zien en wat de pagina werkelijk toonde."
+      ]},
+      {"h2": "Een fout of weergaveprobleem melden"},
+      {"p": "Vermeld je apparaat, je browser en, als je het weet, of het probleem pas optreedt als de pagina al even open is. LetterLoom bewaart bestanden in de cache voor offline gebruik, dus het helpt echt om te weten of hard herladen iets verandert. Schermafbeeldingen zijn welkom maar niet verplicht."},
+      {"h2": "Zakelijke vragen en pers"},
+      {"p": "Vragen over advertenties, licenties of de woordenlijsten zijn welkom op hetzelfde adres. LetterLoom is onafhankelijk en is niet verbonden met Hasbro, Mattel, Zynga of een andere spellenuitgever, dus de site kan niet namens hen antwoorden."},
+      {"h2": "Privacy van je e-mail"},
+      {"p": "E-mail naar dit adres wordt gelezen om te kunnen antwoorden en wordt aan geen enkele mailinglijst toegevoegd. Hoe de site met gegevens omgaat, staat in het [Privacybeleid](/privacy.html), en het [Cookiebeleid](/cookies.html) legt de advertentiecookies op de site uit."}
+    ]
+  }
+}

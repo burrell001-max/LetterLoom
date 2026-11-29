@@ -29,7 +29,11 @@ files with the source change:
 
 `seo_build.py --audit` must report 0 issues, and `check_links.py` must report 0
 broken internal links, 0 images without alt text and 0 indexable pages missing
-from the sitemap. Files are stored with LF endings.
+from the sitemap. The audit counts the localized `/<code>/` pages from
+`i18n/localized.json` and validates each one (lang/dir, canonical, hreflang,
+JSON-LD, single h1, footer, no notice, translated body), so a new language
+cannot ship half-built without failing this step. Files are stored with LF
+endings.
 
 ## After deploying
 

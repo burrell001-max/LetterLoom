@@ -1,27 +1,67 @@
 {
  "about": [
+  "ar",
   "de",
   "es",
-  "fr"
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
  ],
  "contact": [
+  "ar",
   "de",
   "es",
-  "fr"
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
  ],
  "cookies": [
+  "ar",
   "de",
   "es",
-  "fr"
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
  ],
  "privacy": [
+  "ar",
   "de",
   "es",
-  "fr"
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
  ],
  "terms": [
+  "ar",
   "de",
   "es",
-  "fr"
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
  ]
 }

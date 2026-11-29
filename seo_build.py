@@ -433,13 +433,88 @@ def audit():
     return rows
 
 
+def audit_localized():
+    """Checks the translated pages too, so a bad build cannot slip through."""
+    out, seen = [], 0
+    loc = localized()
+    for slug in sorted(loc):
+        codes = loc[slug]
+        eng = ''
+        if os.path.exists(slug + '.html'):
+            with open(slug + '.html', encoding='utf-8') as f:
+                eng = f.read()
+        eng_main = re.search(r'<main>.*?</main>', eng, re.S)
+        eng_len = len(eng_main.group(0)) if eng_main else 0
+        eng_text = re.sub(r'<[^>]+>|\s+', ' ', eng_main.group(0)).strip() if eng_main else ''
+        for code in codes:
+            rel = f'{code}/{slug}.html'
+            if not os.path.exists(rel):
+                out.append(f'{rel}: missing page')
+                continue
+            seen += 1
+            with open(rel, encoding='utf-8') as f:
+                t = f.read()
+            probs = []
+            title = TITLE_RE.search(t)
+            desc = DESC_RE.search(t)
+            main = re.search(r'<main>.*?</main>', t, re.S)
+            if f'<html lang="{code}"' not in t:
+                probs.append('lang')
+            if not re.search(r'<html[^>]*dir="(rtl|ltr)"', t):
+                probs.append('no dir')
+            if code == 'ar' and 'dir="rtl"' not in t:
+                probs.append('not rtl')
+            if not re.search(r'<link rel="canonical" href="[^"]*/%s/%s\.html">' % (code, slug), t):
+                probs.append('canonical')
+            want = len(codes) + 2
+            got = t.count('rel="alternate" hreflang=')
+            if got != want:
+                probs.append(f'hreflang={got}/{want}')
+            if 'll-notice' in t:
+                probs.append('english-only notice')
+            if len(re.findall(r'<h1[\s>]', t)) != 1:
+                probs.append('h1 count')
+            if not title or not title.group(1).strip():
+                probs.append('no title')
+            if not desc or not desc.group(1).strip():
+                probs.append('no description')
+            if 'og:title' not in t or 'og:url' not in t:
+                probs.append('og')
+            if not re.search(r'<html[^>]*lang="%s"' % code, t) or f'"inLanguage":"{code}"' not in t.replace(' ', ''):
+                probs.append('json-ld inLanguage')
+            for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
+                try:
+                    json.loads(blob)
+                except ValueError:
+                    probs.append('invalid json-ld')
+                    break
+            if t.count('pagead2.googlesyndication.com') != 1:
+                probs.append('ads script')
+            if '<footer class="ft"' not in t or 'privacy.html' not in t:
+                probs.append('footer')
+            if 'class="ll-lang"' not in t:
+                probs.append('switcher')
+            if re.search(r'\]\(|\[code\]|\[h2\]', t):
+                probs.append('raw markup')
+            body = re.sub(r'<[^>]+>|\s+', ' ', main.group(0)).strip() if main else ''
+            if eng_text and body == eng_text:
+                probs.append('untranslated body')
+            if not main or len(main.group(0)) < max(600, eng_len * 0.25):
+                probs.append('short/empty body')
+            if probs:
+                out.append(f'{rel}: ' + ', '.join(sorted(set(probs))))
+    return seen, out
+
+
 def main():
     if '--audit' in sys.argv:
         rows = audit()
         bad = collections_bad(rows)
-        for r in bad:
+        loc_n, loc_bad = audit_localized()
+        for r in bad + loc_bad:
             print(r)
-        print(f'\n{len(rows)} pages; {len(bad)} with issues')
+        print(f'\n{len(rows) + loc_n} pages ({loc_n} localized); '
+              f'{len(bad) + len(loc_bad)} with issues')
         return
     counts = {}
     for path in sorted(glob.glob('*.html')):
