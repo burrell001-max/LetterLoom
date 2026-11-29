@@ -1760,11 +1760,11 @@
       ]
     },
     "wordle-solver": {
-      "h1": "Risolutore Wordle e aiuto per schemi di parole crociate",
+      "h1": "Risolutore Wordle e aiuto per gli schemi dei cruciverba",
       "desc": "Filtra il dizionario con le lettere verdi, gialle e grigie che conosci e ordina le parole rimaste in base all'utilità di ogni tentativo.",
       "t": {
         "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Strumenti e guide</a>",
-        "h1": "Risolutore Wordle e aiuto per schemi di parole crociate",
+        "h1": "Risolutore Wordle e aiuto per gli schemi dei cruciverba",
         "p2": "Inserisci quello che sai della parola nascosta. L'aiuto filtra il dizionario e ordina le parole rimaste in base all'utilità di ogni tentativo.",
         "la": "Lunghezza della parola",
         "la2": "Verde: lettere al posto giusto",
@@ -1775,7 +1775,7 @@
         "h2": "Come si usa",
         "ol": "<li>Scegli la lunghezza della parola (5 per Wordle).</li><li>Scrivi ogni lettera verde nella sua casella e lascia vuote le altre.</li><li>Scrivi le lettere gialle sotto la posizione in cui le hai viste. Una lettera gialla è nella parola, ma non lì.</li><li>Scrivi le lettere grigie nell'ultima casella.</li><li>Usa l'elenco dei <b>migliori tentativi</b>: ordina le parole in base alla frequenza delle loro lettere tra i candidati rimasti, così un buon tentativo elimina il maggior numero di opzioni.</li>",
         "h22": "Utile sapere",
-        "ul": "<li>Funziona anche come <b>aiuto per parole crociate e schemi</b>: riempi le lettere che conosci e lascia vuoto il resto.</li><li>La nostra lista contiene tutte le parole del dizionario ENABLE, più ampio dell'elenco di risposte che Wordle usa davvero. Possono comparire parole oscure; l'ordinamento favorisce lettere comuni, non parole comuni.</li><li>Se una lettera compare sia verde o gialla sia grigia (lettera ripetuta nel tentativo), viene trattata come presente e l'aiuto non limita quante volte appare.</li>",
+        "ul": "<li>Funziona anche come <b>aiuto per parole crociate e schemi</b>: riempi le lettere che conosci e lascia vuoto il resto.</li><li>La nostra lista contiene tutte le parole del dizionario ENABLE, più ampio dell'elenco di risposte che Wordle usa davvero. Possono comparire parole rare; l'ordinamento favorisce lettere comuni, non parole comuni.</li><li>Se una lettera compare sia verde o gialla sia grigia (lettera ripetuta nel tentativo), viene trattata come presente e l'aiuto non limita quante volte appare.</li>",
         "p4": "Correlati: <a href=\"./\">risolutore di anagrammi</a>, <a href=\"how-to-solve-anagrams.html\">come risolvere gli anagrammi</a>."
       },
       "ui": {
@@ -1792,9 +1792,9 @@
         "ph": "IL TUO RASTRELLO",
         "aria": "Il tuo rastrello",
         "h2": "Cos'è un bingo?",
-        "p3": "Nello Scrabble, giocare tutte e sette le tessere del rastrello in un turno dà 50 punti bonus ed è chiamato bingo. Words With Friends lo premia con un bonus minore. Trovare bingo è la capacità che più distingue i giocatori forti da quelli occasionali.",
+        "p3": "Nello Scrabble, giocare tutte e sette le tessere del rastrello in un turno dà 50 punti bonus ed è chiamato bingo. Words With Friends lo premia con un bonus minore. Saper trovare i bingo è la capacità che più distingue i giocatori forti da quelli occasionali.",
         "h22": "Come leggere i risultati",
-        "ul": "<li><b>Usa tutte le tue tessere</b>: parole che impiegano ogni lettera del rastrello. Con sette tessere sono bingo.</li><li><b>Aggiungi una lettera</b>: per ogni lettera extra possibile, le parole più lunghe che potresti formare. Con sette tessere quella lettera è già sul tabellone (un bingo di otto lettere giocato attraverso di essa). Con sei tessere è quella che dovresti pescare per un bingo di sette.</li>",
+        "ul": "<li><b>Usa tutte le tue tessere</b>: parole che impiegano ogni lettera del rastrello. Con sette tessere sono dei bingo.</li><li><b>Aggiungi una lettera</b>: per ogni lettera extra possibile, le parole più lunghe che potresti formare. Con sette tessere quella lettera è già sul tabellone (un bingo di otto lettere giocato attraverso di essa). Con sei tessere è quella che dovresti pescare per un bingo di sette.</li>",
         "p4": "Scrivi un <b>?</b> per includere un jolly. Strategia: vedi la <a href=\"scrabble-strategy-guide.html\">guida strategica di Scrabble</a>."
       },
       "ui": {
@@ -1816,11 +1816,11 @@
       "t": {
         "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Strumenti e guide</a>",
         "h1": "Risolutore Quordle: aiuto per quattro tabelloni",
-        "p2": "Segui tutti e quattro i tabelloni insieme. Inserisci quello che sai per ciascuno e vedi le parole che ancora si adattano, più tentativi che aiutano più tabelloni contemporaneamente.",
+        "p2": "Segui tutti e quattro i tabelloni insieme. Inserisci quello che sai per ciascuno e vedi le parole che ancora si adattano, e tentativi che aiutano più tabelloni contemporaneamente.",
         "p3": "Caricamento del dizionario…",
         "h2": "Come si usa",
         "ol": "<li>Per ogni tabellone scrivi le lettere verdi nella loro posizione, le gialle sotto la posizione in cui sono apparse e le grigie nell'ultima casella.</li><li>I tabelloni si aggiornano mentre scrivi e ciascuno mostra quante parole ancora si adattano.</li><li>Il <b>miglior tentativo condiviso</b> ordina le parole per quante lettere proverebbero su tutti i tabelloni irrisolti, così un tentativo serve due volte.</li><li>Se hai risolto un tabellone, scrivi la sua soluzione nelle caselle verdi e uscirà dalla classifica condivisa.</li>",
-        "p4": "Usa lo stesso filtro del nostro <a href=\"wordle-solver.html\">risolutore Wordle</a>. Il nostro dizionario è più ampio dell'elenco di risposte del gioco, quindi possono comparire parole oscure."
+        "p4": "Usa lo stesso filtro del nostro <a href=\"wordle-solver.html\">risolutore Wordle</a>. Il nostro dizionario è più ampio dell'elenco di risposte del gioco, quindi possono comparire parole rare."
       },
       "ui": {
         "Loading dictionary…": "Caricamento del dizionario…",
@@ -1843,7 +1843,7 @@
         "h2": "Come funzionano le regole",
         "ul": "<li>Le parole devono avere <b>quattro lettere o più</b>.</li><li>Ogni parola deve contenere la <b>lettera centrale</b>.</li><li>Si possono usare solo le sette lettere, che possono ripetersi.</li><li>Un <b>pangramma</b> usa tutte e sette le lettere almeno una volta.</li><li>Punteggio tipico: una parola di quattro lettere vale 1 punto, le più lunghe un punto per lettera e un pangramma 7 punti extra. Mostriamo questi punteggi.</li>",
         "h22": "Risposte probabili e altre parole valide",
-        "p4": "Il nostro dizionario è ampio e contiene molte parole oscure che il gioco non accetta. Dividiamo i risultati in <b>risposte probabili</b> (parole comuni con una definizione nel nostro dizionario) e <b>altre parole valide</b>. Il gioco ufficiale usa la propria lista curata, quindi una parola che mostriamo può essere rifiutata e una rara che accetta può mancare.",
+        "p4": "Il nostro dizionario è ampio e contiene molte parole rare che il gioco non accetta. Dividiamo i risultati in <b>risposte probabili</b> (parole comuni con una definizione nel nostro dizionario) e <b>altre parole valide</b>. Il gioco ufficiale usa la propria lista curata, quindi una parola che mostriamo può essere rifiutata e una rara che accetta può mancare.",
         "p5": "Correlati: <a href=\"./\">risolutore di anagrammi</a>, <a href=\"wordle-solver.html\">risolutore Wordle</a>, <a href=\"how-to-solve-anagrams.html\">come risolvere gli anagrammi</a>."
       },
       "ui": {

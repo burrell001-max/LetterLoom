@@ -1730,7 +1730,7 @@
         "aria": "Zu prüfendes Wort",
         "h2": "Was der Prüfer dir zeigt",
         "ul": "<li><b>Gültig oder nicht</b> im ENABLE-Wörterbuch, das diese Seite nutzt.</li><li><b>Punkte</b> in Scrabble und Words With Friends, vor allen Bonuspunkten.</li><li><b>Haken</b>: Buchstaben, die sich vorn oder hinten anhängen lassen, um ein anderes gültiges Wort zu bilden. So spielt man neben bereits liegenden Wörtern.</li><li><b>Anagramme</b>: andere Wörter aus denselben Buchstaben.</li>",
-        "p3": "Unsere Liste ähnelt den offiziellen Scrabble-Wörterbüchern, ist aber nicht identisch. Steht ein Wort als ungültig da, obwohl du es anders kennst, prüfe es im offiziellen Wörterbuch deines Spiels. Mehr dazu in <a href=\"word-list-explained.html\">unserer Worterklärung</a>."
+        "p3": "Unsere Liste ähnelt den offiziellen Scrabble-Wörterbüchern, ist aber nicht identisch. Steht ein Wort als ungültig da, obwohl du es anders kennst, prüfe es im offiziellen Wörterbuch deines Spiels. Mehr dazu: <a href=\"word-list-explained.html\">unsere Wortliste erklärt</a>."
       },
       "ui": {
         "Ready.": "Bereit.",
@@ -1760,11 +1760,11 @@
       ]
     },
     "wordle-solver": {
-      "h1": "Wordle-Solver und Hilfe für Kreuzwortmuster",
+      "h1": "Wordle-Solver und Hilfe für Kreuzworträtselmuster",
       "desc": "Filtere das Wörterbuch mit den grünen, gelben und grauen Buchstaben, die du kennst, und sortiere die verbleibenden Wörter nach dem Nutzen des Versuchs.",
       "t": {
         "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
-        "h1": "Wordle-Solver und Hilfe für Kreuzwortmuster",
+        "h1": "Wordle-Solver und Hilfe für Kreuzworträtselmuster",
         "p2": "Gib ein, was du über das gesuchte Wort weißt. Die Hilfe filtert das Wörterbuch und sortiert die restlichen Wörter danach, wie nützlich ein Versuch ist.",
         "la": "Wortlänge",
         "la2": "Grün: Buchstaben an der richtigen Stelle",
@@ -1775,7 +1775,7 @@
         "h2": "So geht's",
         "ol": "<li>Wähle die Wortlänge (5 für Wordle).</li><li>Trag jeden grünen Buchstaben in sein Feld ein und lass die übrigen leer.</li><li>Trag gelbe Buchstaben unter der Stelle ein, an der du sie gesehen hast. Ein gelber Buchstabe ist im Wort, nur nicht dort.</li><li>Trag graue Buchstaben in das letzte Feld ein.</li><li>Nutze die Liste der <b>besten Versuche</b>: Sie sortiert Wörter danach, wie häufig ihre Buchstaben unter den verbleibenden Kandidaten sind, damit ein guter Versuch möglichst viele Optionen streicht.</li>",
         "h22": "Gut zu wissen",
-        "ul": "<li>Das funktioniert auch als <b>Hilfe für Kreuzworträtsel und Muster</b>: Trag die bekannten Buchstaben ein und lass den Rest leer.</li><li>Unsere Liste enthält jedes Wort des ENABLE-Wörterbuchs, das größer ist als die Antwortliste, die Wordle tatsächlich nutzt. Seltene Wörter können auftauchen; die Sortierung bevorzugt häufige Buchstaben, nicht häufige Wörter.</li><li>Steht ein Buchstabe zugleich grün oder gelb und grau (ein wiederholter Buchstabe im Versuch), gilt er als vorhanden, und die Hilfe begrenzt seine Häufigkeit nicht.</li>",
+        "ul": "<li>Das funktioniert auch als <b>Hilfe für Kreuzworträtsel und Muster</b>: Trag die bekannten Buchstaben ein und lass den Rest leer.</li><li>Unsere Liste enthält jedes Wort des ENABLE-Wörterbuchs, und das ist größer als die Antwortliste, die Wordle tatsächlich nutzt. Seltene Wörter können auftauchen; die Sortierung bevorzugt häufige Buchstaben, nicht häufige Wörter.</li><li>Steht ein Buchstabe zugleich grün oder gelb und grau (ein wiederholter Buchstabe im Versuch), gilt er als vorhanden, und die Hilfe begrenzt seine Häufigkeit nicht.</li>",
         "p4": "Mehr dazu: <a href=\"./\">Buchstaben-Entwirrer</a>, <a href=\"how-to-solve-anagrams.html\">Anagramme lösen</a>."
       },
       "ui": {
@@ -1792,9 +1792,9 @@
         "ph": "DEIN BÄNKCHEN",
         "aria": "Dein Bänkchen",
         "h2": "Was ist ein Bingo?",
-        "p3": "Im Scrabble bringen alle sieben Steine in einem Zug 50 Bonuspunkte und heißen Bingo. Words With Friends belohnt das mit einem kleineren Bonus. Bingos zu finden ist die Fähigkeit, die starke von Gelegenheitsspielern am deutlichsten trennt.",
+        "p3": "Im Scrabble bringen alle sieben Steine in einem Zug 50 Bonuspunkte und heißen Bingo. Words With Friends belohnt das mit einem kleineren Bonus. Bingos zu finden ist die Fähigkeit, die starke Spieler von Gelegenheitsspielern am deutlichsten trennt.",
         "h22": "So liest du die Ergebnisse",
-        "ul": "<li><b>Nutzt alle deine Steine</b>: Wörter, die jeden Buchstaben deines Bänkchens verwenden. Bei sieben Steinen sind das Bingos.</li><li><b>Ein Buchstabe mehr</b>: für jeden möglichen Zusatzbuchstaben die längeren Wörter. Bei sieben Steinen ist dieser Buchstabe schon auf dem Brett (ein Achtbuchstaben-Bingo durch ihn hindurch). Bei sechs Steinen ist es der Buchstabe, den du für ein Siebenbuchstaben-Bingo ziehen müsstest.</li>",
+        "ul": "<li><b>Nutzt alle deine Steine</b>: Wörter, die jeden Buchstaben deines Bänkchens verwenden. Bei sieben Steinen sind das Bingos.</li><li><b>Ein Buchstabe mehr</b>: für jeden möglichen Zusatzbuchstaben die längeren Wörter. Bei sieben Steinen ist dieser Buchstabe schon auf dem Brett (ein Bingo mit acht Buchstaben, das durch ihn hindurchgeht). Bei sechs Steinen ist es der Buchstabe, den du für ein Siebenbuchstaben-Bingo ziehen müsstest.</li>",
         "p4": "Gib ein <b>?</b> ein, um ein Blank einzubeziehen. Strategie: siehe den <a href=\"scrabble-strategy-guide.html\">Scrabble-Strategieratgeber</a>."
       },
       "ui": {
@@ -1820,7 +1820,7 @@
         "p3": "Wörterbuch wird geladen…",
         "h2": "So geht's",
         "ol": "<li>Trag für jedes Brett grüne Buchstaben an ihrer Stelle ein, gelbe unter der Stelle, an der sie erschienen, und graue in das letzte Feld.</li><li>Die Bretter aktualisieren sich beim Tippen, und jedes zeigt, wie viele Wörter noch passen.</li><li>Der <b>beste gemeinsame Versuch</b> sortiert Wörter danach, wie viele Buchstaben sie auf allen ungelösten Brettern prüfen würden – ein Versuch dient so doppelt.</li><li>Ist ein Brett gelöst, trag seine Lösung in die grünen Felder ein; es fällt aus der gemeinsamen Rangliste.</li>",
-        "p4": "Es filtert wie unser <a href=\"wordle-solver.html\">Wordle-Solver</a>. Unser Wörterbuch ist größer als die Antwortliste des Spiels, daher können seltene Wörter auftauchen."
+        "p4": "Gefiltert wird wie in unserem <a href=\"wordle-solver.html\">Wordle-Solver</a>. Unser Wörterbuch ist größer als die Antwortliste des Spiels, daher können seltene Wörter auftauchen."
       },
       "ui": {
         "Loading dictionary…": "Wörterbuch wird geladen…",
@@ -1835,13 +1835,13 @@
         "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
         "h1": "Spelling-Bee-Solver: alle Wörter und das Pangramm",
         "p2": "Gib die sieben Buchstaben des Bienenstocks ein und markiere den Mittelbuchstaben. Der Solver listet jedes passende Wort, nach Länge gruppiert und mit hervorgehobenen Pangrammen.",
-        "la": "Mittelbuchstabe (in jedem Wort Pflicht)",
+        "la": "Mittelbuchstabe (in jedem Wort erforderlich)",
         "ph": "ABCDEF",
         "aria": "Äußere Buchstaben",
         "ariac": "Mittelbuchstabe",
         "p3": "Wörterbuch wird geladen…",
         "h2": "Wie die Regeln funktionieren",
-        "ul": "<li>Wörter brauchen <b>vier oder mehr Buchstaben</b>.</li><li>Jedes Wort muss den <b>Mittelbuchstaben</b> enthalten.</li><li>Erlaubt sind nur die sieben Buchstaben, Wiederholungen inklusive.</li><li>Ein <b>Pangramm</b> nutzt alle sieben Buchstaben mindestens einmal.</li><li>Übliche Wertung: ein Vierbuchstabenwort zählt 1 Punkt, längere Wörter einen Punkt je Buchstabe, ein Pangramm 7 Punkte extra. Wir zeigen diese Punkte.</li>",
+        "ul": "<li>Wörter brauchen <b>vier oder mehr Buchstaben</b>.</li><li>Jedes Wort muss den <b>Mittelbuchstaben</b> enthalten.</li><li>Erlaubt sind nur die sieben Buchstaben, Wiederholungen inklusive.</li><li>Ein <b>Pangramm</b> nutzt alle sieben Buchstaben mindestens einmal.</li><li>Übliche Wertung: ein Wort mit vier Buchstaben zählt 1 Punkt, längere Wörter einen Punkt je Buchstabe, ein Pangramm 7 Punkte extra. Wir zeigen diese Punkte.</li>",
         "h22": "Wahrscheinliche Antworten und andere gültige Wörter",
         "p4": "Unser Wörterbuch ist groß und enthält viele seltene Wörter, die das Rätsel nicht akzeptiert. Wir trennen die Ergebnisse in <b>wahrscheinliche Antworten</b> (häufige Wörter mit Definition in unserem Wörterbuch) und <b>andere gültige Wörter</b>. Das offizielle Spiel nutzt seine eigene kuratierte Liste, daher kann ein gezeigtes Wort abgelehnt werden und ein seltenes, das es akzeptiert, fehlen.",
         "p5": "Mehr dazu: <a href=\"./\">Buchstaben-Entwirrer</a>, <a href=\"wordle-solver.html\">Wordle-Solver</a>, <a href=\"how-to-solve-anagrams.html\">Anagramme lösen</a>."
@@ -1859,11 +1859,11 @@
     },
     "daily-rack": {
       "h1": "Tägliches Bänkchen: jeden Tag ein neues Scrabble-Rätsel",
-      "desc": "Täglich dieselben sieben Steine für alle, und jedes Bänkchen verbirgt mindestens ein Siebenbuchstaben-Bingo. Wie nah kommst du an die Bestpunktzahl?",
+      "desc": "Täglich dieselben sieben Steine für alle, und jedes Bänkchen verbirgt mindestens ein Siebenbuchstaben-Bingo. Wie nah kommst du an die bestmögliche Punktzahl?",
       "t": {
         "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
         "h1": "Tägliches Bänkchen: jeden Tag ein neues Scrabble-Rätsel",
-        "p2": "Alle bekommen jeden Tag dieselben sieben Steine, und jedes Bänkchen verbirgt mindestens ein Bingo aus sieben Buchstaben. Wie nah kommst du an die Bestpunktzahl?",
+        "p2": "Alle bekommen jeden Tag dieselben sieben Steine, und jedes Bänkchen verbirgt mindestens ein Bingo aus sieben Buchstaben. Wie nah kommst du an die bestmögliche Punktzahl?",
         "ph": "DEIN WORT",
         "aria": "Dein Wort",
         "b": "Spielen",
@@ -1878,7 +1878,7 @@
         "Loading…": "Wird geladen…",
         "Find words using these tiles.": "Finde Wörter mit diesen Steinen.",
         "Result copied.": "Ergebnis kopiert.",
-        "Highest-scoring words": "Punktbeste Wörter"
+        "Highest-scoring words": "Wörter mit den meisten Punkten"
       },
       "uix": [
         [

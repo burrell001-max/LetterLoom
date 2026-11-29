@@ -1721,7 +1721,7 @@
   "_tools": {
     "word-checker": {
       "h1": "Scrabble-woordchecker: is dit een geldig woord?",
-      "desc": "Controleer of een woord geldig is, bekijk de punten bij Scrabble en Words With Friends, de betekenis, de anagrammen en de letters die je kunt aanplakken.",
+      "desc": "Controleer of een woord geldig is, bekijk de punten bij Scrabble en Words With Friends, de betekenis, de anagrammen en de letters die je ervoor of erna kunt zetten.",
       "t": {
         "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
         "h1": "Scrabble-woordchecker: is dit een geldig woord?",
@@ -1760,11 +1760,11 @@
       ]
     },
     "wordle-solver": {
-      "h1": "Wordle-oplosser en hulp bij kruiswoordpatronen",
+      "h1": "Wordle-oplosser en hulp bij kruiswoordraadsels",
       "desc": "Filter het woordenboek met de groene, gele en grijze letters die je kent en rangschik de overgebleven woorden op hoe nuttig een poging is.",
       "t": {
         "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
-        "h1": "Wordle-oplosser en hulp bij kruiswoordpatronen",
+        "h1": "Wordle-oplosser en hulp bij kruiswoordraadsels",
         "p2": "Vul in wat je over het verborgen woord weet. De hulp filtert het woordenboek en rangschikt de overgebleven woorden op hoe nuttig een poging is.",
         "la": "Woordlengte",
         "la2": "Groen: letters op de juiste plek",
@@ -1775,7 +1775,7 @@
         "h2": "Zo gebruik je het",
         "ol": "<li>Kies de woordlengte (5 voor Wordle).</li><li>Zet elke groene letter in het juiste vakje en laat de andere leeg.</li><li>Zet gele letters onder de plek waar je ze zag. Een gele letter zit in het woord, maar niet daar.</li><li>Zet grijze letters in het laatste vakje.</li><li>Gebruik de lijst met <b>beste pogingen</b>: die rangschikt woorden op hoe vaak hun letters voorkomen bij de overgebleven kandidaten, zodat één poging zo veel mogelijk opties schrapt.</li>",
         "h22": "Goed om te weten",
-        "ul": "<li>Het werkt ook als <b>hulp bij kruiswoordraadsels en patronen</b>: vul de bekende letters in en laat de rest leeg.</li><li>Onze lijst bevat elk woord uit het ENABLE-woordenboek, dat groter is dan de antwoordenlijst die Wordle echt gebruikt. Er kunnen obscure woorden opduiken; de rangschikking kiest veelvoorkomende letters, geen veelvoorkomende woorden.</li><li>Staat een letter zowel groen of geel als grijs (een herhaalde letter in je poging), dan telt hij als aanwezig en beperkt de hulp het aantal keren niet.</li>",
+        "ul": "<li>Het werkt ook als <b>hulp bij kruiswoordraadsels en patronen</b>: vul de bekende letters in en laat de rest leeg.</li><li>Onze lijst bevat elk woord uit het ENABLE-woordenboek, dat groter is dan de antwoordenlijst die Wordle echt gebruikt. Er kunnen zeldzame woorden opduiken; de rangschikking kiest veelvoorkomende letters, geen veelvoorkomende woorden.</li><li>Staat een letter zowel groen of geel als grijs (een herhaalde letter in je poging), dan telt hij als aanwezig en beperkt de hulp het aantal keren niet.</li>",
         "p4": "Ook handig: <a href=\"./\">woorden ontcijferen</a>, <a href=\"how-to-solve-anagrams.html\">anagrammen oplossen</a>."
       },
       "ui": {
@@ -1784,17 +1784,17 @@
     },
     "bingo-finder": {
       "h1": "Scrabble-bingozoeker: woorden van 7 en 8 letters",
-      "desc": "Voer 4 tot 7 letters in, gebruik ? voor een joker en zie woorden die al je stenen gebruiken, plus de letters die je plank verlengen.",
+      "desc": "Voer 4 tot 7 letters in, gebruik ? voor een joker en zie woorden die al je stenen gebruiken, plus de letters die je letterrek verlengen.",
       "t": {
         "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
         "h1": "Scrabble-bingozoeker: woorden van 7 en 8 letters",
-        "p2": "Voer 4 tot 7 stenen in (gebruik ? voor een joker). Zie woorden die al je stenen gebruiken en de extra letters die je plank in een langer woord veranderen.",
-        "ph": "JOUW PLANK",
-        "aria": "Jouw plank",
+        "p2": "Voer 4 tot 7 stenen in (gebruik ? voor een joker). Zie woorden die al je stenen gebruiken en de extra letters die je letterrek in een langer woord veranderen.",
+        "ph": "JOUW LETTERREK",
+        "aria": "Jouw letterrek",
         "h2": "Wat is een bingo?",
-        "p3": "Bij Scrabble levert het spelen van alle zeven stenen van je plank in één beurt 50 bonuspunten op: een bingo. Words With Friends beloont dat met een kleinere bonus. Bingo's vinden is de vaardigheid die sterke spelers het duidelijkst scheidt van gelegenheidsspelers.",
+        "p3": "Bij Scrabble levert het spelen van alle zeven stenen van je letterrek in één beurt 50 bonuspunten op: een bingo. Words With Friends beloont dat met een kleinere bonus. Bingo's vinden is de vaardigheid die sterke spelers het duidelijkst scheidt van gelegenheidsspelers.",
         "h22": "Zo lees je de resultaten",
-        "ul": "<li><b>Gebruikt al je stenen</b>: woorden die elke letter van je plank gebruiken. Met zeven stenen zijn dat bingo's.</li><li><b>Eén letter erbij</b>: voor elke mogelijke extra letter de langere woorden die je zou kunnen maken. Met zeven stenen staat die letter al op het bord (een bingo van acht letters dwars erdoorheen). Met zes stenen is het de letter die je zou moeten trekken voor een bingo van zeven.</li>",
+        "ul": "<li><b>Gebruikt al je stenen</b>: woorden die elke letter van je letterrek gebruiken. Met zeven stenen zijn dat bingo's.</li><li><b>Eén letter erbij</b>: voor elke mogelijke extra letter de langere woorden die je zou kunnen maken. Met zeven stenen staat die letter al op het bord (een bingo van acht letters dwars door die letter). Met zes stenen is het de letter die je zou moeten trekken voor een bingo van zeven.</li>",
         "p4": "Voer een <b>?</b> in voor een joker. Strategie: zie de <a href=\"scrabble-strategy-guide.html\">Scrabble-strategiegids</a>."
       },
       "ui": {
@@ -1820,7 +1820,7 @@
         "p3": "Woordenboek laden…",
         "h2": "Zo gebruik je het",
         "ol": "<li>Zet per bord groene letters op hun plek, gele onder de plek waar ze verschenen en grijze in het laatste vakje.</li><li>De borden verversen terwijl je typt en elk bord laat zien hoeveel woorden er nog passen.</li><li>De <b>beste gedeelde poging</b> rangschikt woorden op hoeveel letters ze op alle onopgeloste borden testen, zodat één poging dubbel werkt.</li><li>Heb je een bord opgelost, zet het antwoord in de groene vakjes; dat bord valt uit de gedeelde ranglijst.</li>",
-        "p4": "Het filtert net als onze <a href=\"wordle-solver.html\">Wordle-oplosser</a>. Ons woordenboek is groter dan de antwoordenlijst van het spel, dus obscure woorden kunnen opduiken."
+        "p4": "Het filter werkt net als in onze <a href=\"wordle-solver.html\">Wordle-oplosser</a>. Ons woordenboek is groter dan de antwoordenlijst van het spel, dus zeldzame woorden kunnen opduiken."
       },
       "ui": {
         "Loading dictionary…": "Woordenboek laden…",
@@ -1843,7 +1843,7 @@
         "h2": "Hoe de regels werken",
         "ul": "<li>Woorden hebben <b>vier letters of meer</b>.</li><li>Elk woord moet de <b>middelste letter</b> bevatten.</li><li>Alleen de zeven letters zijn toegestaan, en ze mogen herhaald worden.</li><li>Een <b>pangram</b> gebruikt alle zeven letters minstens één keer.</li><li>Gebruikelijke puntentelling: een woord van vier letters is 1 punt, langere woorden een punt per letter en een pangram 7 extra punten. Wij tonen die scores.</li>",
         "h22": "Waarschijnlijke antwoorden en andere geldige woorden",
-        "p4": "Ons woordenboek is groot en bevat veel obscure woorden die de puzzel niet accepteert. We splitsen de resultaten in <b>waarschijnlijke antwoorden</b> (gewone woorden met een betekenis in ons woordenboek) en <b>andere geldige woorden</b>. Het officiële spel gebruikt zijn eigen samengestelde lijst, dus een woord dat wij tonen kan geweigerd worden en een zeldzaam woord dat het wél accepteert kan ontbreken.",
+        "p4": "Ons woordenboek is groot en bevat veel zeldzame woorden die de puzzel niet accepteert. We splitsen de resultaten in <b>waarschijnlijke antwoorden</b> (gewone woorden met een betekenis in ons woordenboek) en <b>andere geldige woorden</b>. Het officiële spel gebruikt zijn eigen zorgvuldig samengestelde lijst, dus een woord dat wij tonen kan geweigerd worden en een zeldzaam woord dat het wél accepteert kan ontbreken.",
         "p5": "Ook handig: <a href=\"./\">woorden ontcijferen</a>, <a href=\"wordle-solver.html\">Wordle-oplosser</a>, <a href=\"how-to-solve-anagrams.html\">anagrammen oplossen</a>."
       },
       "ui": {
@@ -1858,12 +1858,12 @@
       ]
     },
     "daily-rack": {
-      "h1": "Dagelijkse plank: elke dag een nieuwe Scrabble-puzzel",
-      "desc": "Elke dag dezelfde zeven stenen voor iedereen, en elke plank verbergt minstens één bingo van zeven letters. Hoe dicht kom je bij de topscore?",
+      "h1": "Letterrek van de dag: elke dag een nieuwe Scrabble-puzzel",
+      "desc": "Elke dag dezelfde zeven stenen voor iedereen, en elk letterrek verbergt minstens één bingo van zeven letters. Hoe dicht kom je bij de topscore?",
       "t": {
         "p": "<a href=\"./\">Home</a> / <a href=\"guides.html\">Hulpmiddelen en gidsen</a>",
-        "h1": "Dagelijkse plank: elke dag een nieuwe Scrabble-puzzel",
-        "p2": "Iedereen krijgt elke dag dezelfde zeven stenen en elke plank verbergt minstens één bingo van zeven letters. Hoe dicht kom je bij de best mogelijke score?",
+        "h1": "Letterrek van de dag: elke dag een nieuwe Scrabble-puzzel",
+        "p2": "Iedereen krijgt elke dag dezelfde zeven stenen en elk letterrek verbergt minstens één bingo van zeven letters. Hoe dicht kom je bij de best mogelijke score?",
         "ph": "JOUW WOORD",
         "aria": "Jouw woord",
         "b": "Spelen",
@@ -1871,8 +1871,8 @@
         "b2": "Beste woorden tonen",
         "b3": "Resultaat kopiëren",
         "h2": "Zo wordt er geteld",
-        "ul": "<li>Elk woord telt met de Scrabble-letterwaarden, zonder premievakjes.</li><li>Alle zeven stenen gebruiken geeft de 50 punten van een bingo.</li><li>Elk woord telt één keer. Je score is de som van alle woorden die je vindt.</li><li>Woorden moeten in ons woordenboek staan (ENABLE). Planken bevatten nooit jokers.</li>",
-        "p5": "Elke dag om middernacht (jouw tijd) verschijnt een nieuwe plank. Met je eigen letters oefenen? Gebruik de <a href=\"./\">woordenontcijferaar</a> of de <a href=\"bingo-finder.html\">bingozoeker</a>."
+        "ul": "<li>Elk woord telt met de Scrabble-letterwaarden, zonder premievakjes.</li><li>Alle zeven stenen gebruiken geeft de 50 punten van een bingo.</li><li>Elk woord telt één keer. Je score is de som van alle woorden die je vindt.</li><li>Woorden moeten in ons woordenboek staan (ENABLE). Letterrekken bevatten nooit jokers.</li>",
+        "p5": "Elke dag om middernacht (jouw tijd) verschijnt een nieuw letterrek. Met je eigen letters oefenen? Gebruik de <a href=\"./\">woordenontcijferaar</a> of de <a href=\"bingo-finder.html\">bingozoeker</a>."
       },
       "ui": {
         "Loading…": "Laden…",
@@ -1887,7 +1887,7 @@
         ],
         [
           "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
-          "Jouw score: $1 van $2 mogelijk ($3 woorden op deze plank)"
+          "Jouw score: $1 van $2 mogelijk ($3 woorden op dit letterrek)"
         ]
       ]
     }

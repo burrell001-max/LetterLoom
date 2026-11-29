@@ -1730,7 +1730,7 @@
         "aria": "Palavra a verificar",
         "h2": "O que o verificador te diz",
         "ul": "<li><b>Válida ou não</b> no dicionário ENABLE que este site usa.</li><li><b>Pontos</b> em Scrabble e Words With Friends, antes de qualquer casa especial.</li><li><b>Ganchos</b>: letras que se podem acrescentar à frente ou atrás para formar outra palavra válida. É assim que se joga ao lado das palavras já colocadas.</li><li><b>Anagramas</b>: outras palavras formadas com as mesmas letras.</li>",
-        "p3": "A nossa lista aproxima-se dos dicionários oficiais de Scrabble, mas não é idêntica. Se uma palavra aparecer como inválida e achares que é válida, consulta o dicionário oficial do teu jogo. Vê <a href=\"word-list-explained.html\">a nossa lista de palavras explicada</a>."
+        "p3": "A nossa lista aproxima-se dos dicionários oficiais de Scrabble, mas não é idêntica. Se uma palavra aparecer como inválida mas achares que é válida, consulta o dicionário oficial do teu jogo. Vê <a href=\"word-list-explained.html\">a nossa lista de palavras explicada</a>."
       },
       "ui": {
         "Ready.": "Pronto.",
@@ -1760,11 +1760,11 @@
       ]
     },
     "wordle-solver": {
-      "h1": "Solucionador de Wordle e ajuda para padrões de palavras cruzadas",
+      "h1": "Solucionador de Wordle e ajuda com padrões de palavras cruzadas",
       "desc": "Filtra o dicionário com as letras verdes, amarelas e cinzentas que já conheces e ordena as palavras restantes pela utilidade de cada tentativa.",
       "t": {
         "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
-        "h1": "Solucionador de Wordle e ajuda para padrões de palavras cruzadas",
+        "h1": "Solucionador de Wordle e ajuda com padrões de palavras cruzadas",
         "p2": "Escreve o que sabes sobre a palavra escondida. A ajuda filtra o dicionário e ordena as palavras restantes pela utilidade de cada tentativa.",
         "la": "Comprimento da palavra",
         "la2": "Verde: letras no lugar certo",
@@ -1775,7 +1775,7 @@
         "h2": "Como usar",
         "ol": "<li>Escolhe o comprimento da palavra (5 para Wordle).</li><li>Escreve cada letra verde na sua caixa e deixa as outras vazias.</li><li>Escreve as letras amarelas sob a posição onde as viste. Uma letra amarela está na palavra, mas não ali.</li><li>Escreve as letras cinzentas na última caixa.</li><li>Usa a lista das <b>melhores tentativas</b>: ordena as palavras pela frequência das suas letras entre os candidatos que restam, para eliminar o máximo de opções.</li>",
         "h22": "Convém saber",
-        "ul": "<li>Também serve de <b>ajuda para palavras cruzadas e padrões</b>: preenche as letras que sabes e deixa o resto vazio.</li><li>A nossa lista contém todas as palavras do dicionário ENABLE, que é maior do que a lista de respostas que o Wordle usa. Podem aparecer palavras obscuras; a ordenação favorece letras comuns, não palavras comuns.</li><li>Se uma letra aparecer ao mesmo tempo como verde ou amarela e como cinzenta (letra repetida na tentativa), é tratada como presente e a ajuda não limita quantas vezes aparece.</li>",
+        "ul": "<li>Também serve de <b>ajuda para palavras cruzadas e padrões</b>: preenche as letras que sabes e deixa o resto vazio.</li><li>A nossa lista contém todas as palavras do dicionário ENABLE, que é maior do que a lista de respostas que o Wordle usa. Podem aparecer palavras raras; a ordenação favorece letras comuns, não palavras comuns.</li><li>Se uma letra aparecer ao mesmo tempo como verde ou amarela e como cinzenta (letra repetida na tentativa), é tratada como presente e a ajuda não limita quantas vezes aparece.</li>",
         "p4": "Relacionado: <a href=\"./\">desembaralhador de palavras</a>, <a href=\"how-to-solve-anagrams.html\">como resolver anagramas</a>."
       },
       "ui": {
@@ -1784,7 +1784,7 @@
     },
     "bingo-finder": {
       "h1": "Buscador de bingos de Scrabble: palavras de 7 e 8 letras",
-      "desc": "Escreve 4 a 7 letras, usa ? para o curinga e vê as palavras que usam todas as tuas peças, mais as letras que alongam o teu suporte.",
+      "desc": "Escreve 4 a 7 letras, usa ? para o curinga e vê as palavras que usam todas as tuas peças, mais as letras que tornam o teu suporte numa palavra mais longa.",
       "t": {
         "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
         "h1": "Buscador de bingos de Scrabble: palavras de 7 e 8 letras",
@@ -1792,7 +1792,7 @@
         "ph": "O TEU SUPORTE",
         "aria": "O teu suporte",
         "h2": "O que é um bingo?",
-        "p3": "No Scrabble, jogar as sete peças do suporte num só turno dá 50 pontos extra e chama-se bingo. O Words With Friends premeia com um bónus menor. Encontrar bingos é a competência que mais separa os jogadores fortes dos ocasionais.",
+        "p3": "No Scrabble, jogar as sete peças do suporte num só turno dá 50 pontos extra e chama-se bingo. O Words With Friends premeia com um bónus menor. Encontrar bingos é o que mais distingue os jogadores fortes dos ocasionais.",
         "h22": "Como ler os resultados",
         "ul": "<li><b>Usa todas as tuas peças</b>: palavras que empregam todas as letras do suporte. Com sete peças são bingos.</li><li><b>Acrescenta uma letra</b>: para cada letra extra possível, as palavras mais longas que poderias formar. Com sete peças essa letra já está no tabuleiro (um bingo de oito letras jogado através dela). Com seis peças é a que precisarias de tirar para um bingo de sete.</li>",
         "p4": "Escreve um <b>?</b> para incluir um curinga. Estratégia: vê o <a href=\"scrabble-strategy-guide.html\">guia de estratégia de Scrabble</a>."
@@ -1820,7 +1820,7 @@
         "p3": "A carregar o dicionário…",
         "h2": "Como usar",
         "ol": "<li>Em cada tabuleiro, escreve as letras verdes na sua posição, as amarelas sob a posição onde apareceram e as cinzentas na última caixa.</li><li>Os tabuleiros atualizam-se enquanto escreves e cada um mostra quantas palavras ainda encaixam.</li><li>A <b>melhor tentativa partilhada</b> ordena as palavras por quantas letras testariam em todos os tabuleiros por resolver, para uma tentativa servir duas vezes.</li><li>Se já resolveste um tabuleiro, escreve a resposta nas caixas verdes e ele sai da classificação partilhada.</li>",
-        "p4": "Usa o mesmo filtro do nosso <a href=\"wordle-solver.html\">solucionador de Wordle</a>. O nosso dicionário é maior do que a lista de respostas do jogo, por isso podem aparecer palavras obscuras."
+        "p4": "Usa o mesmo filtro do nosso <a href=\"wordle-solver.html\">solucionador de Wordle</a>. O nosso dicionário é maior do que a lista de respostas do jogo, por isso podem aparecer palavras raras."
       },
       "ui": {
         "Loading dictionary…": "A carregar o dicionário…",
@@ -1843,7 +1843,7 @@
         "h2": "Como funcionam as regras",
         "ul": "<li>As palavras precisam de <b>quatro letras ou mais</b>.</li><li>Todas as palavras têm de conter a <b>letra central</b>.</li><li>Só se podem usar as sete letras, e podem repetir-se.</li><li>Um <b>pangrama</b> usa as sete letras pelo menos uma vez.</li><li>Pontuação habitual: uma palavra de quatro letras vale 1 ponto, as mais longas um ponto por letra e um pangrama soma 7 pontos extra. Mostramos essas pontuações.</li>",
         "h22": "Respostas prováveis e outras palavras válidas",
-        "p4": "O nosso dicionário é grande e contém muitas palavras obscuras que o passatempo não aceita. Separamos os resultados em <b>respostas prováveis</b> (palavras comuns com definição no nosso dicionário) e <b>outras palavras válidas</b>. O jogo oficial usa a sua própria lista curada, por isso uma palavra que mostramos pode ser recusada e uma rara que ele aceita pode faltar.",
+        "p4": "O nosso dicionário é grande e contém muitas palavras raras que o passatempo não aceita. Separamos os resultados em <b>respostas prováveis</b> (palavras comuns com definição no nosso dicionário) e <b>outras palavras válidas</b>. O jogo oficial usa a sua própria lista curada, por isso uma palavra que mostramos pode ser recusada e uma rara que ele aceita pode faltar.",
         "p5": "Relacionado: <a href=\"./\">desembaralhador de palavras</a>, <a href=\"wordle-solver.html\">solucionador de Wordle</a>, <a href=\"how-to-solve-anagrams.html\">como resolver anagramas</a>."
       },
       "ui": {

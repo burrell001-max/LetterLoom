@@ -1730,7 +1730,7 @@
         "aria": "Mot à vérifier",
         "h2": "Ce que le vérificateur vous indique",
         "ul": "<li><b>Valable ou non</b> dans le dictionnaire ENABLE utilisé par ce site.</li><li><b>Points</b> au Scrabble et à Words With Friends, avant toute case bonus.</li><li><b>Crochets</b> : lettres qu'on peut ajouter devant ou derrière pour former un autre mot valable. C'est ainsi qu'on joue à côté des mots déjà posés.</li><li><b>Anagrammes</b> : autres mots formés avec les mêmes lettres.</li>",
-        "p3": "Notre liste est proche, sans être identique, des dictionnaires officiels de Scrabble. Si un mot est donné comme invalide alors que vous le croyez valable, consultez le dictionnaire officiel de votre jeu. Voir <a href=\"word-list-explained.html\">notre liste de mots expliquée</a>."
+        "p3": "Notre liste est proche, sans être identique, des dictionnaires officiels de Scrabble. Si un mot est signalé comme invalide alors que vous le croyez valable, consultez le dictionnaire officiel de votre jeu. Voir <a href=\"word-list-explained.html\">notre liste de mots expliquée</a>."
       },
       "ui": {
         "Ready.": "Prêt.",
@@ -1760,11 +1760,11 @@
       ]
     },
     "wordle-solver": {
-      "h1": "Solveur Wordle et aide aux motifs de mots croisés",
+      "h1": "Solveur Wordle et aide aux mots croisés",
       "desc": "Filtrez le dictionnaire avec les lettres vertes, jaunes et grises que vous connaissez et classez les mots restants selon l'utilité de chaque essai.",
       "t": {
         "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
-        "h1": "Solveur Wordle et aide aux motifs de mots croisés",
+        "h1": "Solveur Wordle et aide aux mots croisés",
         "p2": "Indiquez ce que vous savez du mot caché. L'aide filtre le dictionnaire et classe les mots restants selon l'utilité de chaque essai.",
         "la": "Longueur du mot",
         "la2": "Vert : lettres à la bonne place",
@@ -1775,7 +1775,7 @@
         "h2": "Comment l'utiliser",
         "ol": "<li>Choisissez la longueur du mot (5 pour Wordle).</li><li>Saisissez chaque lettre verte dans sa case et laissez les autres vides.</li><li>Saisissez les lettres jaunes sous la position où vous les avez vues. Une lettre jaune est dans le mot, mais pas là.</li><li>Saisissez les lettres grises dans la dernière case.</li><li>Servez-vous de la liste des <b>meilleurs essais</b> : elle classe les mots selon la fréquence de leurs lettres parmi les candidats restants, pour éliminer le plus d'options possible.</li>",
         "h22": "Bon à savoir",
-        "ul": "<li>Cela sert aussi d'<b>aide aux mots croisés et aux motifs</b> : remplissez les lettres connues et laissez le reste vide.</li><li>Notre liste contient tous les mots du dictionnaire ENABLE, plus vaste que la liste des réponses réellement utilisées par Wordle. Des mots obscurs peuvent apparaître ; le classement privilégie des lettres courantes, pas des mots courants.</li><li>Si une lettre apparaît à la fois en vert ou jaune et en gris (lettre répétée dans votre essai), elle est considérée comme présente et l'aide ne limite pas son nombre d'occurrences.</li>",
+        "ul": "<li>Cela sert aussi d'<b>aide aux mots croisés et aux motifs</b> : remplissez les lettres connues et laissez le reste vide.</li><li>Notre liste contient tous les mots du dictionnaire ENABLE, plus vaste que la liste des réponses réellement utilisées par Wordle. Des mots rares peuvent apparaître ; le classement privilégie des lettres courantes, pas des mots courants.</li><li>Si une lettre apparaît à la fois en vert ou jaune et en gris (lettre répétée dans votre essai), elle est considérée comme présente et l'aide ne limite pas son nombre d'occurrences.</li>",
         "p4": "À voir aussi : <a href=\"./\">déchiffreur de mots</a>, <a href=\"how-to-solve-anagrams.html\">comment résoudre des anagrammes</a>."
       },
       "ui": {
@@ -1792,7 +1792,7 @@
         "ph": "VOTRE CHEVALET",
         "aria": "Votre chevalet",
         "h2": "Qu'est-ce qu'un bingo ?",
-        "p3": "Au Scrabble, poser les sept tuiles de son chevalet en un tour rapporte 50 points de bonus : c'est un bingo. Words With Friends récompense cela par un bonus plus faible. Trouver des bingos est la compétence qui sépare le plus les joueurs aguerris des occasionnels.",
+        "p3": "Au Scrabble, poser les sept tuiles de son chevalet en un tour rapporte 50 points de bonus : c'est un bingo. Words With Friends récompense cela par un bonus plus faible. Trouver des bingos est ce qui distingue le plus les joueurs aguerris des joueurs occasionnels.",
         "h22": "Comment lire les résultats",
         "ul": "<li><b>Utilise toutes vos tuiles</b> : mots qui emploient chaque lettre du chevalet. Avec sept tuiles, ce sont des bingos.</li><li><b>Ajouter une lettre</b> : pour chaque lettre supplémentaire possible, les mots plus longs que vous pourriez former. Avec sept tuiles, cette lettre est déjà sur la grille (bingo de huit lettres joué à travers elle). Avec six tuiles, c'est celle qu'il faudrait tirer pour un bingo de sept.</li>",
         "p4": "Saisissez un <b>?</b> pour inclure un joker. Stratégie : voir le <a href=\"scrabble-strategy-guide.html\">guide de stratégie Scrabble</a>."
@@ -1820,7 +1820,7 @@
         "p3": "Chargement du dictionnaire…",
         "h2": "Comment l'utiliser",
         "ol": "<li>Pour chaque grille, saisissez les lettres vertes à leur place, les jaunes sous la position où elles sont apparues et les grises dans la dernière case.</li><li>Les grilles se mettent à jour au fil de la saisie et chacune affiche combien de mots conviennent encore.</li><li>Le <b>meilleur essai partagé</b> classe les mots selon le nombre de lettres testées sur toutes les grilles non résolues : un essai sert ainsi deux fois.</li><li>Si une grille est résolue, saisissez sa réponse dans les cases vertes et elle sort du classement partagé.</li>",
-        "p4": "Le filtrage est le même que celui de notre <a href=\"wordle-solver.html\">solveur Wordle</a>. Notre dictionnaire est plus vaste que la liste de réponses du jeu, donc des mots obscurs peuvent apparaître."
+        "p4": "Le filtrage est le même que celui de notre <a href=\"wordle-solver.html\">solveur Wordle</a>. Notre dictionnaire est plus vaste que la liste de réponses du jeu, donc des mots rares peuvent apparaître."
       },
       "ui": {
         "Loading dictionary…": "Chargement du dictionnaire…",
@@ -1843,7 +1843,7 @@
         "h2": "Comment fonctionnent les règles",
         "ul": "<li>Les mots doivent compter <b>quatre lettres ou plus</b>.</li><li>Chaque mot doit contenir la <b>lettre centrale</b>.</li><li>Seules les sept lettres sont autorisées, et elles peuvent se répéter.</li><li>Un <b>pangramme</b> emploie les sept lettres au moins une fois.</li><li>Barème habituel : un mot de quatre lettres vaut 1 point, les plus longs un point par lettre et un pangramme 7 points de plus. Nous affichons ces scores.</li>",
         "h22": "Réponses probables et autres mots valables",
-        "p4": "Notre dictionnaire est vaste et contient beaucoup de mots obscurs que le jeu n'accepte pas. Nous séparons les résultats en <b>réponses probables</b> (mots courants ayant une définition dans notre dictionnaire) et <b>autres mots valables</b>. Le jeu officiel utilise sa propre liste triée, donc un mot affiché peut être refusé et un mot rare accepté peut manquer.",
+        "p4": "Notre dictionnaire est vaste et contient beaucoup de mots rares que le jeu n'accepte pas. Nous séparons les résultats en <b>réponses probables</b> (mots courants ayant une définition dans notre dictionnaire) et <b>autres mots valables</b>. Le jeu officiel utilise sa propre liste sélectionnée, donc un mot affiché peut être refusé et un mot rare accepté peut manquer.",
         "p5": "À voir aussi : <a href=\"./\">déchiffreur de mots</a>, <a href=\"wordle-solver.html\">solveur Wordle</a>, <a href=\"how-to-solve-anagrams.html\">comment résoudre des anagrammes</a>."
       },
       "ui": {
@@ -1863,7 +1863,7 @@
       "t": {
         "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
         "h1": "Chevalet du jour : une nouvelle grille Scrabble chaque jour",
-        "p2": "Tout le monde reçoit les mêmes sept tuiles chaque jour, et chaque chevalet cache au moins un bingo de sept lettres. À quel point approchez-vous du meilleur score ?",
+        "p2": "Tout le monde reçoit les mêmes sept tuiles chaque jour, et chaque chevalet cache au moins un bingo de sept lettres. À quel point vous rapprochez-vous du meilleur score ?",
         "ph": "VOTRE MOT",
         "aria": "Votre mot",
         "b": "Jouer",
@@ -1878,7 +1878,7 @@
         "Loading…": "Chargement…",
         "Find words using these tiles.": "Trouvez des mots avec ces tuiles.",
         "Result copied.": "Résultat copié.",
-        "Highest-scoring words": "Mots les plus payants"
+        "Highest-scoring words": "Mots qui rapportent le plus"
       },
       "uix": [
         [
