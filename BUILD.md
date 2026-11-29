@@ -9,15 +9,20 @@ alone must never leave pages without a head block, which is why
    Writes the ten editorial guides (see "Editorial guides" below). It runs
    first because `build_pages.py` writes `sitemap.xml` from the files on disk.
 
-2. `python build_pages.py`
+2. `python build_i18n_pages.py`
+
+   Writes the localized copies of the informational pages (see "Localized
+   pages" below) and the `i18n/localized.json` manifest that steps 3 and 4 read.
+
+3. `python build_pages.py`
 
    Regenerates the letter-length, starting/ending-letter, unscramble and
    `word-lists.html` pages, plus `sitemap.xml` and `robots.txt`. Every page it
    writes already contains the head block (with the AdSense loader on indexable
    pages only), OG tags and `lang.js`, because the generator runs the same
-   `seo_build.process()` that step 3 runs.
+   `seo_build.process()` that step 4 runs.
 
-3. `python seo_build.py`
+4. `python seo_build.py`
 
    Post-processes every `.html` file: Open Graph/Twitter tags, the footer nav,
    `lang.js`, and normalises the head block. It is idempotent — the block is
@@ -25,7 +30,7 @@ alone must never leave pages without a head block, which is why
    replaced on each run, so tags are never duplicated. Needed for the
    hand-written pages and for anything generated outside `build_pages.py`.
 
-4. `python build_i18n.py`
+5. `python build_i18n.py`
 
    Writes the eleven localized home pages into `es/`, `fr/`, `de/`, `pt/`,
    `it/`, `nl/`, `zh/`, `ja/`, `ko/`, `hi/` and `ar/`. Copy, FAQ, cards and
@@ -40,14 +45,14 @@ alone must never leave pages without a head block, which is why
    These pages keep `lang.js` for one job: rewriting their internal links to
    `?lang=xx` so the choice survives the next click.
 
-5. `python seo_build.py --audit`
+6. `python seo_build.py --audit`
 
    Read-only check: AdSense meta and loader exactly once on every indexable
    page, no Google tag at all on a noindex page, both consent defaults,
    canonical, OG tags, one `<h1>`, title/description lengths, footer nav.
    Expect `0 with issues`.
 
-6. `python check_links.py`
+7. `python check_links.py`
 
    Internal links (including the localized subdirectories, resolving relative
    paths and honoring `<base>`), images and sitemap URLs.
@@ -78,6 +83,31 @@ figure in the copy cannot drift from the list it describes.
   `Article` + `BreadcrumbList` + `FAQPage` JSON-LD.
 - Adding an article means adding an entry and a card in `guides.html`; the
   sitemap picks the new page up on the next `build_pages.py`.
+
+## Localized pages
+
+A translation is only offered where the page really exists in that language.
+Spanish, French and German currently cover `privacy`, `cookies`, `terms`,
+`about` and `contact`; other pages and languages still show the translated
+chrome plus the short notice, and are added in the same way.
+
+- `i18n/content/<code>.json` holds the prose per page: `title`, `desc`, `h1`,
+  `updated`, an optional `legal` note and a list of blocks (`h2`, `p`, `ul`).
+  Links are written as `[label](/page.html)` and `[code]x[/code]`; the renderer
+  rewrites each link to the translated page when it exists, otherwise to the
+  English page with `?lang=<code>`, and adds `rel="noopener"` to external ones.
+- `build_i18n_pages.py` renders `<code>/<slug>.html` with `lang` and `dir`,
+  translated `<title>`, description, Open Graph/Twitter tags, a self-referencing
+  canonical, the hreflang cluster (English, every translated language and
+  `x-default`), JSON-LD in that language, the AdSense block, and a switcher that
+  points at the same page in each language where it exists.
+- `i18n/localized.json` is the manifest `{slug: [codes]}`. `seo_build.py` reads
+  it to redirect a visitor whose stored language has a translation to it before
+  paint, to point the English language menu at the translation, and to publish
+  the per-page hreflang cluster. `build_pages.py` reads it for the sitemap.
+- On a localized page every internal link is already language-correct. `lang.js`
+  only rewrites links that leave the `/xx/` directory, because stripping the
+  prefix there would bounce the visitor back to English.
 
 ## Languages
 

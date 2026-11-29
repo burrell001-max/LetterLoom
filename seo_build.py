@@ -85,11 +85,38 @@ FOOTER_LINKS = [
 ]
 
 
+_LOC = None
+
+
+def localized():
+    """Which informational pages exist as static translations.
+
+    Written by build_i18n_pages.py as {slug: [codes]}. Read here so the head of
+    every English page can redirect to the translated copy before paint, the
+    language dropdown can point at it, and the hreflang cluster can name it.
+    """
+    global _LOC
+    if _LOC is None:
+        _LOC = {}
+        p = os.path.join('i18n', 'localized.json')
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as f:
+                _LOC = json.load(f)
+    return _LOC
+
+
 def head_block(page_id, ads=True):
     regions = ','.join('"%s"' % r for r in REGIONS)
     # ?lang=xx on the home page is a legacy form; send it to the static page.
     redirect = ("\nif(q&&A.indexOf(q)>=0&&q!=='en'){location.replace('./'+q+'/');}"
                 if page_id == 'home' else '')
+    # A page that has a static translation must never render in English for a
+    # visitor who chose that language: send them to /xx/<page> before paint.
+    fname = 'index.html' if page_id == 'home' else page_id + '.html'
+    pages = json.dumps({k + '.html': v for k, v in localized().items()},
+                       separators=(',', ':'))
+    translated = ("\nif(l!=='en'&&M[F]&&M[F].indexOf(l)>=0){location.replace(l+'/'+F);}")
+    mapjs = 'var M=%s,F=%s;' % (pages, json.dumps(fname))
     google = ''
     if ads:
         google = f"""<script>
@@ -103,12 +130,13 @@ gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_person
     return f"""{START}
 {google}<script>
 (function(){{try{{
+{mapjs}
 var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','zh','ja','ko','hi','ar'],LS='ll-lang';
 var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().split('-')[0];
 var s=null;try{{s=localStorage.getItem(LS)}}catch(e){{}}
 var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().split('-')[0];
 var l=(q&&A.indexOf(q)>=0)?q:((s&&A.indexOf(s)>=0)?s:(A.indexOf(n)>=0?n:'en'));
-if(q&&A.indexOf(q)>=0){{try{{localStorage.setItem(LS,q)}}catch(e){{}}}}{redirect}
+if(q&&A.indexOf(q)>=0){{try{{localStorage.setItem(LS,q)}}catch(e){{}}}}{redirect}{translated}
 d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';d.setAttribute('data-lang',l);d.setAttribute('data-page','{page_id}');
 if(l!=='en'){{d.classList.add('ll-pending');setTimeout(function(){{d.classList.remove('ll-pending')}},2500)}}
 window.__llLang=l;
@@ -227,9 +255,12 @@ def add_schema(t, title, desc, canon, pid):
 def lang_html(path):
     """The header language menu: a <details> disclosure of real <a> links, so it
     opens, closes and navigates without JavaScript, and every language stays
-    crawlable."""
+    crawlable. A page with a static translation links to that translation rather
+    than to the language's home page."""
     base = os.path.basename(path)
     base = '' if base == 'index.html' else base
+    slug = base[:-5] if base.endswith('.html') else ''
+    pages = localized()
     out = ['<details class="ll-lang">',
            '<summary><span class="ll-sr">Language</span>'
            '<span class="ll-cur" lang="en">English</span>'
@@ -240,6 +271,8 @@ def lang_html(path):
             href, cur = (base or './'), ' aria-current="true"'
         else:
             href, cur = code + '/', ''
+            if slug and code in pages.get(slug, []):
+                href = code + '/' + base
         out.append(f'<a href="{href}" hreflang="{code}" lang="{code}"{cur}>{name}</a>')
     out.append('</nav></details>')
     return ''.join(out)
@@ -269,7 +302,22 @@ def add_alternates(t, path):
     t = re.sub(r'<link\s+rel="canonical"\s+href="([^"]*)"[^>]*>',
                lambda m: f'<link rel="canonical" href="{m.group(1)}">', t, count=1)
     if os.path.basename(path) != 'index.html':
-        return t
+        pid = os.path.basename(path)[:-5]
+        codes = localized().get(pid, [])
+        if not codes:
+            return t
+        links = ''.join(
+            f'<link rel="alternate" hreflang="{c}" href="{BASE}{"" if c == "en" else c + "/"}{pid}.html" data-ll-hreflang="1">'
+            for c in ['en'] + codes)
+        links += (f'<link rel="alternate" hreflang="x-default" href="{BASE}{pid}.html" '
+                  'data-ll-hreflang="1">')
+        m = CANON_RE.search(t)
+        if not m:
+            return t
+        pos = t.find('>', m.end())
+        if pos < 0:
+            return t
+        return t[:pos + 1] + links + t[pos + 1:]
     links = ''.join(
         f'<link rel="alternate" hreflang="{c}" href="{BASE}{"" if c == "en" else c + "/"}" data-ll-hreflang="1">'
         for c in CONTENT_LANGS)

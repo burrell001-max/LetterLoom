@@ -2,12 +2,14 @@
 <!-- ll:head:start -->
 <script>
 (function(){try{
+var M={"about.html":["de","es","fr"],"contact.html":["de","es","fr"],"cookies.html":["de","es","fr"],"privacy.html":["de","es","fr"],"terms.html":["de","es","fr"]},F="unscramble-argued.html";
 var d=document.documentElement,A=['en','es','fr','de','pt','it','nl','zh','ja','ko','hi','ar'],LS='ll-lang';
 var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().split('-')[0];
 var s=null;try{s=localStorage.getItem(LS)}catch(e){}
 var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().split('-')[0];
 var l=(q&&A.indexOf(q)>=0)?q:((s&&A.indexOf(s)>=0)?s:(A.indexOf(n)>=0?n:'en'));
 if(q&&A.indexOf(q)>=0){try{localStorage.setItem(LS,q)}catch(e){}}
+if(l!=='en'&&M[F]&&M[F].indexOf(l)>=0){location.replace(l+'/'+F);}
 d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';d.setAttribute('data-lang',l);d.setAttribute('data-page','unscramble-argued');
 if(l!=='en'){d.classList.add('ll-pending');setTimeout(function(){d.classList.remove('ll-pending')},2500)}
 window.__llLang=l;

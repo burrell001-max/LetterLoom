@@ -190,11 +190,18 @@ page('word-lists.html','Word Lists: Words by Length, Start and End',
 ex={'404.html'};urls=[f for f in sorted(os.listdir('.')) if f.endswith('.html') and f not in ex and not f.startswith('google') and not gen(f)]
 d=datetime.date.today().isoformat()
 LC=seo_build.CONTENT_LANGS
-ALTC=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{B}{"" if c=="en" else c+"/"}"/>' for c in LC)
+ALTC=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{B}{"" if c == "en" else c+"/"}"/>' for c in LC)
+# Pages with static translations carry their own alternate cluster in the
+# sitemap, so each language version is listed as an equivalent of the others.
+LOC={}
+if os.path.exists('i18n/localized.json'):
+    LOC=json.load(open('i18n/localized.json',encoding='utf-8'))
+ALT_PAGE={s:''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{B}{c+"/" if c!="en" else ""}{s}.html"/>' for c in ['en']+codes)+f'<xhtml:link rel="alternate" hreflang="x-default" href="{B}{s}.html"/>' for s,codes in LOC.items()}
 HOME=f'<url><loc>{B}</loc><lastmod>{d}</lastmod>{ALTC}</url>'
-rest=''.join(f'<url><loc>{B}{f}</loc><lastmod>{d}</lastmod></url>' for f in urls if f!='index.html')
+rest=''.join(f'<url><loc>{B}{f}</loc><lastmod>{d}</lastmod>{ALT_PAGE.get(f[:-5],"")}</url>' for f in urls if f!='index.html')
 VAR=''.join(f'<url><loc>{B}{c}/</loc><lastmod>{d}</lastmod>{ALTC}</url>' for c in LC if c!='en')
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+HOME+rest+VAR+'</urlset>')
+LOCURLS=''.join(f'<url><loc>{B}{c}/{s}.html</loc><lastmod>{d}</lastmod>{ALT_PAGE[s]}</url>' for s,codes in sorted(LOC.items()) for c in codes)
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+HOME+rest+VAR+LOCURLS+'</urlset>')
 open('robots.txt','w').write(
     'User-agent: *\nAllow: /\n\n'
     'User-agent: AdsBot-Google\nAllow: /\n\n'

@@ -438,12 +438,14 @@
     var u;
     try { u = new URL(raw, location.href); } catch (e) { return; }
     if (u.origin !== location.origin) return;
-    /* a link written inside the /xx/ directory resolves to /xx/page.html,
-       but only the home page exists there: point it at the English page and
-       carry the language in the query instead */
+    /* Older pages inside /xx/ only had the home page, so a link written there
+       had to point at the English page and carry the language in the query.
+       Localized pages now exist for real, and stripping the directory would
+       bounce the visitor back to English, so only do it away from /xx/. */
     var dir = '/' + L + '/';
     var at = u.pathname.indexOf(dir);
-    if (at >= 0) u.pathname = u.pathname.slice(0, at + 1) + u.pathname.slice(at + dir.length);
+    var here = location.pathname.indexOf(dir) >= 0;
+    if (at >= 0 && !here) u.pathname = u.pathname.slice(0, at + 1) + u.pathname.slice(at + dir.length);
     if (u.pathname === '/') u.pathname = '/index.html';
     u.searchParams.set('lang', L);
     a.setAttribute('href', u.pathname + (u.search || '') + u.hash);
