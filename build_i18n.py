@@ -186,8 +186,9 @@ def build(code, d, chrome, src, solver):
     for key in ('Sort', 'Game', 'Word length', 'Word details'):
         t = t.replace('aria-label="' + key + '"', 'aria-label="' + solver[key] + '"', 1)
 
-    # 10. nothing to do at runtime: the page is already in its language
-    t = re.sub(r'<script src="lang(?:-home)?\.js" defer></script>', '', t)
+    # 10. the page is already in its language, but lang.js still runs so
+    #     every internal link keeps ?lang= and the dropdown stays in sync
+    t = re.sub(r'<script src="lang-home\.js" defer></script>', '', t)
 
     return t
 

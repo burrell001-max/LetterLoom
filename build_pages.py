@@ -1,10 +1,13 @@
 # Usage: python build_pages.py [https://yourdomain.com/]   (re-run any time; also rewrites URLs in index.html)
-import re,sys,os,base64,datetime
+import re,sys,os,base64,datetime,json
 from collections import Counter
 import seo_build
+from i18n.pages import EN,T as PT
 D=os.path.dirname(os.path.abspath(__file__));os.chdir(D)
 B=sys.argv[1] if len(sys.argv)>1 else 'https://burrell001-max.github.io/LetterLoom/'
 B=B if B.endswith('/') else B+'/'
+CODES=[c for c in seo_build.CONTENT_LANGS if c!='en']
+ALL=['en']+CODES
 idx=open('index.html',encoding='utf-8',newline='').read()
 prev=open('base.txt').read().strip() if os.path.exists('base.txt') else 'https://burrell001-max.github.io/LetterLoom/'
 idx=idx.replace(prev,B);open('index.html','w',encoding='utf-8',newline='').write(idx);open('base.txt','w').write(B)
@@ -25,50 +28,130 @@ css=''.join(re.findall(r'<style>.*?</style>',idx,re.S));theme=re.search(r'<scrip
 out=[];L='abcdefghijklmnopqrstuvwxyz'
 gen=lambda f:f.startswith('unscramble-') or f.startswith('words-starting-with-') or bool(re.match(r'\d-letter-words-(starting-with|ending-in)-',f))
 rb=lambda f:'noindex,follow' if gen(f) else 'index,follow'
-def page(f,title,desc,h1,body):
-    open(f,'w',encoding='utf-8',newline='').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{seo_build.head_block(f[:-5])}<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | LetterLoom</title><meta name="description" content="{desc}"><link rel="canonical" href="{B}{f}"><meta name="robots" content="{rb(f)}">{theme}{css}</head><body class="min-h-screen"><header class="max-w-3xl mx-auto px-4 pt-4 flex items-center gap-2"><a href="index.html" class="flex items-center gap-2 font-extrabold text-lg"><span class="tile w-8 h-8 grid place-items-center">L</span><span class="ll-brand">LetterLoom</span></a></header><main class="max-w-3xl mx-auto px-4 pb-20 pg"><h1 class="text-3xl font-extrabold mt-6 leading-tight">{h1}</h1>{body}{foot}</main></body></html>');seo_build.process(f);out.append((f,title))
+
+def V(v,lang):
+    return v[lang] if isinstance(v,dict) else v
+
+def tr(lang,key,**kw):
+    return (EN if lang=='en' else PT[lang])[key].format(**{k:V(v,lang) for k,v in kw.items()})
+
+def A(href,key,**kw):
+    return {c:f'<a href="{href}">{tr(c,key,**kw)}</a>' for c in ALL}
+
+def page(f,title,desc,h1,body,keys=()):
+    """Write one page. keys is a list of (id, template key, kwargs); ids appear
+    as data-t attributes in body, and every language's rendering of them is
+    embedded as window.__llPT for lang.js to swap in."""
+    pt_={c:{i:tr(c,k,**kw) for i,k,kw in keys} for c in CODES}
+    blob=json.dumps(pt_,ensure_ascii=False).replace('</','<\\/')
+    doc=(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{seo_build.head_block(f[:-5])}'
+         f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | LetterLoom</title>'
+         f'<meta name="description" content="{desc}"><link rel="canonical" href="{B}{f}">'
+         f'<meta name="robots" content="{rb(f)}">{theme}{css}</head><body class="min-h-screen">'
+         f'<header class="max-w-3xl mx-auto px-4 pt-4 flex items-center gap-2"><a href="index.html" class="flex items-center gap-2 font-extrabold text-lg">'
+         f'<span class="tile w-8 h-8 grid place-items-center">L</span><span class="ll-brand">LetterLoom</span></a></header>'
+         f'<main class="max-w-3xl mx-auto px-4 pb-20 pg"><h1 class="text-3xl font-extrabold mt-6 leading-tight" data-t="h1">{h1}</h1>{body}{foot}</main>'
+         f'<script>window.__llPT={blob};</script></body></html>')
+    open(f,'w',encoding='utf-8',newline='').write(doc)
+    seo_build.process(f)
+    out.append((f,title))
+
 ch=lambda ws:''.join(f'<span class="chip m-1">{w}<sub>{pt(w)}</sub></span>' for w in ws)
-def grp(ws):
-    h=''
-    for k in sorted({len(w) for w in ws},reverse=True):
-        x=[w for w in ws if len(w)==k];h+=f'<h2>{k}-letter words ({len(x):,})</h2><div>{ch(x)}</div>'
-    return h
 best=lambda ws,P:max(ws,key=lambda w:(pt(w,P),w))
-def stats(ws):
-    return f'Highest scoring: <b>{best(ws,SC).upper()}</b> in Scrabble ({pt(best(ws,SC))} points), <b>{best(ws,WF).upper()}</b> in Words With Friends ({pt(best(ws,WF),WF)}) and <b>{best(ws,WD).upper()}</b> in Wordfeud ({pt(best(ws,WD),WD)}). Points are tile values only, with no board bonuses. The number on each word is its Scrabble value.'
-def rel(n):
-    out=[]
-    if n>2:out.append(f'<a href="{n-1}-letter-words.html">all {n-1}-letter words</a>')
-    if n<5:out.append(f'<a href="{n+1}-letter-words.html">all {n+1}-letter words</a>')
-    out.append('<a href="word-lists.html">every word list on LetterLoom</a>')
-    out.append('<a href="two-letter-words.html">the two-letter words guide</a>')
-    return '<p>Related lists: '+', '.join(out[:-1])+', and '+out[-1]+'.</p>'
-TWO='''<p>Two-letter words are the most valuable thing a Scrabble player can memorise. They fit into gaps that nothing else can reach, they let you play parallel to a word already on the board, and they are the only way to hook a long word into a tight corner. There are far fewer of them than there are longer words, which is why learning the whole list is realistic.</p><p>Every word on this page is in the ENABLE list used by the rest of LetterLoom, with its Scrabble tile value beside it. Remember that words of two letters cannot contain an S at the end or a blank standing alone: a blank played as a single tile is not a legal two-letter word in Scrabble, although it may be accepted in some other games.</p><p>If a word here is rejected by the game you are playing, that is not necessarily an error in our list. Scrabble, Words With Friends, Wordfeud and Wordscapes each maintain their own dictionary, and they disagree with ENABLE and with each other. Check the disputed word in your game's official word list before you rely on it in a tournament.</p><p>Start with the two-letter words that use common letters, since those are the ones you can play most often, and work outwards towards the ones built on J, Q, X and Z. A two-letter word containing a heavy tile is a cheap way to get that tile onto the board without opening a premium square for your opponent.</p>'''
-tool='<p>Have a rack? <a href="index.html">Use the LetterLoom word unscrambler</a> to find every playable word from your letters, with blanks, filters and points for Scrabble, Words With Friends, Wordfeud, Wordscapes and Word Cookies. The list is ENABLE, an open word list, so check disputed words in your own game.</p>'
+def stat_kw(ws):
+    return dict(sc=best(ws,SC).upper(),sp=pt(best(ws,SC)),wf=best(ws,WF).upper(),wp=pt(best(ws,WF),WF),
+                wd=best(ws,WD).upper(),dp=pt(best(ws,WD),WD))
+def grp(ws):
+    """Length-grouped chips plus one translation id per heading."""
+    h='';keys=[]
+    for i,k in enumerate(sorted({len(w) for w in ws},reverse=True)):
+        x=[w for w in ws if len(w)==k]
+        h+=f'<h2 data-t="g{i}">{tr("en","group",k=k,n=f"{len(x):,}")}</h2><div>{ch(x)}</div>'
+        keys.append((f'g{i}','group',dict(k=k,n=f'{len(x):,}')))
+    return h,keys
 def facts(ws):
     f1=Counter(w[0] for w in ws);l1=Counter(w[-1] for w in ws)
     common=sum(1 for w in ws if w in com)
     heav=[w for w in ws if set(w)&set('jqxz')];hb=best(heav,SC) if heav else ''
     qnu=list(dict.fromkeys(w for w in ws if 'q' in w and 'u' not in w))
-    out=f'<p>{common:,} of these ({round(100*common/len(ws))}%) are in our everyday-words list; the rest are valid in Scrabble but rare in ordinary writing.</p>'
-    out+=f'<p>The most common first letters are {", ".join(c.upper() for c,_ in f1.most_common(3))}, and the most common last letters are {", ".join(c.upper() for c,_ in l1.most_common(3))}. {len(heav):,} words contain at least one of J, Q, X or Z'+(f', and the best of them is <b>{hb.upper()}</b> at {pt(hb,SC)} points in Scrabble' if hb else '')+'.</p>'
-    if qnu:out+=f'<p>{len(qnu):,} word'+(' contains' if len(qnu)==1 else 's contain')+' a Q with no U anywhere, for example '+', '.join(w.upper() for w in qnu[:3])+'.</p>'
-    return out
+    fk=('facts_letters' if hb else 'facts_letters0')
+    kw=dict(a=f1.most_common(3)[0][0].upper(),b=f1.most_common(3)[1][0].upper(),c=f1.most_common(3)[2][0].upper(),
+            d=l1.most_common(3)[0][0].upper(),e=l1.most_common(3)[1][0].upper(),f=l1.most_common(3)[2][0].upper(),
+            h=f'{len(heav):,}',best=hb.upper(),bp=pt(hb,SC) if hb else 0)
+    ck=dict(n=f'{common:,}',pct=round(100*common/len(ws)))
+    body=(f'<p data-t="fcommon">{tr("en","facts_common",**ck)}</p>'
+          f'<p data-t="fletters">{tr("en",fk,**kw)}</p>')
+    keys=[('fcommon','facts_common',ck),('fletters',fk,kw)]
+    if qnu:
+        qk=dict(list=', '.join(w.upper() for w in qnu[:3]))
+        qkey='facts_q1' if len(qnu)==1 else 'facts_q'
+        body+=f'<p data-t="fq">{tr("en",qkey,n=f"{len(qnu):,}",**qk)}</p>'
+        keys.append(('fq',qkey,dict(n=f'{len(qnu):,}',**qk)))
+    return body,keys
+def related_len(n):
+    a=A(f'{n-1}-letter-words.html' if n>2 else f'{n+1}-letter-words.html','link_all_len',n=(n-1 if n>2 else n+1))
+    b=A('word-lists.html','link_every_list')
+    c=A('two-letter-words.html','link_two') if n>2 else A('word-checker.html','link_check')
+    kw=dict(a=a,b=b,c=c)
+    return f'<p data-t="related">{tr("en","related_len",**kw)}</p>',[('related','related_len',kw)]
+tool='<p data-t="tool">'+tr('en','tool')+'</p>'
+TWO='''<p lang="en">Two-letter words are the most valuable thing a Scrabble player can memorise. They fit into gaps that nothing else can reach, they let you play parallel to a word already on the board, and they are the only way to hook a long word into a tight corner. There are far fewer of them than there are longer words, which is why learning the whole list is realistic.</p><p lang="en">Every word on this page is in the ENABLE list used by the rest of LetterLoom, with its Scrabble tile value beside it. Remember that words of two letters cannot contain an S at the end or a blank standing alone: a blank played as a single tile is not a legal two-letter word in Scrabble, although it may be accepted in some other games.</p><p lang="en">If a word here is rejected by the game you are playing, that is not necessarily an error in our list. Scrabble, Words With Friends, Wordfeud and Wordscapes each maintain their own dictionary, and they disagree with ENABLE and with each other. Check the disputed word in your game's official word list before you rely on it in a tournament.</p><p lang="en">Start with the two-letter words that use common letters, since those are the ones you can play most often, and work outwards towards the ones built on J, Q, X and Z. A two-letter word containing a heavy tile is a cheap way to get that tile onto the board without opening a premium square for your opponent.</p>'''
+
 for n in range(2,6):
     ws=[w for w in W if len(w)==n];f=f'{n}-letter-words.html'
+    sk=stat_kw(ws);fb,fk_=facts(ws);rb_,rk=related_len(n)
     nav=''.join(f'<a href="{n}-letter-words-starting-with-{c}.html">{c.upper()}</a> ' for c in L if n in(4,5) and sum(1 for w in ws if w[0]==c)>=8)
-    page(f,f'{n}-Letter Words: Full List with Scrabble Points',f'All {len(ws):,} valid {n}-letter words for Scrabble, Words With Friends and Wordle, with Scrabble points and a free unscrambler for your own letters.',f'{n}-Letter Words',f'<p>There are {len(ws):,} valid {n}-letter words in our list. {stats(ws)}</p>{facts(ws)}<p>'+(f'Narrow it down: {nav}' if nav else '')+(TWO if n==2 else '')+f'</p><div class="mt-4">{ch(ws)}</div>{rel(n)}{tool}')
+    intro=tr('en','intro_len',n=f'{len(ws):,}',k=n)
+    body=(f'<p><span data-t="intro">{intro}</span><span data-t="stats">{tr("en","stats",**sk)}</span></p>{fb}'
+          +(f'<p><span data-t="narrow">{tr("en","narrow")}</span>{nav}</p>' if nav else '')
+          +(TWO if n==2 else '')+f'<div class="mt-4">{ch(ws)}</div>{rb_}{tool}')
+    keys=[('h1','h1_len',dict(n=n)),('intro','intro_len',dict(n=f'{len(ws):,}',k=n)),('stats','stats',sk),
+          ('narrow','narrow',{}),('tool','tool',{})]+fk_+rk
+    page(f,f'{n}-Letter Words: Full List with Scrabble Points',
+         f'All {len(ws):,} valid {n}-letter words for Scrabble, Words With Friends and Wordle, with Scrabble points and a free unscrambler for your own letters.',
+         tr('en','h1_len',n=n),body,keys)
+
 for n in(4,5,6):
     for kind,sl,ok in(('starting-with','starting with',lambda w,c:w[0]==c),('ending-in','ending in',lambda w,c:w[-1]==c)):
         for c in L:
             ws=[w for w in W if len(w)==n and ok(w,c)]
             if len(ws)<8:continue
-            e=sum(w in com for w in ws)
-            page(f'{n}-letter-words-{kind}-{c}.html',f'{n}-Letter Words {sl.title()} {c.upper()}',f'{len(ws):,} {n}-letter words {sl} {c.upper()} with Scrabble points, for Wordle, Scrabble and Words With Friends. Free, instant, no sign-up.',f'{n}-Letter Words {sl.title()} {c.upper()}',f'<p>{len(ws):,} valid {n}-letter words {sl} {c.upper()}, of which about {e:,} are everyday words. {stats(ws)}</p><div class="mt-4">{ch(ws)}</div><p>Other lists: '+(f'<a href="{n}-letter-words.html">all {n}-letter words</a>, ' if n<=5 else '')+f'<a href="word-lists.html">browse every list</a>, <a href="word-checker.html">check a word for points and hooks</a>.</p>{tool}')
+            e=sum(w in com for w in ws);sk=stat_kw(ws)
+            if kind=='starting-with':
+                a=A(f'{n}-letter-words.html','link_all_len',n=n) if n<=5 else A('word-lists.html','link_every_list')
+                intro=tr('en','intro_start',n=f'{len(ws):,}',k=n,x=c.upper(),e=f'{e:,}')
+                h1=tr('en','h1_start',n=n,x=c.upper())
+            else:
+                a=A(f'{n}-letter-words.html','link_all_len',n=n) if n<=5 else A('word-lists.html','link_every_list')
+                intro=tr('en','intro_end',n=f'{len(ws):,}',k=n,x=c.upper(),e=f'{e:,}')
+                h1=tr('en','h1_end',n=n,x=c.upper())
+            b=A('word-checker.html','link_check');cc=A('two-letter-words.html','link_two')
+            okw=dict(a=a,b=b,c=cc)
+            body=(f'<p><span data-t="intro">{intro}</span><span data-t="stats">{tr("en","stats",**sk)}</span></p>'
+                  f'<div class="mt-4">{ch(ws)}</div><p data-t="other">{tr("en","other_lists",**okw)}</p>{tool}')
+            page(f'{n}-letter-words-{kind}-{c}.html',
+                 f'{n}-Letter Words {sl.title()} {c.upper()}',
+                 f'{len(ws):,} {n}-letter words {sl} {c.upper()} with Scrabble points, for Wordle, Scrabble and Words With Friends. Free, instant, no sign-up.',
+                 h1,body,[('h1','h1_start' if kind=='starting-with' else 'h1_end',dict(n=n,x=c.upper())),
+                          ('intro','intro_start' if kind=='starting-with' else 'intro_end',dict(n=f'{len(ws):,}',k=n,x=c.upper(),e=f'{e:,}')),
+                          ('stats','stats',sk),('other','other_lists',okw),('tool','tool',{})])
+
 for c in L:
     ws=sorted((w for w in com if w[0]==c and 2<=len(w)<=9),key=lambda w:(len(w),w))
     pv=chr(ord(c)-1) if c!='a' else 'z';nx=chr(ord(c)+1) if c!='z' else 'a'
-    page(f'words-starting-with-{c}.html',f'Words That Start With {c.upper()}',f'{len(ws):,} everyday words that start with {c.upper()}, grouped by length with Scrabble points for Scrabble, Words With Friends and Wordfeud.',f'Words That Start With {c.upper()}',f'<p>Everyday English words that start with {c.upper()}, from 2 to 9 letters. {stats(ws)}</p>{grp(ws)}<p>Related: <a href="words-starting-with-{pv}.html">words that start with {pv.upper()}</a>, <a href="words-starting-with-{nx}.html">words that start with {nx.upper()}</a>, and <a href="word-lists.html">the full list index</a>.</p>{tool}')
+    sk=stat_kw(ws);gbody,gk=grp(ws)
+    rkw=dict(a=A(f'words-starting-with-{pv}.html','link_start',x=pv.upper()),
+             b=A(f'words-starting-with-{nx}.html','link_start',x=nx.upper()),
+             c=A('word-lists.html','link_index'))
+    intro=tr('en','intro_words',x=c.upper())
+    body=(f'<p><span data-t="intro">{intro}</span><span data-t="stats">{tr("en","stats",**sk)}</span></p>'
+          f'{gbody}<p data-t="related">{tr("en","related_words",**rkw)}</p>{tool}')
+    page(f'words-starting-with-{c}.html',f'Words That Start With {c.upper()}',
+         f'{len(ws):,} everyday words that start with {c.upper()}, grouped by length with Scrabble points for Scrabble, Words With Friends and Wordfeud.',
+         tr('en','h1_words',x=c.upper()),body,
+         [('h1','h1_words',dict(x=c.upper())),('intro','intro_words',dict(x=c.upper())),('stats','stats',sk),
+          ('related','related_words',rkw),('tool','tool',{})]+gk)
+
 M=[(sum(1<<(ord(x)-97) for x in set(w)),len(w),w) for w in W]
 pop=[w for w in open('popular.txt').read().split('\n') if w];seen=set();pw=[]
 for w in pop:
@@ -80,12 +163,30 @@ for i,w in enumerate(pw):
     s=sorted((x for mm,k,x in M if 2<=k<=n and not mm&~m and all(h[c]>=v for c,v in Counter(x).items())),key=lambda x:(-len(x),x))
     an=[x for x in s if len(x)==n];W_=w.upper()
     nb=''.join(f'<a href="unscramble-{pw[(i+j)%len(pw)]}.html" class="chip m-1">{pw[(i+j)%len(pw)]}</a>' for j in range(1,9))
-    page(f'unscramble-{w}.html',f'Unscramble {W_}: Words You Can Make',f'Unscramble {W_}: {len(an)} anagram{"s" if len(an)!=1 else ""} and {len(s):,} words you can make from the letters {W_}, with Scrabble points and definitions.',f'Unscramble {W_}',f'<p>The letters {W_} can make {len(s):,} valid words. {"The anagram"+("s" if len(an)>1 else "")+" of "+W_+" that use every letter: <b>"+", ".join(a.upper() for a in an)+"</b>." if an else ""} {stats(s)}</p>{grp(s)}<h2>More unscrambles</h2><div>{nb}</div>{tool}')
+    sk=stat_kw(s);gbody,gk=grp(s)
+    ak=dict(w=W_,a=', '.join(a.upper() for a in an))
+    intro=tr('en','intro_un',w=W_,n=f'{len(s):,}')
+    ana=tr('en','ana_many' if len(an)>1 else 'ana_one',**ak) if an else ''
+    body=(f'<p><span data-t="intro">{intro}</span><span data-t="ana">{ana}</span><span data-t="stats">{tr("en","stats",**sk)}</span></p>'
+          f'{gbody}<h2 data-t="more">{tr("en","more_un")}</h2><div>{nb}</div>{tool}')
+    page(f'unscramble-{w}.html',f'Unscramble {W_}: Words You Can Make',
+         f'Unscramble {W_}: {len(an)} anagram{"s" if len(an)!=1 else ""} and {len(s):,} words you can make from the letters {W_}, with Scrabble points and definitions.',
+         tr('en','h1_un',w=W_),body,
+         [('h1','h1_un',dict(w=W_)),('intro','intro_un',dict(w=W_,n=f'{len(s):,}')),
+          ('ana','ana_many' if len(an)>1 else 'ana_one',ak),('stats','stats',sk),('more','more_un',{}),('tool','tool',{})]+gk)
+
 cat={}
 for f,t in out:cat.setdefault(('Unscramble' if f.startswith('unscr') else 'Words starting with' if f.startswith('words-') else 'Letter-length lists' if f[0].isdigit() else ''),[]).append((f,t))
 nlen=sum(1 for f,t in out if f[0].isdigit());nstart=sum(1 for f,t in out if f.startswith('words-starting-with-'));nun=sum(1 for f,t in out if f.startswith('unscramble-'))
-hub=''.join(f'<h2>{k}</h2><div>'+''.join(f'<a class="chip m-1" href="{f}">{t.split(":")[0].replace("Words That Start With","Starts with")}</a>' for f,t in v)+'</div>' for k,v in cat.items())
-page('word-lists.html','Word Lists: Words by Length, Start and End','Browse word lists by length, first letter and last letter, plus unscramble pages for popular words, with Scrabble points.','Word Lists',f'<p>LetterLoom has {len(out)+1:,} word lists: {nlen} that group words by length and by first or last letter, {nstart} by first letter across all lengths, and {nun} that unscramble a single word. Every word is shown with its Scrabble value. You can also <a href="index.html">unscramble your own letters</a>.</p>{hub}')
+CATK={'Unscramble':'cat_un','Words starting with':'cat_start','Letter-length lists':'cat_len'}
+hub=''.join(f'<h2 data-t="c{i}">{tr("en",CATK[k])}</h2><div>'+''.join(f'<a class="chip m-1" href="{f}">{t.split(":")[0].replace("Words That Start With","Starts with")}</a>' for f,t in v)+'</div>' for i,(k,v) in enumerate(cat.items()))
+lkw=dict(n=f'{len(out)+1:,}',a=len(out) and nlen,b=nstart,c=nun)
+body=(f'<p><span data-t="intro">{tr("en","lists_intro",n=f"{len(out)+1:,}",a=nlen,b=nstart,c=nun)}</span></p>{hub}')
+page('word-lists.html','Word Lists: Words by Length, Start and End',
+     'Browse word lists by length, first letter and last letter, plus unscramble pages for popular words, with Scrabble points.',
+     tr('en','h1_lists'),body,
+     [('h1','h1_lists',{}),('intro','lists_intro',lkw)]+[(f'c{i}',CATK[k],{}) for i,(k,v) in enumerate(cat.items())])
+
 ex={'404.html'};urls=[f for f in sorted(os.listdir('.')) if f.endswith('.html') and f not in ex and not f.startswith('google') and not gen(f)]
 d=datetime.date.today().isoformat()
 LC=seo_build.CONTENT_LANGS

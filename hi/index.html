@@ -10,6 +10,7 @@ gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_persona
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
 <script>window.__llLang='hi';document.documentElement.setAttribute('data-page','home');try{localStorage.setItem('ll-lang','hi')}catch(e){}</script>
 <style>
+html.ll-pending body{visibility:hidden}
 .ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 header{display:flex;align-items:center;gap:.5rem}
 .ll-lang{position:relative;margin-left:auto;z-index:40}
@@ -117,4 +118,4 @@ tabs();
 (async()=>{W=(await(await fetch('words.txt')).text()).split('\n').filter(Boolean).concat(["qi","za","ki","zo","fe","gi","ok","ew","da","po","te","qis","zas","kis","zos","gis"]);
 B=Uint8Array.from(atob((await(await fetch('common.b64')).text()).trim()),c=>c.charCodeAt(0));WU=W.concat((await(await fetch('uk.txt')).text()).split('\n'));$('#q').disabled=false;const h=decodeURIComponent(location.hash.slice(1));$('#q').value=h.replace(/[^a-zA-Z?*]/g,'').slice(0,20);$('#q').focus();sync();
 $('#q').value?solve():E('#st','')||($('#st').textContent=sn('Ready. {n} words loaded.',{n:W.length.toLocaleString()}))})();
-</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
+</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script src="lang.js" defer></script></body></html>

@@ -428,51 +428,91 @@
     syncLang();
   }
 
-  function preserveLang() {
-    document.querySelectorAll('a[href]').forEach(function (a) {
-      if (a.hasAttribute('data-nolang') || (a.closest && a.closest('.ll-lang'))) return;
-      var raw = a.getAttribute('href');
-      if (!raw || /^(#|mailto:|tel:|javascript:|data:)/i.test(raw)) return;
-      var u;
-      try { u = new URL(raw, location.href); } catch (e) { return; }
-      if (u.origin !== location.origin) return;
-      if (L !== 'en' && isTranslated(u.pathname)) {
-        u.searchParams.set('lang', L);
-      } else if (u.searchParams.has('lang')) {
-        /* English-only target: keep the clean URL so it stays canonical */
-        u.searchParams.delete('lang');
-      } else {
-        return;
-      }
-      a.setAttribute('href', u.pathname + (u.search || '') + u.hash);
+  /* Every internal link must carry the active language, otherwise the next
+   * page loads with no hint and falls back to English. */
+  function localiseLink(a) {
+    if (!a || L === 'en') return;
+    if (a.hasAttribute('data-nolang') || (a.closest && a.closest('.ll-lang'))) return;
+    var raw = a.getAttribute('href');
+    if (!raw || /^(#|mailto:|tel:|javascript:|data:)/i.test(raw)) return;
+    var u;
+    try { u = new URL(raw, location.href); } catch (e) { return; }
+    if (u.origin !== location.origin) return;
+    /* a link written inside the /xx/ directory resolves to /xx/page.html,
+       but only the home page exists there: point it at the English page and
+       carry the language in the query instead */
+    var dir = '/' + L + '/';
+    var at = u.pathname.indexOf(dir);
+    if (at >= 0) u.pathname = u.pathname.slice(0, at + 1) + u.pathname.slice(at + dir.length);
+    if (u.pathname === '/') u.pathname = '/index.html';
+    u.searchParams.set('lang', L);
+    a.setAttribute('href', u.pathname + (u.search || '') + u.hash);
+  }
+
+  function linkLang() {
+    document.querySelectorAll('a[href]').forEach(localiseLink);
+    /* results and other widgets render links after load: fix them on the way out */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      localiseLink(a);
+    }, true);
+  }
+
+  /* Generated list pages ship their own translated text (window.__llPT). */
+  function applyPage() {
+    var PT = window.__llPT, p = PT && PT[L];
+    if (!p) return false;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var v = p[el.getAttribute('data-t')];
+      if (v !== undefined && v !== null) el.innerHTML = v;
     });
+    var plain = function (h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
+    var title = plain(p.h1) || document.title.replace(/\s*\|\s*LetterLoom$/, '');
+    document.title = title + ' | LetterLoom';
+    var desc = plain(p.intro) || plain(p.h1);
+    setMeta('name', 'description', desc);
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', desc);
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', desc);
+    document.documentElement.lang = L;
+    document.documentElement.dir = (L === 'ar') ? 'rtl' : 'ltr';
+    return true;
   }
 
   /* ------------------------------------------------------------- execute -- */
 
   chrome();
-  /* Static localized pages already carry their own copy, canonical and schema;
-   * do not re-translate or rewrite their URLs. */
-  if (document.documentElement.hasAttribute('data-static')) return;
-  preserveLang();
-  if (L === 'en') return;
+  /* Static /xx/ pages already carry their own copy, canonical and schema; they
+   * only need their links kept in the same language. */
+  var staticPage = document.documentElement.hasAttribute('data-static');
+  var translated = false;
+  if (!staticPage && L !== 'en') translated = applyPage();
 
-  var d = T[L];
-  if (PAGE === 'home' && d) {
-    document.title = d.title;
-    setMeta('name', 'description', d.desc);
-    setMeta('property', 'og:title', d.title);
-    setMeta('property', 'og:description', d.desc);
-    setMeta('property', 'og:url', BASE + '?lang=' + L);
-    setMeta('name', 'twitter:title', d.title);
-    setMeta('name', 'twitter:description', d.desc);
-    setCanonical(BASE + L + '/');
-    translateHome(d);
-    translateSchema(d);
-  } else {
-    /* body copy on this page is English, so the language attribute must say so */
-    document.documentElement.lang = 'en';
-    document.documentElement.dir = 'ltr';
-    showNotice(d || { notice: (C[L] || C.en).notice });
+  if (!staticPage && L !== 'en') {
+    var d = T[L];
+    if (PAGE === 'home' && d) {
+      document.title = d.title;
+      setMeta('name', 'description', d.desc);
+      setMeta('property', 'og:title', d.title);
+      setMeta('property', 'og:description', d.desc);
+      setMeta('property', 'og:url', BASE + '?lang=' + L);
+      setMeta('name', 'twitter:title', d.title);
+      setMeta('name', 'twitter:description', d.desc);
+      setCanonical(BASE + L + '/');
+      document.documentElement.lang = L;
+      document.documentElement.dir = (L === 'ar') ? 'rtl' : 'ltr';
+      translateHome(d);
+      translateSchema(d);
+    } else if (!translated) {
+      /* long-form pages still only have English body copy, so the language
+       * attribute has to say so */
+      document.documentElement.lang = 'en';
+      document.documentElement.dir = 'ltr';
+      showNotice(d || { notice: (C[L] || C.en).notice });
+    }
   }
+  linkLang();
+  document.documentElement.classList.remove('ll-pending');
 })();

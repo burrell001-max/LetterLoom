@@ -52,6 +52,7 @@ CONTENT_LANGS = ('en', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'zh', 'ja', 'ko',
                  'hi', 'ar')
 
 LANG_CSS = """<style>
+html.ll-pending body{visibility:hidden}
 .ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 header{display:flex;align-items:center;gap:.5rem}
 .ll-lang{position:relative;margin-left:auto;z-index:40}
@@ -103,6 +104,7 @@ var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').
 var l=(q&&A.indexOf(q)>=0)?q:((s&&A.indexOf(s)>=0)?s:(A.indexOf(n)>=0?n:'en'));
 if(q&&A.indexOf(q)>=0){{try{{localStorage.setItem(LS,q)}}catch(e){{}}}}{redirect}
 d.lang=l;d.dir=(l==='ar')?'rtl':'ltr';d.setAttribute('data-lang',l);d.setAttribute('data-page','{page_id}');
+if(l!=='en'){{d.classList.add('ll-pending');setTimeout(function(){{d.classList.remove('ll-pending')}},2500)}}
 window.__llLang=l;
 }}catch(e){{}}}})();
 </script>
