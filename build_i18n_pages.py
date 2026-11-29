@@ -239,9 +239,16 @@ def render(code, slug, d, C, T, loc, sheet):
     canon = BASE + code + '/' + slug + '.html'
     lang = code
     main_tag = '<main>' if kind(slug) == 'info' else '<main class="pg">'
+    # The header carries the hub link too, in this page's language.
+    hub_label = C[code]['foot'][0]
     header = (
         '<div class="w"><header><a class="logo" href="./"><span class="tile">L</span>'
-        'LetterLoom</a>' + switcher(code, slug, loc, T[code].get('switchLabel', 'Language')) +
+        'LetterLoom</a><a class="hdr-guides" href="%s" data-nolang="1" aria-label="%s">%s</a>'
+        % ('guides.html' if code in loc.get('guides', [])
+           else '../guides.html?lang=' + code,
+           html.escape(hub_label, quote=True),
+           html.escape(C[code].get('top', hub_label))) +
+        switcher(code, slug, loc, T[code].get('switchLabel', 'Language')) +
         '</header>\n' + main_tag)
     crumb = '<a href="./">%s</a>' % HOME.get(code, 'Home')
     if d.get('parent'):

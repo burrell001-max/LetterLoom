@@ -58,6 +58,10 @@ LANG_CSS = """<style>
 html.ll-pending body{visibility:hidden}
 .ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 header{display:flex;align-items:center;gap:.5rem}
+.hdr-guides{display:inline-flex;align-items:center;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .55rem;border:1px solid transparent;border-radius:999px;color:var(--fg);text-decoration:none;white-space:nowrap;margin-inline-start:.15rem}
+.hdr-guides:hover,.hdr-guides:focus-visible{border-color:var(--line);background:var(--card);color:var(--fg)}
+@media (max-width:480px){header{flex-wrap:wrap;row-gap:.4rem}.hdr-guides{order:9;flex-basis:100%;margin-inline-start:0;font-size:.78rem;padding:.2rem 0}}
+@media (min-width:481px){.hdr-guides{order:0}}
 .ll-lang{position:relative;margin-left:auto;z-index:40}
 .ll-lang>summary{display:inline-flex;align-items:center;gap:.35rem;list-style:none;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);white-space:nowrap}
 .ll-lang>summary::-webkit-details-marker{display:none}
@@ -159,6 +163,31 @@ CANON_RE = re.compile(r'<link\s+rel=["\']canonical["\']\s+href=["\'](.*?)["\']',
 ROBOTS_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\']([^"\']*)', re.I)
 FOOTNAV_RE = re.compile(r'<nav\s+aria-label=["\']Footer["\']\s*>.*?</nav>', re.I | re.S)
 HEADER_RE = re.compile(r'<header[^>]*>', re.I)
+GUIDES_LINK = ('<a class="hdr-guides" href="guides.html" data-nolang="1" '
+               'aria-label="Tools &amp; Guides">Tools &amp; Guides</a>')
+GUIDES_RE = re.compile(r'<a[^>]*class="hdr-guides"[^>]*>.*?</a>', re.I | re.S)
+
+
+def add_guides(t):
+    """Put the Tools & Guides link in the header, after the brand.
+
+    The label is English in the markup and relabelled per language by lang.js;
+    the link itself is relative, so a page inside /xx/ stays in that language
+    and a root page gets the query string the language bootstrap understands.
+    """
+    if GUIDES_RE.search(t):
+        # normalise a link written by an earlier run (it may lack data-nolang)
+        return GUIDES_RE.sub(GUIDES_LINK, t, count=1)
+    m = HEADER_RE.search(t)
+    if not m:
+        return t
+    end = t.find('</header>', m.end())
+    if end < 0:
+        return t
+    close = t.find('</a>', m.end(), end)
+    if close < 0:
+        return t
+    return t[:close + 4] + GUIDES_LINK + t[close + 4:]
 
 
 def page_id_for(path):
@@ -282,6 +311,7 @@ def lang_html(path):
 
 
 def add_lang(t, path):
+    t = add_guides(t)
     # drop a switcher left by an earlier run (the old pill bar too)
     t = re.sub(r'<nav class="ll-tabs"[\s\S]*?</nav>', '', t)
     t = re.sub(r'<details class="ll-lang">[\s\S]*?</details>', '', t)
