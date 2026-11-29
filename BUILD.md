@@ -8,8 +8,9 @@ generator alone must never leave pages without AdSense, which is why
 
    Regenerates the letter-length, starting/ending-letter, unscramble and
    `word-lists.html` pages, plus `sitemap.xml` and `robots.txt`. Every page it
-   writes already contains the AdSense meta, the AdSense loader and the Consent
-   Mode defaults, and the script finishes by running step 2 itself.
+   writes already contains the AdSense meta, the AdSense loader, the Consent
+   Mode defaults, OG tags and `lang.js`, because the generator runs the same
+   `seo_build.process()` that step 2 runs.
 
 2. `python seo_build.py`
 
@@ -29,9 +30,9 @@ generator alone must never leave pages without AdSense, which is why
 
    Internal links, images and sitemap URLs.
 
-Because `build_pages.py` imports `head_block()` from `seo_build.py` (and calls
-the script at the end), "build then publish" is safe on its own: a rebuild
-cannot strip AdSense.
+Because `build_pages.py` imports `head_block()` and `process()` from
+`seo_build.py`, "build then publish" is safe on its own: a rebuild cannot strip
+AdSense, and running step 2 straight after a build changes nothing.
 
 `seo_build.py` holds the publisher ID (`PUB`) and the EEA/UK/CH region list.
 Change them there and in `ads.txt`, then re-run steps 1–3.

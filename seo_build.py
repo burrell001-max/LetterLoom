@@ -1,7 +1,6 @@
 """LetterLoom post-processor.
 
-Run AFTER build_pages.py (which regenerates the word-list pages and now emits
-this same head block itself, then calls this script). Build order: BUILD.md.
+Run AFTER build_pages.py (which regenerates the word-list pages):
 
     python seo_build.py           # patch every .html file
     python seo_build.py --audit   # report only, change nothing
