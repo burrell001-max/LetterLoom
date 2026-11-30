@@ -10,4 +10,4 @@ const cnt=s=>{const a=new Uint8Array(26);for(const c of s){const i=c.charCodeAt(
 function can(w,have,blanks){const t=have.slice();let x=blanks;for(let j=0;j<w.length;j++){const q=w.charCodeAt(j)-97;if(t[q]>0)t[q]--;else if(x>0)x--;else return false}return true}
 const chip=(w,p)=>`<span class="wd">${w.toUpperCase()}${p!=null?`<sub>${p}</sub>`:''}</span>`;
 const seed=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}};
-function failed(sel){$(sel).innerHTML='<p>Could not load the word list. Please reload the page.</p>'}
+function failed(sel){const b=$(sel);if(!b)return;b.innerHTML='<p>Could not load the word list. Please reload the page.</p>';const st=$('#st');if(st&&st!==b){st.textContent='';st.removeAttribute('data-t');st.hidden=true}}
