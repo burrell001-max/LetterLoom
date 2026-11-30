@@ -1786,7 +1786,8 @@
         "Anagrams": "アナグラム",
         "None in our list.": "当リストにはありません。",
         "points": "点",
-        "points · Words With Friends": "点 · Words With Friends"
+        "points · Words With Friends": "点 · Words With Friends",
+        "Try the unscrambler to find valid words from these letters.": "これらの文字を並べ替えて、有効な単語を探してみてください。"
       },
       "uix": [
         [
@@ -1823,8 +1824,31 @@
         "p4": "関連：<a href=\"./\">文字の並べ替えツール</a>、<a href=\"how-to-solve-anagrams.html\">アナグラムの解き方</a>。"
       },
       "ui": {
-        "Loading dictionary…": "辞書を読み込み中…"
-      }
+        "Loading dictionary…": "辞書を読み込み中…",
+        "Could not load the word list. Please reload the page.": "単語リストを読み込めませんでした。ページを再読み込みしてください。",
+        "No words match. Check for a typo.": "一致する単語がありません。入力ミスがないか確認してください。",
+        "Best guesses": "最良の候補",
+        "All matches (A–Z)": "一致する単語（A–Z）",
+        "Showing first 400. Add more letters to narrow it down.": "先頭 400 件を表示しています。文字を追加すると絞り込めます。"
+      },
+      "uix": [
+        [
+          "^1 word match\\.$",
+          "1 語が一致します。"
+        ],
+        [
+          "^([\\d,.]+) words match\\.$",
+          "$1 語が一致します。"
+        ],
+        [
+          "^Green letter (\\d+)$",
+          "緑の文字 $1"
+        ],
+        [
+          "^Yellow letters not in position (\\d+)$",
+          "$1 文字目にない黄色の文字"
+        ]
+      ]
     },
     "bingo-finder": {
       "h1": "Scrabble ビンゴ検索：7文字・8文字の単語",
@@ -1845,12 +1869,22 @@
         "Loading dictionary…": "辞書を読み込み中…",
         "Enter 4 to 7 tiles.": "4〜7枚入力してください。",
         "Type your tiles.": "タイルを入力してください。",
-        "Eight-letter words through a board letter": "盤面の文字を通す8文字の単語"
+        "Eight-letter words through a board letter": "盤面の文字を通す8文字の単語",
+        "Could not load the word list. Please reload the page.": "単語リストを読み込めませんでした。ページを再読み込みしてください。",
+        "No words found.": "単語が見つかりません。"
       },
       "uix": [
         [
           "^(\\d)-letter word$",
           "$1文字の単語"
+        ],
+        [
+          "^Uses all (\\d+) tiles \\((\\d+)\\)$",
+          "$1 枚すべてを使う（$2）"
+        ],
+        [
+          "^Add one more letter for a (\\d+)-letter word$",
+          "もう1文字加えると $1 文字の単語になります"
         ]
       ]
     },
@@ -1869,8 +1903,41 @@
       "ui": {
         "Loading dictionary…": "辞書を読み込み中…",
         "Enter clues for your boards.": "各盤面の手がかりを入力してください。",
-        "Best shared guesses": "共通の最良の一手"
-      }
+        "Best shared guesses": "共通の最良の一手",
+        "Could not load the word list. Please reload the page.": "単語リストを読み込めませんでした。ページを再読み込みしてください。",
+        "(solved)": "（解決済み）",
+        "Gray letters": "グレーの文字"
+      },
+      "uix": [
+        [
+          "^Board (\\d+) green letter (\\d+)$",
+          "盤面 $1 の緑の文字 $2"
+        ],
+        [
+          "^Board (\\d+) yellow letters not in position (\\d+)$",
+          "盤面 $1 の $2 文字目にない黄色の文字"
+        ],
+        [
+          "^Board (\\d+) gray letters$",
+          "盤面 $1 のグレーの文字"
+        ],
+        [
+          "^Board (\\d+)$",
+          "盤面 $1"
+        ],
+        [
+          "^\\(1 word\\)$",
+          "（1 語）"
+        ],
+        [
+          "^\\(([\\d,.]+) words\\)$",
+          "（$1 語）"
+        ],
+        [
+          "^and (\\d+) more$",
+          "ほか $1 語"
+        ]
+      ]
     },
     "spelling-bee-solver": {
       "h1": "Spelling Bee ソルバー：全単語とパングラム",
@@ -1892,12 +1959,26 @@
       },
       "ui": {
         "Loading dictionary…": "辞書を読み込み中…",
-        "Enter the center letter and all six outer letters.": "中心の文字と外側の6文字をすべて入力してください。"
+        "Enter the center letter and all six outer letters.": "中心の文字と外側の6文字をすべて入力してください。",
+        "Could not load the word list. Please reload the page.": "単語リストを読み込めませんでした。ページを再読み込みしてください。",
+        "Pangrams": "パングラム"
       },
       "uix": [
         [
           "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
           "全 $1 語、パングラム $2 語、合計 $3 点（パズル独自の単語リストを適用する前）。"
+        ],
+        [
+          "^(\\d+) letters \\((\\d+)\\)$",
+          "$1 文字（$2 語）"
+        ],
+        [
+          "^Likely answers \\((\\d+)\\)$",
+          "有力な答え（$1）"
+        ],
+        [
+          "^Other valid words \\((\\d+)\\)$",
+          "その他の有効な単語（$1）"
         ]
       ]
     },
@@ -1922,7 +2003,8 @@
         "Loading…": "読み込み中…",
         "Find words using these tiles.": "このタイルで単語を探しましょう。",
         "Result copied.": "結果をコピーしました。",
-        "Highest-scoring words": "高得点の単語"
+        "Highest-scoring words": "高得点の単語",
+        "Could not load the word list. Please reload the page.": "単語リストを読み込めませんでした。ページを再読み込みしてください。"
       },
       "uix": [
         [
@@ -1932,6 +2014,26 @@
         [
           "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
           "あなたの得点：$1／$2 点（このラックの単語は $3 語）"
+        ],
+        [
+          "^(\\S+) is already on your list\\.$",
+          "$1 はすでにリストにあります。"
+        ],
+        [
+          "^(\\S+) uses letters that are not on your rack\\.$",
+          "$1 はラックにない文字を使っています。"
+        ],
+        [
+          "^(\\S+) is not in our dictionary\\.$",
+          "$1 は辞書にありません。"
+        ],
+        [
+          "^(\\S+) scores (\\d+)!$",
+          "$1 で $2 点！"
+        ],
+        [
+          "^LetterLoom Daily Rack (\\S+): ([\\d,.]+) of ([\\d,.]+) points, ([\\d,.]+) words$",
+          "LetterLoom 毎日のラック $1：$2／$3 点、$4 語"
         ]
       ]
     }

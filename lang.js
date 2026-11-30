@@ -480,6 +480,31 @@
     if (!Object.keys(U).length && !X.length) return;
     var root = document.querySelector('main') || document.body;
     if (!root) return;
+    /* Labels the tools generate (placeholders and aria-labels on the cells
+     * they build) are attributes, not text nodes, so they need their own
+     * pass with the same maps. */
+    function swapAttr(el, name) {
+      var a = el.getAttribute(name);
+      if (!a) return;
+      var t = a.trim(), i;
+      if (Object.prototype.hasOwnProperty.call(U, t)) {
+        if (U[t] !== t) el.setAttribute(name, U[t]);
+        return;
+      }
+      for (i = 0; i < X.length; i++) {
+        var re = new RegExp(X[i][0]);
+        if (!re.test(t)) continue;
+        el.setAttribute(name, t.replace(re, X[i][1]));
+        return;
+      }
+    }
+    function attrPass() {
+      var list = root.querySelectorAll('[placeholder],[aria-label]');
+      for (var j = 0; j < list.length; j++) {
+        swapAttr(list[j], 'placeholder');
+        swapAttr(list[j], 'aria-label');
+      }
+    }
     function pass() {
       var it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n, t, v, i;
       while ((n = it.nextNode())) {
@@ -497,6 +522,7 @@
           break;
         }
       }
+      attrPass();
     }
     pass();
     if (!window.MutationObserver) return;

@@ -1745,7 +1745,8 @@
         "Anagrams": "التدوير",
         "None in our list.": "لا شيء في قائمتنا.",
         "points": "نقطة",
-        "points · Words With Friends": "نقطة · Words With Friends"
+        "points · Words With Friends": "نقطة · Words With Friends",
+        "Try the unscrambler to find valid words from these letters.": "جرّب إعادة ترتيب هذه الحروف للعثور على كلمات صالحة."
       },
       "uix": [
         [
@@ -1782,8 +1783,31 @@
         "p4": "ذات صلة: <a href=\"./\">أداة ترتيب الحروف</a>، <a href=\"how-to-solve-anagrams.html\">كيف تحلّ الكلمات المدوّرة</a>."
       },
       "ui": {
-        "Loading dictionary…": "جارٍ تحميل القاموس…"
-      }
+        "Loading dictionary…": "جارٍ تحميل القاموس…",
+        "Could not load the word list. Please reload the page.": "تعذّر تحميل قائمة الكلمات. أعد تحميل الصفحة.",
+        "No words match. Check for a typo.": "لا توجد كلمات مطابقة. تحقق من وجود خطأ إملائي.",
+        "Best guesses": "أفضل المحاولات",
+        "All matches (A–Z)": "كل الكلمات المطابقة (A–Z)",
+        "Showing first 400. Add more letters to narrow it down.": "تُعرض أول 400 كلمة. أضف حروفًا أكثر لتضييق النتائج."
+      },
+      "uix": [
+        [
+          "^1 word match\\.$",
+          "كلمة واحدة مطابقة."
+        ],
+        [
+          "^([\\d,.]+) words match\\.$",
+          "$1 كلمة مطابقة."
+        ],
+        [
+          "^Green letter (\\d+)$",
+          "الحرف الأخضر $1"
+        ],
+        [
+          "^Yellow letters not in position (\\d+)$",
+          "الحروف الصفراء التي ليست في الموضع $1"
+        ]
+      ]
     },
     "bingo-finder": {
       "h1": "باحث بينغو Scrabble: كلمات من 7 و8 حروف",
@@ -1804,12 +1828,22 @@
         "Loading dictionary…": "جارٍ تحميل القاموس…",
         "Enter 4 to 7 tiles.": "أدخل من 4 إلى 7 حروف.",
         "Type your tiles.": "اكتب حروفك.",
-        "Eight-letter words through a board letter": "كلمات من ثمانية حروف عبر حرف على اللوح"
+        "Eight-letter words through a board letter": "كلمات من ثمانية حروف عبر حرف على اللوح",
+        "Could not load the word list. Please reload the page.": "تعذّر تحميل قائمة الكلمات. أعد تحميل الصفحة.",
+        "No words found.": "لم يُعثر على كلمات."
       },
       "uix": [
         [
           "^(\\d)-letter word$",
           "كلمة من $1 حروف"
+        ],
+        [
+          "^Uses all (\\d+) tiles \\((\\d+)\\)$",
+          "استخدام الحروف $1 كلها ($2)"
+        ],
+        [
+          "^Add one more letter for a (\\d+)-letter word$",
+          "أضف حرفًا آخر للحصول على كلمة من $1 حروف"
         ]
       ]
     },
@@ -1828,8 +1862,41 @@
       "ui": {
         "Loading dictionary…": "جارٍ تحميل القاموس…",
         "Enter clues for your boards.": "أدخل تلميحات لوحاتك.",
-        "Best shared guesses": "أفضل المحاولات المشتركة"
-      }
+        "Best shared guesses": "أفضل المحاولات المشتركة",
+        "Could not load the word list. Please reload the page.": "تعذّر تحميل قائمة الكلمات. أعد تحميل الصفحة.",
+        "(solved)": "(محلول)",
+        "Gray letters": "الحروف الرمادية"
+      },
+      "uix": [
+        [
+          "^Board (\\d+) green letter (\\d+)$",
+          "اللوحة $1، الحرف الأخضر $2"
+        ],
+        [
+          "^Board (\\d+) yellow letters not in position (\\d+)$",
+          "اللوحة $1، الحروف الصفراء التي ليست في الموضع $2"
+        ],
+        [
+          "^Board (\\d+) gray letters$",
+          "اللوحة $1، الحروف الرمادية"
+        ],
+        [
+          "^Board (\\d+)$",
+          "اللوحة $1"
+        ],
+        [
+          "^\\(1 word\\)$",
+          "(كلمة واحدة)"
+        ],
+        [
+          "^\\(([\\d,.]+) words\\)$",
+          "($1 كلمة)"
+        ],
+        [
+          "^and (\\d+) more$",
+          "و$1 أخرى"
+        ]
+      ]
     },
     "spelling-bee-solver": {
       "h1": "حلّال Spelling Bee: كل الكلمات والكلمة الشاملة",
@@ -1851,12 +1918,26 @@
       },
       "ui": {
         "Loading dictionary…": "جارٍ تحميل القاموس…",
-        "Enter the center letter and all six outer letters.": "أدخل الحرف الأوسط والحروف الخارجية الستة جميعها."
+        "Enter the center letter and all six outer letters.": "أدخل الحرف الأوسط والحروف الخارجية الستة جميعها.",
+        "Could not load the word list. Please reload the page.": "تعذّر تحميل قائمة الكلمات. أعد تحميل الصفحة.",
+        "Pangrams": "الكلمات الشاملة"
       },
       "uix": [
         [
           "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
           "$1 كلمة، و$2 من الكلمات الشاملة، ومجموع $3 نقطة (قبل تطبيق قائمة كلمات اللعبة نفسها)."
+        ],
+        [
+          "^(\\d+) letters \\((\\d+)\\)$",
+          "$1 حروف ($2)"
+        ],
+        [
+          "^Likely answers \\((\\d+)\\)$",
+          "الإجابات المرجّحة ($1)"
+        ],
+        [
+          "^Other valid words \\((\\d+)\\)$",
+          "كلمات صالحة أخرى ($1)"
         ]
       ]
     },
@@ -1881,7 +1962,8 @@
         "Loading…": "جارٍ التحميل…",
         "Find words using these tiles.": "جد كلمات بهذه الحروف.",
         "Result copied.": "نُسخت النتيجة.",
-        "Highest-scoring words": "الكلمات الأعلى نقاطًا"
+        "Highest-scoring words": "الكلمات الأعلى نقاطًا",
+        "Could not load the word list. Please reload the page.": "تعذّر تحميل قائمة الكلمات. أعد تحميل الصفحة."
       },
       "uix": [
         [
@@ -1891,6 +1973,26 @@
         [
           "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
           "نتيجتك: $1 من أصل $2 نقطة ممكنة ($3 كلمة في هذا الحامل)"
+        ],
+        [
+          "^(\\S+) is already on your list\\.$",
+          "$1 موجود بالفعل في قائمتك."
+        ],
+        [
+          "^(\\S+) uses letters that are not on your rack\\.$",
+          "يستخدم $1 حروفًا غير موجودة على حاملك."
+        ],
+        [
+          "^(\\S+) is not in our dictionary\\.$",
+          "$1 ليس في قاموسنا."
+        ],
+        [
+          "^(\\S+) scores (\\d+)!$",
+          "$1 يمنح $2 نقطة!"
+        ],
+        [
+          "^LetterLoom Daily Rack (\\S+): ([\\d,.]+) of ([\\d,.]+) points, ([\\d,.]+) words$",
+          "LetterLoom حامل اليوم $1: $2 من $3 نقطة، $4 كلمة"
         ]
       ]
     }

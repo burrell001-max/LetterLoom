@@ -1742,7 +1742,8 @@
         "Anagrams": "Anagrammes",
         "None in our list.": "Aucun dans notre liste.",
         "points": "points",
-        "points · Words With Friends": "points · Words With Friends"
+        "points · Words With Friends": "points · Words With Friends",
+        "Try the unscrambler to find valid words from these letters.": "Essayez de mélanger ces lettres pour trouver des mots valides."
       },
       "uix": [
         [
@@ -1779,8 +1780,31 @@
         "p4": "À voir aussi : <a href=\"./\">déchiffreur de mots</a>, <a href=\"how-to-solve-anagrams.html\">comment résoudre des anagrammes</a>."
       },
       "ui": {
-        "Loading dictionary…": "Chargement du dictionnaire…"
-      }
+        "Loading dictionary…": "Chargement du dictionnaire…",
+        "Could not load the word list. Please reload the page.": "Impossible de charger la liste de mots. Rechargez la page.",
+        "No words match. Check for a typo.": "Aucun mot ne correspond. Vérifiez s'il y a une faute de frappe.",
+        "Best guesses": "Meilleures propositions",
+        "All matches (A–Z)": "Toutes les correspondances (A–Z)",
+        "Showing first 400. Add more letters to narrow it down.": "Les 400 premières sont affichées. Ajoutez des lettres pour affiner."
+      },
+      "uix": [
+        [
+          "^1 word match\\.$",
+          "1 mot correspond."
+        ],
+        [
+          "^([\\d,.]+) words match\\.$",
+          "$1 mots correspondent."
+        ],
+        [
+          "^Green letter (\\d+)$",
+          "Lettre verte $1"
+        ],
+        [
+          "^Yellow letters not in position (\\d+)$",
+          "Lettres jaunes absentes de la position $1"
+        ]
+      ]
     },
     "bingo-finder": {
       "h1": "Chercheur de bingo Scrabble : mots de 7 et 8 lettres",
@@ -1801,12 +1825,22 @@
         "Loading dictionary…": "Chargement du dictionnaire…",
         "Enter 4 to 7 tiles.": "Saisissez 4 à 7 tuiles.",
         "Type your tiles.": "Saisissez vos tuiles.",
-        "Eight-letter words through a board letter": "Mots de huit lettres à travers une lettre de la grille"
+        "Eight-letter words through a board letter": "Mots de huit lettres à travers une lettre de la grille",
+        "Could not load the word list. Please reload the page.": "Impossible de charger la liste de mots. Rechargez la page.",
+        "No words found.": "Aucun mot trouvé."
       },
       "uix": [
         [
           "^(\\d)-letter word$",
           "mot de $1 lettres"
+        ],
+        [
+          "^Uses all (\\d+) tiles \\((\\d+)\\)$",
+          "Avec les $1 tuiles ($2)"
+        ],
+        [
+          "^Add one more letter for a (\\d+)-letter word$",
+          "Ajoutez une lettre de plus pour un mot de $1 lettres"
         ]
       ]
     },
@@ -1825,8 +1859,41 @@
       "ui": {
         "Loading dictionary…": "Chargement du dictionnaire…",
         "Enter clues for your boards.": "Indiquez les indices de vos grilles.",
-        "Best shared guesses": "Meilleurs essais partagés"
-      }
+        "Best shared guesses": "Meilleurs essais partagés",
+        "Could not load the word list. Please reload the page.": "Impossible de charger la liste de mots. Rechargez la page.",
+        "(solved)": "(résolu)",
+        "Gray letters": "Lettres grises"
+      },
+      "uix": [
+        [
+          "^Board (\\d+) green letter (\\d+)$",
+          "Grille $1, lettre verte $2"
+        ],
+        [
+          "^Board (\\d+) yellow letters not in position (\\d+)$",
+          "Grille $1, lettres jaunes absentes de la position $2"
+        ],
+        [
+          "^Board (\\d+) gray letters$",
+          "Grille $1, lettres grises"
+        ],
+        [
+          "^Board (\\d+)$",
+          "Grille $1"
+        ],
+        [
+          "^\\(1 word\\)$",
+          "(1 mot)"
+        ],
+        [
+          "^\\(([\\d,.]+) words\\)$",
+          "($1 mots)"
+        ],
+        [
+          "^and (\\d+) more$",
+          "et $1 de plus"
+        ]
+      ]
     },
     "spelling-bee-solver": {
       "h1": "Solveur Spelling Bee : tous les mots et le pangramme",
@@ -1848,12 +1915,26 @@
       },
       "ui": {
         "Loading dictionary…": "Chargement du dictionnaire…",
-        "Enter the center letter and all six outer letters.": "Saisissez la lettre centrale et les six lettres extérieures."
+        "Enter the center letter and all six outer letters.": "Saisissez la lettre centrale et les six lettres extérieures.",
+        "Could not load the word list. Please reload the page.": "Impossible de charger la liste de mots. Rechargez la page.",
+        "Pangrams": "Pangrammes"
       },
       "uix": [
         [
           "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
           "$1 mots, $2 pangrammes, $3 points au total (avant application de la liste propre au jeu)."
+        ],
+        [
+          "^(\\d+) letters \\((\\d+)\\)$",
+          "$1 lettres ($2)"
+        ],
+        [
+          "^Likely answers \\((\\d+)\\)$",
+          "Réponses probables ($1)"
+        ],
+        [
+          "^Other valid words \\((\\d+)\\)$",
+          "Autres mots valides ($1)"
         ]
       ]
     },
@@ -1878,7 +1959,8 @@
         "Loading…": "Chargement…",
         "Find words using these tiles.": "Trouvez des mots avec ces tuiles.",
         "Result copied.": "Résultat copié.",
-        "Highest-scoring words": "Mots qui rapportent le plus"
+        "Highest-scoring words": "Mots qui rapportent le plus",
+        "Could not load the word list. Please reload the page.": "Impossible de charger la liste de mots. Rechargez la page."
       },
       "uix": [
         [
@@ -1888,6 +1970,26 @@
         [
           "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
           "Votre score : $1 sur $2 possible ($3 mots dans ce chevalet)"
+        ],
+        [
+          "^(\\S+) is already on your list\\.$",
+          "$1 figure déjà dans votre liste."
+        ],
+        [
+          "^(\\S+) uses letters that are not on your rack\\.$",
+          "$1 utilise des lettres absentes de votre chevalet."
+        ],
+        [
+          "^(\\S+) is not in our dictionary\\.$",
+          "$1 ne figure pas dans notre dictionnaire."
+        ],
+        [
+          "^(\\S+) scores (\\d+)!$",
+          "$1 rapporte $2 points !"
+        ],
+        [
+          "^LetterLoom Daily Rack (\\S+): ([\\d,.]+) of ([\\d,.]+) points, ([\\d,.]+) words$",
+          "LetterLoom : chevalet du jour $1, $2 points sur $3, $4 mots"
         ]
       ]
     }

@@ -1774,7 +1774,8 @@
         "Anagrams": "애너그램",
         "None in our list.": "저희 목록에는 없습니다.",
         "points": "점",
-        "points · Words With Friends": "점 · Words With Friends"
+        "points · Words With Friends": "점 · Words With Friends",
+        "Try the unscrambler to find valid words from these letters.": "이 글자들을 다시 배열해 유효한 단어를 찾아보세요."
       },
       "uix": [
         [
@@ -1811,8 +1812,31 @@
         "p4": "관련 도구: <a href=\"./\">글자 재배열 도구</a>, <a href=\"how-to-solve-anagrams.html\">애너그램 푸는 법</a>."
       },
       "ui": {
-        "Loading dictionary…": "사전 불러오는 중…"
-      }
+        "Loading dictionary…": "사전 불러오는 중…",
+        "Could not load the word list. Please reload the page.": "단어 목록을 불러오지 못했습니다. 페이지를 새로고침하세요.",
+        "No words match. Check for a typo.": "일치하는 단어가 없습니다. 오타가 있는지 확인하세요.",
+        "Best guesses": "최선의 시도",
+        "All matches (A–Z)": "모든 일치 단어(A–Z)",
+        "Showing first 400. Add more letters to narrow it down.": "앞의 400개만 표시합니다. 글자를 더 입력하면 범위가 좁아집니다."
+      },
+      "uix": [
+        [
+          "^1 word match\\.$",
+          "1개 단어가 일치합니다."
+        ],
+        [
+          "^([\\d,.]+) words match\\.$",
+          "$1개 단어가 일치합니다."
+        ],
+        [
+          "^Green letter (\\d+)$",
+          "초록 글자 $1"
+        ],
+        [
+          "^Yellow letters not in position (\\d+)$",
+          "$1번째 자리에 없는 노란 글자"
+        ]
+      ]
     },
     "bingo-finder": {
       "h1": "Scrabble 빙고 찾기: 7·8글자 단어",
@@ -1833,12 +1857,22 @@
         "Loading dictionary…": "사전 불러오는 중…",
         "Enter 4 to 7 tiles.": "타일을 4~7개 입력하세요.",
         "Type your tiles.": "타일을 입력하세요.",
-        "Eight-letter words through a board letter": "보드의 글자를 통과하는 8글자 단어"
+        "Eight-letter words through a board letter": "보드의 글자를 통과하는 8글자 단어",
+        "Could not load the word list. Please reload the page.": "단어 목록을 불러오지 못했습니다. 페이지를 새로고침하세요.",
+        "No words found.": "단어를 찾지 못했습니다."
       },
       "uix": [
         [
           "^(\\d)-letter word$",
           "$1글자 단어"
+        ],
+        [
+          "^Uses all (\\d+) tiles \\((\\d+)\\)$",
+          "$1개 타일 모두 사용($2)"
+        ],
+        [
+          "^Add one more letter for a (\\d+)-letter word$",
+          "글자 하나를 더 넣으면 $1글자 단어가 됩니다"
         ]
       ]
     },
@@ -1857,8 +1891,41 @@
       "ui": {
         "Loading dictionary…": "사전 불러오는 중…",
         "Enter clues for your boards.": "각 판의 단서를 입력하세요.",
-        "Best shared guesses": "공통 최선 시도"
-      }
+        "Best shared guesses": "공통 최선 시도",
+        "Could not load the word list. Please reload the page.": "단어 목록을 불러오지 못했습니다. 페이지를 새로고침하세요.",
+        "(solved)": "(해결됨)",
+        "Gray letters": "회색 글자"
+      },
+      "uix": [
+        [
+          "^Board (\\d+) green letter (\\d+)$",
+          "판 $1 초록 글자 $2"
+        ],
+        [
+          "^Board (\\d+) yellow letters not in position (\\d+)$",
+          "판 $1의 $2번째 자리에 없는 노란 글자"
+        ],
+        [
+          "^Board (\\d+) gray letters$",
+          "판 $1 회색 글자"
+        ],
+        [
+          "^Board (\\d+)$",
+          "판 $1"
+        ],
+        [
+          "^\\(1 word\\)$",
+          "(1개 단어)"
+        ],
+        [
+          "^\\(([\\d,.]+) words\\)$",
+          "($1개 단어)"
+        ],
+        [
+          "^and (\\d+) more$",
+          "외 $1개"
+        ]
+      ]
     },
     "spelling-bee-solver": {
       "h1": "Spelling Bee 해결기: 모든 단어와 팬그램",
@@ -1880,12 +1947,26 @@
       },
       "ui": {
         "Loading dictionary…": "사전 불러오는 중…",
-        "Enter the center letter and all six outer letters.": "가운데 글자와 바깥 글자 여섯 개를 모두 입력하세요."
+        "Enter the center letter and all six outer letters.": "가운데 글자와 바깥 글자 여섯 개를 모두 입력하세요.",
+        "Could not load the word list. Please reload the page.": "단어 목록을 불러오지 못했습니다. 페이지를 새로고침하세요.",
+        "Pangrams": "팬그램"
       },
       "uix": [
         [
           "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
           "총 $1개 단어, 팬그램 $2개, 합계 $3점(퍼즐 자체 단어 목록을 적용하기 전)."
+        ],
+        [
+          "^(\\d+) letters \\((\\d+)\\)$",
+          "$1글자($2개)"
+        ],
+        [
+          "^Likely answers \\((\\d+)\\)$",
+          "유력한 답($1)"
+        ],
+        [
+          "^Other valid words \\((\\d+)\\)$",
+          "기타 유효한 단어($1)"
         ]
       ]
     },
@@ -1910,7 +1991,8 @@
         "Loading…": "불러오는 중…",
         "Find words using these tiles.": "이 타일로 단어를 찾아보세요.",
         "Result copied.": "결과를 복사했습니다.",
-        "Highest-scoring words": "최고 점수 단어"
+        "Highest-scoring words": "최고 점수 단어",
+        "Could not load the word list. Please reload the page.": "단어 목록을 불러오지 못했습니다. 페이지를 새로고침하세요."
       },
       "uix": [
         [
@@ -1920,6 +2002,26 @@
         [
           "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
           "내 점수: $1점 / 가능한 최고 $2점 (이 랙의 단어 $3개)"
+        ],
+        [
+          "^(\\S+) is already on your list\\.$",
+          "$1은(는) 이미 목록에 있습니다."
+        ],
+        [
+          "^(\\S+) uses letters that are not on your rack\\.$",
+          "$1에는 랙에 없는 글자가 들어 있습니다."
+        ],
+        [
+          "^(\\S+) is not in our dictionary\\.$",
+          "$1은(는) 사전에 없습니다."
+        ],
+        [
+          "^(\\S+) scores (\\d+)!$",
+          "$1: $2점!"
+        ],
+        [
+          "^LetterLoom Daily Rack (\\S+): ([\\d,.]+) of ([\\d,.]+) points, ([\\d,.]+) words$",
+          "LetterLoom 오늘의 랙 $1: $2/$3점, $4개 단어"
         ]
       ]
     }

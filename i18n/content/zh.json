@@ -1820,7 +1820,8 @@
         "Anagrams": "同字母异序词",
         "None in our list.": "我们的词表中没有。",
         "points": "分",
-        "points · Words With Friends": "分 · Words With Friends"
+        "points · Words With Friends": "分 · Words With Friends",
+        "Try the unscrambler to find valid words from these letters.": "试试重新排列这些字母，找出有效的单词。"
       },
       "uix": [
         [
@@ -1857,8 +1858,31 @@
         "p4": "相关：<a href=\"./\">字母重组工具</a>、<a href=\"how-to-solve-anagrams.html\">如何解同字母异序词</a>。"
       },
       "ui": {
-        "Loading dictionary…": "正在加载词典…"
-      }
+        "Loading dictionary…": "正在加载词典…",
+        "Could not load the word list. Please reload the page.": "无法加载单词列表，请刷新页面。",
+        "No words match. Check for a typo.": "没有匹配的单词，请检查是否输错。",
+        "Best guesses": "最佳试词",
+        "All matches (A–Z)": "全部匹配（A–Z）",
+        "Showing first 400. Add more letters to narrow it down.": "仅显示前 400 个，输入更多字母可缩小范围。"
+      },
+      "uix": [
+        [
+          "^1 word match\\.$",
+          "1 个单词匹配。"
+        ],
+        [
+          "^([\\d,.]+) words match\\.$",
+          "$1 个单词匹配。"
+        ],
+        [
+          "^Green letter (\\d+)$",
+          "绿色字母 $1"
+        ],
+        [
+          "^Yellow letters not in position (\\d+)$",
+          "不在第 $1 位的黄色字母"
+        ]
+      ]
     },
     "bingo-finder": {
       "h1": "Scrabble Bingo 查找器：7 与 8 字母单词",
@@ -1879,12 +1903,22 @@
         "Loading dictionary…": "正在加载词典…",
         "Enter 4 to 7 tiles.": "请输入 4 到 7 张牌。",
         "Type your tiles.": "输入你的牌。",
-        "Eight-letter words through a board letter": "借棋盘上字母组成的八字母单词"
+        "Eight-letter words through a board letter": "借棋盘上字母组成的八字母单词",
+        "Could not load the word list. Please reload the page.": "无法加载单词列表，请刷新页面。",
+        "No words found.": "没有找到单词。"
       },
       "uix": [
         [
           "^(\\d)-letter word$",
           "$1 字母单词"
+        ],
+        [
+          "^Uses all (\\d+) tiles \\((\\d+)\\)$",
+          "用尽全部 $1 张牌（$2）"
+        ],
+        [
+          "^Add one more letter for a (\\d+)-letter word$",
+          "再加一个字母即可组成 $1 字母单词"
         ]
       ]
     },
@@ -1903,8 +1937,41 @@
       "ui": {
         "Loading dictionary…": "正在加载词典…",
         "Enter clues for your boards.": "请输入各棋盘的线索。",
-        "Best shared guesses": "最佳共用试词"
-      }
+        "Best shared guesses": "最佳共用试词",
+        "Could not load the word list. Please reload the page.": "无法加载单词列表，请刷新页面。",
+        "(solved)": "（已解开）",
+        "Gray letters": "灰色字母"
+      },
+      "uix": [
+        [
+          "^Board (\\d+) green letter (\\d+)$",
+          "第 $1 盘绿色字母 $2"
+        ],
+        [
+          "^Board (\\d+) yellow letters not in position (\\d+)$",
+          "第 $1 盘不在第 $2 位的黄色字母"
+        ],
+        [
+          "^Board (\\d+) gray letters$",
+          "第 $1 盘灰色字母"
+        ],
+        [
+          "^Board (\\d+)$",
+          "第 $1 盘"
+        ],
+        [
+          "^\\(1 word\\)$",
+          "（1 个单词）"
+        ],
+        [
+          "^\\(([\\d,.]+) words\\)$",
+          "（$1 个单词）"
+        ],
+        [
+          "^and (\\d+) more$",
+          "另有 $1 个"
+        ]
+      ]
     },
     "spelling-bee-solver": {
       "h1": "Spelling Bee 解题器：全部单词与全字母词",
@@ -1926,12 +1993,26 @@
       },
       "ui": {
         "Loading dictionary…": "正在加载词典…",
-        "Enter the center letter and all six outer letters.": "请输入中心字母和全部六个外围字母。"
+        "Enter the center letter and all six outer letters.": "请输入中心字母和全部六个外围字母。",
+        "Could not load the word list. Please reload the page.": "无法加载单词列表，请刷新页面。",
+        "Pangrams": "全字母词"
       },
       "uix": [
         [
           "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
           "共 $1 个单词、$2 个全字母词，合计 $3 分（在套用游戏自有词表之前）。"
+        ],
+        [
+          "^(\\d+) letters \\((\\d+)\\)$",
+          "$1 字母（$2）"
+        ],
+        [
+          "^Likely answers \\((\\d+)\\)$",
+          "可能答案（$1）"
+        ],
+        [
+          "^Other valid words \\((\\d+)\\)$",
+          "其他有效单词（$1）"
         ]
       ]
     },
@@ -1956,7 +2037,8 @@
         "Loading…": "正在加载…",
         "Find words using these tiles.": "用这些牌找出单词。",
         "Result copied.": "成绩已复制。",
-        "Highest-scoring words": "得分最高的单词"
+        "Highest-scoring words": "得分最高的单词",
+        "Could not load the word list. Please reload the page.": "无法加载单词列表，请刷新页面。"
       },
       "uix": [
         [
@@ -1966,6 +2048,26 @@
         [
           "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
           "你的得分：$1，满分 $2（此牌架共 $3 个单词）"
+        ],
+        [
+          "^(\\S+) is already on your list\\.$",
+          "$1 已在你的列表中。"
+        ],
+        [
+          "^(\\S+) uses letters that are not on your rack\\.$",
+          "$1 使用了牌架上没有的字母。"
+        ],
+        [
+          "^(\\S+) is not in our dictionary\\.$",
+          "我们的词典中没有 $1。"
+        ],
+        [
+          "^(\\S+) scores (\\d+)!$",
+          "$1 得 $2 分！"
+        ],
+        [
+          "^LetterLoom Daily Rack (\\S+): ([\\d,.]+) of ([\\d,.]+) points, ([\\d,.]+) words$",
+          "LetterLoom 每日牌架 $1：$2/$3 分，共 $4 个单词"
         ]
       ]
     }

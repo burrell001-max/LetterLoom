@@ -1742,7 +1742,8 @@
         "Anagrams": "Anagrammen",
         "None in our list.": "Geen in onze lijst.",
         "points": "punten",
-        "points · Words With Friends": "punten · Words With Friends"
+        "points · Words With Friends": "punten · Words With Friends",
+        "Try the unscrambler to find valid words from these letters.": "Probeer deze letters door elkaar te husselen om geldige woorden te vinden."
       },
       "uix": [
         [
@@ -1779,8 +1780,31 @@
         "p4": "Ook handig: <a href=\"./\">woorden ontcijferen</a>, <a href=\"how-to-solve-anagrams.html\">anagrammen oplossen</a>."
       },
       "ui": {
-        "Loading dictionary…": "Woordenboek laden…"
-      }
+        "Loading dictionary…": "Woordenboek laden…",
+        "Could not load the word list. Please reload the page.": "De woordenlijst kon niet worden geladen. Herlaad de pagina.",
+        "No words match. Check for a typo.": "Geen woorden gevonden. Controleer op een typefout.",
+        "Best guesses": "Beste pogingen",
+        "All matches (A–Z)": "Alle treffers (A–Z)",
+        "Showing first 400. Add more letters to narrow it down.": "De eerste 400 worden getoond. Voer meer letters in om de lijst te verkleinen."
+      },
+      "uix": [
+        [
+          "^1 word match\\.$",
+          "1 woord komt overeen."
+        ],
+        [
+          "^([\\d,.]+) words match\\.$",
+          "$1 woorden komen overeen."
+        ],
+        [
+          "^Green letter (\\d+)$",
+          "Groene letter $1"
+        ],
+        [
+          "^Yellow letters not in position (\\d+)$",
+          "Gele letters niet op positie $1"
+        ]
+      ]
     },
     "bingo-finder": {
       "h1": "Scrabble-bingozoeker: woorden van 7 en 8 letters",
@@ -1801,12 +1825,22 @@
         "Loading dictionary…": "Woordenboek laden…",
         "Enter 4 to 7 tiles.": "Voer 4 tot 7 stenen in.",
         "Type your tiles.": "Typ je stenen.",
-        "Eight-letter words through a board letter": "Woorden van acht letters door een bordletter"
+        "Eight-letter words through a board letter": "Woorden van acht letters door een bordletter",
+        "Could not load the word list. Please reload the page.": "De woordenlijst kon niet worden geladen. Herlaad de pagina.",
+        "No words found.": "Geen woorden gevonden."
       },
       "uix": [
         [
           "^(\\d)-letter word$",
           "woord van $1 letters"
+        ],
+        [
+          "^Uses all (\\d+) tiles \\((\\d+)\\)$",
+          "Met alle $1 stenen ($2)"
+        ],
+        [
+          "^Add one more letter for a (\\d+)-letter word$",
+          "Voeg nog een letter toe voor een woord van $1 letters"
         ]
       ]
     },
@@ -1825,8 +1859,41 @@
       "ui": {
         "Loading dictionary…": "Woordenboek laden…",
         "Enter clues for your boards.": "Voer de aanwijzingen voor je borden in.",
-        "Best shared guesses": "Beste gedeelde pogingen"
-      }
+        "Best shared guesses": "Beste gedeelde pogingen",
+        "Could not load the word list. Please reload the page.": "De woordenlijst kon niet worden geladen. Herlaad de pagina.",
+        "(solved)": "(opgelost)",
+        "Gray letters": "Grijze letters"
+      },
+      "uix": [
+        [
+          "^Board (\\d+) green letter (\\d+)$",
+          "Bord $1, groene letter $2"
+        ],
+        [
+          "^Board (\\d+) yellow letters not in position (\\d+)$",
+          "Bord $1, gele letters niet op positie $2"
+        ],
+        [
+          "^Board (\\d+) gray letters$",
+          "Bord $1, grijze letters"
+        ],
+        [
+          "^Board (\\d+)$",
+          "Bord $1"
+        ],
+        [
+          "^\\(1 word\\)$",
+          "(1 woord)"
+        ],
+        [
+          "^\\(([\\d,.]+) words\\)$",
+          "($1 woorden)"
+        ],
+        [
+          "^and (\\d+) more$",
+          "en nog $1"
+        ]
+      ]
     },
     "spelling-bee-solver": {
       "h1": "Spelling Bee-oplosser: alle woorden en de pangram",
@@ -1848,12 +1915,26 @@
       },
       "ui": {
         "Loading dictionary…": "Woordenboek laden…",
-        "Enter the center letter and all six outer letters.": "Voer de middelste letter en alle zes buitenste letters in."
+        "Enter the center letter and all six outer letters.": "Voer de middelste letter en alle zes buitenste letters in.",
+        "Could not load the word list. Please reload the page.": "De woordenlijst kon niet worden geladen. Herlaad de pagina.",
+        "Pangrams": "Pangrammen"
       },
       "uix": [
         [
           "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
           "$1 woorden, $2 pangrammen, $3 punten in totaal (voordat de eigen woordenlijst van de puzzel wordt toegepast)."
+        ],
+        [
+          "^(\\d+) letters \\((\\d+)\\)$",
+          "$1 letters ($2)"
+        ],
+        [
+          "^Likely answers \\((\\d+)\\)$",
+          "Waarschijnlijke antwoorden ($1)"
+        ],
+        [
+          "^Other valid words \\((\\d+)\\)$",
+          "Andere geldige woorden ($1)"
         ]
       ]
     },
@@ -1878,7 +1959,8 @@
         "Loading…": "Laden…",
         "Find words using these tiles.": "Vind woorden met deze stenen.",
         "Result copied.": "Resultaat gekopieerd.",
-        "Highest-scoring words": "Woorden met de hoogste score"
+        "Highest-scoring words": "Woorden met de hoogste score",
+        "Could not load the word list. Please reload the page.": "De woordenlijst kon niet worden geladen. Herlaad de pagina."
       },
       "uix": [
         [
@@ -1888,6 +1970,26 @@
         [
           "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
           "Jouw score: $1 van $2 mogelijk ($3 woorden op dit letterrek)"
+        ],
+        [
+          "^(\\S+) is already on your list\\.$",
+          "$1 staat al op je lijst."
+        ],
+        [
+          "^(\\S+) uses letters that are not on your rack\\.$",
+          "$1 gebruikt letters die niet op je letterrek liggen."
+        ],
+        [
+          "^(\\S+) is not in our dictionary\\.$",
+          "$1 staat niet in ons woordenboek."
+        ],
+        [
+          "^(\\S+) scores (\\d+)!$",
+          "$1 levert $2 punten op!"
+        ],
+        [
+          "^LetterLoom Daily Rack (\\S+): ([\\d,.]+) of ([\\d,.]+) points, ([\\d,.]+) words$",
+          "LetterLoom: letterrek van de dag $1, $2 van $3 punten, $4 woorden"
         ]
       ]
     }

@@ -1742,7 +1742,8 @@
         "Anagrams": "अनाग्राम",
         "None in our list.": "हमारी सूची में कोई नहीं।",
         "points": "अंक",
-        "points · Words With Friends": "अंक · Words With Friends"
+        "points · Words With Friends": "अंक · Words With Friends",
+        "Try the unscrambler to find valid words from these letters.": "इन अक्षरों को फिर से मिलाकर मान्य शब्द खोजें।"
       },
       "uix": [
         [
@@ -1779,8 +1780,31 @@
         "p4": "संबंधित: <a href=\"./\">अक्षरों को सुलझाने वाला उपकरण</a>, <a href=\"how-to-solve-anagrams.html\">अनाग्राम कैसे हल करें</a>।"
       },
       "ui": {
-        "Loading dictionary…": "शब्दकोश लोड हो रहा है…"
-      }
+        "Loading dictionary…": "शब्दकोश लोड हो रहा है…",
+        "Could not load the word list. Please reload the page.": "शब्द सूची लोड नहीं हो सकी। कृपया पृष्ठ फिर से लोड करें।",
+        "No words match. Check for a typo.": "कोई शब्द नहीं मिला। वर्तनी की गलती जाँचें।",
+        "Best guesses": "सर्वश्रेष्ठ प्रयास",
+        "All matches (A–Z)": "सभी मिलते शब्द (A–Z)",
+        "Showing first 400. Add more letters to narrow it down.": "पहले 400 दिखाए जा रहे हैं। दायरा छोटा करने के लिए और अक्षर लिखें।"
+      },
+      "uix": [
+        [
+          "^1 word match\\.$",
+          "1 शब्द मिलता है।"
+        ],
+        [
+          "^([\\d,.]+) words match\\.$",
+          "$1 शब्द मिलते हैं।"
+        ],
+        [
+          "^Green letter (\\d+)$",
+          "हरा अक्षर $1"
+        ],
+        [
+          "^Yellow letters not in position (\\d+)$",
+          "$1 स्थान पर नहीं आने वाले पीले अक्षर"
+        ]
+      ]
     },
     "bingo-finder": {
       "h1": "Scrabble बिंगो खोजक: 7 और 8 अक्षरों के शब्द",
@@ -1801,12 +1825,22 @@
         "Loading dictionary…": "शब्दकोश लोड हो रहा है…",
         "Enter 4 to 7 tiles.": "4 से 7 टाइलें लिखें।",
         "Type your tiles.": "अपनी टाइलें लिखें।",
-        "Eight-letter words through a board letter": "बोर्ड के एक अक्षर के आर-पार आठ अक्षरों के शब्द"
+        "Eight-letter words through a board letter": "बोर्ड के एक अक्षर के आर-पार आठ अक्षरों के शब्द",
+        "Could not load the word list. Please reload the page.": "शब्द सूची लोड नहीं हो सकी। कृपया पृष्ठ फिर से लोड करें।",
+        "No words found.": "कोई शब्द नहीं मिला।"
       },
       "uix": [
         [
           "^(\\d)-letter word$",
           "$1 अक्षरों का शब्द"
+        ],
+        [
+          "^Uses all (\\d+) tiles \\((\\d+)\\)$",
+          "सभी $1 टाइलों का उपयोग ($2)"
+        ],
+        [
+          "^Add one more letter for a (\\d+)-letter word$",
+          "एक और अक्षर जोड़ें तो $1 अक्षरों का शब्द बनेगा"
         ]
       ]
     },
@@ -1825,8 +1859,41 @@
       "ui": {
         "Loading dictionary…": "शब्दकोश लोड हो रहा है…",
         "Enter clues for your boards.": "अपने बोर्डों के संकेत लिखें।",
-        "Best shared guesses": "साझा सर्वश्रेष्ठ प्रयास"
-      }
+        "Best shared guesses": "साझा सर्वश्रेष्ठ प्रयास",
+        "Could not load the word list. Please reload the page.": "शब्द सूची लोड नहीं हो सकी। कृपया पृष्ठ फिर से लोड करें।",
+        "(solved)": "(हल हो गया)",
+        "Gray letters": "धूसर अक्षर"
+      },
+      "uix": [
+        [
+          "^Board (\\d+) green letter (\\d+)$",
+          "बोर्ड $1 का हरा अक्षर $2"
+        ],
+        [
+          "^Board (\\d+) yellow letters not in position (\\d+)$",
+          "बोर्ड $1 के $2 स्थान पर नहीं आने वाले पीले अक्षर"
+        ],
+        [
+          "^Board (\\d+) gray letters$",
+          "बोर्ड $1 के धूसर अक्षर"
+        ],
+        [
+          "^Board (\\d+)$",
+          "बोर्ड $1"
+        ],
+        [
+          "^\\(1 word\\)$",
+          "(1 शब्द)"
+        ],
+        [
+          "^\\(([\\d,.]+) words\\)$",
+          "($1 शब्द)"
+        ],
+        [
+          "^and (\\d+) more$",
+          "और $1"
+        ]
+      ]
     },
     "spelling-bee-solver": {
       "h1": "Spelling Bee सॉल्वर: सभी शब्द और पैनग्राम",
@@ -1848,12 +1915,26 @@
       },
       "ui": {
         "Loading dictionary…": "शब्दकोश लोड हो रहा है…",
-        "Enter the center letter and all six outer letters.": "बीच का अक्षर और सभी छह बाहरी अक्षर लिखें।"
+        "Enter the center letter and all six outer letters.": "बीच का अक्षर और सभी छह बाहरी अक्षर लिखें।",
+        "Could not load the word list. Please reload the page.": "शब्द सूची लोड नहीं हो सकी। कृपया पृष्ठ फिर से लोड करें।",
+        "Pangrams": "पैनग्राम"
       },
       "uix": [
         [
           "^(\\d+) words, (\\d+) pangrams?, (.+) points in total \\(before the puzzle's own word list is applied\\)\\.$",
           "कुल $1 शब्द, $2 पैनग्राम, $3 अंक (पहेली की अपनी शब्द सूची लागू करने से पहले)।"
+        ],
+        [
+          "^(\\d+) letters \\((\\d+)\\)$",
+          "$1 अक्षर ($2)"
+        ],
+        [
+          "^Likely answers \\((\\d+)\\)$",
+          "संभावित उत्तर ($1)"
+        ],
+        [
+          "^Other valid words \\((\\d+)\\)$",
+          "अन्य मान्य शब्द ($1)"
         ]
       ]
     },
@@ -1878,7 +1959,8 @@
         "Loading…": "लोड हो रहा है…",
         "Find words using these tiles.": "इन टाइलों से शब्द खोजें।",
         "Result copied.": "नतीजा कॉपी हो गया।",
-        "Highest-scoring words": "सबसे ज़्यादा अंक वाले शब्द"
+        "Highest-scoring words": "सबसे ज़्यादा अंक वाले शब्द",
+        "Could not load the word list. Please reload the page.": "शब्द सूची लोड नहीं हो सकी। कृपया पृष्ठ फिर से लोड करें।"
       },
       "uix": [
         [
@@ -1888,6 +1970,26 @@
         [
           "^Your score: (.+) of (.+) possible \\((.+) words in this rack\\)$",
           "आपका अंक: $1, $2 संभव में से (इस रैक में $3 शब्द)"
+        ],
+        [
+          "^(\\S+) is already on your list\\.$",
+          "$1 पहले से आपकी सूची में है।"
+        ],
+        [
+          "^(\\S+) uses letters that are not on your rack\\.$",
+          "$1 में ऐसे अक्षर हैं जो आपके रैक पर नहीं हैं।"
+        ],
+        [
+          "^(\\S+) is not in our dictionary\\.$",
+          "$1 हमारे शब्दकोश में नहीं है।"
+        ],
+        [
+          "^(\\S+) scores (\\d+)!$",
+          "$1 से $2 अंक!"
+        ],
+        [
+          "^LetterLoom Daily Rack (\\S+): ([\\d,.]+) of ([\\d,.]+) points, ([\\d,.]+) words$",
+          "LetterLoom रोज़ का रैक $1: $2/$3 अंक, $4 शब्द"
         ]
       ]
     }
