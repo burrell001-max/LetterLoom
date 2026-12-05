@@ -132,7 +132,7 @@ def build(code, d, chrome, src, solver):
 
     # 6. language dropdown, and the tools menu that sits beside it
     t = re.sub(r'<details class="ll-lang">[\s\S]*?</details>', lang_dd(code, d), t, count=1)
-    t = re.sub(r'<nav class="ll-nav">[\s\S]*?</nav>',
+    t = re.sub(r'<nav class="ll-nav"[^>]*>[\s\S]*?</nav>',
                lambda m: seo_build.nav_html(dict(chrome, all=chrome['foot'][0])),
                t, count=1)
 
