@@ -30,6 +30,9 @@ import glob
 from html import escape
 from urllib.parse import quote
 
+# The single source of truth for the tool list (see tools.py).
+from tools import TOOLS as TOOL_DATA
+
 PUB = 'ca-pub-5783852883880667'
 ADSENSE_SRC = ('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                '?client=' + PUB)
@@ -208,29 +211,34 @@ CANON_RE = re.compile(r'<link\s+rel=["\']canonical["\']\s+href=["\'](.*?)["\']',
 ROBOTS_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\']([^"\']*)', re.I)
 FOOTNAV_RE = re.compile(r'<nav\s+aria-label=["\']Footer["\']\s*>.*?</nav>', re.I | re.S)
 HEADER_RE = re.compile(r'<header[^>]*>', re.I)
-# The header's tool menu. English labels live in the markup and lang.js
-# relabels them from C[code].toolNames, keyed by href, so this list can grow
-# without editing a translation that is already written.
-TOOLS = [
-    ('index.html', 'Word Unscrambler'),
-    ('word-checker.html', 'Word Checker'),
-    ('wordle-solver.html', 'Wordle Solver'),
-    ('quordle-solver.html', 'Quordle Solver'),
-    ('spelling-bee-solver.html', 'Spelling Bee Solver'),
-    ('boggle-solver.html', 'Boggle Solver'),
-    ('bingo-finder.html', 'Bingo Finder'),
-    ('daily-rack.html', 'Daily Rack'),
-    ('letter-counter.html', 'Letter Counter'),
-    ('scrabble-score-calculator.html', 'Scrabble Score Calculator'),
-    ('tile-bag.html', 'Tile Bag'),
-    ('word-ladder.html', 'Word Ladder'),
-    ('word-lists.html', 'Word Lists'),
-]
+# The tool list comes from tools.py: the header menu below and the home
+# page cards (home_cards) are both generated from it, so a new tool is one
+# edit there plus its translations (lang.js label, lang-new.js card copy).
+TOOLS = [(t['href'], t['menu']) for t in TOOL_DATA]
 GUIDES_RE = re.compile(r'<a[^>]*class="hdr-guides"[^>]*>.*?</a>', re.I | re.S)
 NAV_RE = re.compile(r'<nav class="ll-nav"[^>]*>[\s\S]*?</nav>', re.I)
 WRAP_START = '<div class="ll-hdr-end">'
 WRAP_END = '</div><!-- ll:nav:end -->'
 WRAP_END_RE = re.compile(r'</div>\s*<!-- ll:nav:end -->\s*\Z')
+
+
+CARD_A = ('<a href="%s" style="display:block;background:var(--card);'
+          'border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;'
+          'margin-top:.5rem;color:var(--fg)"><b>%s</b><br>'
+          '<span style="color:var(--mut)">%s</span></a>')
+# The home page's tool cards run from the "More free word tools" heading to the
+# guides heading. They are rebuilt from tools.py on every run, so the cards and
+# the header menu cannot list different tools.
+HOME_TOOLS_RE = re.compile(
+    r'(<section id="ll-tools"[^>]*>\s*<h2[^>]*>More free word tools</h2>)'
+    r'.*?(<h2[^>]*>Guides and word lists</h2>)', re.S)
+
+
+def home_cards():
+    """The home page tool cards, from the header menu's list."""
+    return ''.join(CARD_A % (escape(t['href'], quote=True),
+                             escape(t['card'][0]), escape(t['card'][1]))
+                   for t in TOOL_DATA if t['card'])
 
 
 def nav_html(labels=None, prefix='', lang=None, guides_href=None):
@@ -562,6 +570,11 @@ def process(path):
         page_title = page_title.replace(' | LetterLoom', '').strip() or SITE
         t = FOOTNAV_RE.sub(canonical_footer() + social_row(page_canon, page_title),
                            t, count=1)
+
+    # home page tool cards, from the same list as the header menu
+    if pid == 'home':
+        t = HOME_TOOLS_RE.sub(
+            lambda m: m.group(1) + home_cards() + m.group(2), t, count=1)
 
     # language tab bar (real links, no JS needed) and hreflang for translated pages
     t = add_alternates(t, path)

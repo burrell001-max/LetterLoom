@@ -77,20 +77,13 @@
           nav: 'फ़ुटर लिंक', themeLabel: 'थीम बदलें', top: 'गाइड', share: 'साझा करें',
           foot: ['टूल और गाइड', 'हमारे बारे में', 'संपर्क', 'शब्द सूचियाँ', 'श्रेय', 'गोपनीयता नीति', 'कुकी नीति', 'उपयोग की शर्तें'] }
   };
-  /* Header tools menu, one entry per language. `items` is keyed by href and
-   * not by position, so seo_build.TOOLS can grow without invalidating a
+  /* Header tools menu labels, one entry per language. English is not
+   * repeated here: its labels are the ones tools.py writes into the markup,
+   * so a new tool needs no English entry at all. `items` is keyed by href
+   * and not by position, so the menu can grow without invalidating a
    * translation that is already written. Game names stay as brands; the
    * descriptive words around them are translated. */
   var TL = {
-    en: { tools: 'Tools', guides: 'Guides', items: {
-      'index.html': 'Word Unscrambler', 'word-checker.html': 'Word Checker',
-      'wordle-solver.html': 'Wordle Solver', 'quordle-solver.html': 'Quordle Solver',
-      'spelling-bee-solver.html': 'Spelling Bee Solver', 'bingo-finder.html': 'Bingo Finder',
-      'letter-counter.html': 'Letter Counter',
-      'scrabble-score-calculator.html': 'Scrabble Score Calculator',
-      'boggle-solver.html': 'Boggle Solver', 'daily-rack.html': 'Daily Rack',
-      'tile-bag.html': 'Tile Bag',
-      'word-ladder.html': 'Word Ladder', 'word-lists.html': 'Word Lists' } },
     es: { tools: 'Herramientas', guides: 'Guías', items: {
       'index.html': 'Desordenador de palabras', 'word-checker.html': 'Verificador de palabras',
       'wordle-solver.html': 'Solucionador de Wordle', 'quordle-solver.html': 'Solucionador de Quordle',
