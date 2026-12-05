@@ -88,6 +88,8 @@
       'spelling-bee-solver.html': 'Spelling Bee Solver', 'bingo-finder.html': 'Bingo Finder',
       'letter-counter.html': 'Letter Counter',
       'scrabble-score-calculator.html': 'Scrabble Score Calculator',
+      'boggle-solver.html': 'Boggle Solver', 'daily-rack.html': 'Daily Rack',
+      'tile-bag.html': 'Tile Bag',
       'word-ladder.html': 'Word Ladder', 'word-lists.html': 'Word Lists' } },
     es: { tools: 'Herramientas', guides: 'Guías', items: {
       'index.html': 'Desordenador de palabras', 'word-checker.html': 'Verificador de palabras',
@@ -95,6 +97,8 @@
       'spelling-bee-solver.html': 'Solucionador de Spelling Bee', 'bingo-finder.html': 'Buscador de bingos',
       'letter-counter.html': 'Contador de letras',
       'scrabble-score-calculator.html': 'Calculadora de puntos de Scrabble',
+      'boggle-solver.html': 'Solucionador de Boggle', 'daily-rack.html': 'Rack diario',
+      'tile-bag.html': 'Bolsa de fichas',
       'word-ladder.html': 'Escalera de palabras', 'word-lists.html': 'Listas de palabras' } },
     fr: { tools: 'Outils', guides: 'Guides', items: {
       'index.html': 'Débloqueur de mots', 'word-checker.html': 'Vérificateur de mots',
@@ -102,6 +106,8 @@
       'spelling-bee-solver.html': 'Solveur Spelling Bee', 'bingo-finder.html': 'Chercheur de bingos',
       'letter-counter.html': 'Compteur de lettres',
       'scrabble-score-calculator.html': 'Calculateur de points Scrabble',
+      'boggle-solver.html': 'Solveur Boggle', 'daily-rack.html': 'Chevalet du jour',
+      'tile-bag.html': 'Sac de lettres',
       'word-ladder.html': 'Échelle de mots', 'word-lists.html': 'Listes de mots' } },
     de: { tools: 'Werkzeuge', guides: 'Ratgeber', items: {
       'index.html': 'Wortentschlüssler', 'word-checker.html': 'Wortprüfer',
@@ -109,6 +115,8 @@
       'spelling-bee-solver.html': 'Spelling-Bee-Löser', 'bingo-finder.html': 'Bingo-Finder',
       'letter-counter.html': 'Buchstabenzähler',
       'scrabble-score-calculator.html': 'Scrabble-Punkterechner',
+      'boggle-solver.html': 'Boggle-Löser', 'daily-rack.html': 'Tägliches Bänkchen',
+      'tile-bag.html': 'Steinbeutel',
       'word-ladder.html': 'Wortleiter', 'word-lists.html': 'Wortlisten' } },
     pt: { tools: 'Ferramentas', guides: 'Guias', items: {
       'index.html': 'Desembaralhador de palavras', 'word-checker.html': 'Verificador de palavras',
@@ -116,6 +124,8 @@
       'spelling-bee-solver.html': 'Solucionador de Spelling Bee', 'bingo-finder.html': 'Localizador de bingos',
       'letter-counter.html': 'Contador de letras',
       'scrabble-score-calculator.html': 'Calculadora de pontos de Scrabble',
+      'boggle-solver.html': 'Solucionador de Boggle', 'daily-rack.html': 'Rack diário',
+      'tile-bag.html': 'Saco de peças',
       'word-ladder.html': 'Escada de palavras', 'word-lists.html': 'Listas de palavras' } },
     it: { tools: 'Strumenti', guides: 'Guide', items: {
       'index.html': 'Anagrammatore', 'word-checker.html': 'Verificatore di parole',
@@ -123,6 +133,8 @@
       'spelling-bee-solver.html': 'Risolutore Spelling Bee', 'bingo-finder.html': 'Cercatore di bingo',
       'letter-counter.html': 'Contatore di lettere',
       'scrabble-score-calculator.html': 'Calcolatore di punti Scrabble',
+      'boggle-solver.html': 'Risolutore Boggle', 'daily-rack.html': 'Rastrelliera del giorno',
+      'tile-bag.html': 'Sacchetto delle tessere',
       'word-ladder.html': 'Scala di parole', 'word-lists.html': 'Elenchi di parole' } },
     nl: { tools: 'Tools', guides: 'Gidsen', items: {
       'index.html': 'Woordontwarner', 'word-checker.html': 'Woordcontrole',
@@ -130,6 +142,8 @@
       'spelling-bee-solver.html': 'Spelling Bee-oplosser', 'bingo-finder.html': 'Bingozocker',
       'letter-counter.html': 'Letterteller',
       'scrabble-score-calculator.html': 'Scrabble-puntenberekenaar',
+      'boggle-solver.html': 'Boggle-oplosser', 'daily-rack.html': 'Dagelijks rekje',
+      'tile-bag.html': 'Letterzak',
       'word-ladder.html': 'Woordladder', 'word-lists.html': 'Woordenlijsten' } },
     zh: { tools: '工具', guides: '指南', items: {
       'index.html': '单词解析器', 'word-checker.html': '单词检查器',
@@ -137,6 +151,8 @@
       'spelling-bee-solver.html': 'Spelling Bee 求解器', 'bingo-finder.html': 'Bingo 查找器',
       'letter-counter.html': '字母计数器',
       'scrabble-score-calculator.html': 'Scrabble 计分器',
+      'boggle-solver.html': 'Boggle 求解器', 'daily-rack.html': '每日字牌',
+      'tile-bag.html': '字母袋',
       'word-ladder.html': '单词接龙', 'word-lists.html': '单词列表' } },
     ja: { tools: 'ツール', guides: 'ガイド', items: {
       'index.html': '単語アナグラム解除', 'word-checker.html': '単語チェッカー',
@@ -144,6 +160,8 @@
       'spelling-bee-solver.html': 'Spelling Bee ソルバー', 'bingo-finder.html': 'ビンゴ検索',
       'letter-counter.html': '文字カウンター',
       'scrabble-score-calculator.html': 'Scrabble 得点計算',
+      'boggle-solver.html': 'Boggle ソルバー', 'daily-rack.html': '今日のラック',
+      'tile-bag.html': 'タイルバッグ',
       'word-ladder.html': '単語しりとり', 'word-lists.html': '単語リスト' } },
     ko: { tools: '도구', guides: '가이드', items: {
       'index.html': '단어 해독기', 'word-checker.html': '단어 검사기',
@@ -151,6 +169,8 @@
       'spelling-bee-solver.html': 'Spelling Bee 해결사', 'bingo-finder.html': '빙고 찾기',
       'letter-counter.html': '글자 수 세기',
       'scrabble-score-calculator.html': 'Scrabble 점수 계산기',
+      'boggle-solver.html': 'Boggle 해결사', 'daily-rack.html': '오늘의 타일',
+      'tile-bag.html': '타일 주머니',
       'word-ladder.html': '단어 사다리', 'word-lists.html': '단어 목록' } },
     hi: { tools: 'टूल', guides: 'गाइड', items: {
       'index.html': 'शब्द अनस्क्रैम्बलर', 'word-checker.html': 'शब्द जाँच',
@@ -158,6 +178,8 @@
       'spelling-bee-solver.html': 'Spelling Bee सॉल्वर', 'bingo-finder.html': 'बिंगो खोज',
       'letter-counter.html': 'अक्षर गणक',
       'scrabble-score-calculator.html': 'Scrabble स्कोर कैलकुलेटर',
+      'boggle-solver.html': 'Boggle सॉल्वर', 'daily-rack.html': 'दैनिक रैक',
+      'tile-bag.html': 'टाइल बैग',
       'word-ladder.html': 'शब्द सीढ़ी', 'word-lists.html': 'शब्द सूचियाँ' } },
     ar: { tools: 'الأدوات', guides: 'الأدلة', items: {
       'index.html': 'مفكك الكلمات', 'word-checker.html': 'مدقق الكلمات',
@@ -165,6 +187,8 @@
       'spelling-bee-solver.html': 'حلّال Spelling Bee', 'bingo-finder.html': 'باحث البينغو',
       'letter-counter.html': 'عدّاد الحروف',
       'scrabble-score-calculator.html': 'حاسبة نقاط Scrabble',
+      'boggle-solver.html': 'حلّال Boggle', 'daily-rack.html': 'رفّ اليوم',
+      'tile-bag.html': 'حقيبة الحروف',
       'word-ladder.html': 'سلّم الكلمات', 'word-lists.html': 'قوائم الكلمات' } }
   };
   for (var lk in TL) {

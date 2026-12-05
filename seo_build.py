@@ -80,7 +80,7 @@ header{display:flex;align-items:center;gap:.5rem}
 .ll-tools-menu a:hover,.ll-tools-menu a:focus-visible{background:var(--bg)}
 .ll-lang-menu a:hover,.ll-lang-menu a:focus-visible{background:var(--bg)}
 .ll-lang-menu a[aria-current="true"]{background:var(--acc);color:#fff;font-weight:700}
-@media (max-width:560px){.ll-tools-menu,.ll-lang-menu{position:fixed;top:auto;inset-inline:.7rem;min-width:0;max-width:none;max-height:min(70vh,26rem)}}
+@media (max-width:560px){.ll-tools-menu,.ll-lang-menu{position:fixed;top:auto;inset-inline:.7rem;min-width:0;max-width:none;max-height:min(70vh,30rem)}}
 @media(max-width:380px){.ll-brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .ft-social{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin-top:.75rem;font-size:.8rem}
 .ft-social-label{color:var(--mut);font-weight:700}
@@ -217,9 +217,12 @@ TOOLS = [
     ('wordle-solver.html', 'Wordle Solver'),
     ('quordle-solver.html', 'Quordle Solver'),
     ('spelling-bee-solver.html', 'Spelling Bee Solver'),
+    ('boggle-solver.html', 'Boggle Solver'),
     ('bingo-finder.html', 'Bingo Finder'),
+    ('daily-rack.html', 'Daily Rack'),
     ('letter-counter.html', 'Letter Counter'),
     ('scrabble-score-calculator.html', 'Scrabble Score Calculator'),
+    ('tile-bag.html', 'Tile Bag'),
     ('word-ladder.html', 'Word Ladder'),
     ('word-lists.html', 'Word Lists'),
 ]
