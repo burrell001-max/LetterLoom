@@ -28,6 +28,7 @@ import re
 import sys
 import glob
 from html import escape
+from urllib.parse import quote
 
 PUB = 'ca-pub-5783852883880667'
 ADSENSE_SRC = ('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
@@ -58,24 +59,72 @@ LANG_CSS = """<style>
 html.ll-pending body{visibility:hidden}
 .ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 header{display:flex;align-items:center;gap:.5rem}
-.hdr-guides{display:inline-flex;align-items:center;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .55rem;border:1px solid transparent;border-radius:999px;color:var(--fg);text-decoration:none;white-space:nowrap;margin-inline-start:.15rem}
+.ll-hdr-end{display:flex;align-items:center;gap:.35rem;margin-inline-start:auto;min-width:0}
+.ll-nav{display:flex;align-items:center;gap:.3rem;min-width:0}
+.hdr-guides{display:inline-flex;align-items:center;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .55rem;border:1px solid transparent;border-radius:999px;color:var(--fg);text-decoration:none;white-space:nowrap}
 .hdr-guides:hover,.hdr-guides:focus-visible{border-color:var(--line);background:var(--card);color:var(--fg)}
-@media (max-width:480px){header{flex-wrap:wrap;row-gap:.4rem}.hdr-guides{order:9;flex-basis:100%;margin-inline-start:0;font-size:.78rem;padding:.2rem 0}}
-@media (min-width:481px){.hdr-guides{order:0}}
-.ll-lang{position:relative;margin-left:auto;z-index:40}
-.ll-lang>summary{display:inline-flex;align-items:center;gap:.35rem;list-style:none;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);white-space:nowrap}
-.ll-lang>summary::-webkit-details-marker{display:none}
-.ll-lang>summary::marker{content:""}
-.ll-lang>summary:hover,.ll-lang[open]>summary{border-color:var(--acc)}
-.ll-lang>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:480px){.hdr-guides,.ll-tools>summary,.ll-lang>summary{font-size:.78rem;padding:.28rem .5rem}}
+@media (max-width:430px){header{flex-wrap:wrap;row-gap:.4rem}.ll-hdr-end{flex:1 0 100%;justify-content:flex-end}.ll-tools-menu,.ll-lang-menu{min-width:11.5rem}}
+.ll-tools{position:relative;z-index:41}
+.ll-lang{position:relative;z-index:40}
+.ll-tools>summary,.ll-lang>summary{display:inline-flex;align-items:center;gap:.35rem;list-style:none;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);white-space:nowrap}
+.ll-tools>summary::-webkit-details-marker,.ll-lang>summary::-webkit-details-marker{display:none}
+.ll-tools>summary::marker,.ll-lang>summary::marker{content:""}
+.ll-tools>summary:hover,.ll-tools[open]>summary,.ll-lang>summary:hover,.ll-lang[open]>summary{border-color:var(--acc)}
+.ll-tools>summary:focus-visible,.ll-lang>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ll-arrow{width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .15s}
-.ll-lang[open] .ll-arrow{transform:rotate(-135deg) translate(-1px,-1px)}
-.ll-lang-menu{position:absolute;top:calc(100% + .35rem);right:0;min-width:11.5rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.ll-tools[open] .ll-arrow,.ll-lang[open] .ll-arrow{transform:rotate(-135deg) translate(-1px,-1px)}
+.ll-tools-menu,.ll-lang-menu{position:absolute;top:calc(100% + .35rem);inset-inline-end:0;min-width:13rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
 .ll-lang-menu a{display:block;padding:.45rem .6rem;border-radius:8px;font-size:.875rem;line-height:1.25;color:var(--fg);text-decoration:none;white-space:nowrap}
+.ll-tools-menu a{display:block;padding:.45rem .6rem;border-radius:8px;font-size:.875rem;line-height:1.3;color:var(--fg);text-decoration:none}
+.ll-tools-menu a:hover,.ll-tools-menu a:focus-visible{background:var(--bg)}
 .ll-lang-menu a:hover,.ll-lang-menu a:focus-visible{background:var(--bg)}
 .ll-lang-menu a[aria-current="true"]{background:var(--acc);color:#fff;font-weight:700}
+@media (max-width:560px){.ll-tools-menu,.ll-lang-menu{position:fixed;top:auto;inset-inline:.7rem;min-width:0;max-width:none;max-height:min(70vh,26rem)}}
 @media(max-width:380px){.ll-brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.ft-social{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin-top:.75rem;font-size:.8rem}
+.ft-social-label{color:var(--mut);font-weight:700}
+.ft-social a{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.12rem .55rem;color:var(--fg);text-decoration:none;line-height:1.6;margin:0}
+.ft-social a:hover,.ft-social a:focus-visible{border-color:var(--acc);color:var(--acc)}
+.ft-social a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>"""
+
+# Header dropdown behaviour, shared by every page type: only one menu is open
+# at a time, a click outside or Escape closes it, and on a device with a fine
+# pointer the tools menu also opens on hover. <details> already opens, closes
+# and navigates without any of this, so the script only adds convenience.
+DROPDOWN_JS = """<script>
+(function(){
+function menus(){return document.querySelectorAll('details.ll-tools[open],details.ll-lang[open]');}
+function closeAll(keep){var o=menus();for(var i=0;i<o.length;i++){if(o[i]!==keep)o[i].open=false}}
+document.addEventListener('click',function(e){var o=menus();for(var i=0;i<o.length;i++){if(!o[i].contains(e.target))o[i].open=false}});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=menus();for(var i=0;i<o.length;i++){var s=o[i].querySelector('summary');if(s&&o[i].contains(document.activeElement))s.focus();o[i].open=false}});
+var fine=false;try{fine=matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){}
+if(!fine)return;
+var boxes=document.querySelectorAll('.ll-tools');
+function bind(box){
+  var timer,sum;
+  box.addEventListener('pointerenter',function(){clearTimeout(timer);closeAll(box);box.open=true;box.setAttribute('data-hover','1')});
+  box.addEventListener('pointerleave',function(){box.removeAttribute('data-hover');timer=setTimeout(function(){if(!box.contains(document.activeElement))box.open=false},180)});
+  box.addEventListener('focusout',function(){setTimeout(function(){if(!box.contains(document.activeElement)&&!box.matches(':hover')){box.open=false;box.removeAttribute('data-hover')}},20)});
+  sum=box.querySelector('summary');
+  if(sum)sum.addEventListener('click',function(e){if(e.detail>0&&box.getAttribute('data-hover')==='1'){e.preventDefault();box.open=true}});
+}
+for(var i=0;i<boxes.length;i++)bind(boxes[i]);
+})();
+</script>"""
+
+# The footer share row. Every URL here is a working share endpoint or the
+# site's own repository, so no profile is invented and no link can rot.
+SOCIAL = [
+    ('GitHub', 'https://github.com/burrell001-max/LetterLoom'),
+    ('X', 'https://x.com/intent/post?text={t}&url={u}'),
+    ('Facebook', 'https://www.facebook.com/sharer/sharer.php?u={u}'),
+    ('LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url={u}'),
+    ('Reddit', 'https://www.reddit.com/submit?url={u}&title={t}'),
+    ('Email', 'mailto:?subject={t}&body={u}'),
+]
+SOCIAL_RE = re.compile(r'<!-- ll:social:start -->.*?<!-- ll:social:end -->', re.S)
 
 FOOTER_LINKS = [
     ('guides.html', 'Tools &amp; Guides'),
@@ -87,7 +136,6 @@ FOOTER_LINKS = [
     ('cookies.html', 'Cookie Policy'),
     ('terms.html', 'Terms of Use'),
 ]
-
 
 _LOC = None
 
@@ -149,10 +197,7 @@ if(l!=='en'){{d.classList.add('ll-pending');setTimeout(function(){{d.classList.r
 window.__llLang=l;
 }}catch(e){{}}}})();
 </script>
-{google}{LANG_CSS}<script>
-document.addEventListener('click',function(e){{var o=document.querySelectorAll('details.ll-lang[open]');for(var i=0;i<o.length;i++){{if(!o[i].contains(e.target))o[i].open=false}}}});
-document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{var d=document.querySelector('details.ll-lang[open]');if(d){{d.open=false;var s=d.querySelector('summary');if(s)s.focus()}}}}}});
-</script>{END}"""
+{google}{LANG_CSS}{DROPDOWN_JS}{END}"""
 
 
 CHARSET_RE = re.compile(r'<meta[^>]+charset[^>]*>', re.I)
@@ -163,31 +208,107 @@ CANON_RE = re.compile(r'<link\s+rel=["\']canonical["\']\s+href=["\'](.*?)["\']',
 ROBOTS_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\']([^"\']*)', re.I)
 FOOTNAV_RE = re.compile(r'<nav\s+aria-label=["\']Footer["\']\s*>.*?</nav>', re.I | re.S)
 HEADER_RE = re.compile(r'<header[^>]*>', re.I)
-GUIDES_LINK = ('<a class="hdr-guides" href="guides.html" data-nolang="1" '
-               'aria-label="Tools &amp; Guides">Tools &amp; Guides</a>')
+# The header's tool menu. English labels live in the markup and lang.js
+# relabels them from C[code].toolNames, keyed by href, so this list can grow
+# without editing a translation that is already written.
+TOOLS = [
+    ('index.html', 'Word Unscrambler'),
+    ('word-checker.html', 'Word Checker'),
+    ('wordle-solver.html', 'Wordle Solver'),
+    ('quordle-solver.html', 'Quordle Solver'),
+    ('spelling-bee-solver.html', 'Spelling Bee Solver'),
+    ('bingo-finder.html', 'Bingo Finder'),
+    ('letter-counter.html', 'Letter Counter'),
+    ('scrabble-score-calculator.html', 'Scrabble Score Calculator'),
+    ('word-ladder.html', 'Word Ladder'),
+    ('word-lists.html', 'Word Lists'),
+]
 GUIDES_RE = re.compile(r'<a[^>]*class="hdr-guides"[^>]*>.*?</a>', re.I | re.S)
+NAV_RE = re.compile(r'<nav class="ll-nav"[^>]*>[\s\S]*?</nav>', re.I)
+WRAP_START = '<div class="ll-hdr-end">'
+WRAP_END = '</div><!-- ll:nav:end -->'
+WRAP_END_RE = re.compile(r'</div>\s*<!-- ll:nav:end -->\s*\Z')
 
 
-def add_guides(t):
-    """Put the Tools & Guides link in the header, after the brand.
+def nav_html(labels=None, prefix='', lang=None, guides_href=None):
+    """The header tools dropdown and the Guides link beside it.
 
-    The label is English in the markup and relabelled per language by lang.js;
-    the link itself is relative, so a page inside /xx/ stays in that language
-    and a root page gets the query string the language bootstrap understands.
+    A <details> disclosure of real links, like the language switcher, so it
+    opens, closes and navigates without JavaScript and every tool stays
+    crawlable. `labels` is a C[code] entry when the labels should be baked in
+    (static pages); without it the markup is English and lang.js relabels it.
     """
-    if GUIDES_RE.search(t):
-        # normalise a link written by an earlier run (it may lack data-nolang)
-        return GUIDES_RE.sub(GUIDES_LINK, t, count=1)
+    labels = labels or {}
+    tools = labels.get('tools') or 'Tools'
+    guides = labels.get('guides') or 'Guides'
+    all_label = labels.get('all') or 'Tools & Guides'
+    names = labels.get('toolNames') or {}
+    q = '?lang=' + lang if lang and lang != 'en' else ''
+    out = ['<nav class="ll-nav" aria-label="%s">' % escape(all_label, quote=True),
+           '<details class="ll-tools">'
+           '<summary><span class="ll-lbl">%s</span>'
+           '<span class="ll-arrow" aria-hidden="true"></span></summary>'
+           '<div class="ll-tools-menu" role="group" aria-label="%s">'
+           % (escape(tools), escape(tools, quote=True))]
+    for href, name in TOOLS:
+        out.append('<a href="%s%s%s" data-nolang="1" data-tool="%s">%s</a>'
+                   % (prefix, href, q, escape(href, quote=True),
+                      escape(names.get(href) or name)))
+    gh = guides_href if guides_href is not None else prefix + 'guides.html'
+    out.append('</div></details>')
+    out.append('<a class="hdr-guides" href="%s" data-nolang="1" '
+               'aria-label="%s">%s</a>'
+               % (gh, escape(all_label, quote=True), escape(guides)))
+    out.append('</nav>')
+    return ''.join(out)
+
+
+def header_bounds(t):
     m = HEADER_RE.search(t)
     if not m:
-        return t
+        return None
     end = t.find('</header>', m.end())
     if end < 0:
+        return None
+    return m, end
+
+
+def unwrap_header(t):
+    """Undo an earlier run before rebuilding the header.
+
+    The right-hand block always runs from the end of the brand link to
+    </header>, so it is removed positionally: a nested regex would stop at the
+    first inner </div> and split the menu open.
+    """
+    b = header_bounds(t)
+    if not b:
         return t
-    close = t.find('</a>', m.end(), end)
-    if close < 0:
+    m, end = b
+    head = t[m.start():end]
+    i = head.find('</a>')
+    if i >= 0:
+        rest = head[i + 4:].lstrip()
+        if rest.startswith(WRAP_START):
+            rest = WRAP_END_RE.sub('', rest[len(WRAP_START):])
+            head = head[:i + 4] + rest
+    head = NAV_RE.sub('', head)
+    head = GUIDES_RE.sub('', head)
+    return t[:m.start()] + head + t[end:]
+
+
+def wrap_header(t):
+    """Group the controls so the tools menu, the language switcher and the
+    theme button stay together and never strand one of them on its own row."""
+    b = header_bounds(t)
+    if not b:
         return t
-    return t[:close + 4] + GUIDES_LINK + t[close + 4:]
+    m, end = b
+    head = t[m.start():end]
+    i = head.find('</a>')
+    if i < 0:
+        return t
+    head = head[:i + 4] + WRAP_START + head[i + 4:] + WRAP_END
+    return t[:m.start()] + head + t[end:]
 
 
 def page_id_for(path):
@@ -311,7 +432,7 @@ def lang_html(path):
 
 
 def add_lang(t, path):
-    t = add_guides(t)
+    t = unwrap_header(t)
     # drop a switcher left by an earlier run (the old pill bar too)
     t = re.sub(r'<nav class="ll-tabs"[\s\S]*?</nav>', '', t)
     t = re.sub(r'<details class="ll-lang">[\s\S]*?</details>', '', t)
@@ -321,11 +442,11 @@ def add_lang(t, path):
     end = t.find('</header>', m.end())
     if end < 0:
         return t
-    # sit just before the theme toggle when the page has one, so the header
-    # reads brand, language, theme
+    # The tools menu sits directly beside the language switcher, both of them
+    # just before the theme toggle: brand, tools, guides, language, theme.
     th = re.search(r'<button[^>]*id="th"', t[m.end():end])
     pos = m.end() + th.start() if th else end
-    return t[:pos] + lang_html(path) + t[pos:]
+    return wrap_header(t[:pos] + nav_html() + lang_html(path) + t[pos:])
 
 
 def add_alternates(t, path):
@@ -372,6 +493,26 @@ def canonical_footer():
     return f'<nav aria-label="Footer">{links}</nav>'
 
 
+def social_row(canon, title, label='Share'):
+    """A share row for the page, under the footer nav.
+
+    The labels are English in the markup and relabelled per language by
+    lang.js (chrome().share), exactly like the footer links. The row is fenced
+    by markers so a re-run replaces it instead of stacking copies.
+    """
+    u, t = quote(canon, safe=''), quote(title, safe='')
+    out = []
+    for net, tpl in SOCIAL:
+        href = tpl.replace('{u}', u).replace('{t}', t)
+        ext = '' if href.startswith('mailto:') else ' target="_blank"'
+        out.append('<a href="%s" data-net="%s" rel="noopener"%s>%s</a>'
+                   % (escape(href, quote=True), escape(net, quote=True), ext, net))
+    return ('<!-- ll:social:start --><nav class="ft-social" aria-label="%s">'
+            '<span class="ft-social-label">%s</span>%s</nav>'
+            '<!-- ll:social:end -->'
+            % (escape(label, quote=True), escape(label), ''.join(out)))
+
+
 def process(path):
     with open(path, encoding='utf-8', newline='') as f:
         t = f.read()
@@ -409,9 +550,15 @@ def process(path):
         if pid != '404':
             t = add_schema(t, title, desc, canon, pid)
 
-    # footer nav
+    # footer nav, then the share row (always rebuilt, never accumulated)
+    t = SOCIAL_RE.sub('', t)
     if FOOTNAV_RE.search(t):
-        t = FOOTNAV_RE.sub(canonical_footer(), t, count=1)
+        cm2, tm2 = CANON_RE.search(t), TITLE_RE.search(t)
+        page_canon = cm2.group(1).strip() if cm2 else BASE
+        page_title = (re.sub(r'<[^>]+>', '', tm2.group(1)).strip() if tm2 else SITE)
+        page_title = page_title.replace(' | LetterLoom', '').strip() or SITE
+        t = FOOTNAV_RE.sub(canonical_footer() + social_row(page_canon, page_title),
+                           t, count=1)
 
     # language tab bar (real links, no JS needed) and hreflang for translated pages
     t = add_alternates(t, path)
@@ -424,6 +571,11 @@ def process(path):
         t = t.replace('<script src="lang.js" defer></script>',
                       '<script src="lang-home.js" defer></script>'
                       '<script src="lang.js" defer></script>', 1)
+    # card copy added after the dictionaries were written
+    if pid == 'home' and 'lang-new.js' not in t:
+        t = t.replace('<script src="lang-home.js" defer></script>',
+                      '<script src="lang-home.js" defer></script>'
+                      '<script src="lang-new.js" defer></script>', 1)
 
     if t != orig:
         with open(path, 'w', encoding='utf-8', newline='') as f:

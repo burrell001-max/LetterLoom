@@ -1,0 +1,522 @@
+{
+ "articles": {
+  "boggle-strategy": {
+   "title": "Estratégia de Boggle: mais palavras a tempo | LetterLoom",
+   "desc": "Uma ordem de leitura que encontra mais palavras no tabuleiro de Boggle, porque as terminações contam mais do que os inícios e como pontuar.",
+   "h1": "Estratégia de Boggle: mais palavras antes do tempo acabar",
+   "updated": "Por Kent Williams · Atualizado a 1 de dezembro de 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Ferramentas e guias"
+   },
+   "blocks": [
+    {
+     "lead": "O Boggle premeia quem olha para o tabuleiro na ordem certa. Três minutos chegam para quase tudo o que lá está — se deixares de ler a grelha da esquerda para a direita."
+    },
+    {
+     "h2": "Porque a ordem de leitura vale mais do que o vocabulário"
+    },
+    {
+     "p": "Dois jogadores com o mesmo dicionário podem acabar uma ronda separados por vinte pontos, e a diferença quase nunca é a palavra longa. São as palavras de três e quatro letras que um deles nunca viu. Um tabuleiro é um grafo de dezasseis nós; quem o lê como uma frase só vê os caminhos que correm da esquerda para a direita."
+    },
+    {
+     "p": "A solução é mecânica. Escolhe um percurso pelo tabuleiro e repete-o em todas as rondas, para que os teus olhos deixem de decidir para onde olham."
+    },
+    {
+     "h2": "Começa pelas terminações"
+    },
+    {
+     "p": "Lê o tabuleiro à procura de finais comuns: <b>-ER</b>, <b>-ED</b>, <b>-ING</b>, <b>-LY</b>, <b>-TION</b>. Quando encontrares um, trabalha de trás para a frente: que letras iniciais conseguem chegar ao E que o começa? Assim invertes a procura. Em vez de perguntar «o que posso construir com esta letra», perguntas «o que aterra aqui», que é uma pergunta muito mais pequena."
+    },
+    {
+     "p": "Os plurais funcionam da mesma maneira. Qualquer palavra válida costuma poder ser prolongada se um S tocar na sua última letra. Encontrar casas com S cedo paga duas vezes: uma pela palavra e outra pelo plural."
+    },
+    {
+     "h2": "O plano de três minutos"
+    },
+    {
+     "ul": [
+      "<b>0:00–0:30 — cantos e letras raras.</b> Procura o Q, o J, o X e o Z. As letras raras obrigam a uma lista curta e específica de palavras, e esses são os pontos mais fáceis do tabuleiro.",
+      "<b>0:30–1:30 — terminações.</b> Varre os finais acima e anota cada palavra-base a que consegues chegar.",
+      "<b>1:30–2:30 — palavras de três letras.</b> São muitas, baratas e fáceis de perder. A nossa <a href=\"/two-letter-words.html\">lista de palavras de duas letras</a> é a referência mais curta possível.",
+      "<b>2:30–3:00 — prolongar.</b> Acrescenta S, D e R a tudo o que já escreveste. É o minuto mais rentável do jogo."
+     ]
+    },
+    {
+     "h2": "Pontua o tabuleiro, não a palavra"
+    },
+    {
+     "p": "Oficialmente o Boggle pontua pelo comprimento, por isso uma palavra de cinco letras vale mais do que duas de três, mesmo quando o par foi mais rápido de encontrar. No último minuto, verifica se as palavras que tens se podem juntar num caminho mais longo: uma palavra de quatro letras mais uma letra vizinha existe muitas vezes onde não olhaste."
+    },
+    {
+     "p": "Quando estás a praticar em vez de jogar, escreve o tabuleiro terminado no <a href=\"/boggle-solver.html\">solucionador de Boggle</a> e compara. A diferença entre a tua lista e a do solucionador é o teu plano de treino para a ronda seguinte: quase sempre feita de plurais, terminações e palavras de três letras, e não de vocabulário obscuro."
+    },
+    {
+     "h2": "Tabuleiros que vale a pena praticar"
+    },
+    {
+     "p": "Tabuleiros com muitas vogais ensinam terminações, porque as consoantes são o recurso escasso e cada uma conta. Tabuleiros com muitas consoantes ensinam o contrário: as palavras são curtas e a arte está em perceber que uma única vogal desbloqueia quatro delas. Quem também joga Scrabble encontra o mesmo instinto nos <a href=\"/scrabble-hooks.html\">ganchos</a> — a letra que transforma uma palavra em duas."
+    }
+   ],
+   "faq": [
+    [
+     "Quantas palavras devo encontrar numa ronda de Boggle?",
+     "Num tabuleiro 4×4 típico o nosso dicionário tem bem mais de cem palavras válidas, mas uma boa ronda humana costuma ficar entre quinze e trinta. Tenta bater o teu último total, não o do solucionador."
+    ],
+    [
+     "Usar um solucionador de Boggle é batota?",
+     "Durante uma ronda a decorrer, sim — substitui a capacidade que o jogo testa. Depois da ronda é a melhor ferramenta de treino que existe, porque mostra exatamente que palavras a tua leitura perdeu."
+    ],
+    [
+     "Porque é que nunca encontro as palavras longas?",
+     "Os caminhos longos começam quase sempre numa letra invulgar e atravessam o meio do tabuleiro. Procura uma letra rara com várias vizinhas comuns e deixa a palavra crescer a partir daí, em vez de começar por uma vogal."
+    ]
+   ]
+  },
+  "word-ladder-guide": {
+   "title": "Escadas de palavras: como resolver uma | LetterLoom",
+   "desc": "O que é uma escada de palavras, porque alguns pares não têm caminho nenhum e um método fiável para construir uma à mão, com pares para praticar.",
+   "h1": "Escadas de palavras: de uma palavra até outra",
+   "updated": "Por Kent Williams · Atualizado a 1 de dezembro de 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Ferramentas e guias"
+   },
+   "blocks": [
+    {
+     "lead": "Uma escada de palavras muda uma letra de cada vez e nunca sai do dicionário. As regras são simples; o interessante é que alguns pares são impossíveis, e saber porquê torna-te muito mais rápido nos que não são."
+    },
+    {
+     "h2": "As regras num parágrafo"
+    },
+    {
+     "p": "Começa com uma palavra. Muda exatamente uma letra para formar outra palavra válida com o mesmo comprimento. Repete até chegares ao alvo. As letras mantêm a posição, por isso <i>frio</i> → <i>fio</i> não serve (muda o comprimento), mas <i>gato</i> → <i>rato</i> serve; e <i>gato</i> → <i>toga</i> não serve, apesar de usar as mesmas letras. Não podes acrescentar nem retirar letras, e não podes passar por uma palavra que não esteja no dicionário — é isso que faz do enigma um problema de procura e não um exercício de ortografia."
+    },
+    {
+     "h2": "Porque alguns pares não têm escada"
+    },
+    {
+     "p": "Palavras do mesmo comprimento dividem-se em ilhas. Duas palavras estão na mesma ilha quando uma cadeia de mudanças de uma letra as une; se não estiverem, nenhuma esperteza ajuda. As palavras curtas costumam estar numa única ilha grande, e é por isso que as escadas de três e quatro letras funcionam quase sempre. As de cinco e seis letras fragmentam-se, e um par sem nenhuma vogal em comum pode simplesmente não ter caminho."
+    },
+    {
+     "p": "É também por isso que o enigma é uma tarefa justa para a sala de aula: quando um par falha, a resposta honesta é que não existe escada, e esse é um resultado que vale a pena ensinar."
+    },
+    {
+     "h2": "Um método que funciona à mão"
+    },
+    {
+     "ul": [
+      "<b>Muda as vogais por último.</b> As mudanças de consoante produzem muito mais palavras reais, o que te dá mais degraus com que trabalhar.",
+      "<b>Trabalha a partir dos dois extremos.</b> Constrói duas listas curtas, uma a crescer a partir do início e outra a crescer para trás a partir do alvo, e procura uma palavra que apareça nas duas.",
+      "<b>Prefere letras comuns.</b> Um degrau por uma letra rara como Q ou J acaba quase sempre sem saída; por T, R ou S quase nunca.",
+      "<b>Mantém o comprimento.</b> Se uma mudança exigir acrescentar uma letra, não é um degrau — tenta outra posição."
+     ]
+    },
+    {
+     "h2": "Pares para praticar"
+    },
+    {
+     "p": "Quatro letras é o ponto certo para aprender: palavras suficientes para ser interessante, poucas para caberem na cabeça. Experimenta <i>cold</i> até <i>warm</i>, <i>hand</i> até <i>foot</i> e <i>lead</i> até <i>gold</i> — palavras inglesas, porque a ferramenta usa um dicionário inglês. O caso instrutivo é o último: a rota evidente por <i>load</i> e <i>goad</i> nem sempre é a mais curta."
+    },
+    {
+     "p": "Quando uma escada se recusa a fechar-se, o <a href=\"/word-ladder.html\">localizador de escadas</a> corre uma procura em largura e devolve uma rota mais curta — ou diz claramente que nenhuma existe. Confirma cada degrau duvidoso primeiro com o <a href=\"/word-checker.html\">verificador de palavras</a>: uma única palavra que não esteja no dicionário quebra a cadeia, mesmo que pareça certa."
+    }
+   ],
+   "faq": [
+    [
+     "Uma escada de palavras pode repetir uma palavra?",
+     "Pode, mas uma escada mais curta nunca repete. Repetir uma palavra significa andar às voltas, e retirar o ciclo dá uma resposta mais curta."
+    ],
+    [
+     "Todas as escadas de palavras têm solução?",
+     "Não. Duas palavras do mesmo comprimento podem estar em ilhas diferentes do dicionário, sem nenhuma cadeia de mudanças de uma letra. Os pares de três e quatro letras ligam-se quase sempre; os mais longos muitas vezes não."
+    ],
+    [
+     "Quem inventou a escada de palavras?",
+     "Lewis Carroll publicou o enigma em 1877 com o nome de «doublets». O nome atual veio mais tarde, junto com o hábito de o usar na escola para praticar padrões ortográficos."
+    ]
+   ]
+  },
+  "scrabble-scoring-mistakes": {
+   "title": "Sete erros de pontuação no Scrabble | LetterLoom",
+   "desc": "Os erros de contagem que custam pontos em silêncio — ordem dos bónus, peças em branco, bingos e casas especiais — com a aritmética correta.",
+   "h1": "Sete erros de pontuação no Scrabble que custam pontos",
+   "updated": "Por Kent Williams · Atualizado a 1 de dezembro de 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Ferramentas e guias"
+   },
+   "blocks": [
+    {
+     "lead": "A maioria dos pontos perdidos não se perde por peças más. Perde-se por aritmética feita na ordem errada, ou por um bónus que ninguém contou. Eis os sete que aparecem vezes sem conta."
+    },
+    {
+     "h2": "1. Aplicar o bónus de palavra cedo demais"
+    },
+    {
+     "p": "Uma casa de palavra dupla duplica a palavra terminada, depois de aplicados os bónus de letra. Somar as letras, duplicar e só então acrescentar uma peça de letra dupla dá menos do que as regras dão. A ordem é sempre: valores das letras, bónus de letra, bónus de palavra e, por fim, o bingo. Uma letra tripla dentro de uma palavra tripla vale nove vezes a peça, e nada mais chega a esse valor."
+    },
+    {
+     "h2": "2. Dar bónus de letra a uma peça em branco"
+    },
+    {
+     "p": "Uma peça em branco vale zero pontos, esteja na casa que estiver. Uma peça em branco numa casa de letra dupla continua a valer zero e não multiplica nada. Só as outras peças da palavra beneficiam das suas casas."
+    },
+    {
+     "h2": "3. Contar um bingo com o número errado de peças"
+    },
+    {
+     "p": "O bónus de sete peças aplica-se a uma jogada que usa as sete peças do atril de uma vez. Oito peças não é bingo, e uma jogada que esvazia um atril de seis peças também não. No Scrabble são 50 pontos; no Words With Friends, 35."
+    },
+    {
+     "h2": "4. Esquecer a segunda palavra"
+    },
+    {
+     "p": "Uma jogada que toca em peças já no tabuleiro costuma formar mais do que uma palavra. Cada palavra cruzada conta por inteiro, com as suas próprias casas especiais, e é somada à palavra principal. Uma jogada modesta que forma três palavras cruzadas curtas bate regularmente uma palavra mais longa jogada sozinha."
+    },
+    {
+     "h2": "5. Usar os valores de peça errados"
+    },
+    {
+     "p": "O Scrabble e o Words With Friends discordam em várias letras. O H vale 4 no Scrabble e 3 no Words With Friends, o U vale 1 e 2, o Q vale 10 nos dois, mas o Z vale 10 e 12. Misturar as tabelas é a causa mais comum de uma pontuação que está quase certa."
+    },
+    {
+     "h2": "6. Ignorar a casa especial debaixo da primeira peça"
+    },
+    {
+     "p": "A jogada de abertura cobre a estrela central, que é uma casa de palavra dupla. É fácil esquecer, porque está debaixo da palavra e não faz parte dela. O mesmo se aplica a qualquer jogada que cubra uma casa de bónus com a primeira ou a última peça."
+    },
+    {
+     "h2": "7. Arredondar para o lado errado"
+    },
+    {
+     "p": "Não há nada para arredondar: todas as pontuações de Scrabble são números inteiros. Se o teu total tem vírgula, um multiplicador foi aplicado à coisa errada. Reconstrói-o peça a peça."
+    },
+    {
+     "h2": "Confirmar uma jogada contestada"
+    },
+    {
+     "p": "Conta a palavra com a <a href=\"/scrabble-score-calculator.html\">calculadora de pontos</a>, que aplica os bónus na ordem certa e mostra o detalhe, e confirma a palavra com o <a href=\"/word-checker.html\">verificador de palavras</a>. O <a href=\"/scrabble-tile-values-explained.html\">guia dos valores das peças</a> tem as duas tabelas lado a lado quando a discussão é sobre uma única letra."
+    }
+   ],
+   "faq": [
+    [
+     "Uma peça em branco conta numa casa de palavra dupla?",
+     "A peça em branco vale zero, mas uma casa de palavra dupla onde ela esteja continua a duplicar a palavra toda. A casa aplica-se à palavra, não à peça."
+    ],
+    [
+     "Uma jogada de sete letras é sempre um bingo?",
+     "Só se usar as sete peças do atril numa só vez. Sete letras obtidas ao prolongar uma palavra já no tabuleiro não são um bingo."
+    ],
+    [
+     "As palavras cruzadas recebem o bónus de palavra?",
+     "Cada palavra é contada em separado. Uma casa de palavra dupla debaixo de uma palavra cruzada duplica essa palavra, não a principal — exceto se a casa estiver debaixo das duas."
+    ]
+   ]
+  },
+  "tile-bag-probability": {
+   "title": "Matemática do saco: o que resta, o que vem | LetterLoom",
+   "desc": "Como o saco decide o fim do jogo: ler as peças restantes, calcular probabilidades de compra e saber quando trocar em vez de jogar.",
+   "h1": "Matemática do saco: o que resta e o que vais comprar",
+   "updated": "Por Kent Williams · Atualizado a 1 de dezembro de 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Ferramentas e guias"
+   },
+   "blocks": [
+    {
+     "lead": "Cada peça que consegues ver é uma peça que ninguém pode comprar. Esse único facto é a aritmética mais útil de um jogo de palavras, e a maioria dos jogadores nunca a usa."
+    },
+    {
+     "h2": "O saco é um problema de subtração"
+    },
+    {
+     "p": "O saco inglês tem 100 peças: 98 letras e 2 peças em branco. O teu atril, o tabuleiro e tudo o que o adversário joga já saiu do saco. Conta o que vês, subtrai-o da distribuição e sabes exatamente o que resta. Esse cálculo não precisa de computador, mas tem de ser feito antes do fim do jogo e não durante."
+    },
+    {
+     "h2": "O que os números dizem"
+    },
+    {
+     "ul": [
+      "<b>Vogais.</b> Doze E e nove A desaparecem mais depressa do que os principiantes esperam. Quando se vão, um atril só de consoantes torna-se provável e uma peça em branco vale muito mais do que os seus zero pontos.",
+      "<b>S.</b> Só existem quatro. Se três estão visíveis, o plural que planeavas provavelmente não existe — e a maioria dos ganchos que dependem dele também não.",
+      "<b>Peças em branco.</b> Existem duas. Cada peça em branco no tabuleiro é uma que o adversário não pode comprar, o que vale a pena seguir mesmo quando não a podes usar.",
+      "<b>Letras raras.</b> Um único Q ou J no saco é uma ameaça real: quem o compra fica com uma peça difícil, mas também com uma palavra de valor alto se o tabuleiro o permitir."
+     ]
+    },
+    {
+     "h2": "De números a probabilidades"
+    },
+    {
+     "p": "A probabilidade de a próxima peça ser uma determinada letra é o número dessa letra que resta a dividir pelas peças ainda no saco. Com 40 peças restantes e 4 E, uma em cada dez compras é um E. A comparação útil não é o número absoluto mas a mudança: na primeira jogada um E é uma compra de 12%, e no fim do jogo pode ser 30% ou zero. A mesma letra é uma história diferente em cada momento."
+    },
+    {
+     "h2": "Quando trocar"
+    },
+    {
+     "p": "Uma troca custa um turno, por isso tem de comprar alguma coisa. Há três casos que a justificam: o atril não consegue formar uma palavra acima de cerca de dez pontos, o saco ainda é fundo o suficiente para uma compra nova provavelmente ajudar, e o tabuleiro está suficientemente fechado para o adversário não castigar o tempo perdido. Se dois destes três forem falsos, joga a palavra feia e guarda o turno."
+    },
+    {
+     "p": "Usa o <a href=\"/tile-bag.html\">gestor do saco</a> para manter as contas honestas — toca em cada peça à medida que aparece e as probabilidades ficam atualizadas. O <a href=\"/letter-counter.html\">contador de letras</a> faz o trabalho contrário no teu próprio atril, e o <a href=\"/scrabble-strategy-guide.html\">guia de estratégia</a> põe os dois no contexto do jogo inteiro."
+    }
+   ],
+   "faq": [
+    [
+     "Quantas peças tem um saco de Scrabble?",
+     "Cem: 98 letras e 2 peças em branco. As letras comuns repetem-se muito — 12 E, 9 A, 9 I e 9 O — enquanto J, K, Q, X e Z aparecem uma vez cada."
+    ],
+    [
+     "Contar peças ajuda mesmo?",
+     "Sim, sobretudo no fim do jogo. Saber que já não há nenhum S retira toda uma categoria de jogadas da equação, o que torna as restantes escolhas mais rápidas e normalmente melhores."
+    ],
+    [
+     "Devo trocar ou jogar uma palavra fraca?",
+     "Joga se o tabuleiro estiver aberto ou o saco quase vazio. Troca se o atril estiver mesmo bloqueado, o saco estiver fundo e perder o turno não deixar o adversário fechar o tabuleiro."
+    ]
+   ]
+  }
+ },
+ "tools": {
+  "boggle-solver": {
+   "h1": "Solucionador de Boggle: todas as palavras escondidas no teu tabuleiro",
+   "desc": "Preenche um tabuleiro 4×4 e vê todas as palavras de Boggle que consegues traçar, por comprimento e com pontos de Scrabble.",
+   "t": {
+    "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+    "h1": "Solucionador de Boggle: todas as palavras escondidas no teu tabuleiro",
+    "p2": "Escreve as dezasseis letras de um tabuleiro de Boggle. O solucionador percorre todos os caminhos de uma casa para qualquer das oito vizinhas e lista cada palavra que consegues traçar.",
+    "lblGrid": "O tabuleiro",
+    "btnSolve": "Encontrar palavras",
+    "btnClear": "Limpar",
+    "st0": "Preenche as dezasseis casas e depois carrega em Encontrar palavras.",
+    "h2how": "Como funciona o solucionador de Boggle",
+    "phow": "Uma palavra de Boggle começa em qualquer casa e passa para uma casa vizinha — ao lado, acima, abaixo ou na diagonal — sem usar a mesma casa duas vezes. O solucionador tenta todos esses caminhos até oito letras e guarda os que são palavras reais na nossa lista. Como verifica o tabuleiro inteiro em vez de o ler como um jogador, encontra as palavras curtas escondidas nos cantos que se perdem facilmente com o tempo a correr.",
+    "ulhow": "<li><b>Escreve o tabuleiro como se lê.</b> Linha a linha, da esquerda para a direita: as primeiras quatro caixas são a fila de cima.</li><li><b>Sem casa Qu.</b> No Boggle clássico uma face mostra QU; escreve Q e U nas duas casas que a palavra realmente usa, para QUEEN ser traçada corretamente.</li><li><b>Os pontos são valores de Scrabble.</b> Servem para ordenar os achados; oficialmente o Boggle conta pelo comprimento. Usa a lista para ver o que existe e depois conta segundo as regras da tua versão.</li><li><b>Os resultados agrupam-se por comprimento.</b> No Boggle as palavras mais longas valem mais, por isso começa por aí e desce.</li></ul>",
+    "h2tips": "Dicas para um tabuleiro mais rápido",
+    "ptips": "Procura terminações comuns — -ER, -ING, -ED, -TION — e lê a partir de uma casa para trás para encontrar a palavra que ali aterra. Os plurais são o ganho mais barato: qualquer palavra válida terminada em S costuma poder ser prolongada se houver um S ao lado. As palavras de duas e três letras também contam, e a nossa <a href=\"two-letter-words.html\">lista de palavras de duas letras</a> é o ponto de partida mais curto. Se estiveres a comparar tabuleiros ou a praticar, o <a href=\"boggle-strategy.html\">guia de estratégia de Boggle</a> explica a ordem de leitura com mais detalhe.",
+    "h2rel": "Ferramentas relacionadas",
+    "aria": "Tabuleiro de Boggle, quatro filas de quatro letras",
+    "c0": "Fila 1, coluna 1",
+    "c1": "Fila 1, coluna 2",
+    "c2": "Fila 1, coluna 3",
+    "c3": "Fila 1, coluna 4",
+    "c4": "Fila 2, coluna 1",
+    "c5": "Fila 2, coluna 2",
+    "c6": "Fila 2, coluna 3",
+    "c7": "Fila 2, coluna 4",
+    "c8": "Fila 3, coluna 1",
+    "c9": "Fila 3, coluna 2",
+    "c10": "Fila 3, coluna 3",
+    "c11": "Fila 3, coluna 4",
+    "c12": "Fila 4, coluna 1",
+    "c13": "Fila 4, coluna 2",
+    "c14": "Fila 4, coluna 3",
+    "c15": "Fila 4, coluna 4"
+   },
+   "ui": {
+    "Fill all sixteen squares with letters first.": "Preenche primeiro as dezasseis casas com letras.",
+    "Searching the board…": "A procurar no tabuleiro…",
+    "No words of that length on this board.": "Não há palavras desse comprimento neste tabuleiro.",
+    "Cleared. Type the next board.": "Limpo. Escreve o próximo tabuleiro.",
+    "Try a lower minimum length, or check that every square holds a letter.": "Experimenta um comprimento mínimo menor, ou verifica se todas as casas têm uma letra."
+   },
+   "uix": [
+    [
+     "^(\\d+) words on this board\\.$",
+     "$1 palavras neste tabuleiro."
+    ]
+   ]
+  },
+  "word-ladder": {
+   "h1": "Localizador de escadas de palavras: uma letra de cada vez",
+   "desc": "Encontra a escada de palavras mais curta entre duas palavras do mesmo comprimento. Cada degrau muda uma letra e continua a ser uma palavra.",
+   "t": {
+    "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+    "h1": "Localizador de escadas de palavras: uma letra de cada vez",
+    "p2": "Uma escada de palavras vai de uma palavra a outra mudando uma única letra em cada degrau, e todos os degraus têm de ser palavras reais. Introduz duas palavras do mesmo comprimento e o solucionador encontra a escada mais curta que as une.",
+    "btnFind": "Encontrar a escada",
+    "btnExample": "Experimentar um exemplo",
+    "st0": "Duas palavras do mesmo comprimento, por favor — quatro letras por defeito.",
+    "h2how": "Como a escada é encontrada",
+    "phow": "O solucionador carrega a lista de palavras, guarda apenas as do comprimento escolhido e corre uma procura em largura. Começa na primeira palavra, agrupa todas as palavras pelo padrão que formam com uma letra em falta e expande primeiro as rotas mais curtas. Como a procura em largura chega a cada palavra com o menor número possível de passos, a primeira escada que encontra é uma das mais curtas.",
+    "ulhow": "<li><b>Cada degrau é uma palavra do dicionário.</b> Sem nomes próprios e sem palavras que só existam num dicionário que o adversário não usa.</li><li><b>Muda uma letra por degrau.</b> As outras ficam no lugar, por isso <i>gato</i> → <i>rato</i> é um passo e <i>gato</i> → <i>toga</i> não é.</li><li><b>O comprimento conta.</b> Uma escada nunca muda o comprimento das palavras, e é por isso que ambas têm de corresponder ao comprimento escolhido.</li><li><b>«Sem escada» é uma resposta real.</b> Alguns pares estão em ilhas separadas do dicionário; a ferramenta diz isso em vez de inventar uma rota.</li></ul>",
+    "h2tips": "Para que servem as escadas",
+    "ptips": "As escadas são um aquecimento para jogadores de palavras porque cada degrau obriga a manter uma forma e a mudar só uma coisa — a mesma capacidade de pendurar uma letra numa palavra já no tabuleiro. Também dão um bom exercício de sala de aula: pede a escada e depois pergunta porque não pode existir uma mais curta. Para as palavras mais curtas, a nossa <a href=\"two-letter-words.html\">lista de duas letras</a> mostra que degraus são sequer possíveis. O <a href=\"word-ladder-guide.html\">guia das escadas de palavras</a> explica a procura em maior detalhe e dá pares para praticar.",
+    "h2rel": "Ferramentas relacionadas",
+    "ariaFrom": "Palavra inicial",
+    "ariaTo": "Palavra final",
+    "phFrom": "cold",
+    "phTo": "warm"
+   },
+   "ui": {
+    "Use letters only for both words.": "Usa apenas letras nas duas palavras.",
+    "Both words must be the same length.": "As duas palavras têm de ter o mesmo comprimento.",
+    "That length is outside this tool — use 3 to 6 letters.": "Esse comprimento está fora desta ferramenta — usa 3 a 6 letras.",
+    "Searching…": "A procurar…",
+    "No ladder found between these two words in our list.": "Não foi encontrada nenhuma escada entre estas duas palavras na nossa lista.",
+    "That is the same word twice.": "É a mesma palavra duas vezes.",
+    "start": "início"
+   },
+   "uix": [
+    [
+     "^(\\d+) moves, (\\d+) words\\.$",
+     "$1 passos, $2 palavras."
+    ],
+    [
+     "^(\\d+) points$",
+     "$1 pontos"
+    ]
+   ]
+  },
+  "scrabble-score-calculator": {
+   "h1": "Calculadora de pontos de Scrabble com bónus",
+   "desc": "Conta uma palavra com letras duplas ou triplas, bónus de palavra e o bónus de sete peças, pela ordem que as regras exigem.",
+   "t": {
+    "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+    "h1": "Calculadora de pontos de Scrabble com bónus",
+    "p2": "Escreve uma palavra e toca em cada peça para marcar as casas de letra dupla e tripla. Escolhe o bónus de palavra e a calculadora mostra a pontuação como o tabuleiro a daria.",
+    "lblBingo": "Bónus de sete peças",
+    "stTiles": "Toca numa peça para mudar a casa: nenhuma → letra dupla → letra tripla.",
+    "h2how": "Como a pontuação é calculada",
+    "phow": "Cada peça vale o seu valor impresso. Uma casa de letra dupla ou tripla multiplica essa peça, depois a casa de palavra multiplica a palavra inteira e, por fim, soma-se o bónus de sete peças. É esta a ordem das regras, e é por isso que uma letra tripla dentro de uma palavra tripla vale nove vezes a peça, e não três.",
+    "ulhow": "<li><b>Só letras.</b> Espaços e pontuação são ignorados, por isso podes colar uma expressão e contá-la como uma palavra.</li><li><b>As peças em branco valem zero.</b> Escreve a letra que a peça em branco representa; a calculadora conta o que escreveste.</li><li><b>Os bónus variam consoante o jogo.</b> Uma jogada de sete peças soma 50 pontos no Scrabble e 35 no Words With Friends. A caixa acrescenta o valor certo para o jogo escolhido.</li><li><b>Isto é uma jogada, não o turno todo.</b> As palavras cruzadas formadas pelas mesmas peças contam outra vez num tabuleiro real; soma-as em separado.</li></ul>",
+    "h2tips": "Erros de contagem frequentes",
+    "ptips": "Os erros habituais são aplicar o bónus de palavra antes dos bónus de letra (o resultado fica baixo), dar bónus de letra a uma peça em branco e contar um bingo numa jogada de oito peças. O nosso guia dos <a href=\"scrabble-scoring-mistakes.html\">erros de pontuação no Scrabble</a> percorre cada caso com números, e a <a href=\"scrabble-tile-values-explained.html\">tabela de valores das peças</a> mostra de onde vem cada número.",
+    "h2rel": "Ferramentas relacionadas",
+    "ariaWord": "Palavra a contar",
+    "ariaChips": "Letras e as suas casas",
+    "phWord": "QUARTZ"
+   },
+   "ui": {
+    "Type a word to score it.": "Escreve uma palavra para a contar.",
+    "Letter": "Letra",
+    "Value": "Valor",
+    "Square": "Casa",
+    "Counts as": "Conta como",
+    "Letters": "Letras",
+    "Word bonus": "Bónus de palavra",
+    "Seven-tile bonus": "Bónus de sete peças",
+    "Total": "Total",
+    "—": "—",
+    "none": "nenhuma",
+    "times ": "vezes ",
+    "no letter bonus": "sem bónus de letra"
+   },
+   "uix": [
+    [
+     "^(\\d+) letters · Scrabble values\\.$",
+     "$1 letras · valores de Scrabble."
+    ],
+    [
+     "^(\\d+) letters · Words With Friends values\\.$",
+     "$1 letras · valores de Words With Friends."
+    ],
+    [
+     "^(\\w), (\\d+) points, times (\\d+)$",
+     "$1, $2 pontos, vezes $3"
+    ],
+    [
+     "^(\\w), (\\d+) points, no letter bonus$",
+     "$1, $2 pontos, sem bónus de letra"
+    ]
+   ]
+  },
+  "tile-bag": {
+   "h1": "Gestor do saco de peças de Scrabble",
+   "desc": "Segue as 100 peças do saco de Scrabble: retira as peças visíveis, vê o que resta e a probabilidade de cada letra, ou compra uma à sorte.",
+   "t": {
+    "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+    "h1": "Gestor do saco de peças de Scrabble",
+    "p2": "Toca numa peça sempre que ela sai do saco — do teu atril, do tabuleiro, da jogada do adversário. As contagens descem como devem, para vires o que resta e a probabilidade real de o comprar.",
+    "btnDraw": "Comprar uma peça",
+    "btnBack": "Devolver uma",
+    "btnReset": "Reiniciar o saco",
+    "st0": "O saco inglês completo tem 100 peças: 98 letras e 2 peças em branco.",
+    "h2how": "Como usar o gestor",
+    "phow": "Esta é a distribuição inglesa habitual do Scrabble, com 100 peças. Cada botão retira uma peça dessa letra, que é o que acontece quando ela aparece num atril ou no tabuleiro. A percentagem sob cada letra é a probabilidade de a próxima compra ser essa letra, calculada a partir do que resta de facto e não do saco cheio.",
+    "ulhow": "<li><b>Segue o que consegues ver.</b> O teu atril, todas as peças no tabuleiro e tudo o que o adversário joga já saiu do saco.</li><li><b>Vigia as vogais.</b> Quando as contagens de E e A descem, um atril só de consoantes torna-se mais provável e guardar uma peça em branco vale mais.</li><li><b>As peças em branco são os dois últimos botões.</b> Trata-as como peças normais: existem duas, e cada uma que gastas é uma que o adversário não pode usar.</li><li><b>Comprar uma peça é uma simulação.</b> Retira uma peça ao acaso do saco, para ensaiares finais de jogo sem mexer num conjunto real.</li></ul>",
+    "h2tips": "Ler os números",
+    "ptips": "No fim do jogo é o saco, e não o tabuleiro, que decide o resultado. Se três das quatro peças S já saíram, o gancho com que contavas pode não existir; se as duas peças em branco ainda estão em jogo, cada troca é um risco. O guia da <a href=\"tile-bag-probability.html\">matemática do saco</a> faz as contas com exemplos, e o <a href=\"letter-counter.html\">contador de letras</a> responde à pergunta contrária: o que está exatamente no teu atril agora.",
+    "h2rel": "Ferramentas relacionadas",
+    "ariaBag": "Peças restantes no saco"
+   },
+   "ui": {
+    "tiles left": "peças restantes",
+    "next tile is a vowel": "a próxima peça é vogal",
+    "blanks left": "peças em branco restantes",
+    "tiles seen": "peças vistas",
+    "Bag reset: 100 tiles, 2 of them blanks.": "Saco reiniciado: 100 peças, 2 delas em branco.",
+    "Nothing to put back yet.": "Ainda não há nada para devolver.",
+    "The bag is empty. Reset it to draw again.": "O saco está vazio. Reinicia-o para comprar outra vez.",
+    "a blank": "uma peça em branco"
+   },
+   "uix": [
+    [
+     "^There are no (.+) left in the bag\\.$",
+     "Já não há $1 no saco."
+    ],
+    [
+     "^(.+) removed — (\\d+) tiles left\\.$",
+     "$1 retirado — $2 peças restantes."
+    ],
+    [
+     "^You drew (.+)\\. (\\d+) tiles left\\.$",
+     "Compraste $1. $2 peças restantes."
+    ],
+    [
+     "^Put one (.+) back\\. (\\d+) tiles left\\.$",
+     "Devolveste $1. $2 peças restantes."
+    ],
+    [
+     "^(.+), (\\d+) left, ([\\d.]+)% chance of the next draw$",
+     "$1, $2 restantes, $3% de probabilidade na próxima compra"
+    ]
+   ]
+  },
+  "letter-counter": {
+   "h1": "Contador de letras e análise do atril",
+   "desc": "Cola letras ou uma palavra e vê a contagem por letra, vogais, consoantes, repetições e o valor do atril nos dois sistemas de pontuação.",
+   "t": {
+    "p": "<a href=\"./\">Início</a> / <a href=\"guides.html\">Ferramentas e guias</a>",
+    "h1": "Contador de letras e análise do atril",
+    "p2": "Cola o teu atril, uma palavra ou uma linha inteira de letras. O contador mostra quantas tens de cada letra, quantas são vogais e quanto vale o atril nos dois sistemas, antes de qualquer bónus do tabuleiro.",
+    "st0": "Escreve ou cola letras — espaços e pontuação são ignorados.",
+    "h2how": "O que o contador mostra",
+    "phow": "Cada letra na caixa é contada uma vez, seja qual for a caixa alta ou baixa, e tudo o resto é descartado. A tabela ordena as letras por quantidade e depois por valor, para que as repetições que decidem um turno fiquem no topo. Os valores do atril são os valores simples das peças, sem bónus de casa: dizem quanto valem as letras, não o que uma jogada específica pontua.",
+    "ulhow": "<li><b>Vogais e consoantes.</b> A causa habitual de um atril bloqueado são consoantes a mais, ou três vogais iguais.</li><li><b>Repetições.</b> As repetições são contadas em conjunto e mostradas na tabela, para veres de imediato que tens dois U e um Q.</li><li><b>Valor do atril.</b> O Scrabble e o Words With Friends contam a letra, não a palavra, por isso os totais diferem sempre que os valores diferem — o H vale 4 num jogo e 3 no outro.</li><li><b>Peças em branco.</b> Escreve <code>?</code> ou <code>*</code> para uma peça em branco; conta como uma peça de zero pontos.</li></ul>",
+    "h2tips": "O que fazer com os números",
+    "ptips": "Um atril de sete peças com cinco vogais é mau na maioria dos jogos: procura uma palavra curta que se livre de três delas em vez de esperar por um bingo. Duas peças altas iguais costumam ser piores do que uma, porque cada cópia limita o que a outra pode fazer. Quando a contagem parecer fraca, verifica o que ainda está disponível no <a href=\"tile-bag.html\">gestor do saco</a> e transforma o atril em palavras com o <a href=\"./\">desembaralhador</a>. O <a href=\"wordfeud-tile-values.html\">guia dos valores das peças</a> cobre o terceiro sistema de pontuação.",
+    "h2rel": "Ferramentas relacionadas",
+    "ariaText": "Letras a contar",
+    "phText": "A E I O U S T R"
+   },
+   "ui": {
+    "Letter": "Letra",
+    "How many": "Quantas",
+    "Scrabble": "Scrabble",
+    "Words With Friends": "Words With Friends",
+    "Duplicate": "Repetida",
+    "yes": "sim",
+    "tiles": "peças",
+    "different letters": "letras diferentes",
+    "vowels": "vogais",
+    "consonants": "consoantes",
+    "blanks": "em branco",
+    "Scrabble value": "valor de Scrabble"
+   },
+   "uix": [
+    [
+     "^(\\d+) tiles · (\\d+) different letters · (\\d+) vowels\\.$",
+     "$1 peças · $2 letras diferentes · $3 vogais."
+    ],
+    [
+     "^(\\d+) blanks?, no letters\\.$",
+     "$1 peça(s) em branco, sem letras."
+    ],
+    [
+     "^(\\d+) blank, no letters\\.$",
+     "$1 peça em branco, sem letras."
+    ]
+   ]
+  }
+ }
+}

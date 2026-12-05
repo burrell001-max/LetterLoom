@@ -1,0 +1,534 @@
+{
+ "articles": {
+  "boggle-strategy": {
+   "title": "Stratégie Boggle : trouver plus de mots à temps | LetterLoom",
+   "desc": "Un ordre de balayage qui trouve plus de mots à Boggle, pourquoi les fins de mots comptent plus que les débuts, et comment compter sous pression.",
+   "h1": "Stratégie Boggle : trouver plus de mots avant la fin du temps",
+   "updated": "Par Kent Williams · Mis à jour le 1er décembre 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Outils et guides"
+   },
+   "blocks": [
+    {
+     "lead": "Boggle récompense celui qui regarde la grille dans le bon ordre. Trois minutes suffisent pour trouver presque tout ce qui s'y trouve, à condition d'arrêter de lire la grille de gauche à droite."
+    },
+    {
+     "h2": "Pourquoi l'ordre de balayage bat le vocabulaire"
+    },
+    {
+     "p": "Deux joueurs avec le même dictionnaire peuvent terminer une manche avec vingt points d'écart, et ce n'est presque jamais le mot long qui fait la différence. C'est la poignée de mots de trois et quatre lettres que l'un n'a pas vus. Une grille est un graphe de seize nœuds : la lire comme une phrase fait que vous ne voyez que les chemins qui vont de gauche à droite."
+    },
+    {
+     "p": "La solution est mécanique. Choisissez un parcours dans la grille et répétez-le à chaque manche pour que vos yeux cessent de décider quoi regarder."
+    },
+    {
+     "h2": "Commencez par les fins de mots"
+    },
+    {
+     "p": "Lisez la grille en cherchant les terminaisons courantes : <b>-ER</b>, <b>-ED</b>, <b>-ING</b>, <b>-LY</b>, <b>-TION</b>. Quand vous en trouvez une, remontez : quelles lettres de départ peuvent atteindre le E qui l'ouvre ? Vous inversez ainsi la recherche. Au lieu de demander « que puis-je construire avec cette lettre », vous demandez « qu'est-ce qui aboutit ici », une question bien plus petite."
+    },
+    {
+     "p": "Les pluriels fonctionnent de la même façon. Presque tout mot valable peut s'allonger si un S touche sa dernière lettre : repérer tôt les cases S paie donc deux fois, pour le mot et pour son pluriel."
+    },
+    {
+     "h2": "Le plan en trois minutes"
+    },
+    {
+     "ul": [
+      "<b>0:00–0:30 — coins et lettres rares.</b> Trouvez le Q, le J, le X et le Z. Les lettres rares imposent une liste courte et précise de mots, et ce sont les points les plus faciles de la grille.",
+      "<b>0:30–1:30 — les fins de mots.</b> Passez en revue les terminaisons ci-dessus et notez chaque mot de base accessible.",
+      "<b>1:30–2:30 — les mots de trois lettres.</b> Ils sont nombreux, peu rentables et faciles à manquer. Notre [liste de mots de deux lettres](/two-letter-words.html) est la référence la plus courte possible.",
+      "<b>2:30–3:00 — allongez.</b> Ajoutez S, D et R à tout ce que vous avez déjà écrit. C'est la minute la plus rentable de la partie."
+     ]
+    },
+    {
+     "h2": "Comptez la grille, pas le mot"
+    },
+    {
+     "p": "Le Boggle officiel compte à la longueur : un mot de cinq lettres vaut donc plus que deux mots de trois, même si la paire courte a été trouvée plus vite. Dans la dernière minute, vérifiez si vos mots peuvent se rejoindre en un chemin plus long : un mot de quatre lettres plus une lettre voisine existe souvent là où vous n'avez pas regardé."
+    },
+    {
+     "p": "Quand vous vous entraînez plutôt que vous jouez, saisissez la grille terminée dans le [solveur Boggle](/boggle-solver.html) et comparez. L'écart entre votre liste et la sienne est votre programme d'entraînement pour la manche suivante : ce sont presque toujours des pluriels, des terminaisons et des mots de trois lettres, pas du vocabulaire obscur."
+    },
+    {
+     "h2": "Les grilles qui font progresser"
+    },
+    {
+     "p": "Les grilles riches en voyelles enseignent les terminaisons, parce que les consonnes y sont la ressource rare et que chacune compte. Les grilles riches en consonnes enseignent l'inverse : les mots sont courts, et repérer quelle voyelle en débloque quatre est toute la compétence. Si vous jouez aussi au Scrabble, le même réflexe apparaît dans les [crochets](/scrabble-hooks.html), la lettre qui transforme un mot en deux."
+    }
+   ],
+   "faq": [
+    [
+     "Combien de mots faut-il trouver dans une manche de Boggle ?",
+     "Sur une grille 4×4 classique, notre dictionnaire contient plus de cent mots valables, mais une bonne manche humaine en compte généralement entre quinze et trente. Cherchez à battre votre propre total, pas celui du solveur."
+    ],
+    [
+     "Est-ce tricher que d'utiliser un solveur Boggle ?",
+     "Pendant une manche, oui : il remplace la compétence que le jeu évalue. Après coup, c'est le meilleur outil d'entraînement qui soit, parce qu'il montre exactement quels mots votre balayage a manqués."
+    ],
+    [
+     "Pourquoi je ne trouve jamais les mots longs ?",
+     "Les chemins longs partent souvent d'une lettre peu fréquente et traversent le centre de la grille. Cherchez une lettre rare entourée de voisines courantes, puis faites grandir le mot à partir de là au lieu de commencer par une voyelle."
+    ]
+   ]
+  },
+  "word-ladder-guide": {
+   "title": "Échelles de mots : comment en résoudre une | LetterLoom",
+   "desc": "Ce qu'est une échelle de mots, pourquoi certaines paires n'ont aucune route, et une méthode fiable pour en construire une à la main.",
+   "h1": "Échelles de mots : passer d'un mot à l'autre",
+   "updated": "Par Kent Williams · Mis à jour le 1er décembre 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Outils et guides"
+   },
+   "blocks": [
+    {
+     "lead": "Une échelle de mots change une lettre à la fois et ne sort jamais du dictionnaire. Les règles sont simples ; l'intéressant est que certaines paires sont impossibles, et savoir pourquoi vous rend beaucoup plus rapide sur celles qui ne le sont pas."
+    },
+    {
+     "h2": "Les règles en un paragraphe"
+    },
+    {
+     "p": "Partez d'un mot. Changez exactement une lettre pour former un autre mot valable de même longueur. Répétez jusqu'au mot cible. Les lettres gardent leur position : <i>cold</i> → <i>cord</i> est un barreau légal et <i>cold</i> → <i>clod</i> ne l'est pas, même si les lettres sont les mêmes. Vous ne pouvez ni ajouter ni retirer de lettre, et vous ne pouvez pas passer par un mot absent du dictionnaire : c'est ce qui fait du jeu un problème de recherche et non un exercice d'orthographe."
+    },
+    {
+     "h2": "Pourquoi certaines paires n'ont pas d'échelle"
+    },
+    {
+     "p": "Les mots de même longueur forment des îles. Deux mots sont dans la même île quand une chaîne de changements d'une lettre les relie ; sinon, aucune astuce ne les rapprochera. Les mots courts appartiennent souvent à une grande île, ce qui explique que les échelles de trois et quatre lettres fonctionnent presque toujours. Les mots de cinq et six lettres se fragmentent, et une paire sans aucune voyelle commune peut n'avoir aucune route."
+    },
+    {
+     "p": "C'est aussi ce qui rend le jeu honnête en classe : quand une paire échoue, la bonne réponse est qu'il n'y a pas d'échelle, et c'est un résultat qui mérite d'être enseigné."
+    },
+    {
+     "h2": "Une méthode qui marche à la main"
+    },
+    {
+     "ul": [
+      "<b>Changez les voyelles en dernier.</b> Les changements de consonne produisent beaucoup plus de mots réels, donc plus de barreaux avec lesquels travailler.",
+      "<b>Travaillez des deux bouts.</b> Faites deux courtes listes, l'une qui grandit depuis le départ et l'autre à rebours depuis la cible, puis cherchez un mot présent dans les deux.",
+      "<b>Préférez les lettres courantes.</b> Un barreau qui passe par une lettre rare comme Q ou J aboutit rarement ; un barreau par T, R ou S presque toujours.",
+      "<b>Gardez la longueur.</b> Si un changement exigeait d'ajouter une lettre, ce n'est pas un barreau : essayez une autre position."
+     ]
+    },
+    {
+     "h2": "Paires d'entraînement"
+    },
+    {
+     "p": "Quatre lettres est le bon format pour apprendre : assez de mots pour être intéressant, assez peu pour les garder en tête. Essayez <i>cold</i> vers <i>warm</i>, <i>hand</i> vers <i>foot</i> et <i>lead</i> vers <i>gold</i>. Ce dernier est le cas instructif, car la route évidente par <i>load</i> et <i>goad</i> n'est pas toujours la plus courte."
+    },
+    {
+     "p": "Quand une échelle refuse de se former, le [chercheur d'échelles](/word-ladder.html) lance une recherche en largeur et renvoie une route minimale, ou vous dit clairement qu'il n'en existe aucune. Vérifiez tout barreau douteux avec le [vérificateur de mots](/word-checker.html) : un seul mot absent du dictionnaire casse la chaîne même s'il semble correct."
+    }
+   ],
+   "faq": [
+    [
+     "Une échelle de mots peut-elle répéter un mot ?",
+     "Oui, mais une échelle minimale ne le fait jamais. Répéter un mot signifie avoir tourné en rond, et supprimer la boucle donne une réponse plus courte."
+    ],
+    [
+     "Toutes les échelles de mots ont-elles une solution ?",
+     "Non. Deux mots de même longueur peuvent se trouver dans des îles différentes du dictionnaire, sans aucune chaîne de changements d'une lettre entre eux. Les paires de trois et quatre lettres se relient presque toujours ; les mots plus longs souvent pas."
+    ],
+    [
+     "Qui a inventé l'échelle de mots ?",
+     "Lewis Carroll a publié ce jeu en 1877 sous le nom de « doublets ». Le nom actuel est venu plus tard, avec l'habitude scolaire de s'en servir pour travailler l'orthographe."
+    ]
+   ]
+  },
+  "scrabble-scoring-mistakes": {
+   "title": "Sept erreurs de score au Scrabble | LetterLoom",
+   "desc": "Les erreurs de calcul qui coûtent des points sans bruit : ordre des bonus, jokers, bingos et cases prime, avec l'arithmétique correcte.",
+   "h1": "Sept erreurs de score au Scrabble qui vous coûtent des points",
+   "updated": "Par Kent Williams · Mis à jour le 1er décembre 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Outils et guides"
+   },
+   "blocks": [
+    {
+     "lead": "La plupart des points perdus ne le sont pas à cause de mauvaises lettres, mais d'un calcul fait dans le mauvais ordre ou d'un bonus oublié. Voici les sept qui reviennent sans cesse."
+    },
+    {
+     "h2": "1. Appliquer le bonus de mot trop tôt"
+    },
+    {
+     "p": "Une case mot compte double double le mot terminé, après les bonus de lettre. Additionner les lettres, doubler, puis ajouter une lettre compte double donne un total inférieur à celui des règles. L'ordre est toujours : valeurs des lettres, bonus de lettre, bonus de mot, puis le bingo. Une lettre compte triple dans un mot compte triple vaut neuf fois la lettre, et rien d'autre n'atteint ce chiffre."
+    },
+    {
+     "h2": "2. Donner un bonus de lettre à un joker"
+    },
+    {
+     "p": "Un joker vaut zéro point quelle que soit la case. Un joker sur une case lettre compte double vaut toujours zéro et ne multiplie rien. Seules les autres lettres du mot profitent de leurs cases."
+    },
+    {
+     "h2": "3. Compter un bingo avec le mauvais nombre de lettres"
+    },
+    {
+     "p": "Le bonus de sept lettres s'applique à un coup qui utilise les sept lettres du chevalet en une fois. Huit lettres n'est pas un bingo, et un coup qui vide un chevalet de six non plus. Au Scrabble le bonus est de 50 ; à Words With Friends, de 35."
+    },
+    {
+     "h2": "4. Oublier le second mot"
+    },
+    {
+     "p": "Un coup qui touche des lettres déjà posées forme souvent plus d'un mot. Chaque mot croisé compte entièrement, avec ses propres cases prime, et ces points s'ajoutent au mot principal. Un coup modeste qui forme trois petits mots croisés bat régulièrement un mot plus long joué seul."
+    },
+    {
+     "h2": "5. Utiliser les mauvaises valeurs de lettres"
+    },
+    {
+     "p": "Scrabble et Words With Friends ne sont pas d'accord sur plusieurs lettres. Le H vaut 4 au Scrabble et 3 à Words With Friends ; le U vaut 1 et 2 ; le Q vaut 10 dans les deux, mais le Z vaut 10 et 12. Mélanger les tables est la cause la plus fréquente d'un score presque juste."
+    },
+    {
+     "h2": "6. Manquer la case prime sous la première lettre"
+    },
+    {
+     "p": "Le coup d'ouverture couvre l'étoile centrale, qui est une case mot compte double. On l'oublie facilement parce qu'elle est sous le mot et non dans le mot. Cela vaut aussi pour tout coup qui couvre une case prime avec sa première ou sa dernière lettre."
+    },
+    {
+     "h2": "7. Arrondir dans le mauvais sens"
+    },
+    {
+     "p": "Il n'y a rien à arrondir : tout score de Scrabble est un nombre entier. Si votre total a une virgule, un multiplicateur a été appliqué à la mauvaise chose. Reconstruisez-le lettre par lettre."
+    },
+    {
+     "h2": "Vérifier un coup contesté"
+    },
+    {
+     "p": "Comptez le mot avec le [calculateur de points](/scrabble-score-calculator.html), qui applique les bonus dans le bon ordre et affiche le détail, puis confirmez le mot avec le [vérificateur de mots](/word-checker.html). Le [guide des valeurs de lettres](/scrabble-tile-values-explained.html) présente les deux tables côte à côte si le désaccord porte sur une seule lettre."
+    }
+   ],
+   "faq": [
+    [
+     "Un joker compte-t-il sur une case mot compte double ?",
+     "Le joker vaut zéro, mais une case mot compte double sur laquelle il se trouve double toujours le mot entier. La case s'applique au mot, pas à la lettre."
+    ],
+    [
+     "Un coup de sept lettres est-il toujours un bingo ?",
+     "Seulement s'il utilise les sept lettres de votre chevalet en un tour. Sept lettres obtenues en allongeant un mot déjà sur la grille ne sont pas un bingo."
+    ],
+    [
+     "Les mots croisés reçoivent-ils le bonus de mot ?",
+     "Chaque mot est compté séparément. Une case mot compte double sous un mot croisé double ce mot-là, pas le principal, sauf si la case tombe sous les deux."
+    ]
+   ]
+  },
+  "tile-bag-probability": {
+   "title": "Les maths du sac de lettres | LetterLoom",
+   "desc": "Comment le sac décide de la fin de partie : lire les lettres restantes, calculer les chances de tirage et savoir quand échanger au lieu de jouer.",
+   "h1": "Les maths du sac : ce qui reste et ce qu'on peut tirer",
+   "updated": "Par Kent Williams · Mis à jour le 1er décembre 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Outils et guides"
+   },
+   "blocks": [
+    {
+     "lead": "Chaque lettre que vous voyez est une lettre que personne ne peut tirer. Ce seul fait est l'arithmétique la plus utile d'un jeu de mots, et presque personne ne s'en sert."
+    },
+    {
+     "h2": "Le sac est un problème de soustraction"
+    },
+    {
+     "p": "Le sac anglais contient 100 lettres : 98 lettres et 2 jokers. Votre chevalet, la grille et tout ce que joue l'adversaire sont sortis du sac. Comptez ce que vous voyez, soustrayez-le de la distribution et vous savez exactement ce qui reste. Ce calcul ne demande pas d'ordinateur, mais il faut le faire avant la fin de partie, pas pendant."
+    },
+    {
+     "h2": "Ce que disent les comptes"
+    },
+    {
+     "ul": [
+      "<b>Les voyelles.</b> Douze E et neuf A disparaissent plus vite que ne l'imaginent les débutants. Quand elles sont parties, un chevalet tout en consonnes devient probable et un joker vaut bien plus que son zéro.",
+      "<b>Le S.</b> Il n'y en a que quatre. Si trois sont visibles, le pluriel que vous prévoyiez n'existe probablement pas, et la plupart des crochets qui en dépendent non plus.",
+      "<b>Les jokers.</b> Il y en a deux. Chaque joker sur la grille est un joker que l'adversaire ne peut pas tirer, et cela vaut la peine de le suivre même si vous ne pouvez pas l'utiliser.",
+      "<b>Les lettres rares.</b> Un seul Q ou J restant dans le sac est une menace vivante : celui qui le tire hérite d'une lettre difficile, mais aussi d'un mot très payant si la grille le permet."
+     ]
+    },
+    {
+     "h2": "Transformer les comptes en probabilités"
+    },
+    {
+     "p": "La chance que la prochaine lettre soit une lettre donnée est son nombre restant divisé par les lettres encore dans le sac. Avec 40 lettres restantes et 4 E, un tirage sur dix est un E. La comparaison utile n'est pas le chiffre absolu mais son évolution : au premier tour un E représente 12 %, et en fin de partie 30 % ou zéro. La même lettre est une proposition différente à chaque instant."
+    },
+    {
+     "h2": "Quand échanger"
+    },
+    {
+     "p": "Un échange coûte un tour, il doit donc rapporter quelque chose. Trois cas le justifient : le chevalet ne peut pas former un mot de plus d'une dizaine de points, le sac est encore assez profond pour qu'un nouveau tirage améliore la situation, et la grille est assez fermée pour que l'adversaire ne punisse pas le tempo perdu. Si deux de ces trois conditions sont fausses, jouez le mot laid et gardez le tour."
+    },
+    {
+     "p": "Utilisez le [suivi du sac de lettres](/tile-bag.html) pour garder des comptes justes : touchez chaque lettre quand elle apparaît et les probabilités restent à jour. Le [compteur de lettres](/letter-counter.html) fait le travail inverse sur votre propre chevalet, et le [guide de stratégie](/scrabble-strategy-guide.html) replace les deux dans le contexte de la partie entière."
+    }
+   ],
+   "faq": [
+    [
+     "Combien de lettres contient un sac de Scrabble ?",
+     "Cent : 98 lettres et 2 jokers. Les lettres courantes sont très répétées — 12 E, 9 A, 9 I et 9 O — tandis que J, K, Q, X et Z n'apparaissent qu'une fois chacun."
+    ],
+    [
+     "Compter les lettres sert-il vraiment ?",
+     "Oui, surtout en fin de partie. Savoir qu'il ne reste aucun S élimine toute une catégorie de coups, ce qui rend les choix restants plus rapides et généralement meilleurs."
+    ],
+    [
+     "Faut-il échanger ou jouer un mot peu payant ?",
+     "Jouez si la grille est ouverte ou si le sac est presque vide. Échangez si votre chevalet est vraiment bloqué, que le sac est encore plein et que perdre un tour ne permettra pas à l'adversaire de fermer la grille."
+    ]
+   ]
+  }
+ },
+ "tools": {
+  "boggle-solver": {
+   "h1": "Solveur Boggle : chaque mot caché dans votre grille",
+   "desc": "Remplissez une grille 4×4 et voyez chaque mot Boggle que vous pouvez tracer, classé par longueur, avec les points Scrabble et le nombre de trouvailles.",
+   "t": {
+    "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+    "h1": "Solveur Boggle : chaque mot caché dans votre grille",
+    "p2": "Saisissez les seize lettres d'une grille de Boggle. Le solveur parcourt tous les chemins, d'une case à l'une de ses huit voisines, et liste chaque mot que vous pouvez tracer.",
+    "lblGrid": "La grille",
+    "btnSolve": "Trouver les mots",
+    "btnClear": "Effacer",
+    "st0": "Remplissez les seize cases, puis appuyez sur Trouver les mots.",
+    "h2how": "Comment fonctionne le solveur Boggle",
+    "phow": "Un mot Boggle part de n'importe quelle case et passe à une case voisine — sur les côtés, en haut, en bas ou en diagonale — sans réutiliser la même case. Le solveur essaie tous ces chemins jusqu'à huit lettres et garde ceux qui sont de vrais mots de notre liste. Comme il examine toute la grille au lieu de la lire comme le ferait un joueur, il trouve les petits mots cachés dans les coins, faciles à manquer quand le chrono tourne.",
+    "ulhow": "<li><b>Saisissez la grille telle qu'elle se lit.</b> Rangée par rangée, de gauche à droite : les quatre premières cases forment la rangée du haut.</li><li><b>Pas de case Qu.</b> Le Boggle classique imprime QU sur une face ; entrez Q et U dans les deux cases que le mot utilise vraiment, pour que QUEEN soit tracé correctement.</li><li><b>Les points sont des valeurs Scrabble.</b> Ils classent les trouvailles ; le Boggle officiel compte à la longueur. Servez-vous de la liste pour voir ce qui existe, puis comptez comme votre version du jeu.</li><li><b>Les résultats sont groupés par longueur.</b> Les mots les plus longs rapportent le plus à Boggle : commencez par eux et descendez.</li>",
+    "h2tips": "Conseils pour une grille plus rapide",
+    "ptips": "Cherchez les terminaisons courantes — -ER, -ING, -ED, -TION — et lisez à rebours depuis une case pour trouver le mot qui y aboutit. Les pluriels sont le gain le moins coûteux : presque tout mot valable finissant par S peut s'allonger si un S est voisin. Les mots de deux et trois lettres comptent aussi, et notre <a href=\"two-letter-words.html\">liste de mots de deux lettres</a> est le point de départ le plus court. Si vous hésitez entre plusieurs grilles ou vous entraînez, le <a href=\"boggle-strategy.html\">guide de stratégie Boggle</a> détaille l'ordre de balayage.",
+    "h2rel": "Outils associés",
+    "aria": "Grille de Boggle, quatre rangées de quatre lettres",
+    "c0": "Ligne 1, colonne 1",
+    "c1": "Ligne 1, colonne 2",
+    "c2": "Ligne 1, colonne 3",
+    "c3": "Ligne 1, colonne 4",
+    "c4": "Ligne 2, colonne 1",
+    "c5": "Ligne 2, colonne 2",
+    "c6": "Ligne 2, colonne 3",
+    "c7": "Ligne 2, colonne 4",
+    "c8": "Ligne 3, colonne 1",
+    "c9": "Ligne 3, colonne 2",
+    "c10": "Ligne 3, colonne 3",
+    "c11": "Ligne 3, colonne 4",
+    "c12": "Ligne 4, colonne 1",
+    "c13": "Ligne 4, colonne 2",
+    "c14": "Ligne 4, colonne 3",
+    "c15": "Ligne 4, colonne 4"
+   },
+   "ui": {
+    "Searching the board…": "Recherche sur la grille…",
+    "Fill all sixteen squares with letters first.": "Remplissez d'abord les seize cases avec des lettres.",
+    "No words of that length on this board.": "Aucun mot de cette longueur sur cette grille.",
+    "Cleared. Type the next board.": "Effacé. Saisissez la grille suivante.",
+    "Try a lower minimum length, or check that every square holds a letter.": "Essayez une longueur minimale plus courte, ou vérifiez que chaque case contient une lettre.",
+    "Could not load the word list. Please reload the page.": "Impossible de charger la liste de mots. Rechargez la page."
+   },
+   "uix": [
+    [
+     "^(\\d+) words on this board\\.$",
+     "$1 mots sur cette grille."
+    ]
+   ],
+   "_labels": {
+    "lblMin": "Mot le plus court<select id=\"min\"><option value=\"3\">3</option><option value=\"4\">4</option><option value=\"5\">5</option><option value=\"6\">6</option><option value=\"7\">7</option></select>"
+   }
+  },
+  "word-ladder": {
+   "h1": "Chercheur d'échelles de mots : une lettre à la fois",
+   "desc": "Trouvez l'échelle de mots la plus courte entre deux mots de même longueur. Chaque barreau change une lettre et reste un vrai mot du dictionnaire.",
+   "t": {
+    "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+    "h1": "Chercheur d'échelles de mots : une lettre à la fois",
+    "p2": "Une échelle de mots va d'un mot à un autre en changeant une seule lettre à chaque barreau, et chaque barreau doit être un vrai mot. Saisissez deux mots de même longueur et le chercheur trouve l'échelle la plus courte qui les relie.",
+    "btnFind": "Trouver l'échelle",
+    "btnExample": "Essayer un exemple",
+    "st0": "Deux mots de même longueur, s'il vous plaît — quatre lettres chacun par défaut.",
+    "h2how": "Comment l'échelle est trouvée",
+    "phow": "Le chercheur charge la liste de mots, ne garde que ceux de la longueur choisie et lance une recherche en largeur. Il part de votre premier mot, regroupe tous les mots selon le motif qu'ils forment avec une lettre masquée, et développe d'abord les routes les plus courtes. Comme la recherche en largeur atteint chaque mot avec le moins de mouvements possible, la première échelle trouvée est l'une des plus courtes.",
+    "ulhow": "<li><b>Chaque barreau est un mot du dictionnaire.</b> Pas de noms propres, ni de mots présents uniquement dans un dictionnaire de jeu que votre adversaire n'utilise pas.</li><li><b>Une lettre change par barreau.</b> Les autres restent en place : <i>cold</i> → <i>cord</i> est un mouvement, <i>cold</i> → <i>clod</i> n'en est pas un.</li><li><b>La longueur compte.</b> Une échelle ne change jamais la longueur du mot, d'où l'obligation que les deux mots correspondent à la longueur choisie.</li><li><b>« Aucune échelle » est une vraie réponse.</b> Certaines paires sont dans des îles séparées du dictionnaire ; l'outil le dit plutôt que d'inventer une route.</li>",
+    "h2tips": "À quoi servent les échelles",
+    "ptips": "Les échelles sont un échauffement pour les joueurs de jeux de mots, car chaque barreau oblige à tenir une forme et à changer une chose : c'est la même compétence que d'accrocher une lettre à un mot déjà sur la grille. Elles font aussi un bon exercice de classe : demandez l'échelle, puis demandez pourquoi une plus courte ne peut pas exister. Pour les mots les plus courts, notre <a href=\"two-letter-words.html\">liste de deux lettres</a> montre quels barreaux sont possibles. Le <a href=\"word-ladder-guide.html\">guide des échelles de mots</a> approfondit la recherche et propose des paires d'entraînement.",
+    "h2rel": "Outils associés",
+    "phFrom": "cold",
+    "phTo": "warm",
+    "ariaFrom": "Mot de départ",
+    "ariaTo": "Mot d'arrivée"
+   },
+   "ui": {
+    "Use letters only for both words.": "Utilisez uniquement des lettres dans les deux mots.",
+    "Both words must be the same length.": "Les deux mots doivent avoir la même longueur.",
+    "That length is outside this tool — use 3 to 6 letters.": "Cette longueur sort de cet outil : utilisez de 3 à 6 lettres.",
+    "Searching…": "Recherche…",
+    "No ladder found between these two words in our list.": "Aucune échelle trouvée entre ces deux mots dans notre liste.",
+    "That is the same word twice.": "C'est deux fois le même mot.",
+    "start": "départ",
+    "points": "points",
+    "Could not load the word list. Please reload the page.": "Impossible de charger la liste de mots. Rechargez la page."
+   },
+   "uix": [
+    [
+     "^(\\d+) moves, (\\d+) words\\.$",
+     "$1 mouvements, $2 mots."
+    ],
+    [
+     "^(\\d+) points$",
+     "$1 points"
+    ]
+   ],
+   "_labels": {
+    "lblFrom": "Mot de départ<input id=\"from\" type=\"text\" inputmode=\"latin\" autocomplete=\"off\" placeholder=\"cold\" data-t-ph=\"phFrom\" aria-label=\"Mot de départ\" data-t-aria=\"ariaFrom\">",
+    "lblTo": "Mot d'arrivée<input id=\"to\" type=\"text\" inputmode=\"latin\" autocomplete=\"off\" placeholder=\"warm\" data-t-ph=\"phTo\" aria-label=\"Mot d'arrivée\" data-t-aria=\"ariaTo\">",
+    "lblLen": "Longueur<select id=\"len\"><option value=\"3\">3</option><option value=\"4\" selected>4</option><option value=\"5\">5</option><option value=\"6\">6</option></select>"
+   }
+  },
+  "scrabble-score-calculator": {
+   "h1": "Calculateur de points Scrabble avec bonus",
+   "desc": "Comptez n'importe quel mot avec les cases lettre et mot compte double ou triple, voyez le détail par lettre et ajoutez le bonus de sept lettres.",
+   "t": {
+    "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+    "h1": "Calculateur de points Scrabble avec bonus",
+    "p2": "Saisissez un mot, puis touchez chaque lettre pour marquer les cases lettre compte double et compte triple qu'elle couvre. Choisissez le bonus de mot : le calculateur affiche le score comme le ferait la grille.",
+    "lblBingo": "Bonus de sept lettres",
+    "stTiles": "Touchez une lettre pour changer sa case : aucune → compte double → compte triple.",
+    "h2how": "Comment le score est calculé",
+    "phow": "Chaque lettre vaut sa valeur imprimée. Une case compte double ou triple multiplie cette lettre, puis la case de mot multiplie le mot entier, et le bonus de sept lettres s'ajoute en dernier. C'est l'ordre des règles, et c'est pourquoi une lettre compte triple dans un mot compte triple vaut neuf fois la lettre, et non trois.",
+    "ulhow": "<li><b>Lettres seulement.</b> Les espaces et la ponctuation sont ignorés : vous pouvez coller une phrase et la compter comme un mot.</li><li><b>Les jokers valent zéro.</b> Entrez la lettre que le joker remplace ; s'il s'agit du joker, le calculateur compte ce que vous avez saisi.</li><li><b>Les bonus diffèrent selon le jeu.</b> Un coup de sept lettres ajoute 50 points au Scrabble et 35 à Words With Friends. La case à cocher ajoute celui du jeu choisi.</li><li><b>C'est un coup, pas le tour entier.</b> Sur une vraie grille, les mots croisés formés par les mêmes lettres comptent encore une fois ; ajoutez-les séparément.</li>",
+    "h2tips": "Erreurs de calcul courantes",
+    "ptips": "Les fautes habituelles sont d'appliquer le bonus de mot avant ceux de lettre (le total sort trop bas), d'oublier qu'un joker ne reçoit jamais de bonus de lettre et de compter un bingo sur un coup de huit lettres. Notre guide des <a href=\"scrabble-scoring-mistakes.html\">erreurs de score au Scrabble</a> reprend chacune avec des chiffres, et le <a href=\"scrabble-tile-values-explained.html\">tableau des valeurs de lettres</a> montre d'où vient chaque nombre.",
+    "h2rel": "Outils associés",
+    "phWord": "QUARTZ",
+    "ariaWord": "Mot à compter",
+    "ariaChips": "Lettres et leurs cases"
+   },
+   "ui": {
+    "Type a word to score it.": "Saisissez un mot pour le compter.",
+    "Letter": "Lettre",
+    "Value": "Valeur",
+    "Square": "Case",
+    "Counts as": "Compte pour",
+    "Letters": "Lettres",
+    "Word bonus": "Bonus de mot",
+    "Seven-tile bonus": "Bonus de sept lettres",
+    "Total": "Total",
+    "no letter bonus": "sans bonus de lettre",
+    "Scrabble": "Scrabble",
+    "Words With Friends": "Words With Friends"
+   },
+   "uix": [
+    [
+     "^(\\d+) letters · Scrabble values\\.$",
+     "$1 lettres · valeurs Scrabble."
+    ],
+    [
+     "^(\\d+) letters · Words With Friends values\\.$",
+     "$1 lettres · valeurs Words With Friends."
+    ],
+    [
+     "^(.+), (\\d+) points, no letter bonus$",
+     "$1, $2 points, sans bonus de lettre"
+    ],
+    [
+     "^(.+), (\\d+) points, times (\\d+)$",
+     "$1, $2 points, fois $3"
+    ]
+   ],
+   "_labels": {
+    "lblWord": "Votre mot<input id=\"word\" type=\"text\" inputmode=\"latin\" autocomplete=\"off\" placeholder=\"QUARTZ\" data-t-ph=\"phWord\" aria-label=\"Mot à compter\" data-t-aria=\"ariaWord\">",
+    "lblGame": "Jeu<select id=\"game\"><option value=\"scrabble\">Scrabble</option><option value=\"wwf\">Words With Friends</option></select>",
+    "lblWM": "Bonus de mot<select id=\"wm\"><option value=\"1\">Aucun</option><option value=\"2\">Mot compte double</option><option value=\"3\">Mot compte triple</option></select>"
+   }
+  },
+  "tile-bag": {
+   "h1": "Suivi du sac de lettres du Scrabble",
+   "desc": "Suivez les 100 lettres du Scrabble : retirez celles que vous voyez, vérifiez ce qui reste et les chances de chaque lettre, ou tirez au hasard.",
+   "t": {
+    "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+    "h1": "Suivi du sac de lettres du Scrabble",
+    "p2": "Touchez une lettre chaque fois qu'elle quitte le sac : votre chevalet, la grille, un coup de l'adversaire. Les comptes baissent comme il faut, ce qui montre ce qui reste et les vraies chances de le tirer.",
+    "btnDraw": "Tirer une lettre",
+    "btnBack": "En remettre une",
+    "btnReset": "Réinitialiser le sac",
+    "st0": "Le sac anglais complet contient 100 lettres : 98 lettres et 2 jokers.",
+    "h2how": "Comment utiliser le suivi",
+    "phow": "Voici la distribution standard du Scrabble anglais, 100 lettres. Chaque bouton retire une lettre de cette valeur, ce qui correspond à son apparition sur un chevalet ou sur la grille. Le pourcentage sous chaque lettre est la chance que la prochaine lettre tirée soit celle-là, calculée sur ce qui reste réellement et non sur le sac plein.",
+    "ulhow": "<li><b>Suivez ce que vous voyez.</b> Votre chevalet, toutes les lettres de la grille et tout ce que joue l'adversaire sont sortis du sac.</li><li><b>Surveillez les voyelles.</b> Quand les E et les A baissent, un chevalet tout en consonnes devient plus probable et garder un joker vaut plus cher.</li><li><b>Les jokers sont les deux derniers boutons.</b> Traitez-les comme des lettres ordinaires : il en existe deux, et chaque joker dépensé est un joker que l'adversaire ne peut pas utiliser.</li><li><b>Tirer une lettre est une simulation.</b> Elle retire une lettre au hasard du sac, pour répéter des fins de partie sans toucher à un vrai jeu.</li>",
+    "h2tips": "Lire les nombres",
+    "ptips": "En fin de partie, c'est le sac et non la grille qui décide du résultat. Si trois des quatre S sont partis, le crochet sur lequel vous comptiez n'existe peut-être pas ; si les deux jokers sont encore là, chaque échange est un risque. Le guide des <a href=\"tile-bag-probability.html\">maths du sac de lettres</a> détaille l'arithmétique avec des exemples, et le <a href=\"letter-counter.html\">compteur de lettres</a> répond à la question inverse : ce qu'il y a exactement sur votre chevalet maintenant.",
+    "h2rel": "Outils associés",
+    "ariaBag": "Lettres restant dans le sac"
+   },
+   "ui": {
+    "tiles left": "lettres restantes",
+    "next tile is a vowel": "la prochaine est une voyelle",
+    "blanks left": "jokers restants",
+    "tiles seen": "lettres vues",
+    "Blank": "Joker",
+    "The bag is empty. Reset it to draw again.": "Le sac est vide. Réinitialisez-le pour tirer à nouveau.",
+    "Bag reset: 100 tiles, 2 of them blanks.": "Sac réinitialisé : 100 lettres, dont 2 jokers.",
+    "Nothing to put back yet.": "Rien à remettre pour l'instant."
+   },
+   "uix": [
+    [
+     "^There are no (.+) left in the bag\\.$",
+     "Il ne reste aucun $1 dans le sac."
+    ],
+    [
+     "^(.+) removed — (\\d+) tiles left\\.$",
+     "$1 retiré — $2 lettres restantes."
+    ],
+    [
+     "^You drew (.+)\\. (\\d+) tiles left\\.$",
+     "Vous avez tiré $1. $2 lettres restantes."
+    ],
+    [
+     "^Put one (.+) back\\. (\\d+) tiles left\\.$",
+     "Un $1 remis. $2 lettres restantes."
+    ]
+   ]
+  },
+  "letter-counter": {
+   "h1": "Compteur de lettres et analyse de chevalet",
+   "desc": "Collez des lettres ou un mot et voyez le compte par lettre, les voyelles et consonnes, les doublons et la valeur du chevalet aux deux jeux.",
+   "t": {
+    "p": "<a href=\"./\">Accueil</a> / <a href=\"guides.html\">Outils et guides</a>",
+    "h1": "Compteur de lettres et analyse de chevalet",
+    "p2": "Collez votre chevalet, un mot ou une ligne entière de lettres. Le compteur montre combien vous avez de chaque lettre, combien sont des voyelles et ce que vaut le chevalet dans les deux systèmes de score, avant tout bonus de la grille.",
+    "st0": "Saisissez ou collez des lettres : les espaces et la ponctuation sont ignorés.",
+    "h2how": "Ce que le compteur indique",
+    "phow": "Chaque lettre du champ est comptée une fois, quelle que soit sa casse, et tout le reste est écarté. Le tableau trie vos lettres par nombre, puis par valeur : les doublons qui décident d'un tour apparaissent en haut. Les valeurs du chevalet sont les valeurs de lettres sans bonus de case : elles disent ce que valent les lettres, pas ce que rapporte un coup précis.",
+    "ulhow": "<li><b>Voyelles et consonnes.</b> La cause habituelle d'un chevalet bloqué est trop de consonnes, ou trois fois la même voyelle.</li><li><b>Doublons.</b> Les répétitions sont comptées ensemble et affichées dans le tableau : vous voyez d'un coup d'œil que vous avez deux U et un Q.</li><li><b>Valeur du chevalet.</b> Scrabble et Words With Friends comptent la lettre, pas le mot, donc les totaux diffèrent quand les valeurs diffèrent : le H vaut 4 dans un jeu et 3 dans l'autre.</li><li><b>Jokers.</b> Saisissez <code>?</code> ou <code>*</code> pour un joker ; il compte comme une lettre qui vaut zéro.</li>",
+    "h2tips": "Que faire de ces nombres",
+    "ptips": "Un chevalet de sept lettres avec cinq voyelles est mauvais dans presque tous les jeux : cherchez un mot court qui en écarte trois plutôt que d'attendre un bingo. Deux lettres identiques de forte valeur sont souvent pires qu'une seule, car chaque copie limite ce que l'autre peut faire. Quand le compte paraît mince, vérifiez ce qui reste avec le <a href=\"tile-bag.html\">suivi du sac</a>, puis transformez le chevalet en mots avec le <a href=\"./\">débloqueur de mots</a>. Le <a href=\"wordfeud-tile-values.html\">guide des valeurs de lettres</a> couvre le troisième système de score.",
+    "h2rel": "Outils associés",
+    "phText": "A E I O U S T R",
+    "ariaText": "Lettres à compter"
+   },
+   "ui": {
+    "Type or paste letters — spaces and punctuation are ignored.": "Saisissez ou collez des lettres : les espaces et la ponctuation sont ignorés.",
+    "Letter": "Lettre",
+    "How many": "Combien",
+    "Scrabble": "Scrabble",
+    "Words With Friends": "Words With Friends",
+    "Duplicate": "Doublon",
+    "yes": "oui",
+    "tiles": "lettres",
+    "different letters": "lettres différentes",
+    "vowels": "voyelles",
+    "consonants": "consonnes",
+    "blanks": "jokers",
+    "Scrabble value": "valeur Scrabble",
+    "Words With Friends value": "valeur Words With Friends"
+   },
+   "uix": [
+    [
+     "^(\\d+) tiles · (\\d+) different letters · (\\d+) vowels\\.$",
+     "$1 lettres · $2 lettres différentes · $3 voyelles."
+    ],
+    [
+     "^(\\d+) blanks?, no letters\\.$",
+     "$1 jokers, aucune lettre."
+    ]
+   ],
+   "_labels": {
+    "lblText": "Lettres<input id=\"text\" type=\"text\" inputmode=\"latin\" autocomplete=\"off\" placeholder=\"A E I O U S T R\" data-t-ph=\"phText\" aria-label=\"Lettres à compter\" data-t-aria=\"ariaText\">"
+   }
+  }
+ }
+}

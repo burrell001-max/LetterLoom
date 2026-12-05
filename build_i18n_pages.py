@@ -44,7 +44,9 @@ GUIDE_SLUGS = ['guides', 'two-letter-words-by-game', 'bingo-stems',
                'wordle-letter-frequency', 'scrabble-tile-values-explained',
                'how-to-unscramble-letters', 'words-with-no-vowels',
                'scrabble-blank-tile-strategy', 'spelling-bee-pangrams',
-               'scrabble-strategy-guide', 'word-cookies-guide']
+               'scrabble-strategy-guide', 'word-cookies-guide',
+               'boggle-strategy', 'word-ladder-guide',
+               'scrabble-scoring-mistakes', 'tile-bag-probability']
 HOME = {'es': 'Inicio', 'fr': 'Accueil', 'de': 'Startseite', 'pt': 'Início',
         'it': 'Home', 'nl': 'Home', 'zh': '首页', 'ja': 'ホーム',
         'ko': '홈', 'hi': 'होम', 'ar': 'الرئيسية', 'en': 'Home'}
@@ -148,6 +150,25 @@ def inline(text, code, loc):
         rel = ' rel="noopener"' if href.startswith('http') else ''
         return '<a href="%s"%s>%s</a>' % (href, rel, label)
     return re.sub(r'\[([^\]]+)\]\(([^)]+)\)', anchor, text)
+
+
+def relink(out, code, loc):
+    """Raw HTML anchors in translated prose are written for the English root.
+
+    A relative `x.html` in a /xx/ page points at /xx/x.html, which does not
+    exist, so it is pointed at the same-language page when there is one and at
+    the English page with ?lang= otherwise. Markdown links already go through
+    inline(); this is the same rule for anchors pasted straight into the copy.
+    """
+    def fix(m):
+        href = m.group(1)
+        if href.startswith(('../', '#', '?', 'http://', 'https://',
+                           'mailto:', 'tel:', 'javascript:', 'data:')):
+            return m.group(0)
+        # target() takes a root-absolute path, with or without the leading /
+        return '<a href="%s"' % target(href if href.startswith('/')
+                                        else '/' + href, code, loc)
+    return re.sub(r'<a\s+href="([^"]+)"', fix, out)
 
 
 def switcher(code, slug, loc, label):
@@ -259,17 +280,18 @@ def render(code, slug, d, C, T, loc, sheet):
     canon = BASE + code + '/' + slug + '.html'
     lang = code
     main_tag = '<main>' if kind(slug) == 'info' else '<main class="pg">'
-    # The header carries the hub link too, in this page's language.
+    # The header carries the tools menu and the hub link in this page's
+    # language, with the language switcher beside them.
     hub_label = C[code]['foot'][0]
+    guides_href = ('guides.html' if code in loc.get('guides', [])
+                   else '../guides.html?lang=' + code)
     header = (
         '<div class="w"><header><a class="logo" href="./"><span class="tile">L</span>'
-        'LetterLoom</a><a class="hdr-guides" href="%s" data-nolang="1" aria-label="%s">%s</a>'
-        % ('guides.html' if code in loc.get('guides', [])
-           else '../guides.html?lang=' + code,
-           html.escape(hub_label, quote=True),
-           html.escape(C[code].get('top', hub_label))) +
-        switcher(code, slug, loc, T[code].get('switchLabel', 'Language')) +
-        '</header>\n' + main_tag)
+        'LetterLoom</a><div class="ll-hdr-end">'
+        + seo_build.nav_html(dict(C[code], all=hub_label), prefix='../',
+                             lang=code, guides_href=guides_href)
+        + switcher(code, slug, loc, T[code].get('switchLabel', 'Language'))
+        + '</div></header>\n' + main_tag)
     crumb = '<a href="./">%s</a>' % HOME.get(code, 'Home')
     if d.get('parent'):
         pslug = d['parent']['slug']
@@ -324,7 +346,7 @@ def render(code, slug, d, C, T, loc, sheet):
         '<p class="mut" style="margin-top:1.2rem">%s</p>'
         '<h1>%s</h1>\n%s%s%s\n</main>\n'
         '<footer class="ft"><nav aria-label="%s">%s</nav>'
-        '<p style="margin-top:.6rem">&copy; 2026 LetterLoom. %s</p></footer></div>\n'
+        '%s<p style="margin-top:.6rem">&copy; 2026 LetterLoom. %s</p></footer></div>\n'
         '</body></html>\n'
         % (lang, ' dir="%s"' % ('rtl' if code in RTL else 'ltr'),
            ','.join('"%s"' % r for r in seo_build.REGIONS), ADS, code, code, slug, code,
@@ -333,17 +355,22 @@ def render(code, slug, d, C, T, loc, sheet):
            html.escape(d['title'], quote=True), html.escape(d['desc'], quote=True),
            canon, BASE, html.escape(d['title'], quote=True),
            html.escape(d['desc'], quote=True), BASE,
-           schema(code, canon, d, slug), seo_build.LANG_CSS, sheet,
+           schema(code, canon, d, slug),
+           seo_build.LANG_CSS + seo_build.DROPDOWN_JS, sheet,
            header, crumb, d['h1'],
            ('<p class="mut">%s</p>' % html.escape(d['updated'])) if d.get('updated') else '',
-           legal, blocks(d, code, loc),
-           html.escape(C[code]['nav']), foot, T[code].get('foot', ''))
+           legal, relink(blocks(d, code, loc), code, loc),
+           html.escape(C[code]['nav']), foot,
+           seo_build.social_row(canon, d['title'], C[code].get('share', 'Share')),
+           T[code].get('foot', ''))
     )
     return doc
 
 
 TOOL_PAGES = ['word-checker', 'wordle-solver', 'bingo-finder',
-              'quordle-solver', 'spelling-bee-solver', 'daily-rack']
+              'quordle-solver', 'spelling-bee-solver', 'daily-rack',
+              'boggle-solver', 'word-ladder', 'scrabble-score-calculator',
+              'tile-bag', 'letter-counter']
 
 
 def inject_tools(content):

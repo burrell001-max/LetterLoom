@@ -1992,6 +1992,658 @@
           "LetterLoom: letterrek van de dag $1, $2 van $3 punten, $4 woorden"
         ]
       ]
+    },
+    "boggle-solver": {
+      "h1": "Boggle-oplosser: elk woord dat in je rooster verborgen zit",
+      "desc": "Vul een 4×4-rooster en zie elk Boggle-woord dat je kunt traceren, gesorteerd op lengte, met Scrabble-punten en het aantal vondsten per lengte.",
+      "t": {
+        "p": "<a href='./'>Home</a> / <a href='guides.html'>Hulpmiddelen en gidsen</a>",
+        "h1": "Boggle-oplosser: elk woord dat in je rooster verborgen zit",
+        "p2": "Typ de zestien letters van een Boggle-bord. De oplosser loopt elk pad, van een vakje naar een van de acht buren, en noemt elk woord dat je kunt traceren.",
+        "lblGrid": "Het bord",
+        "aria": "Boggle-bord, vier rijen van vier letters",
+        "c0": "Rij 1, kolom 1",
+        "c1": "Rij 1, kolom 2",
+        "c2": "Rij 1, kolom 3",
+        "c3": "Rij 1, kolom 4",
+        "c4": "Rij 2, kolom 1",
+        "c5": "Rij 2, kolom 2",
+        "c6": "Rij 2, kolom 3",
+        "c7": "Rij 2, kolom 4",
+        "c8": "Rij 3, kolom 1",
+        "c9": "Rij 3, kolom 2",
+        "c10": "Rij 3, kolom 3",
+        "c11": "Rij 3, kolom 4",
+        "c12": "Rij 4, kolom 1",
+        "c13": "Rij 4, kolom 2",
+        "c14": "Rij 4, kolom 3",
+        "c15": "Rij 4, kolom 4",
+        "btnSolve": "Zoek woorden",
+        "btnClear": "Wissen",
+        "st0": "Vul alle zestien vakjes en druk dan op Zoek woorden.",
+        "h2how": "Hoe de Boggle-oplosser werkt",
+        "phow": "Een Boggle-woord begint op een willekeurig vakje en gaat naar een aangrenzend vakje — opzij, omhoog of omlaag, of diagonaal — zonder hetzelfde vakje twee keer te gebruiken. De oplosser probeert elk zulk pad tot acht letters en houdt de paden die echte woorden in onze lijst zijn. Omdat hij het hele bord controleert in plaats van het te lezen zoals een speler doet, vindt hij de korte woorden in de hoeken die met een lopende klok makkelijk gemist worden.",
+        "ulhow": "<li><b>Typ het bord zoals het leest.</b> Rij voor rij, van links naar rechts: de eerste vier vakjes zijn de bovenste rij.</li><li><b>Geen QU-vakje.</b> Standaard Boggle drukt QU op één zijde; vul Q en U in de twee vakjes die het woord echt gebruikt, zodat QUEEN goed getraceerd wordt.</li><li><b>Punten zijn Scrabble-waarden.</b> Ze rangschikken de vondsten; officieel Boggle scoort op lengte. Gebruik de lijst om te zien wat er is en tel daarna zoals jouw versie van het spel telt.</li><li><b>Resultaten staan per lengte.</b> De langste woorden zijn bij Boggle het meest waard, dus begin daar en werk naar beneden.</li>",
+        "h2tips": "Tips voor een sneller bord",
+        "ptips": "Zoek veelvoorkomende eindes — -ER, -ING, -ED, -TION — en lees terug vanaf een vakje om het woord te vinden dat daar uitkomt. Meervouden zijn de goedkoopste winst: elk geldig woord dat op S eindigt kan meestal worden verlengd als er een S naast ligt. Woorden van twee en drie letters tellen ook mee, en onze <a href='two-letter-words.html'>lijst met woorden van twee letters</a> is het kortste beginpunt. Als je tussen borden kiest of oefent, behandelt de <a href='boggle-strategy.html'>Boggle-strategiegids</a> de leesvolgorde in meer detail.",
+        "h2rel": "Gerelateerde hulpmiddelen",
+        "lblMin": "Kortste woord",
+        "lblFrom": "Beginwoord",
+        "lblTo": "Eindwoord",
+        "lblLen": "Woordlengte",
+        "lblWord": "Jouw woord",
+        "lblGame": "Spel",
+        "lblWM": "Woordbonus",
+        "lblText": "Letters",
+        "optNone": "Geen",
+        "optDW": "Dubbel woord",
+        "optTW": "Drievoudig woord"
+      },
+      "ui": {
+        "Fill all sixteen squares with letters first.": "Vul eerst alle zestien vakjes met letters.",
+        "Searching the board…": "Het bord wordt doorzocht…",
+        "No words of that length on this board.": "Geen woorden van die lengte op dit bord.",
+        "Cleared. Type the next board.": "Gewist. Typ het volgende bord.",
+        "Try a lower minimum length, or check that every square holds a letter.": "Probeer een kortere minimumlengte, of controleer of elk vakje een letter bevat."
+      },
+      "uix": [
+        [
+          "^(\\d+) words on this board\\.$",
+          "$1 woorden op dit bord."
+        ],
+        [
+          "^(\\d+) letters · (\\d+)$",
+          "$1 letters · $2"
+        ]
+      ]
+    },
+    "word-ladder": {
+      "h1": "Woordladder-zoeker: één letter per stap",
+      "desc": "Vind de kortste woordladder tussen twee woorden van dezelfde lengte: elke trede verandert één letter en blijft een echt woord in ons woordenboek.",
+      "t": {
+        "p": "<a href='./'>Home</a> / <a href='guides.html'>Hulpmiddelen en gidsen</a>",
+        "h1": "Woordladder-zoeker: één letter per stap",
+        "p2": "Een woordladder gaat van het ene woord naar het andere door op elke trede één letter te veranderen, en elke trede moet een echt woord zijn. Vul twee woorden van dezelfde lengte in en de oplosser vindt de kortste ladder ertussen.",
+        "ariaFrom": "Beginwoord",
+        "ariaTo": "Eindwoord",
+        "btnFind": "Zoek de ladder",
+        "btnExample": "Probeer een voorbeeld",
+        "st0": "Twee woorden van dezelfde lengte, graag — standaard vier letters elk.",
+        "h2how": "Hoe de ladder wordt gevonden",
+        "phow": "De oplosser laadt de woordenlijst, houdt alleen de woorden van de gekozen lengte over en voert een breedte-eerst-zoektocht uit. Hij begint bij je eerste woord, groepeert elk woord op het patroon dat het vormt met één letter weggelaten en breidt eerst de kortste routes uit. Omdat breedte-eerst zoeken elk woord met zo weinig mogelijk stappen bereikt, is de eerste ladder die hij vindt een kortste.",
+        "ulhow": "<li><b>Elke trede is een woordenboekwoord.</b> Geen eigennamen en geen woorden die alleen in het woordenboek van een spel staan dat je tegenstander niet gebruikt.</li><li><b>Eén letter per trede.</b> De andere letters blijven staan, dus <i>cold</i> → <i>cord</i> is een stap en <i>cold</i> → <i>clod</i> niet.</li><li><b>Lengte telt.</b> Een ladder verandert nooit de lengte van een woord, en daarom moeten beide woorden bij de gekozen lengte passen.</li><li><b>Geen ladder is een echt antwoord.</b> Sommige paren liggen op aparte eilanden van het woordenboek; het hulpmiddel zegt dat in plaats van een route te verzinnen.</li>",
+        "h2tips": "Waar ladders nuttig zijn",
+        "ptips": "Ladders zijn een warming-up voor woordspelers, omdat elke trede je dwingt een vorm vast te houden en één ding te veranderen — dezelfde vaardigheid als een letter aan een bestaand woord haken. Ze zijn ook een goede oefening in de klas: vraag de ladder en vraag daarna waarom een kortere niet kan bestaan. Voor de kortste woorden laat onze <a href='two-letter-words.html'>lijst met woorden van twee letters</a> zien welke tredes mogelijk zijn. De <a href='word-ladder-guide.html'>gids over woordladders</a> legt de zoektocht dieper uit en geeft oefenparen.",
+        "h2rel": "Gerelateerde hulpmiddelen",
+        "lblMin": "Kortste woord",
+        "lblFrom": "Beginwoord",
+        "lblTo": "Eindwoord",
+        "lblLen": "Woordlengte",
+        "lblWord": "Jouw woord",
+        "lblGame": "Spel",
+        "lblWM": "Woordbonus",
+        "lblText": "Letters",
+        "optNone": "Geen",
+        "optDW": "Dubbel woord",
+        "optTW": "Drievoudig woord"
+      },
+      "ui": {
+        "Use letters only for both words.": "Gebruik voor beide woorden alleen letters.",
+        "Both words must be the same length.": "Beide woorden moeten even lang zijn.",
+        "That length is outside this tool — use 3 to 6 letters.": "Die lengte valt buiten dit hulpmiddel — gebruik 3 tot 6 letters.",
+        "Searching…": "Bezig met zoeken…",
+        "No ladder found between these two words in our list.": "Geen ladder gevonden tussen deze twee woorden in onze lijst.",
+        "That is the same word twice.": "Dat is hetzelfde woord twee keer.",
+        "Try a different pair, or check the spelling of both words with the ": "Probeer een ander paar, of controleer de spelling van beide woorden met de ",
+        "word checker": "woordchecker",
+        "start": "begin"
+      },
+      "uix": [
+        [
+          "^(\\d+) moves, (\\d+) words\\.$",
+          "$1 stappen, $2 woorden."
+        ],
+        [
+          "^(\\d+) points$",
+          "$1 punten"
+        ]
+      ]
+    },
+    "scrabble-score-calculator": {
+      "h1": "Scrabble-puntencalculator met bonussen",
+      "desc": "Tel een woord met dubbele of driedubbele letter- en woordbonussen, bekijk de opbouw per letter en voeg de bonus van zeven stenen toe.",
+      "t": {
+        "p": "<a href='./'>Home</a> / <a href='guides.html'>Hulpmiddelen en gidsen</a>",
+        "h1": "Scrabble-puntencalculator met bonussen",
+        "p2": "Typ een woord en tik op elke steen om de dubbele en driedubbele lettervakken te markeren die hij dekt. Kies de woordbonus en de calculator toont de score zoals het bord dat zou doen.",
+        "ariaWord": "Woord om te tellen",
+        "lblBingo": "Bonus van zeven stenen",
+        "stTiles": "Tik op een steen om zijn vak te wisselen: geen → dubbele letter → driedubbele letter.",
+        "ariaChips": "Letters en hun vakken",
+        "h2how": "Hoe de score wordt berekend",
+        "phow": "Elke steen is zijn gedrukte waarde waard. Een dubbel of driedubbel lettervak vermenigvuldigt die ene steen, daarna vermenigvuldigt het woordvak het hele woord, en de bonus van zeven stenen komt als laatste erbij. Dat is de volgorde die de regels gebruiken, en daarom is een driedubbele letter binnen een driedubbel woord negen keer de steen waard, niet drie.",
+        "ulhow": "<li><b>Alleen letters.</b> Spaties en leestekens worden genegeerd, dus je kunt een zin plakken en als één woord tellen.</li><li><b>Blanco's zijn nul.</b> Typ de letter die een blanco voorstelt; is het de blanco zelf, tik hem dan aan en laat de waarde nul door de blancoregel van je spel in je hoofd toe te passen — de calculator telt wat je hebt getypt.</li><li><b>Bonussen verschillen per spel.</b> Een zet met zeven stenen voegt 50 punten toe bij Scrabble en 35 bij Words With Friends. Als je het vakje aanvinkt, komt de juiste bonus voor het gekozen spel erbij.</li><li><b>Dit is één zet, niet de hele beurt.</b> Kruisingen die dezelfde stenen vormen tellen op een echt bord opnieuw; tel die apart op.</li>",
+        "h2tips": "Veelgemaakte rekenfouten",
+        "ptips": "De gebruikelijke fouten zijn de woordbonus toepassen vóór de letterbonussen (het resultaat is te laag), vergeten dat een blanco nooit een letterbonus krijgt, en een bingo tellen op een zet van acht stenen. Onze gids over <a href='scrabble-scoring-mistakes.html'>Scrabble-telfouten</a> loopt ze allemaal na met getallen, en de <a href='scrabble-tile-values-explained.html'>tabel met steenwaarden</a> laat zien waar elk getal vandaan komt.",
+        "h2rel": "Gerelateerde hulpmiddelen",
+        "lblMin": "Kortste woord",
+        "lblFrom": "Beginwoord",
+        "lblTo": "Eindwoord",
+        "lblLen": "Woordlengte",
+        "lblWord": "Jouw woord",
+        "lblGame": "Spel",
+        "lblWM": "Woordbonus",
+        "lblText": "Letters",
+        "optNone": "Geen",
+        "optDW": "Dubbel woord",
+        "optTW": "Drievoudig woord"
+      },
+      "ui": {
+        "Type a word to score it.": "Typ een woord om het te tellen.",
+        "Letter": "Letter",
+        "Value": "Waarde",
+        "Square": "Vak",
+        "Counts as": "Telt als",
+        "Letters": "Letters",
+        "Word bonus": "Woordbonus",
+        "Seven-tile bonus": "Bonus zeven stenen",
+        "Total": "Totaal",
+        "no letter bonus": "geen letterbonus",
+        "times ": "keer "
+      },
+      "uix": [
+        [
+          "^(\\d+) letters · Scrabble values\\.$",
+          "$1 letters · Scrabble-waarden."
+        ],
+        [
+          "^(\\d+) letters · Words With Friends values\\.$",
+          "$1 letters · Words With Friends-waarden."
+        ],
+        [
+          "^([A-Z]), (\\d+) points, no letter bonus$",
+          "$1, $2 punten, geen letterbonus"
+        ],
+        [
+          "^([A-Z]), (\\d+) points, times (\\d+)$",
+          "$1, $2 punten, keer $3"
+        ]
+      ]
+    },
+    "tile-bag": {
+      "h1": "Scrabble-tegelzak-tracker",
+      "desc": "Volg de 100 stenen in de zak: haal weg wat je ziet, bekijk wat er over is en de kans per letter, of trek een willekeurige steen.",
+      "t": {
+        "p": "<a href='./'>Home</a> / <a href='guides.html'>Hulpmiddelen en gidsen</a>",
+        "h1": "Scrabble-tegelzak-tracker",
+        "p2": "Tik een steen aan telkens wanneer hij de zak verlaat — je rek, het bord, een zet van je tegenstander. De aantallen dalen zoals het hoort, zodat je ziet wat er over is en wat de echte kans is om het te trekken.",
+        "ariaBag": "Stenen die nog in de zak zitten",
+        "btnDraw": "Trek een steen",
+        "btnBack": "Leg er één terug",
+        "btnReset": "Zak resetten",
+        "st0": "De volledige Engelse zak bevat 100 stenen: 98 letters en 2 blanco's.",
+        "h2how": "Hoe je de tracker gebruikt",
+        "phow": "Dit is de standaard Engelse Scrabble-verdeling van 100 stenen. Elke knop haalt één steen van die letter weg, wat gebeurt wanneer hij op een rek of op het bord verschijnt. Het percentage onder elke letter is de kans dat de volgende steen die letter is, berekend uit wat er werkelijk over is in plaats van uit de volle zak.",
+        "ulhow": "<li><b>Volg wat je ziet.</b> Je rek, elke steen op het bord en alles wat een tegenstander speelt, is uit de zak.</li><li><b>Let op de klinkers.</b> Zodra de aantallen E en A dalen, is een rek vol medeklinkers waarschijnlijker en wordt een blanco meer waard.</li><li><b>Blanco's zijn de laatste twee knoppen.</b> Behandel ze als gewone stenen: er zijn er twee, en elke blanco die je uitgeeft is er een die een tegenstander niet kan gebruiken.</li><li><b>Een steen trekken is een simulatie.</b> Er gaat een willekeurige steen uit de zak, zodat je eindspelen kunt oefenen zonder een echte set aan te raken.</li>",
+        "h2tips": "De getallen lezen",
+        "ptips": "Laat in het spel beslist de zak, niet het bord, de uitslag. Zijn drie van de vier S weg, dan bestaat het haakje waarop je rekende misschien niet; zijn beide blanco's nog in het spel, dan is elke ruil een risico. De <a href='tile-bag-probability.html'>gids over tegelzak-rekenwerk</a> werkt de sommen met voorbeelden uit, en de <a href='letter-counter.html'>letterteller</a> beantwoordt de omgekeerde vraag: wat ligt er nu precies op je rek.",
+        "h2rel": "Gerelateerde hulpmiddelen",
+        "lblMin": "Kortste woord",
+        "lblFrom": "Beginwoord",
+        "lblTo": "Eindwoord",
+        "lblLen": "Woordlengte",
+        "lblWord": "Jouw woord",
+        "lblGame": "Spel",
+        "lblWM": "Woordbonus",
+        "lblText": "Letters",
+        "optNone": "Geen",
+        "optDW": "Dubbel woord",
+        "optTW": "Drievoudig woord"
+      },
+      "ui": {
+        "tiles left": "stenen over",
+        "next tile is a vowel": "volgende steen is klinker",
+        "blanks left": "blanco's over",
+        "tiles seen": "stenen gezien",
+        "The bag is empty. Reset it to draw again.": "De zak is leeg. Reset hem om opnieuw te trekken.",
+        "Nothing to put back yet.": "Er is nog niets om terug te leggen.",
+        "Bag reset: 100 tiles, 2 of them blanks.": "Zak gereset: 100 stenen, waarvan 2 blanco's.",
+        "Blank": "Blanco",
+        "blank": "blanco",
+        "blanks": "blanco's"
+      },
+      "uix": [
+        [
+          "^There are no (.+) left in the bag\\.$",
+          "Er zitten geen $1 meer in de zak."
+        ],
+        [
+          "^(.+) removed — (\\d+) tiles left\\.$",
+          "$1 weggehaald — $2 stenen over."
+        ],
+        [
+          "^You drew (.+)\\. (\\d+) tiles left\\.$",
+          "Je trok $1. $2 stenen over."
+        ],
+        [
+          "^Put one (.+) back\\. (\\d+) tiles left\\.$",
+          "Eén $1 teruggelegd. $2 stenen over."
+        ],
+        [
+          "^(.+), (\\d+) left, ([\\d.]+)% chance of the next draw$",
+          "$1, $2 over, $3% kans bij de volgende trekking"
+        ]
+      ]
+    },
+    "letter-counter": {
+      "h1": "Letterteller en rek-analysator",
+      "desc": "Plak letters of een woord en zie het aantal per letter, klinkers en medeklinkers, duplicaten en de waarde van je rek bij Scrabble en Words With Friends.",
+      "t": {
+        "p": "<a href='./'>Home</a> / <a href='guides.html'>Hulpmiddelen en gidsen</a>",
+        "h1": "Letterteller en rek-analysator",
+        "p2": "Plak je rek, een woord of een hele regel letters. De teller laat zien hoeveel je van elke letter hebt, hoeveel klinkers, en wat het rek waard is in beide puntensystemen vóór enige bordbonus.",
+        "ariaText": "Letters om te tellen",
+        "st0": "Typ of plak letters — spaties en leestekens worden genegeerd.",
+        "h2how": "Wat de teller rapporteert",
+        "phow": "Elke letter in het vak wordt één keer geteld, ongeacht hoofdletters, en al het andere valt weg. De tabel sorteert je letters op hoeveel je ervan hebt en daarna op waarde, zodat de duplicaten die een beurt bepalen bovenaan staan. De rekwaarden zijn de gewone steenwaarden zonder vakbonussen: ze zeggen wat de letters waard zijn, niet wat een bepaalde zet scoort.",
+        "ulhow": "<li><b>Klinkers en medeklinkers.</b> De gebruikelijke oorzaak van een vastgelopen rek is te veel medeklinkers, of drie keer dezelfde klinker.</li><li><b>Duplicaten.</b> Herhalingen worden samengeteld en in de tabel getoond, zodat je in één oogopslag ziet dat je twee U en één Q hebt.</li><li><b>Rekwaarde.</b> Scrabble en Words With Friends tellen de letter, niet het woord, dus de totalen verschillen zodra de waarden verschillen — de H is 4 in het ene spel en 3 in het andere.</li><li><b>Blanco's.</b> Typ <code>?</code> of <code>*</code> voor een blanco; hij telt als een steen van nul punten.</li>",
+        "h2tips": "Wat je met de getallen doet",
+        "ptips": "Een rek van zeven stenen met vijf klinkers is in de meeste spellen een slecht rek: zoek een kort woord dat er drie kwijt is in plaats van te wachten op een bingo. Twee keer dezelfde hoge steen is meestal slechter dan één, omdat elke kopie beperkt wat de andere kan. Ziet het aantal er dun uit, controleer dan wat er nog beschikbaar is met de <a href='tile-bag.html'>tegelzak-tracker</a> en maak daarna woorden van je rek met de <a href='./'>woordontwarner</a>. De <a href='wordfeud-tile-values.html'>gids met steenwaarden</a> behandelt het derde puntensysteem.",
+        "h2rel": "Gerelateerde hulpmiddelen",
+        "lblMin": "Kortste woord",
+        "lblFrom": "Beginwoord",
+        "lblTo": "Eindwoord",
+        "lblLen": "Woordlengte",
+        "lblWord": "Jouw woord",
+        "lblGame": "Spel",
+        "lblWM": "Woordbonus",
+        "lblText": "Letters",
+        "optNone": "Geen",
+        "optDW": "Dubbel woord",
+        "optTW": "Drievoudig woord"
+      },
+      "ui": {
+        "tiles": "stenen",
+        "different letters": "verschillende letters",
+        "vowels": "klinkers",
+        "consonants": "medeklinkers",
+        "blanks": "blanco's",
+        "Scrabble value": "Scrabble-waarde",
+        "Letter": "Letter",
+        "How many": "Hoeveel",
+        "Duplicate": "Duplicaat",
+        "yes": "ja",
+        "Type or paste letters — spaces and punctuation are ignored.": "Typ of plak letters — spaties en leestekens worden genegeerd."
+      },
+      "uix": [
+        [
+          "^(\\d+) blanks?, no letters\\.$",
+          "$1 blanco, geen letters."
+        ],
+        [
+          "^(\\d+) tiles · (\\d+) different letters · (\\d+) vowels\\.$",
+          "$1 stenen · $2 verschillende letters · $3 klinkers."
+        ]
+      ]
     }
+  },
+  "boggle-strategy": {
+    "title": "Boggle-strategie: meer woorden voor de tijd om is | LetterLoom",
+    "desc": "Een leesvolgorde die meer woorden op een Boggle-bord vindt, waarom eindes beter werken dan beginnetjes, en hoe je het bord scoort terwijl de klok loopt.",
+    "h1": "Boggle-strategie: meer woorden voordat de tijd om is",
+    "updated": "Door Kent Williams · Bijgewerkt op 1 december 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "Boggle beloont de speler die in de juiste volgorde naar het bord kijkt. Drie minuten is genoeg om bijna alles te vinden wat er staat — als je ophoudt het rooster van links naar rechts te lezen."
+      },
+      {
+        "h2": "Waarom leesvolgorde sterker is dan woordenschat"
+      },
+      {
+        "p": "Twee spelers met hetzelfde woordenboek kunnen een ronde twintig punten uit elkaar eindigen, en het verschil is bijna nooit het lange woord. Het zijn de paar woorden van drie en vier letters die één van hen nooit zag. Een bord is een graaf van zestien knopen, en het als een zin lezen betekent dat je alleen paden ziet die van links naar rechts lopen."
+      },
+      {
+        "p": "De oplossing is mechanisch. Kies een route over het bord en herhaal die elke ronde, zodat je ogen niet meer beslissen waar je naar kijkt."
+      },
+      {
+        "h2": "Begin bij de eindes"
+      },
+      {
+        "p": "Lees het bord op zoek naar veelvoorkomende staarten: <b>-ER</b>, <b>-ED</b>, <b>-ING</b>, <b>-LY</b>, <b>-TION</b>. Als je er een vindt, werk dan terug: welke beginletters kunnen de E bereiken die het woord opent? Zo draai je het zoeken om. In plaats van te vragen wat je met deze letter kunt bouwen, vraag je wat hier uitkomt — een veel kleinere vraag."
+      },
+      {
+        "p": "Meervouden werken hetzelfde. Elk geldig woord kan meestal worden verlengd als er een S aan de laatste letter grenst, dus vroeg S-vakjes vinden levert dubbel op: één keer voor het woord en één keer voor het meervoud."
+      },
+      {
+        "h2": "Het plan van drie minuten"
+      },
+      {
+        "ul": [
+          "<b>0:00–0:30 — hoeken en zeldzame letters.</b> Zoek de Q, J, X en Z. Zeldzame letters dwingen een korte, specifieke woordenlijst af, en dat zijn de makkelijkste punten op het bord.",
+          "<b>0:30–1:30 — eindes.</b> Scan op de staarten hierboven en schrijf elk basiswoord op dat je kunt bereiken.",
+          "<b>1:30–2:30 — woorden van drie letters.</b> Ze zijn talrijk, goedkoop en makkelijk te missen. Onze [lijst met woorden van twee letters](/two-letter-words.html) is het kortste naslagwerk dat je kunt gebruiken.",
+          "<b>2:30–3:00 — verlengen.</b> Zet S, D en R achter alles wat je al hebt opgeschreven. Dit is de goedkoopste minuut van het spel."
+        ]
+      },
+      {
+        "h2": "Scoor het bord, niet het woord"
+      },
+      {
+        "p": "Officieel Boggle scoort op lengte, dus een woord van vijf letters is meer waard dan twee woorden van drie letters, ook als het korte paar sneller te vinden was. Controleer in de laatste minuut of je woorden tot een langer pad te combineren zijn: een woord van vier letters plus één aangrenzende letter bestaat vaak waar je niet keek."
+      },
+      {
+        "p": "Als je oefent in plaats van speelt, typ je het afgewerkte bord in de [Boggle-oplosser](/boggle-solver.html) en vergelijk je. Het gat tussen jouw lijst en die van de oplosser is je trainingsplan voor de volgende ronde: het bestaat bijna altijd uit meervouden, eindes en drieletterwoorden, niet uit obscure woordenschat."
+      },
+      {
+        "h2": "Borden om op te oefenen"
+      },
+      {
+        "p": "Borden vol klinkers leren je eindes, omdat de medeklinkers de schaarse grondstof zijn en elke ervan telt. Borden vol medeklinkers leren het omgekeerde: de woorden zijn kort en zien welke ene klinker er vier ontsluit is de hele vaardigheid. Speel je ook Scrabble, dan duikt hetzelfde instinct op bij [haken](/scrabble-hooks.html) — de letter die van één woord twee woorden maakt."
+      },
+      {
+        "h2": "Vragen"
+      },
+      {
+        "h3": "Hoeveel woorden moet ik in een Boggle-ronde vinden?"
+      },
+      {
+        "p": "Op een typisch 4×4-bord staan in ons woordenboek ruim honderd geldige woorden, maar een goede menselijke ronde is meestal vijftien tot dertig. Probeer je eigen vorige totaal te verslaan, niet dat van de oplosser."
+      },
+      {
+        "h3": "Is een Boggle-oplosser gebruiken valsspelen?"
+      },
+      {
+        "p": "Tijdens een ronde wel: het vervangt de vaardigheid die het spel meet. Daarna is het het beste oefenhulpmiddel dat er is, omdat het precies laat zien welke woorden je scan miste."
+      },
+      {
+        "h3": "Waarom vind ik nooit de lange woorden?"
+      },
+      {
+        "p": "Lange paden beginnen meestal bij een ongewone letter en kruisen het midden van het bord. Zoek een zeldzame letter met meerdere gewone buren en laat het woord van daaruit groeien, in plaats van met een klinker te beginnen."
+      }
+    ],
+    "faq": [
+      [
+        "Hoeveel woorden moet ik in een Boggle-ronde vinden?",
+        "Op een typisch 4×4-bord staan in ons woordenboek ruim honderd geldige woorden, maar een goede menselijke ronde is meestal vijftien tot dertig. Probeer je eigen vorige totaal te verslaan, niet dat van de oplosser."
+      ],
+      [
+        "Is een Boggle-oplosser gebruiken valsspelen?",
+        "Tijdens een ronde wel: het vervangt de vaardigheid die het spel meet. Daarna is het het beste oefenhulpmiddel dat er is, omdat het precies laat zien welke woorden je scan miste."
+      ],
+      [
+        "Waarom vind ik nooit de lange woorden?",
+        "Lange paden beginnen meestal bij een ongewone letter en kruisen het midden van het bord. Zoek een zeldzame letter met meerdere gewone buren en laat het woord van daaruit groeien, in plaats van met een klinker te beginnen."
+      ]
+    ]
+  },
+  "word-ladder-guide": {
+    "title": "Woordladders: zo los je er een op | LetterLoom",
+    "desc": "Wat een woordladder is, waarom sommige paren helemaal geen route hebben en een betrouwbare methode om er zelf een te bouwen, met oefenparen.",
+    "h1": "Woordladders: van het ene woord naar het andere",
+    "updated": "Door Kent Williams · Bijgewerkt op 1 december 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "Een woordladder verandert één letter per trede en verlaat nooit het woordenboek. De regels zijn simpel; het interessante deel is dat sommige paren onmogelijk zijn, en weten waarom maakt je veel sneller op de paren die dat niet zijn."
+      },
+      {
+        "h2": "De regels in één alinea"
+      },
+      {
+        "p": "Begin met een woord. Verander precies één letter om een ander geldig woord van dezelfde lengte te maken. Herhaal dat tot je het doel bereikt. Letters houden hun plaats, dus <i>cold</i> → <i>cord</i> is een geldige trede en <i>cold</i> → <i>clod</i> niet, ook al gebruiken ze dezelfde letters. Je mag geen letters toevoegen of weglaten en je mag niet door een woord gaan dat niet in het woordenboek staat — dat maakt de puzzel een zoekprobleem in plaats van een spellingsoefening."
+      },
+      {
+        "h2": "Waarom sommige paren geen ladder hebben"
+      },
+      {
+        "p": "Woorden van dezelfde lengte vallen uiteen in eilanden. Twee woorden zitten op hetzelfde eiland als een keten van één-letterwijzigingen ze verbindt; is dat niet zo, dan helpt geen enkele vondst. Korte woorden zitten meestal op één groot eiland, en daarom lukken ladders van drie en vier letters bijna altijd. Woorden van vijf en zes letters vallen uiteen, en een paar dat geen enkele klinker deelt heeft soms simpelweg geen route."
+      },
+      {
+        "p": "Dat is ook waarom de puzzel goed werkt in de klas: als een paar niet lukt, is het eerlijke antwoord dat er geen ladder is, en dat is een resultaat dat je kunt onderwijzen."
+      },
+      {
+        "h2": "Een methode die met de hand werkt"
+      },
+      {
+        "ul": [
+          "<b>Verander de klinkers als laatste.</b> Medeklinkerwissels leveren veel meer echte woorden op, dus geven ze je meer tredes om mee te werken.",
+          "<b>Werk vanaf beide kanten.</b> Maak twee korte lijstjes, één die groeit vanaf het begin en één die teruggaat vanaf het doel, en zoek een woord dat in beide voorkomt.",
+          "<b>Kies gewone letters.</b> Een trede via een zeldzame letter als Q of J loopt meestal dood; via T, R of S bijna nooit.",
+          "<b>Houd de lengte vast.</b> Als een wijziging een extra letter zou vragen, is het geen trede — probeer een andere positie."
+        ]
+      },
+      {
+        "h2": "Oefenparen"
+      },
+      {
+        "p": "Vier letters is het zoete punt om te leren: genoeg woorden om interessant te zijn, weinig genoeg om ze in je hoofd te houden. Probeer <i>cold</i> naar <i>warm</i>, <i>hand</i> naar <i>foot</i> en <i>lead</i> naar <i>gold</i>. Die laatste is het leerzame geval, omdat de voor de hand liggende route via <i>load</i> en <i>goad</i> niet altijd de kortste is."
+      },
+      {
+        "p": "Als een ladder niet wil sluiten, voert de [woordladder-zoeker](/word-ladder.html) een breedte-eerst-zoektocht uit en geeft hij een kortste route terug, of zegt hij duidelijk dat die niet bestaat. Controleer elke twijfelachtige trede eerst met de [woordchecker](/word-checker.html): één woord dat niet in het woordenboek staat breekt de keten, ook als het er goed uitziet."
+      },
+      {
+        "h2": "Vragen"
+      },
+      {
+        "h3": "Mag een woordladder een woord herhalen?"
+      },
+      {
+        "p": "Het mag, maar een kortste ladder doet dat nooit. Een woord herhalen betekent dat je in een cirkel hebt gelopen, en de lus weglaten geeft een korter antwoord."
+      },
+      {
+        "h3": "Heeft elke woordladder een oplossing?"
+      },
+      {
+        "p": "Nee. Twee woorden van dezelfde lengte kunnen op verschillende eilanden van het woordenboek liggen, zonder enige keten van één-letterwijzigingen ertussen. Paren van drie en vier letters verbinden bijna altijd; langere woorden vaak niet."
+      },
+      {
+        "h3": "Wie heeft de woordladder bedacht?"
+      },
+      {
+        "p": "Lewis Carroll publiceerde de puzzel in 1877 als doublets. De moderne naam kwam later, samen met de gewoonte op school om de puzzel te gebruiken voor spellingpatronen."
+      }
+    ],
+    "faq": [
+      [
+        "Mag een woordladder een woord herhalen?",
+        "Het mag, maar een kortste ladder doet dat nooit. Een woord herhalen betekent dat je in een cirkel hebt gelopen, en de lus weglaten geeft een korter antwoord."
+      ],
+      [
+        "Heeft elke woordladder een oplossing?",
+        "Nee. Twee woorden van dezelfde lengte kunnen op verschillende eilanden van het woordenboek liggen, zonder enige keten van één-letterwijzigingen ertussen. Paren van drie en vier letters verbinden bijna altijd; langere woorden vaak niet."
+      ],
+      [
+        "Wie heeft de woordladder bedacht?",
+        "Lewis Carroll publiceerde de puzzel in 1877 als doublets. De moderne naam kwam later, samen met de gewoonte op school om de puzzel te gebruiken voor spellingpatronen."
+      ]
+    ]
+  },
+  "scrabble-scoring-mistakes": {
+    "title": "Zeven Scrabble-fouten bij het tellen | LetterLoom",
+    "desc": "De tel fouten die stilletjes punten kosten: volgorde van bonussen, blanco's, bingo's en premievakken, met de juiste berekening erbij.",
+    "h1": "Zeven Scrabble-fouten die je punten kosten",
+    "updated": "Door Kent Williams · Bijgewerkt op 1 december 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "De meeste verloren punten gaan niet naar slechte stenen. Ze gaan naar rekenwerk in de verkeerde volgorde, of naar een bonus die niemand meetelde. Dit zijn de zeven die steeds terugkomen."
+      },
+      {
+        "h2": "1. De woordbonus te vroeg toepassen"
+      },
+      {
+        "p": "Een dubbel woordvak verdubbelt het afgemaakte woord, nadat de letterbonussen zijn toegepast. Letters optellen, verdubbelen en daarna een dubbel-lettersteen toevoegen geeft een lager getal dan de regels doen. De volgorde is altijd: letterwaarden, letterbonussen, woordbonussen en dan de bingo. Een driedubbele letter binnen een driedubbel woord is negen keer de steen waard, en niets anders haalt dat."
+      },
+      {
+        "h2": "2. Een blanco een letterbonus geven"
+      },
+      {
+        "p": "Een blanco is nul punten waard, op welk vak hij ook ligt. Een blanco op een dubbel lettervak is nog steeds nul en vermenigvuldigt niets. Alleen de andere stenen in het woord profiteren van hun eigen vakken."
+      },
+      {
+        "h2": "3. Een bingo tellen op het verkeerde aantal stenen"
+      },
+      {
+        "p": "De bonus van zeven stenen geldt voor een zet die alle zeven stenen van je rek in één keer gebruikt. Acht stenen is geen bingo, en een zet die een rek van zes leegmaakt ook niet. Bij Scrabble is de bonus 50; bij Words With Friends 35."
+      },
+      {
+        "h2": "4. Het tweede woord vergeten"
+      },
+      {
+        "p": "Een zet die stenen raakt die al op het bord liggen, maakt meestal meer dan één woord. Elk kruisend woord telt volledig, met zijn eigen premievakken, en die punten komen bij het hoofdwoord. Een bescheiden zet die drie korte kruiswoorden vormt, verslaat regelmatig een langer woord dat alleen wordt gelegd."
+      },
+      {
+        "h2": "5. De verkeerde steenwaarden gebruiken"
+      },
+      {
+        "p": "Scrabble en Words With Friends verschillen van mening over verschillende letters. De H is 4 bij Scrabble en 3 bij Words With Friends; de U is 1 en 2; de Q is 10 in beide, maar de Z is 10 en 12. De tabellen door elkaar halen is de meest voorkomende oorzaak van een score die bijna klopt maar niet helemaal."
+      },
+      {
+        "h2": "6. Het premievak onder de eerste steen missen"
+      },
+      {
+        "p": "De openingzet dekt de ster in het midden, en dat is een dubbel woordvak. Het is makkelijk te vergeten omdat het onder het woord ligt in plaats van er deel van uit te maken. Hetzelfde geldt voor elke zet die een bonusvak met de eerste of laatste steen bedekt."
+      },
+      {
+        "h2": "7. De verkeerde kant op afronden"
+      },
+      {
+        "p": "Er valt niets af te ronden: elke Scrabble-score is een heel getal. Heeft je totaal een decimaalteken, dan is een vermenigvuldiger op het verkeerde ding toegepast. Bouw het steen voor steen opnieuw op."
+      },
+      {
+        "h2": "Een betwiste zet controleren"
+      },
+      {
+        "p": "Tel het woord met de [puntencalculator](/scrabble-score-calculator.html), die de bonussen in de juiste volgorde toepast en de opbouw laat zien, en bevestig het woord zelf met de [woordchecker](/word-checker.html). De [gids met steenwaarden](/scrabble-tile-values-explained.html) heeft beide tabellen naast elkaar als het meningsverschil over één letter gaat."
+      },
+      {
+        "h2": "Vragen"
+      },
+      {
+        "h3": "Scoort een blanco op een dubbel woordvak?"
+      },
+      {
+        "p": "De blanco zelf is nul waard, maar een dubbel woordvak waarop hij ligt verdubbelt nog steeds het hele woord. Het vak geldt voor het woord, niet voor de steen."
+      },
+      {
+        "h3": "Is een zet van zeven letters altijd een bingo?"
+      },
+      {
+        "p": "Alleen als hij alle zeven stenen van je rek in één beurt gebruikt. Zeven letters door een bestaand woord te verlengen is geen bingo."
+      },
+      {
+        "h3": "Krijgen kruisende woorden de woordbonus?"
+      },
+      {
+        "p": "Elk woord wordt apart geteld. Een dubbel woordvak onder een kruisend woord verdubbelt dat woord, niet het hoofdwoord, tenzij het vak onder beide ligt."
+      }
+    ],
+    "faq": [
+      [
+        "Scoort een blanco op een dubbel woordvak?",
+        "De blanco zelf is nul waard, maar een dubbel woordvak waarop hij ligt verdubbelt nog steeds het hele woord. Het vak geldt voor het woord, niet voor de steen."
+      ],
+      [
+        "Is een zet van zeven letters altijd een bingo?",
+        "Alleen als hij alle zeven stenen van je rek in één beurt gebruikt. Zeven letters door een bestaand woord te verlengen is geen bingo."
+      ],
+      [
+        "Krijgen kruisende woorden de woordbonus?",
+        "Elk woord wordt apart geteld. Een dubbel woordvak onder een kruisend woord verdubbelt dat woord, niet het hoofdwoord, tenzij het vak onder beide ligt."
+      ]
+    ]
+  },
+  "tile-bag-probability": {
+    "title": "Rekenen met de tegelzak: wat blijft er over | LetterLoom",
+    "desc": "Hoe de tegelzak de eindfase bepaalt: de resterende aantallen lezen, trekkans berekenen en weten wanneer je ruilt in plaats van speelt.",
+    "h1": "Rekenen met de tegelzak: wat blijft er over en wat trek je",
+    "updated": "Door Kent Williams · Bijgewerkt op 1 december 2026",
+    "parent": {
+      "slug": "guides",
+      "label": "Hulpmiddelen en gidsen"
+    },
+    "blocks": [
+      {
+        "lead": "Elke steen die je ziet, is een steen die niemand kan trekken. Dat ene feit is het nuttigste stukje rekenwerk in een woordspel, en de meeste spelers gebruiken het nooit."
+      },
+      {
+        "h2": "De zak is een aftreksom"
+      },
+      {
+        "p": "De Engelse zak bevat 100 stenen: 98 letters en 2 blanco's. Je rek, het bord en alles wat je tegenstander speelt, is uit de zak. Tel wat je ziet, trek het af van de verdeling en je weet precies wat er over is. Niets aan die berekening heeft een computer nodig, maar hij moet wel voor de eindfase gebeuren, niet tijdens."
+      },
+      {
+        "h2": "Wat de aantallen je vertellen"
+      },
+      {
+        "ul": [
+          "<b>Klinkers.</b> Twaalf E en negen A verdwijnen sneller dan beginners verwachten. Zijn ze weg, dan is een rek vol medeklinkers waarschijnlijk en is een blanco veel meer waard dan zijn nul.",
+          "<b>S.</b> Er zijn er maar vier. Zie je er drie, dan bestaat het meervoud dat je plande waarschijnlijk niet, en de meeste haken die ervan afhangen ook niet.",
+          "<b>Blanco's.</b> Er zijn er twee. Elke blanco op het bord is een blanco die je tegenstander niet kan trekken, en dat is het volgen waard ook als je hem zelf niet kunt gebruiken.",
+          "<b>Zeldzame letters.</b> Een enkele Q of J in de zak is een levende dreiging: wie hem trekt heeft een moeilijke steen, maar ook een hoog scorend woord als het bord het toelaat."
+        ]
+      },
+      {
+        "h2": "Aantallen omzetten in kansen"
+      },
+      {
+        "p": "De kans dat de volgende steen een bepaalde letter is, is het resterende aantal van die letter gedeeld door de stenen die nog in de zak zitten. Met 40 stenen over en 4 E is één op de tien trekkingen een E. De nuttige vergelijking is niet het absolute getal maar de verandering: in de eerste beurt is een E een trekking van 12%, laat in het spel kan dat 30% of nul zijn. Dezelfde letter is op elk moment van het spel een ander voorstel."
+      },
+      {
+        "h2": "Wanneer je ruilt"
+      },
+      {
+        "p": "Een ruil kost een beurt, dus hij moet iets opleveren. Drie gevallen rechtvaardigen het: het rek kan geen woord maken dat meer dan ongeveer tien punten waard is, de zak is nog diep genoeg dat een nieuwe trekking de zaak waarschijnlijk verbetert, en het bord is gesloten genoeg dat je tegenstander het verloren tempo niet kan bestraffen. Zijn twee van die drie onwaar, speel dan het lelijke woord en houd de beurt."
+      },
+      {
+        "p": "Gebruik de [tegelzak-tracker](/tile-bag.html) om de aantallen eerlijk te houden — tik elke steen aan wanneer hij verschijnt en de kansen blijven actueel. De [letterteller](/letter-counter.html) doet het omgekeerde werk op je eigen rek, en de [strategiegids](/scrabble-strategy-guide.html) plaatst beide in het geheel van de partij."
+      },
+      {
+        "h2": "Vragen"
+      },
+      {
+        "h3": "Hoeveel stenen zitten er in een Scrabble-zak?"
+      },
+      {
+        "p": "Honderd: 98 letters en 2 blanco's. De gewone letters komen vaak voor — 12 E, 9 A, 9 I en 9 O — terwijl J, K, Q, X en Z elk één keer voorkomen."
+      },
+      {
+        "h3": "Helpt stenen tellen echt?"
+      },
+      {
+        "p": "Ja, vooral in de eindfase. Weten dat er geen S meer over is, haalt een hele categorie zetten uit de overweging, waardoor de resterende keuzes sneller en meestal beter worden."
+      },
+      {
+        "h3": "Moet ik ruilen of een woord met weinig punten spelen?"
+      },
+      {
+        "p": "Speel als het bord open is of de zak bijna leeg. Ruil als je rek echt vastzit, de zak diep is en een beurt verliezen je tegenstander niet in staat stelt het bord te sluiten."
+      }
+    ],
+    "faq": [
+      [
+        "Hoeveel stenen zitten er in een Scrabble-zak?",
+        "Honderd: 98 letters en 2 blanco's. De gewone letters komen vaak voor — 12 E, 9 A, 9 I en 9 O — terwijl J, K, Q, X en Z elk één keer voorkomen."
+      ],
+      [
+        "Helpt stenen tellen echt?",
+        "Ja, vooral in de eindfase. Weten dat er geen S meer over is, haalt een hele categorie zetten uit de overweging, waardoor de resterende keuzes sneller en meestal beter worden."
+      ],
+      [
+        "Moet ik ruilen of een woord met weinig punten spelen?",
+        "Speel als het bord open is of de zak bijna leeg. Ruil als je rek echt vastzit, de zak diep is en een beurt verliezen je tegenstander niet in staat stelt het bord te sluiten."
+      ]
+    ]
   }
 }

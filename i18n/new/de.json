@@ -1,0 +1,522 @@
+{
+ "articles": {
+  "boggle-strategy": {
+   "title": "Boggle-Strategie: mehr Wörter in der Zeit | LetterLoom",
+   "desc": "Eine Abtastreihenfolge für mehr Wörter auf dem Boggle-Feld, warum Endungen mehr bringen als Anfänge und wie du bei laufender Uhr bewertest.",
+   "h1": "Boggle-Strategie: mehr Wörter, bevor die Uhr abläuft",
+   "updated": "Von Kent Williams · Aktualisiert am 1. Dezember 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Tools & Ratgeber"
+   },
+   "blocks": [
+    {
+     "lead": "Boggle belohnt, wer das Feld in der richtigen Reihenfolge ansieht. Drei Minuten reichen für fast alles, was da ist – wenn du aufhörst, das Raster wie einen Satz von links nach rechts zu lesen."
+    },
+    {
+     "h2": "Warum die Reihenfolge mehr zählt als der Wortschatz"
+    },
+    {
+     "p": "Zwei Spieler mit demselben Wörterbuch können eine Runde mit zwanzig Punkten Abstand beenden, und der Unterschied ist fast nie das lange Wort. Es sind die drei- und vierbuchstabigen Wörter, die einer nie gesehen hat. Ein Feld ist ein Graph aus sechzehn Knoten; wer es wie einen Satz liest, sieht nur die Wege, die von links nach rechts laufen."
+    },
+    {
+     "p": "Die Lösung ist mechanisch. Wähle eine Route durch das Feld und wiederhole sie in jeder Runde, damit deine Augen aufhören, selbst zu entscheiden, wohin sie schauen."
+    },
+    {
+     "h2": "Beginne bei den Endungen"
+    },
+    {
+     "p": "Lies das Feld auf der Suche nach häufigen Endungen: <b>-ER</b>, <b>-ED</b>, <b>-ING</b>, <b>-LY</b>, <b>-TION</b>. Wenn du eine findest, arbeite rückwärts: Welche Anfangsbuchstaben erreichen das E, mit dem sie beginnt? Damit drehst du die Suche um. Statt zu fragen „Was kann ich aus diesem Buchstaben bauen“, fragst du „Was landet hier“ – eine viel kleinere Frage."
+    },
+    {
+     "p": "Pluralformen funktionieren genauso. Jedes gültige Wort lässt sich meist verlängern, wenn ein S an seinen letzten Buchstaben grenzt. S-Felder früh zu finden zahlt sich also doppelt aus: einmal für das Wort und einmal für seinen Plural."
+    },
+    {
+     "h2": "Der Drei-Minuten-Plan"
+    },
+    {
+     "ul": [
+      "<b>0:00–0:30 – Ecken und seltene Buchstaben.</b> Suche Q, J, X und Z. Seltene Buchstaben erzwingen eine kurze, klare Wortliste, und das sind die leichtesten Punkte auf dem Feld.",
+      "<b>0:30–1:30 – Endungen.</b> Suche die genannten Endungen ab und notiere jedes Grundwort, das du erreichst.",
+      "<b>1:30–2:30 – Dreibuchstabenwörter.</b> Sie sind zahlreich, billig und leicht zu übersehen. Unsere <a href=\"/two-letter-words.html\">Liste der Zweibuchstabenwörter</a> ist die kürzeste mögliche Referenz.",
+      "<b>2:30–3:00 – Verlängern.</b> Hänge S, D und R an alles, was du schon notiert hast. Das ist die günstigste Minute der Runde."
+     ]
+    },
+    {
+     "h2": "Bewerte das Feld, nicht das Wort"
+    },
+    {
+     "p": "Offiziell zählt Boggle nach Länge, ein Fünf-Buchstaben-Wort ist also mehr wert als zwei Dreibuchstabenwörter, auch wenn das Paar schneller gefunden war. Prüfe in der letzten Minute, ob sich deine Wörter zu einem längeren Weg verbinden lassen: Ein Vierbuchstabenwort plus ein angrenzender Buchstabe existiert oft dort, wo du nicht gesucht hast."
+    },
+    {
+     "p": "Wenn du übst statt spielst, tippe das fertige Feld in den <a href=\"/boggle-solver.html\">Boggle-Löser</a> und vergleiche. Die Lücke zwischen deiner Liste und der des Lösers ist dein Trainingsplan für die nächste Runde: Sie besteht fast immer aus Pluralformen, Endungen und Dreibuchstabenwörtern, nicht aus obskurem Wortschatz."
+    },
+    {
+     "h2": "Felder, auf denen sich Üben lohnt"
+    },
+    {
+     "p": "Vokalreiche Felder lehren Endungen, weil die Konsonanten die knappe Ressource sind und jeder einzelne zählt. Konsonantenreiche Felder lehren das Gegenteil: Die Wörter sind kurz, und die Kunst ist zu erkennen, welcher eine Vokal vier davon freischaltet. Wer auch Scrabble spielt, findet dasselbe Gefühl bei den <a href=\"/scrabble-hooks.html\">Haken</a> – dem Buchstaben, der aus einem Wort zwei macht."
+    }
+   ],
+   "faq": [
+    [
+     "Wie viele Wörter sollte ich in einer Boggle-Runde finden?",
+     "Auf einem typischen 4×4-Feld enthält unser Wörterbuch weit über hundert gültige Wörter, eine gute menschliche Runde liegt aber meist bei fünfzehn bis dreißig. Versuche, deine eigene letzte Zahl zu schlagen, nicht die des Lösers."
+    ],
+    [
+     "Ist es Schummeln, einen Boggle-Löser zu benutzen?",
+     "Während einer laufenden Runde ja – er ersetzt genau die Fähigkeit, die das Spiel prüft. Danach ist er das beste Übungswerkzeug überhaupt, weil er zeigt, welche Wörter dein Blick verpasst hat."
+    ],
+    [
+     "Warum finde ich nie die langen Wörter?",
+     "Lange Wege beginnen meist bei einem ungewöhnlichen Buchstaben und queren die Feldmitte. Suche einen seltenen Buchstaben mit mehreren häufigen Nachbarn und lasse das Wort von dort wachsen, statt mit einem Vokal zu beginnen."
+    ]
+   ]
+  },
+  "word-ladder-guide": {
+   "title": "Wortleitern: So löst du eine | LetterLoom",
+   "desc": "Was eine Wortleiter ist, warum manche Paare gar keinen Weg haben und eine verlässliche Methode für die Handarbeit – mit Übungspaaren zum Ausprobieren.",
+   "h1": "Wortleitern: von einem Wort zum anderen",
+   "updated": "Von Kent Williams · Aktualisiert am 1. Dezember 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Tools & Ratgeber"
+   },
+   "blocks": [
+    {
+     "lead": "Eine Wortleiter ändert jeweils einen Buchstaben und verlässt nie das Wörterbuch. Die Regeln sind einfach; interessant ist, dass manche Paare unmöglich sind – und wer weiß, warum, wird bei den möglichen deutlich schneller."
+    },
+    {
+     "h2": "Die Regeln in einem Absatz"
+    },
+    {
+     "p": "Beginne mit einem Wort. Ändere genau einen Buchstaben, sodass ein anderes gültiges Wort gleicher Länge entsteht. Wiederhole das, bis du das Ziel erreichst. Die Buchstaben behalten ihre Position, also ist <i>kalt</i> → <i>kahl</i> eine erlaubte Sprosse und <i>kalt</i> → <i>talk</i> nicht, obwohl beide dieselben Buchstaben nutzen. Du darfst keine Buchstaben hinzufügen oder entfernen und kein Wort durchqueren, das nicht im Wörterbuch steht – genau das macht das Rätsel zu einem Suchproblem statt zu einer Rechtschreibübung."
+    },
+    {
+     "h2": "Warum manche Paare keinen Weg haben"
+    },
+    {
+     "p": "Wörter gleicher Länge zerfallen in Inseln. Zwei Wörter liegen auf derselben Insel, wenn eine Kette von Ein-Buchstaben-Änderungen sie verbindet; wenn nicht, hilft keine Cleverness. Kurze Wörter liegen meist auf einer großen Insel, weshalb Drei- und Vier-Buchstaben-Leitern fast immer funktionieren. Fünf- und Sechs-Buchstaben-Wörter zersplittern, und ein Paar ohne gemeinsamen Vokal kann schlicht keinen Weg haben."
+    },
+    {
+     "p": "Das macht das Rätsel auch zu einer fairen Aufgabe für den Unterricht: Wenn ein Paar scheitert, lautet die ehrliche Antwort, dass es keine Leiter gibt – und das ist ein Ergebnis, das sich zu vermitteln lohnt."
+    },
+    {
+     "h2": "Eine Methode, die von Hand funktioniert"
+    },
+    {
+     "ul": [
+      "<b>Ändere die Vokale zuletzt.</b> Konsonantenänderungen ergeben viel mehr echte Wörter und geben dir damit mehr Sprossen.",
+      "<b>Arbeite von beiden Enden.</b> Baue zwei kurze Listen, eine wachsend vom Start, eine rückwärts vom Ziel, und suche ein Wort, das in beiden vorkommt.",
+      "<b>Bevorzuge häufige Buchstaben.</b> Eine Sprosse über Q oder J endet meist in einer Sackgasse; über T, R oder S fast nie.",
+      "<b>Halte die Länge.</b> Wenn eine Änderung einen Buchstaben hinzufügen würde, ist es keine Sprosse – versuche eine andere Position."
+     ]
+    },
+    {
+     "h2": "Übungspaare"
+    },
+    {
+     "p": "Vier Buchstaben sind zum Lernen ideal: genug Wörter, um interessant zu sein, wenige genug, um sie im Kopf zu behalten. Probiere <i>cold</i> bis <i>warm</i>, <i>hand</i> bis <i>foot</i> und <i>lead</i> bis <i>gold</i> – englische Wörter, weil das Werkzeug ein englisches Wörterbuch nutzt. Der letzte Fall ist lehrreich, weil der naheliegende Weg über <i>load</i> und <i>goad</i> nicht immer der kürzeste ist."
+    },
+    {
+     "p": "Wenn sich eine Leiter hartnäckig nicht schließt, führt der <a href=\"/word-ladder.html\">Wortleiter-Finder</a> eine Breitensuche aus und liefert eine kürzeste Route – oder sagt klar, dass keine existiert. Prüfe jede zweifelhafte Sprosse zuerst mit dem <a href=\"/word-checker.html\">Wortprüfer</a>: Ein einziges Wort, das nicht im Wörterbuch steht, bricht die Kette, auch wenn es richtig aussieht."
+    }
+   ],
+   "faq": [
+    [
+     "Darf eine Wortleiter ein Wort wiederholen?",
+     "Sie darf, aber eine kürzeste Leiter tut es nie. Ein Wort zu wiederholen heißt, im Kreis zu laufen; lässt man die Schleife weg, wird die Antwort kürzer."
+    ],
+    [
+     "Haben alle Wortleitern eine Lösung?",
+     "Nein. Zwei Wörter gleicher Länge können auf verschiedenen Inseln des Wörterbuchs liegen, ohne Kette aus Ein-Buchstaben-Änderungen. Drei- und Vier-Buchstaben-Paare hängen fast immer zusammen, längere oft nicht."
+    ],
+    [
+     "Wer hat die Wortleiter erfunden?",
+     "Lewis Carroll veröffentlichte das Rätsel 1877 als „Doublets“. Der heutige Name kam später, zusammen mit der Angewohnheit im Unterricht, damit Rechtschreibmuster zu üben."
+    ]
+   ]
+  },
+  "scrabble-scoring-mistakes": {
+   "title": "Sieben Scrabble-Fehler beim Zählen | LetterLoom",
+   "desc": "Die Zählfehler, die still Punkte kosten – Bonusreihenfolge, Blankosteine, Bingos und Prämienfelder –, jeweils mit der richtigen Rechnung.",
+   "h1": "Sieben Scrabble-Fehler, die Punkte kosten",
+   "updated": "Von Kent Williams · Aktualisiert am 1. Dezember 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Tools & Ratgeber"
+   },
+   "blocks": [
+    {
+     "lead": "Die meisten verlorenen Punkte gehen nicht an schlechte Steine. Sie gehen an Rechnungen in der falschen Reihenfolge oder an einen Bonus, den niemand gezählt hat. Hier sind die sieben, die immer wieder auftauchen."
+    },
+    {
+     "h2": "1. Den Wortbonus zu früh anwenden"
+    },
+    {
+     "p": "Ein Doppelwortfeld verdoppelt das fertige Wort, nachdem die Buchstabenboni angewendet wurden. Wer erst die Buchstaben addiert, dann verdoppelt und dann einen Doppelbuchstaben dazurechnet, landet unter dem regelkonformen Ergebnis. Die Reihenfolge ist immer: Buchstabenwerte, Buchstabenboni, Wortboni, dann das Bingo. Ein Dreifachbuchstabe in einem Dreifachwort ist das Neunfache des Steins wert, und nichts anderes erreicht das."
+    },
+    {
+     "h2": "2. Einem Blankostein einen Buchstabenbonus geben"
+    },
+    {
+     "p": "Ein Blankostein zählt null Punkte, egal auf welchem Feld er liegt. Ein Blanko auf einem Doppelbuchstabenfeld bleibt null und vervielfacht nichts. Nur die anderen Steine im Wort profitieren von ihren Feldern."
+    },
+    {
+     "h2": "3. Ein Bingo auf der falschen Steinzahl zählen"
+    },
+    {
+     "p": "Der Bonus für sieben Steine gilt für einen Zug, der alle sieben Steine der Bank auf einmal einsetzt. Acht Steine sind kein Bingo, und ein Zug, der eine Bank mit sechs Steinen leert, auch nicht. In Scrabble sind es 50 Punkte, in Words With Friends 35."
+    },
+    {
+     "h2": "4. Das zweite Wort vergessen"
+    },
+    {
+     "p": "Ein Zug, der bereits liegende Steine berührt, bildet meist mehr als ein Wort. Jedes Kreuzwort zählt vollständig, mit seinen eigenen Prämienfeldern, und wird zum Hauptwort addiert. Ein bescheidener Zug, der drei kurze Kreuzwörter bildet, schlägt regelmäßig ein längeres Wort, das allein liegt."
+    },
+    {
+     "h2": "5. Die falschen Steinwerte verwenden"
+    },
+    {
+     "p": "Scrabble und Words With Friends sind sich bei mehreren Buchstaben uneinig. H zählt 4 in Scrabble und 3 in Words With Friends, U 1 und 2, Q in beiden 10, Z dagegen 10 und 12. Die Tabellen zu mischen ist die häufigste Ursache für eine Punktzahl, die fast stimmt."
+    },
+    {
+     "h2": "6. Das Prämienfeld unter dem ersten Stein übersehen"
+    },
+    {
+     "p": "Der Eröffnungszug deckt den Mittelstern, ein Doppelwortfeld. Man vergisst es leicht, weil es unter dem Wort liegt und nicht Teil davon ist. Dasselbe gilt für jeden Zug, der ein Bonusfeld mit seinem ersten oder letzten Stein bedeckt."
+    },
+    {
+     "h2": "7. In die falsche Richtung runden"
+    },
+    {
+     "p": "Es gibt nichts zu runden: Jede Scrabble-Punktzahl ist eine ganze Zahl. Hat deine Summe ein Komma, wurde ein Multiplikator auf das falsche Objekt angewendet. Baue sie Stein für Stein neu auf."
+    },
+    {
+     "h2": "Einen strittigen Zug prüfen"
+    },
+    {
+     "p": "Zähle das Wort mit dem <a href=\"/scrabble-score-calculator.html\">Punkterechner</a>, der die Boni in der richtigen Reihenfolge anwendet und die Aufschlüsselung zeigt, und bestätige das Wort selbst mit dem <a href=\"/word-checker.html\">Wortprüfer</a>. Der <a href=\"/scrabble-tile-values-explained.html\">Steinwert-Ratgeber</a> hat beide Tabellen nebeneinander, wenn der Streit um einen einzelnen Buchstaben geht."
+    }
+   ],
+   "faq": [
+    [
+     "Zählt ein Blankostein auf einem Doppelwortfeld?",
+     "Der Blanko selbst ist null wert, aber ein Doppelwortfeld, auf dem er liegt, verdoppelt trotzdem das ganze Wort. Das Feld gilt für das Wort, nicht für den Stein."
+    ],
+    [
+     "Ist ein Zug mit sieben Buchstaben immer ein Bingo?",
+     "Nur wenn er alle sieben Steine deiner Bank in einem Zug nutzt. Sieben Buchstaben, die durch Verlängern eines schon liegenden Wortes entstehen, sind kein Bingo."
+    ],
+    [
+     "Bekommen Kreuzwörter den Wortbonus?",
+     "Jedes Wort wird einzeln gezählt. Ein Doppelwortfeld unter einem Kreuzwort verdoppelt dieses Wort, nicht das Hauptwort – außer das Feld liegt unter beiden."
+    ]
+   ]
+  },
+  "tile-bag-probability": {
+   "title": "Beutel-Mathematik: Was bleibt, was kommt | LetterLoom",
+   "desc": "Wie der Beutel die Endphase entscheidet: Restzahlen lesen, Ziehungswahrscheinlichkeiten berechnen und wissen, wann ein Tausch besser ist als ein Zug.",
+   "h1": "Beutel-Mathematik: Was bleibt und was du ziehst",
+   "updated": "Von Kent Williams · Aktualisiert am 1. Dezember 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Tools & Ratgeber"
+   },
+   "blocks": [
+    {
+     "lead": "Jeder Stein, den du sehen kannst, ist ein Stein, den niemand mehr ziehen kann. Diese eine Tatsache ist die nützlichste Rechnung im Wortspiel, und die meisten Spieler nutzen sie nie."
+    },
+    {
+     "h2": "Der Beutel ist eine Subtraktionsaufgabe"
+    },
+    {
+     "p": "Der englische Beutel enthält 100 Steine: 98 Buchstaben und 2 Blankosteine. Deine Bank, das Brett und alles, was der Gegner legt, hat den Beutel verlassen. Zähle, was du siehst, ziehe es von der Verteilung ab, und du weißt genau, was übrig ist. Diese Rechnung braucht keinen Computer, aber sie muss vor der Endphase geschehen, nicht währenddessen."
+    },
+    {
+     "h2": "Was die Zahlen sagen"
+    },
+    {
+     "ul": [
+      "<b>Vokale.</b> Zwölf E und neun A verschwinden schneller, als Anfänger erwarten. Sind sie weg, ist eine reine Konsonantenbank wahrscheinlich und ein Blanko viel mehr wert als seine null Punkte.",
+      "<b>S.</b> Es gibt nur vier. Sind drei sichtbar, existiert der geplante Plural wahrscheinlich nicht – und die meisten Haken, die davon abhängen, auch nicht.",
+      "<b>Blankosteine.</b> Es gibt zwei. Jedes Blanko auf dem Brett ist eines, das der Gegner nicht ziehen kann, und das lohnt sich zu verfolgen, auch wenn du es selbst nicht nutzen kannst.",
+      "<b>Seltene Buchstaben.</b> Ein einzelnes Q oder J im Beutel ist eine echte Drohung: Wer es zieht, hat einen schwierigen Stein, aber auch ein hohes Wort, wenn das Brett es zulässt."
+     ]
+    },
+    {
+     "h2": "Von Zahlen zu Wahrscheinlichkeiten"
+    },
+    {
+     "p": "Die Chance, dass der nächste Stein ein bestimmter Buchstabe ist, ergibt sich aus seinem Restbestand geteilt durch die Zahl der Steine im Beutel. Bei 40 verbleibenden Steinen und 4 E ist eine von zehn Ziehungen ein E. Der nützliche Vergleich ist nicht die absolute Zahl, sondern die Veränderung: In der ersten Runde ist E eine 12-Prozent-Ziehung, in der Endphase kann sie 30 Prozent betragen oder null. Derselbe Buchstabe ist zu jedem Zeitpunkt eine andere Geschichte."
+    },
+    {
+     "h2": "Wann tauschen?"
+    },
+    {
+     "p": "Ein Tausch kostet einen Zug, also muss er etwas bringen. Drei Fälle rechtfertigen ihn: Die Bank kann kein Wort über etwa zehn Punkten bilden, der Beutel ist noch tief genug, dass eine frische Ziehung wahrscheinlich hilft, und das Brett ist so geschlossen, dass der Gegner das verlorene Tempo nicht bestrafen kann. Sind zwei dieser drei Punkte falsch, spiele das hässliche Wort und behalte den Zug."
+    },
+    {
+     "p": "Mit dem <a href=\"/tile-bag.html\">Beutel-Tracker</a> bleiben die Zahlen ehrlich – tippe jeden Stein an, sobald er auftaucht, und die Wahrscheinlichkeiten bleiben aktuell. Der <a href=\"/letter-counter.html\">Buchstabenzähler</a> erledigt die Gegenprobe für deine eigene Bank, und der <a href=\"/scrabble-strategy-guide.html\">Strategieratgeber</a> stellt beides in den Zusammenhang der ganzen Partie."
+    }
+   ],
+   "faq": [
+    [
+     "Wie viele Steine hat ein Scrabble-Beutel?",
+     "Einhundert: 98 Buchstaben und 2 Blankosteine. Die häufigen Buchstaben wiederholen sich oft – 12 E, 9 A, 9 I und 9 O –, während J, K, Q, X und Z je einmal vorkommen."
+    ],
+    [
+     "Hilft Steinezählen wirklich?",
+     "Ja, vor allem in der Endphase. Zu wissen, dass kein S mehr da ist, entfernt eine ganze Kategorie von Zügen aus der Überlegung, was die verbleibenden Entscheidungen schneller und meist besser macht."
+    ],
+    [
+     "Soll ich tauschen oder ein schwaches Wort legen?",
+     "Spiele, wenn das Brett offen ist oder der Beutel fast leer. Tausche, wenn deine Bank wirklich festsitzt, der Beutel tief ist und der Zugverlust dem Gegner nicht das Schließen des Brettes erlaubt."
+    ]
+   ]
+  }
+ },
+ "tools": {
+  "boggle-solver": {
+   "h1": "Boggle-Löser: jedes versteckte Wort auf deinem Feld",
+   "desc": "Fülle ein 4×4-Feld und sieh jedes Boggle-Wort, das du ziehen kannst, nach Länge sortiert und mit Scrabble-Punkten für jeden Fund.",
+   "t": {
+    "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+    "h1": "Boggle-Löser: jedes versteckte Wort auf deinem Feld",
+    "p2": "Tippe die sechzehn Buchstaben eines Boggle-Feldes ein. Der Löser geht jeden Weg von einem Feld zu einem seiner acht Nachbarn und listet jedes Wort, das du ziehen kannst.",
+    "lblGrid": "Das Feld",
+    "btnSolve": "Wörter finden",
+    "btnClear": "Leeren",
+    "st0": "Fülle alle sechzehn Felder und drücke dann auf Wörter finden.",
+    "h2how": "So arbeitet der Boggle-Löser",
+    "phow": "Ein Boggle-Wort beginnt auf einem beliebigen Feld und wandert zu einem angrenzenden Feld – seitlich, nach oben oder unten oder diagonal –, ohne ein Feld zweimal zu benutzen. Der Löser probiert jeden solchen Weg bis zu acht Buchstaben und behält die, die in unserer Liste echte Wörter sind. Weil er das ganze Feld prüft und nicht so liest wie ein Spieler, findet er die kurzen Wörter in den Ecken, die bei laufender Uhr leicht verloren gehen.",
+    "ulhow": "<li><b>Tippe das Feld so ein, wie es gelesen wird.</b> Zeile für Zeile von links nach rechts: die ersten vier Kästchen sind die oberste Reihe.</li><li><b>Kein Qu-Feld.</b> Im klassischen Boggle steht auf einem Würfel QU; trage Q und U in die beiden Felder ein, die das Wort wirklich nutzt, damit QUEEN richtig gezogen wird.</li><li><b>Die Punkte sind Scrabble-Werte.</b> Sie ordnen die Funde; offiziell zählt Boggle nach Länge. Nutze die Liste, um zu sehen, was da ist, und zähle dann nach den Regeln deiner Version.</li><li><b>Die Ergebnisse sind nach Länge gruppiert.</b> Die längsten Wörter bringen bei Boggle am meisten, also beginne dort und arbeite dich nach unten.</li></ul>",
+    "h2tips": "Tipps für ein schnelleres Feld",
+    "ptips": "Suche nach häufigen Endungen – -ER, -ING, -ED, -TION – und lies von einem Feld rückwärts, um das Wort zu finden, das dort landet. Pluralformen sind der billigste Gewinn: Jedes gültige Wort auf S lässt sich meist verlängern, wenn ein S daneben liegt. Auch Zwei- und Dreibuchstabenwörter zählen, und unsere <a href=\"two-letter-words.html\">Liste der Zweibuchstabenwörter</a> ist der kürzeste Einstieg. Wenn du Felder vergleichst oder übst, beschreibt der <a href=\"boggle-strategy.html\">Boggle-Strategieratgeber</a> die Abtastreihenfolge genauer.",
+    "h2rel": "Verwandte Werkzeuge",
+    "aria": "Boggle-Feld, vier Reihen mit je vier Buchstaben",
+    "c0": "Reihe 1, Spalte 1",
+    "c1": "Reihe 1, Spalte 2",
+    "c2": "Reihe 1, Spalte 3",
+    "c3": "Reihe 1, Spalte 4",
+    "c4": "Reihe 2, Spalte 1",
+    "c5": "Reihe 2, Spalte 2",
+    "c6": "Reihe 2, Spalte 3",
+    "c7": "Reihe 2, Spalte 4",
+    "c8": "Reihe 3, Spalte 1",
+    "c9": "Reihe 3, Spalte 2",
+    "c10": "Reihe 3, Spalte 3",
+    "c11": "Reihe 3, Spalte 4",
+    "c12": "Reihe 4, Spalte 1",
+    "c13": "Reihe 4, Spalte 2",
+    "c14": "Reihe 4, Spalte 3",
+    "c15": "Reihe 4, Spalte 4"
+   },
+   "ui": {
+    "Fill all sixteen squares with letters first.": "Fülle zuerst alle sechzehn Felder mit Buchstaben.",
+    "Searching the board…": "Feld wird durchsucht…",
+    "No words of that length on this board.": "Auf diesem Feld gibt es keine Wörter dieser Länge.",
+    "Cleared. Type the next board.": "Geleert. Tippe das nächste Feld ein.",
+    "Try a lower minimum length, or check that every square holds a letter.": "Versuche eine geringere Mindestlänge oder prüfe, ob jedes Feld einen Buchstaben enthält."
+   },
+   "uix": [
+    [
+     "^(\\d+) words on this board\\.$",
+     "$1 Wörter auf diesem Feld."
+    ]
+   ]
+  },
+  "word-ladder": {
+   "h1": "Wortleiter-Finder: ein Buchstabe nach dem anderen",
+   "desc": "Finde die kürzeste Wortleiter zwischen zwei Wörtern gleicher Länge. Jede Sprosse ändert einen Buchstaben und bleibt ein echtes Wort.",
+   "t": {
+    "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+    "h1": "Wortleiter-Finder: ein Buchstabe nach dem anderen",
+    "p2": "Eine Wortleiter geht von einem Wort zum anderen, indem sie auf jeder Sprosse einen einzigen Buchstaben ändert, und jede Sprosse muss ein echtes Wort sein. Gib zwei Wörter gleicher Länge ein, und der Löser findet die kürzeste Leiter zwischen ihnen.",
+    "btnFind": "Leiter finden",
+    "btnExample": "Beispiel versuchen",
+    "st0": "Zwei Wörter gleicher Länge, bitte – standardmäßig vier Buchstaben.",
+    "h2how": "So wird die Leiter gefunden",
+    "phow": "Der Löser lädt die Wortliste, behält nur die Wörter der gewählten Länge und startet eine Breitensuche. Er beginnt beim ersten Wort, gruppiert alle Wörter nach dem Muster, das entsteht, wenn man einen Buchstaben auslässt, und erweitert zuerst die kürzesten Wege. Weil die Breitensuche jedes Wort über die wenigsten möglichen Schritte erreicht, ist die erste gefundene Leiter eine kürzeste.",
+    "ulhow": "<li><b>Jede Sprosse ist ein Wörterbuchwort.</b> Keine Eigennamen und keine Wörter, die nur in einem Wörterbuch stehen, das dein Gegner nicht nutzt.</li><li><b>Pro Sprosse ändert sich ein Buchstabe.</b> Die übrigen bleiben an ihrem Platz, also ist <i>kalt</i> → <i>kahl</i> ein Schritt und <i>kalt</i> → <i>talk</i> nicht.</li><li><b>Die Länge zählt.</b> Eine Leiter ändert nie die Wortlänge, deshalb müssen beide Wörter zur gewählten Länge passen.</li><li><b>Keine Leiter ist eine echte Antwort.</b> Manche Paare liegen auf getrennten Inseln des Wörterbuchs; das Werkzeug sagt das, statt einen Weg zu erfinden.</li></ul>",
+    "h2tips": "Wofür Leitern nützlich sind",
+    "ptips": "Leitern sind ein Aufwärmtraining für Wortspieler, weil jede Sprosse erzwingt, eine Form zu halten und genau eine Sache zu ändern – dieselbe Fähigkeit wie das Anhängen eines Buchstabens an ein liegendes Wort. Im Unterricht sind sie ebenfalls gut: erst die Leiter verlangen, dann fragen, warum es keine kürzere geben kann. Für die kürzesten Wörter zeigt unsere <a href=\"two-letter-words.html\">Liste der Zweibuchstabenwörter</a>, welche Sprossen überhaupt möglich sind. Der <a href=\"word-ladder-guide.html\">Wortleiter-Ratgeber</a> erklärt die Suche ausführlicher und nennt Übungspaare.",
+    "h2rel": "Verwandte Werkzeuge",
+    "ariaFrom": "Startwort",
+    "ariaTo": "Zielwort",
+    "phFrom": "cold",
+    "phTo": "warm"
+   },
+   "ui": {
+    "Use letters only for both words.": "Verwende für beide Wörter nur Buchstaben.",
+    "Both words must be the same length.": "Beide Wörter müssen gleich lang sein.",
+    "That length is outside this tool — use 3 to 6 letters.": "Diese Länge liegt außerhalb dieses Werkzeugs – nutze 3 bis 6 Buchstaben.",
+    "Searching…": "Suche läuft…",
+    "No ladder found between these two words in our list.": "Zwischen diesen beiden Wörtern gibt es in unserer Liste keine Leiter.",
+    "That is the same word twice.": "Das ist zweimal dasselbe Wort.",
+    "start": "Start"
+   },
+   "uix": [
+    [
+     "^(\\d+) moves, (\\d+) words\\.$",
+     "$1 Züge, $2 Wörter."
+    ],
+    [
+     "^(\\d+) points$",
+     "$1 Punkte"
+    ]
+   ]
+  },
+  "scrabble-score-calculator": {
+   "h1": "Scrabble-Punkterechner mit Boni",
+   "desc": "Zähle ein Wort mit Doppel- und Dreifachbuchstaben, Wortboni und dem Bonus für sieben Steine – in der Reihenfolge, die die Regeln vorgeben.",
+   "t": {
+    "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+    "h1": "Scrabble-Punkterechner mit Boni",
+    "p2": "Tippe ein Wort und markiere dann jeden Stein, um Doppel- und Dreifachbuchstabenfelder zu setzen. Wähle den Wortbonus, und der Rechner zeigt die Punktzahl so, wie das Brett sie ergibt.",
+    "lblBingo": "Bonus für sieben Steine",
+    "stTiles": "Tippe auf einen Stein, um sein Feld zu wechseln: keins → doppelter Buchstabe → dreifacher Buchstabe.",
+    "h2how": "So wird die Punktzahl berechnet",
+    "phow": "Jeder Stein ist seinen aufgedruckten Wert wert. Ein Doppel- oder Dreifachbuchstabenfeld vervielfacht diesen einen Stein, danach vervielfacht das Wortfeld das ganze Wort, und zuletzt wird der Bonus für sieben Steine addiert. Das ist die Reihenfolge der Regeln, und deshalb ist ein Dreifachbuchstabe in einem Dreifachwort neunmal den Stein wert, nicht dreimal.",
+    "ulhow": "<li><b>Nur Buchstaben.</b> Leerzeichen und Satzzeichen werden ignoriert, du kannst also einen Ausdruck einfügen und als ein Wort zählen.</li><li><b>Blankosteine zählen null.</b> Tippe den Buchstaben, für den ein Blanko steht – der Rechner zählt, was du eingegeben hast.</li><li><b>Die Boni unterscheiden sich je Spiel.</b> Ein Zug mit sieben Steinen bringt in Scrabble 50 Punkte, in Words With Friends 35. Das Kästchen addiert den richtigen Wert für das gewählte Spiel.</li><li><b>Das ist ein Zug, nicht die ganze Runde.</b> Kreuzwörter, die dieselben Steine bilden, zählen auf einem echten Brett erneut; addiere sie separat.</li></ul>",
+    "h2tips": "Häufige Zählfehler",
+    "ptips": "Die üblichen Fehler sind, den Wortbonus vor den Buchstabenboni anzuwenden (das Ergebnis ist zu niedrig), einem Blanko einen Buchstabenbonus zu geben und ein Bingo bei acht Steinen zu zählen. Unser Ratgeber zu den <a href=\"scrabble-scoring-mistakes.html\">Scrabble-Zählfehlern</a> geht jeden Fall mit Zahlen durch, und die <a href=\"scrabble-tile-values-explained.html\">Steinwert-Tabelle</a> zeigt, woher jede Zahl kommt.",
+    "h2rel": "Verwandte Werkzeuge",
+    "ariaWord": "Zu zählendes Wort",
+    "ariaChips": "Buchstaben und ihre Felder",
+    "phWord": "QUARTZ"
+   },
+   "ui": {
+    "Type a word to score it.": "Tippe ein Wort ein, um es zu zählen.",
+    "Letter": "Buchstabe",
+    "Value": "Wert",
+    "Square": "Feld",
+    "Counts as": "Zählt als",
+    "Letters": "Buchstaben",
+    "Word bonus": "Wortbonus",
+    "Seven-tile bonus": "Bonus für sieben Steine",
+    "Total": "Gesamt",
+    "—": "—",
+    "none": "keins",
+    "times ": "mal ",
+    "no letter bonus": "kein Buchstabenbonus"
+   },
+   "uix": [
+    [
+     "^(\\d+) letters · Scrabble values\\.$",
+     "$1 Buchstaben · Scrabble-Werte."
+    ],
+    [
+     "^(\\d+) letters · Words With Friends values\\.$",
+     "$1 Buchstaben · Words With Friends-Werte."
+    ],
+    [
+     "^(\\w), (\\d+) points, times (\\d+)$",
+     "$1, $2 Punkte, mal $3"
+    ],
+    [
+     "^(\\w), (\\d+) points, no letter bonus$",
+     "$1, $2 Punkte, kein Buchstabenbonus"
+    ]
+   ]
+  },
+  "tile-bag": {
+   "h1": "Scrabble-Beutel im Blick",
+   "desc": "Verfolge die 100 Steine im Scrabble-Beutel: Entferne die sichtbaren Steine, prüfe, was bleibt, und sieh die Chance auf deine nächste Ziehung.",
+   "t": {
+    "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+    "h1": "Scrabble-Beutel im Blick",
+    "p2": "Tippe jeden Stein an, sobald er den Beutel verlässt – deine Bank, das Brett, der Zug des Gegners. Die Zahlen sinken wie sie sollen, sodass du siehst, was übrig ist und wie groß die echte Chance darauf ist.",
+    "btnDraw": "Stein ziehen",
+    "btnBack": "Einen zurücklegen",
+    "btnReset": "Beutel zurücksetzen",
+    "st0": "Der volle englische Beutel hat 100 Steine: 98 Buchstaben und 2 Blankosteine.",
+    "h2how": "So benutzt du den Tracker",
+    "phow": "Das ist die übliche englische Scrabble-Verteilung mit 100 Steinen. Jeder Knopf entfernt einen Stein dieses Buchstabens – genau das passiert, wenn er auf einer Bank oder einem Brett erscheint. Die Prozentzahl unter jedem Buchstaben ist die Chance, dass die nächste Ziehung dieser Buchstabe ist, berechnet aus dem, was tatsächlich übrig ist, nicht aus dem vollen Beutel.",
+    "ulhow": "<li><b>Verfolge, was du siehst.</b> Deine Bank, jeder Stein auf dem Brett und alles, was der Gegner legt, hat den Beutel verlassen.</li><li><b>Achte auf die Vokale.</b> Sinken die E- und A-Zahlen, wird eine reine Konsonantenbank wahrscheinlicher und ein Blanko wertvoller.</li><li><b>Blankosteine sind die letzten beiden Knöpfe.</b> Behandle sie wie normale Steine: Es gibt zwei, und jedes ausgegebene Blanko ist eines, das der Gegner nicht nutzen kann.</li><li><b>Stein ziehen ist eine Simulation.</b> Sie entfernt einen zufälligen Stein aus dem Beutel, damit du Endphasen ohne echtes Spiel üben kannst.</li></ul>",
+    "h2tips": "Die Zahlen lesen",
+    "ptips": "In der Endphase entscheidet der Beutel, nicht das Brett. Sind drei der vier S-Steine weg, existiert der Haken, auf den du gezählt hast, vielleicht nicht; sind beide Blankosteine noch im Spiel, ist jeder Tausch ein Risiko. Der Ratgeber zur <a href=\"tile-bag-probability.html\">Beutel-Mathematik</a> rechnet das mit Beispielen durch, und der <a href=\"letter-counter.html\">Buchstabenzähler</a> beantwortet die Gegenfrage: Was liegt gerade auf deiner Bank?",
+    "h2rel": "Verwandte Werkzeuge",
+    "ariaBag": "Im Beutel verbleibende Steine"
+   },
+   "ui": {
+    "tiles left": "Steine übrig",
+    "next tile is a vowel": "nächster Stein ist ein Vokal",
+    "blanks left": "Blankosteine übrig",
+    "tiles seen": "Steine gesehen",
+    "Bag reset: 100 tiles, 2 of them blanks.": "Beutel zurückgesetzt: 100 Steine, 2 davon Blankosteine.",
+    "Nothing to put back yet.": "Es gibt noch nichts zurückzulegen.",
+    "The bag is empty. Reset it to draw again.": "Der Beutel ist leer. Setze ihn zurück, um wieder zu ziehen.",
+    "a blank": "ein Blanko"
+   },
+   "uix": [
+    [
+     "^There are no (.+) left in the bag\\.$",
+     "Es sind keine $1 mehr im Beutel."
+    ],
+    [
+     "^(.+) removed — (\\d+) tiles left\\.$",
+     "$1 entfernt — $2 Steine übrig."
+    ],
+    [
+     "^You drew (.+)\\. (\\d+) tiles left\\.$",
+     "Du hast $1 gezogen. $2 Steine übrig."
+    ],
+    [
+     "^Put one (.+) back\\. (\\d+) tiles left\\.$",
+     "Einen $1 zurückgelegt. $2 Steine übrig."
+    ],
+    [
+     "^(.+), (\\d+) left, ([\\d.]+)% chance of the next draw$",
+     "$1, $2 übrig, $3 % Chance auf die nächste Ziehung"
+    ]
+   ]
+  },
+  "letter-counter": {
+   "h1": "Buchstabenzähler und Rack-Analyse",
+   "desc": "Füge Buchstaben oder ein Wort ein und sieh Anzahl je Buchstabe, Vokale, Konsonanten, Doppelungen und den Wert deiner Bank in beiden Spielen.",
+   "t": {
+    "p": "<a href=\"./\">Startseite</a> / <a href=\"guides.html\">Werkzeuge und Ratgeber</a>",
+    "h1": "Buchstabenzähler und Rack-Analyse",
+    "p2": "Füge deine Bank, ein Wort oder eine ganze Zeile Buchstaben ein. Der Zähler zeigt, wie viele Buchstaben du von jeder Sorte hast, wie viele Vokale darunter sind und was die Bank in beiden Wertesystemen vor jedem Brettbonus wert ist.",
+    "st0": "Tippe oder füge Buchstaben ein – Leerzeichen und Satzzeichen werden ignoriert.",
+    "h2how": "Was der Zähler berichtet",
+    "phow": "Jeder Buchstabe im Feld wird einmal gezählt, unabhängig von der Schreibweise; alles andere fällt weg. Die Tabelle sortiert deine Buchstaben nach Anzahl und dann nach Wert, sodass die Doppelungen, die einen Zug entscheiden, oben stehen. Die Bankwerte sind die reinen Steinwerte ohne Feldboni: Sie sagen, was die Buchstaben wert sind, nicht was ein bestimmter Zug ergibt.",
+    "ulhow": "<li><b>Vokale und Konsonanten.</b> Die übliche Ursache einer festgefahrenen Bank sind zu viele Konsonanten oder drei gleiche Vokale.</li><li><b>Doppelungen.</b> Wiederholungen werden zusammengezählt und in der Tabelle gezeigt, sodass du auf einen Blick siehst, dass du zwei U und ein Q hältst.</li><li><b>Bankwert.</b> Scrabble und Words With Friends zählen den Buchstaben, nicht das Wort, also unterscheiden sich die Summen, wo die Werte abweichen – H zählt 4 im einen und 3 im anderen Spiel.</li><li><b>Blankosteine.</b> Tippe <code>?</code> oder <code>*</code> für ein Blanko; es zählt als Stein mit null Punkten.</li></ul>",
+    "h2tips": "Was du mit den Zahlen machst",
+    "ptips": "Eine Bank mit sieben Steinen und fünf Vokalen ist in den meisten Spielen schlecht: Suche ein kurzes Wort, das drei davon loswird, statt auf ein Bingo zu warten. Zwei gleiche hohe Steine sind meist schlechter als einer, weil jede Kopie die Möglichkeiten der anderen einschränkt. Wirkt die Zahl dünn, prüfe mit dem <a href=\"tile-bag.html\">Beutel-Tracker</a>, was noch verfügbar ist, und mache dann mit dem <a href=\"./\">Wortentwirrer</a> Wörter daraus. Der <a href=\"wordfeud-tile-values.html\">Steinwert-Ratgeber</a> behandelt das dritte Wertesystem.",
+    "h2rel": "Verwandte Werkzeuge",
+    "ariaText": "Zu zählende Buchstaben",
+    "phText": "A E I O U S T R"
+   },
+   "ui": {
+    "Letter": "Buchstabe",
+    "How many": "Wie viele",
+    "Scrabble": "Scrabble",
+    "Words With Friends": "Words With Friends",
+    "Duplicate": "Doppelt",
+    "yes": "ja",
+    "tiles": "Steine",
+    "different letters": "verschiedene Buchstaben",
+    "vowels": "Vokale",
+    "consonants": "Konsonanten",
+    "blanks": "Blankosteine",
+    "Scrabble value": "Scrabble-Wert"
+   },
+   "uix": [
+    [
+     "^(\\d+) tiles · (\\d+) different letters · (\\d+) vowels\\.$",
+     "$1 Steine · $2 verschiedene Buchstaben · $3 Vokale."
+    ],
+    [
+     "^(\\d+) blanks?, no letters\\.$",
+     "$1 Blankostein(e), keine Buchstaben."
+    ],
+    [
+     "^(\\d+) blank, no letters\\.$",
+     "$1 Blanko, keine Buchstaben."
+    ]
+   ]
+  }
+ }
+}

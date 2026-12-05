@@ -38,6 +38,19 @@
   "pt",
   "zh"
  ],
+ "boggle-strategy": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
  "contact": [
   "ar",
   "de",
@@ -129,6 +142,19 @@
   "pt",
   "zh"
  ],
+ "scrabble-scoring-mistakes": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
  "scrabble-strategy-guide": [
   "ar",
   "de",
@@ -168,7 +194,33 @@
   "pt",
   "zh"
  ],
+ "tile-bag-probability": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
  "two-letter-words-by-game": [
+  "ar",
+  "de",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "ja",
+  "ko",
+  "nl",
+  "pt",
+  "zh"
+ ],
+ "word-ladder-guide": [
   "ar",
   "de",
   "es",

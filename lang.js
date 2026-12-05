@@ -41,42 +41,138 @@
    * shown on pages that have no translated content yet. */
   var C = {
     en: { lang: 'Language', theme: 'Theme', notice: 'This page is currently only available in English.',
-          nav: 'Footer links', themeLabel: 'Toggle dark mode', top: 'Tools & Guides',
+          nav: 'Footer links', themeLabel: 'Toggle dark mode', top: 'Tools & Guides', share: 'Share',
           foot: ['Tools & Guides', 'About', 'Contact', 'Word Lists', 'Credits', 'Privacy Policy', 'Cookie Policy', 'Terms of Use'] },
     es: { lang: 'Idioma', theme: 'Tema', notice: 'Esta página solo está disponible en inglés por ahora.',
-          nav: 'Enlaces del pie de página', themeLabel: 'Cambiar el tema', top: 'Guías',
+          nav: 'Enlaces del pie de página', themeLabel: 'Cambiar el tema', top: 'Guías', share: 'Compartir',
           foot: ['Herramientas y guías', 'Acerca de', 'Contacto', 'Listas de palabras', 'Créditos', 'Política de privacidad', 'Política de cookies', 'Términos de uso'] },
     fr: { lang: 'Langue', theme: 'Thème', notice: "Cette page n'est disponible qu'en anglais pour le moment.",
-          nav: 'Liens de pied de page', themeLabel: 'Changer de thème', top: 'Guides',
+          nav: 'Liens de pied de page', themeLabel: 'Changer de thème', top: 'Guides', share: 'Partager',
           foot: ['Outils et guides', 'À propos', 'Contact', 'Listes de mots', 'Crédits', 'Politique de confidentialité', 'Politique de cookies', "Conditions d'utilisation"] },
     de: { lang: 'Sprache', theme: 'Design', notice: 'Diese Seite ist derzeit nur auf Englisch verfügbar.',
-          nav: 'Links in der Fußzeile', themeLabel: 'Design wechseln', top: 'Ratgeber',
+          nav: 'Links in der Fußzeile', themeLabel: 'Design wechseln', top: 'Ratgeber', share: 'Teilen',
           foot: ['Tools & Ratgeber', 'Über uns', 'Kontakt', 'Wortlisten', 'Danksagungen', 'Datenschutzerklärung', 'Cookie-Richtlinie', 'Nutzungsbedingungen'] },
     pt: { lang: 'Idioma', theme: 'Tema', notice: 'Esta página está disponível apenas em inglês por enquanto.',
-          nav: 'Ligações do rodapé', themeLabel: 'Alternar o tema', top: 'Guias',
+          nav: 'Ligações do rodapé', themeLabel: 'Alternar o tema', top: 'Guias', share: 'Partilhar',
           foot: ['Ferramentas e guias', 'Sobre', 'Contacto', 'Listas de palavras', 'Créditos', 'Política de privacidade', 'Política de cookies', 'Termos de utilização'] },
     it: { lang: 'Lingua', theme: 'Tema', notice: 'Questa pagina per ora è disponibile solo in inglese.',
-          nav: 'Link del piè di pagina', themeLabel: 'Cambia tema', top: 'Guide',
+          nav: 'Link del piè di pagina', themeLabel: 'Cambia tema', top: 'Guide', share: 'Condividi',
           foot: ['Strumenti e guide', 'Chi siamo', 'Contatti', 'Elenchi di parole', 'Crediti', 'Informativa sulla privacy', 'Informativa sui cookie', 'Termini di utilizzo'] },
     nl: { lang: 'Taal', theme: 'Thema', notice: 'Deze pagina is voorlopig alleen in het Engels beschikbaar.',
-          nav: 'Links in de voettekst', themeLabel: 'Thema wisselen', top: 'Gidsen',
+          nav: 'Links in de voettekst', themeLabel: 'Thema wisselen', top: 'Gidsen', share: 'Delen',
           foot: ['Tools & gidsen', 'Over ons', 'Contact', 'Woordenlijsten', 'Bronnen', 'Privacybeleid', 'Cookiebeleid', 'Gebruiksvoorwaarden'] },
     ja: { lang: '言語', theme: 'テーマ', notice: 'このページは現在英語のみで提供されています。',
-          nav: 'フッターのリンク', themeLabel: 'テーマを切り替え', top: 'ガイド',
+          nav: 'フッターのリンク', themeLabel: 'テーマを切り替え', top: 'ガイド', share: '共有',
           foot: ['ツールとガイド', '運営者情報', 'お問い合わせ', '単語リスト', 'クレジット', 'プライバシーポリシー', 'クッキーポリシー', '利用規約'] },
     ko: { lang: '언어', theme: '테마', notice: '이 페이지는 현재 영어로만 제공됩니다.',
-          nav: '바닥글 링크', themeLabel: '테마 전환', top: '가이드',
+          nav: '바닥글 링크', themeLabel: '테마 전환', top: '가이드', share: '공유',
           foot: ['도구 및 가이드', '소개', '문의', '단어 목록', '크레딧', '개인정보 처리방침', '쿠키 정책', '이용약관'] },
     zh: { lang: '语言', theme: '主题', notice: '此页面目前仅提供英文版本。',
-          nav: '页脚链接', themeLabel: '切换主题', top: '指南',
+          nav: '页脚链接', themeLabel: '切换主题', top: '指南', share: '分享',
           foot: ['工具与指南', '关于我们', '联系我们', '单词列表', '致谢', '隐私政策', 'Cookie 政策', '使用条款'] },
     ar: { lang: 'اللغة', theme: 'المظهر', notice: 'هذه الصفحة متاحة بالإنجليزية فقط في الوقت الحالي.',
-          nav: 'روابط التذييل', themeLabel: 'تبديل المظهر', top: 'الأدلة',
+          nav: 'روابط التذييل', themeLabel: 'تبديل المظهر', top: 'الأدلة', share: 'مشاركة',
           foot: ['الأدوات والأدلة', 'من نحن', 'اتصل بنا', 'قوائم الكلمات', 'الاعتمادات', 'سياسة الخصوصية', 'سياسة ملفات تعريف الارتباط', 'شروط الاستخدام'] },
     hi: { lang: 'भाषा', theme: 'थीम', notice: 'यह पृष्ठ फ़िलहाल केवल अंग्रेज़ी में उपलब्ध है।',
-          nav: 'फ़ुटर लिंक', themeLabel: 'थीम बदलें', top: 'गाइड',
+          nav: 'फ़ुटर लिंक', themeLabel: 'थीम बदलें', top: 'गाइड', share: 'साझा करें',
           foot: ['टूल और गाइड', 'हमारे बारे में', 'संपर्क', 'शब्द सूचियाँ', 'श्रेय', 'गोपनीयता नीति', 'कुकी नीति', 'उपयोग की शर्तें'] }
   };
+  /* Header tools menu, one entry per language. `items` is keyed by href and
+   * not by position, so seo_build.TOOLS can grow without invalidating a
+   * translation that is already written. Game names stay as brands; the
+   * descriptive words around them are translated. */
+  var TL = {
+    en: { tools: 'Tools', guides: 'Guides', items: {
+      'index.html': 'Word Unscrambler', 'word-checker.html': 'Word Checker',
+      'wordle-solver.html': 'Wordle Solver', 'quordle-solver.html': 'Quordle Solver',
+      'spelling-bee-solver.html': 'Spelling Bee Solver', 'bingo-finder.html': 'Bingo Finder',
+      'letter-counter.html': 'Letter Counter',
+      'scrabble-score-calculator.html': 'Scrabble Score Calculator',
+      'word-ladder.html': 'Word Ladder', 'word-lists.html': 'Word Lists' } },
+    es: { tools: 'Herramientas', guides: 'Guías', items: {
+      'index.html': 'Desordenador de palabras', 'word-checker.html': 'Verificador de palabras',
+      'wordle-solver.html': 'Solucionador de Wordle', 'quordle-solver.html': 'Solucionador de Quordle',
+      'spelling-bee-solver.html': 'Solucionador de Spelling Bee', 'bingo-finder.html': 'Buscador de bingos',
+      'letter-counter.html': 'Contador de letras',
+      'scrabble-score-calculator.html': 'Calculadora de puntos de Scrabble',
+      'word-ladder.html': 'Escalera de palabras', 'word-lists.html': 'Listas de palabras' } },
+    fr: { tools: 'Outils', guides: 'Guides', items: {
+      'index.html': 'Débloqueur de mots', 'word-checker.html': 'Vérificateur de mots',
+      'wordle-solver.html': 'Solveur Wordle', 'quordle-solver.html': 'Solveur Quordle',
+      'spelling-bee-solver.html': 'Solveur Spelling Bee', 'bingo-finder.html': 'Chercheur de bingos',
+      'letter-counter.html': 'Compteur de lettres',
+      'scrabble-score-calculator.html': 'Calculateur de points Scrabble',
+      'word-ladder.html': 'Échelle de mots', 'word-lists.html': 'Listes de mots' } },
+    de: { tools: 'Werkzeuge', guides: 'Ratgeber', items: {
+      'index.html': 'Wortentschlüssler', 'word-checker.html': 'Wortprüfer',
+      'wordle-solver.html': 'Wordle-Löser', 'quordle-solver.html': 'Quordle-Löser',
+      'spelling-bee-solver.html': 'Spelling-Bee-Löser', 'bingo-finder.html': 'Bingo-Finder',
+      'letter-counter.html': 'Buchstabenzähler',
+      'scrabble-score-calculator.html': 'Scrabble-Punkterechner',
+      'word-ladder.html': 'Wortleiter', 'word-lists.html': 'Wortlisten' } },
+    pt: { tools: 'Ferramentas', guides: 'Guias', items: {
+      'index.html': 'Desembaralhador de palavras', 'word-checker.html': 'Verificador de palavras',
+      'wordle-solver.html': 'Solucionador de Wordle', 'quordle-solver.html': 'Solucionador de Quordle',
+      'spelling-bee-solver.html': 'Solucionador de Spelling Bee', 'bingo-finder.html': 'Localizador de bingos',
+      'letter-counter.html': 'Contador de letras',
+      'scrabble-score-calculator.html': 'Calculadora de pontos de Scrabble',
+      'word-ladder.html': 'Escada de palavras', 'word-lists.html': 'Listas de palavras' } },
+    it: { tools: 'Strumenti', guides: 'Guide', items: {
+      'index.html': 'Anagrammatore', 'word-checker.html': 'Verificatore di parole',
+      'wordle-solver.html': 'Risolutore Wordle', 'quordle-solver.html': 'Risolutore Quordle',
+      'spelling-bee-solver.html': 'Risolutore Spelling Bee', 'bingo-finder.html': 'Cercatore di bingo',
+      'letter-counter.html': 'Contatore di lettere',
+      'scrabble-score-calculator.html': 'Calcolatore di punti Scrabble',
+      'word-ladder.html': 'Scala di parole', 'word-lists.html': 'Elenchi di parole' } },
+    nl: { tools: 'Tools', guides: 'Gidsen', items: {
+      'index.html': 'Woordontwarner', 'word-checker.html': 'Woordcontrole',
+      'wordle-solver.html': 'Wordle-oplosser', 'quordle-solver.html': 'Quordle-oplosser',
+      'spelling-bee-solver.html': 'Spelling Bee-oplosser', 'bingo-finder.html': 'Bingozocker',
+      'letter-counter.html': 'Letterteller',
+      'scrabble-score-calculator.html': 'Scrabble-puntenberekenaar',
+      'word-ladder.html': 'Woordladder', 'word-lists.html': 'Woordenlijsten' } },
+    zh: { tools: '工具', guides: '指南', items: {
+      'index.html': '单词解析器', 'word-checker.html': '单词检查器',
+      'wordle-solver.html': 'Wordle 求解器', 'quordle-solver.html': 'Quordle 求解器',
+      'spelling-bee-solver.html': 'Spelling Bee 求解器', 'bingo-finder.html': 'Bingo 查找器',
+      'letter-counter.html': '字母计数器',
+      'scrabble-score-calculator.html': 'Scrabble 计分器',
+      'word-ladder.html': '单词接龙', 'word-lists.html': '单词列表' } },
+    ja: { tools: 'ツール', guides: 'ガイド', items: {
+      'index.html': '単語アナグラム解除', 'word-checker.html': '単語チェッカー',
+      'wordle-solver.html': 'Wordle ソルバー', 'quordle-solver.html': 'Quordle ソルバー',
+      'spelling-bee-solver.html': 'Spelling Bee ソルバー', 'bingo-finder.html': 'ビンゴ検索',
+      'letter-counter.html': '文字カウンター',
+      'scrabble-score-calculator.html': 'Scrabble 得点計算',
+      'word-ladder.html': '単語しりとり', 'word-lists.html': '単語リスト' } },
+    ko: { tools: '도구', guides: '가이드', items: {
+      'index.html': '단어 해독기', 'word-checker.html': '단어 검사기',
+      'wordle-solver.html': 'Wordle 해결사', 'quordle-solver.html': 'Quordle 해결사',
+      'spelling-bee-solver.html': 'Spelling Bee 해결사', 'bingo-finder.html': '빙고 찾기',
+      'letter-counter.html': '글자 수 세기',
+      'scrabble-score-calculator.html': 'Scrabble 점수 계산기',
+      'word-ladder.html': '단어 사다리', 'word-lists.html': '단어 목록' } },
+    hi: { tools: 'टूल', guides: 'गाइड', items: {
+      'index.html': 'शब्द अनस्क्रैम्बलर', 'word-checker.html': 'शब्द जाँच',
+      'wordle-solver.html': 'Wordle सॉल्वर', 'quordle-solver.html': 'Quordle सॉल्वर',
+      'spelling-bee-solver.html': 'Spelling Bee सॉल्वर', 'bingo-finder.html': 'बिंगो खोज',
+      'letter-counter.html': 'अक्षर गणक',
+      'scrabble-score-calculator.html': 'Scrabble स्कोर कैलकुलेटर',
+      'word-ladder.html': 'शब्द सीढ़ी', 'word-lists.html': 'शब्द सूचियाँ' } },
+    ar: { tools: 'الأدوات', guides: 'الأدلة', items: {
+      'index.html': 'مفكك الكلمات', 'word-checker.html': 'مدقق الكلمات',
+      'wordle-solver.html': 'حلّال Wordle', 'quordle-solver.html': 'حلّال Quordle',
+      'spelling-bee-solver.html': 'حلّال Spelling Bee', 'bingo-finder.html': 'باحث البينغو',
+      'letter-counter.html': 'عدّاد الحروف',
+      'scrabble-score-calculator.html': 'حاسبة نقاط Scrabble',
+      'word-ladder.html': 'سلّم الكلمات', 'word-lists.html': 'قوائم الكلمات' } }
+  };
+  for (var lk in TL) {
+    if (!C[lk]) continue;
+    C[lk].tools = TL[lk].tools;
+    C[lk].guides = TL[lk].guides;
+    C[lk].toolNames = TL[lk].items;
+  }
   var L = window.__llLang || 'en';
   var PAGE = document.documentElement.getAttribute('data-page') || window.__llPage || 'home';
   var T = {};
@@ -327,11 +423,16 @@
 
     var tools = document.getElementById('ll-tools');
     if (tools) {
+      /* lang-new.js carries the cards added after the dictionaries were
+         written; merge, never replace, so the older lists stay translated. */
+      var extra = (window.__llNew && window.__llNew[L]) || {};
+      var toolCards = d.tools.concat(extra.tools || []);
+      var guideCards = d.guides.concat(extra.guides || []);
       tools.innerHTML =
         '<h2 class="text-lg font-bold" style="color:var(--fg)">' + d.toolsTitle + '</h2>' +
-        cards(d.tools) +
+        cards(toolCards) +
         '<h2 class="text-lg font-bold" style="color:var(--fg);margin-top:1.5rem">' + d.guidesTitle + '</h2>' +
-        cards(d.guides);
+        cards(guideCards);
     }
 
     var faq = document.getElementById('ll-faq');
@@ -425,15 +526,54 @@
     var th = document.getElementById('th');
     if (th && c.theme) th.textContent = c.theme;
     if (th && c.themeLabel) th.setAttribute('aria-label', c.themeLabel);
-    /* Header hub link: short label for the bar, full name for assistive tech,
-       and a route that keeps the visitor in the language they picked. */
-    var g = document.querySelector('.hdr-guides');
+    /* Footer share row: the verb is translated, the network names stay brands. */
+    var social = document.querySelector('.ft-social');
+    if (social) {
+      var share = c.share || 'Share';
+      social.setAttribute('aria-label', share);
+      var lab = social.querySelector('.ft-social-label');
+      if (lab) lab.textContent = share;
+      Array.prototype.forEach.call(social.querySelectorAll('a[data-net]'), function (a) {
+        a.setAttribute('aria-label', share + ' \u00b7 ' + a.getAttribute('data-net'));
+      });
+    }
+    /* Header tools menu and the Guides link that sits beside the language
+       switcher: translate the labels, then give every link the active
+       language. The menu is a <details> of real links, so it already opens,
+       closes and navigates before any of this runs. */
+    var nav = document.querySelector('.ll-nav');
+    var g = nav ? nav.querySelector('.hdr-guides') : document.querySelector('.hdr-guides');
+    if (nav) {
+      var sum = nav.querySelector('.ll-tools summary');
+      var lbl = nav.querySelector('.ll-tools .ll-lbl');
+      if (lbl && c.tools) lbl.textContent = c.tools;
+      if (sum) sum.setAttribute('aria-label', c.tools || 'Tools');
+      if (c.toolNames) {
+        Array.prototype.forEach.call(nav.querySelectorAll('.ll-tools-menu a[data-tool]'),
+          function (a) {
+            var t = c.toolNames[a.getAttribute('data-tool')];
+            if (t) a.textContent = t;
+          });
+      }
+      if (c.foot && c.foot[0]) nav.setAttribute('aria-label', c.foot[0]);
+    }
     if (g) {
-      if (c.top) g.textContent = c.top;
+      if (c.guides) g.textContent = c.guides;
       if (c.foot && c.foot[0]) g.setAttribute('aria-label', c.foot[0]);
       if (L !== 'en' && location.pathname.indexOf('/' + L + '/') < 0) {
         g.setAttribute('href', location.pathname.replace(/[^/]*$/, '') + L + '/guides.html');
       }
+    }
+    /* The nav links carry data-nolang so localiseLink leaves their relative
+       path alone: on a page inside /xx/ the link must stay ../tool.html and
+       take the language in the query string, not be resolved against /xx/. */
+    if (nav && L !== 'en' && !document.documentElement.hasAttribute('data-static')) {
+      Array.prototype.forEach.call(nav.querySelectorAll('a[href]'), function (a) {
+        var raw = a.getAttribute('href') || '';
+        if (!raw || /^(#|mailto:|tel:|javascript:|data:|https?:)/i.test(raw)) return;
+        var path = raw.split('#')[0].replace(/[?&]lang=[^&]*/, '');
+        a.setAttribute('href', path + (path.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + L);
+      });
     }
     syncLang();
   }
@@ -565,6 +705,22 @@
     setMeta('name', 'twitter:description', desc);
     document.documentElement.lang = L;
     document.documentElement.dir = (L === 'ar') ? 'rtl' : 'ltr';
+    /* Keep structured data honest: the visible page is translated, so the
+       WebApplication node must say so and carry the translated name. */
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
+      var j;
+      try { j = JSON.parse(s.textContent); } catch (e) { return; }
+      var g = j['@graph'] || [j], touched = false;
+      g.forEach(function (n) {
+        if (!n || typeof n !== 'object') return;
+        if (n.inLanguage !== L) { n.inLanguage = L; touched = true; }
+        if (n['@type'] === 'WebApplication' || n['@type'] === 'SoftwareApplication') {
+          if (title && n.name !== title) { n.name = title; touched = true; }
+          if (desc && n.description !== desc) { n.description = desc; touched = true; }
+        }
+      });
+      if (touched) s.textContent = JSON.stringify(j);
+    });
     return true;
   }
 

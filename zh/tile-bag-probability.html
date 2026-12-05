@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><meta charset="utf-8">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+</script>
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<script>window.__llLang='zh';try{localStorage.setItem('ll-lang','zh')}catch(e){}document.documentElement.setAttribute('data-page','tile-bag-probability');document.documentElement.setAttribute('data-lang','zh');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字母袋计算：还剩什么、会抽到什么 | LetterLoom</title>
+<meta name="description" content="字母袋如何决定终局：读懂剩余数量、算出抽取概率，以及何时该换牌而不是硬打。">
+<link rel="canonical" href="https://burrell001-max.github.io/LetterLoom/zh/tile-bag-probability.html">
+<link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/LetterLoom/tile-bag-probability.html"><link rel="alternate" hreflang="ar" href="https://burrell001-max.github.io/LetterLoom/ar/tile-bag-probability.html"><link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/LetterLoom/de/tile-bag-probability.html"><link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/LetterLoom/es/tile-bag-probability.html"><link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/LetterLoom/fr/tile-bag-probability.html"><link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/LetterLoom/hi/tile-bag-probability.html"><link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/LetterLoom/it/tile-bag-probability.html"><link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/LetterLoom/ja/tile-bag-probability.html"><link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/LetterLoom/ko/tile-bag-probability.html"><link rel="alternate" hreflang="nl" href="https://burrell001-max.github.io/LetterLoom/nl/tile-bag-probability.html"><link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/LetterLoom/pt/tile-bag-probability.html"><link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/LetterLoom/zh/tile-bag-probability.html"><link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/LetterLoom/tile-bag-probability.html"><meta name="robots" content="index,follow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f2b544'%3E%3Ctext x='32' y='46' font-size='38' font-weight='800' text-anchor='middle' font-family='Arial' fill='%232a1d00'%3EL%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.t;if(t=='d'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LetterLoom">
+<meta property="og:title" content="字母袋计算：还剩什么、会抽到什么 | LetterLoom">
+<meta property="og:description" content="字母袋如何决定终局：读懂剩余数量、算出抽取概率，以及何时该换牌而不是硬打。">
+<meta property="og:url" content="https://burrell001-max.github.io/LetterLoom/zh/tile-bag-probability.html">
+<meta property="og:image" content="https://burrell001-max.github.io/LetterLoom/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="字母袋计算：还剩什么、会抽到什么 | LetterLoom">
+<meta name="twitter:description" content="字母袋如何决定终局：读懂剩余数量、算出抽取概率，以及何时该换牌而不是硬打。">
+<meta name="twitter:image" content="https://burrell001-max.github.io/LetterLoom/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "字母袋计算：还剩什么、会抽到什么", "description": "字母袋如何决定终局：读懂剩余数量、算出抽取概率，以及何时该换牌而不是硬打。", "url": "https://burrell001-max.github.io/LetterLoom/zh/tile-bag-probability.html", "inLanguage": "zh", "author": {"@type": "Person", "name": "Kent Williams", "url": "https://burrell001-max.github.io/LetterLoom/about.html"}, "image": "https://burrell001-max.github.io/LetterLoom/og-image.png", "isPartOf": {"@type": "WebSite", "name": "LetterLoom", "url": "https://burrell001-max.github.io/LetterLoom/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://burrell001-max.github.io/LetterLoom/zh/"}, {"@type": "ListItem", "position": 2, "name": "工具与指南", "item": "https://burrell001-max.github.io/LetterLoom/zh/guides.html"}, {"@type": "ListItem", "position": 3, "name": "字母袋计算：还剩什么、会抽到什么", "item": "https://burrell001-max.github.io/LetterLoom/zh/tile-bag-probability.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "Scrabble 袋里有多少张牌？", "acceptedAnswer": {"@type": "Answer", "text": "一百张：九十八个字母和两个百搭。常见字母重复很多——12 张 E、9 张 A、9 张 I、9 张 O——而 J、K、Q、X、Z 各只有一张。"}}, {"@type": "Question", "name": "数牌真的有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "有用，主要在终局。知道 S 已经没有了，就排除了一整类出牌思路，剩下的选择会更快、通常也更好。"}}, {"@type": "Question", "name": "该换牌还是打一个低分词？", "acceptedAnswer": {"@type": "Answer", "text": "棋盘开放或袋子快空时，打。棋架真的卡住、袋子还深、且丢一个回合不会让对手封闭棋盘时，换。"}}]}]}</script>
+<style>
+html.ll-pending body{visibility:hidden}
+.ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+header{display:flex;align-items:center;gap:.5rem}
+.ll-hdr-end{display:flex;align-items:center;gap:.35rem;margin-inline-start:auto;min-width:0}
+.ll-nav{display:flex;align-items:center;gap:.3rem;min-width:0}
+.hdr-guides{display:inline-flex;align-items:center;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .55rem;border:1px solid transparent;border-radius:999px;color:var(--fg);text-decoration:none;white-space:nowrap}
+.hdr-guides:hover,.hdr-guides:focus-visible{border-color:var(--line);background:var(--card);color:var(--fg)}
+@media (max-width:480px){.hdr-guides,.ll-tools>summary,.ll-lang>summary{font-size:.78rem;padding:.28rem .5rem}}
+@media (max-width:430px){header{flex-wrap:wrap;row-gap:.4rem}.ll-hdr-end{flex:1 0 100%;justify-content:flex-end}.ll-tools-menu,.ll-lang-menu{min-width:11.5rem}}
+.ll-tools{position:relative;z-index:41}
+.ll-lang{position:relative;z-index:40}
+.ll-tools>summary,.ll-lang>summary{display:inline-flex;align-items:center;gap:.35rem;list-style:none;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);white-space:nowrap}
+.ll-tools>summary::-webkit-details-marker,.ll-lang>summary::-webkit-details-marker{display:none}
+.ll-tools>summary::marker,.ll-lang>summary::marker{content:""}
+.ll-tools>summary:hover,.ll-tools[open]>summary,.ll-lang>summary:hover,.ll-lang[open]>summary{border-color:var(--acc)}
+.ll-tools>summary:focus-visible,.ll-lang>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ll-arrow{width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .15s}
+.ll-tools[open] .ll-arrow,.ll-lang[open] .ll-arrow{transform:rotate(-135deg) translate(-1px,-1px)}
+.ll-tools-menu,.ll-lang-menu{position:absolute;top:calc(100% + .35rem);inset-inline-end:0;min-width:13rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.ll-lang-menu a{display:block;padding:.45rem .6rem;border-radius:8px;font-size:.875rem;line-height:1.25;color:var(--fg);text-decoration:none;white-space:nowrap}
+.ll-tools-menu a{display:block;padding:.45rem .6rem;border-radius:8px;font-size:.875rem;line-height:1.3;color:var(--fg);text-decoration:none}
+.ll-tools-menu a:hover,.ll-tools-menu a:focus-visible{background:var(--bg)}
+.ll-lang-menu a:hover,.ll-lang-menu a:focus-visible{background:var(--bg)}
+.ll-lang-menu a[aria-current="true"]{background:var(--acc);color:#fff;font-weight:700}
+@media (max-width:560px){.ll-tools-menu,.ll-lang-menu{position:fixed;top:auto;inset-inline:.7rem;min-width:0;max-width:none;max-height:min(70vh,26rem)}}
+@media(max-width:380px){.ll-brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.ft-social{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin-top:.75rem;font-size:.8rem}
+.ft-social-label{color:var(--mut);font-weight:700}
+.ft-social a{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.12rem .55rem;color:var(--fg);text-decoration:none;line-height:1.6;margin:0}
+.ft-social a:hover,.ft-social a:focus-visible{border-color:var(--acc);color:var(--acc)}
+.ft-social a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style><script>
+(function(){
+function menus(){return document.querySelectorAll('details.ll-tools[open],details.ll-lang[open]');}
+function closeAll(keep){var o=menus();for(var i=0;i<o.length;i++){if(o[i]!==keep)o[i].open=false}}
+document.addEventListener('click',function(e){var o=menus();for(var i=0;i<o.length;i++){if(!o[i].contains(e.target))o[i].open=false}});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=menus();for(var i=0;i<o.length;i++){var s=o[i].querySelector('summary');if(s&&o[i].contains(document.activeElement))s.focus();o[i].open=false}});
+var fine=false;try{fine=matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){}
+if(!fine)return;
+var boxes=document.querySelectorAll('.ll-tools');
+function bind(box){
+  var timer,sum;
+  box.addEventListener('pointerenter',function(){clearTimeout(timer);closeAll(box);box.open=true;box.setAttribute('data-hover','1')});
+  box.addEventListener('pointerleave',function(){box.removeAttribute('data-hover');timer=setTimeout(function(){if(!box.contains(document.activeElement))box.open=false},180)});
+  box.addEventListener('focusout',function(){setTimeout(function(){if(!box.contains(document.activeElement)&&!box.matches(':hover')){box.open=false;box.removeAttribute('data-hover')}},20)});
+  sum=box.querySelector('summary');
+  if(sum)sum.addEventListener('click',function(e){if(e.detail>0&&box.getAttribute('data-hover')==='1'){e.preventDefault();box.open=true}});
+}
+for(var i=0;i<boxes.length;i++)bind(boxes[i]);
+})();
+</script>
+<style>:root{--bg:#e9eff1;--card:#fff;--fg:#12202b;--mut:#5b6b76;--line:#cfdae0;--acc:#0e7c86;--tile:#f2b544;--tt:#2a1d00}.dark{--bg:#0e1519;--card:#17222a;--fg:#e8eef1;--mut:#92a3ad;--line:#27363f;--acc:#43c0cb;--tile:#e8a93a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-rounded,Avenir Next,Seagull,system-ui,sans-serif}
+.w{max-width:48rem;margin:0 auto;padding:1rem}.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.1rem;color:inherit;text-decoration:none}.tile{background:var(--tile);color:var(--tt);width:2rem;height:2rem;display:grid;place-items:center;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+h1{font-size:2rem;line-height:1.2;margin:1.5rem 0 0}.pg h2{font-size:1.2rem;margin:1.8rem 0 0}.pg h3{font-size:1rem;margin:1.2rem 0 0}.pg p,.pg li{margin:.7rem 0 0;line-height:1.7}.pg ul,.pg ol{padding-left:1.3rem}.pg a{color:var(--acc)}
+.lead{color:var(--mut);font-size:1.05rem}.meta{color:var(--mut);font-size:.85rem;margin-top:.5rem}
+.wl{line-height:2.2}.wd{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:.05rem .5rem;font-weight:700;letter-spacing:.04em;font-size:.9rem}.wd sub{color:var(--mut);margin-left:.2rem}
+table{border-collapse:collapse;width:100%;margin-top:.8rem;font-size:.92rem;background:var(--card)}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left}th{background:var(--bg)}
+.cta{display:inline-block;margin-top:1.2rem;background:var(--acc);color:#fff!important;text-decoration:none!important;padding:.6rem 1rem;border-radius:10px;font-weight:700}
+.cards{display:grid;gap:.8rem;margin-top:1rem}.cd{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none!important;color:var(--fg)!important}.cd b{display:block}.cd span{color:var(--mut);font-size:.92rem}
+.ft{margin-top:3rem;padding:1.5rem 0;border-top:1px solid var(--line);font-size:.875rem;color:var(--mut)}.ft a{margin-right:1rem;color:inherit}</style></head>
+<body><div class="w"><header><a class="logo" href="./"><span class="tile">L</span>LetterLoom</a><div class="ll-hdr-end"><nav class="ll-nav" aria-label="工具与指南"><details class="ll-tools"><summary><span class="ll-lbl">工具</span><span class="ll-arrow" aria-hidden="true"></span></summary><div class="ll-tools-menu" role="group" aria-label="工具"><a href="../index.html?lang=zh" data-nolang="1" data-tool="index.html">单词解析器</a><a href="../word-checker.html?lang=zh" data-nolang="1" data-tool="word-checker.html">单词检查器</a><a href="../wordle-solver.html?lang=zh" data-nolang="1" data-tool="wordle-solver.html">Wordle 求解器</a><a href="../quordle-solver.html?lang=zh" data-nolang="1" data-tool="quordle-solver.html">Quordle 求解器</a><a href="../spelling-bee-solver.html?lang=zh" data-nolang="1" data-tool="spelling-bee-solver.html">Spelling Bee 求解器</a><a href="../bingo-finder.html?lang=zh" data-nolang="1" data-tool="bingo-finder.html">Bingo 查找器</a><a href="../letter-counter.html?lang=zh" data-nolang="1" data-tool="letter-counter.html">字母计数器</a><a href="../scrabble-score-calculator.html?lang=zh" data-nolang="1" data-tool="scrabble-score-calculator.html">Scrabble 计分器</a><a href="../word-ladder.html?lang=zh" data-nolang="1" data-tool="word-ladder.html">单词接龙</a><a href="../word-lists.html?lang=zh" data-nolang="1" data-tool="word-lists.html">单词列表</a></div></details><a class="hdr-guides" href="guides.html" data-nolang="1" aria-label="工具与指南">指南</a></nav><details class="ll-lang"><summary><span class="ll-sr">语言</span><span class="ll-cur" lang="zh">中文（简体）</span><span class="ll-arrow" aria-hidden="true"></span></summary><nav class="ll-lang-menu" aria-label="语言"><a href="../tile-bag-probability.html?lang=en" hreflang="en" lang="en">English</a><a href="../es/tile-bag-probability.html" hreflang="es" lang="es">Español</a><a href="../fr/tile-bag-probability.html" hreflang="fr" lang="fr">Français</a><a href="../de/tile-bag-probability.html" hreflang="de" lang="de">Deutsch</a><a href="../pt/tile-bag-probability.html" hreflang="pt" lang="pt">Português</a><a href="../it/tile-bag-probability.html" hreflang="it" lang="it">Italiano</a><a href="../nl/tile-bag-probability.html" hreflang="nl" lang="nl">Nederlands</a><a href="tile-bag-probability.html" hreflang="zh" lang="zh" aria-current="true">中文（简体）</a><a href="../ja/tile-bag-probability.html" hreflang="ja" lang="ja">日本語</a><a href="../ko/tile-bag-probability.html" hreflang="ko" lang="ko">한국어</a><a href="../hi/tile-bag-probability.html" hreflang="hi" lang="hi">हिन्दी</a><a href="../ar/tile-bag-probability.html" hreflang="ar" lang="ar">العربية</a></nav></details></div></header>
+<main class="pg">
+<p class="mut" style="margin-top:1.2rem"><a href="./">首页</a> / <a href="guides.html">工具与指南</a> / 字母袋计算：还剩什么、会抽到什么</p><h1>字母袋计算：还剩什么、会抽到什么</h1>
+<p class="mut">作者 Kent Williams · 更新于 2026年12月1日</p><p class="lead">你能看见的每一张牌，都是别人抽不到的牌。这一条事实是文字游戏里最有用的算术，而大多数玩家从来不用它。</p><h2>字母袋就是一道减法题</h2><p>英文袋里有一百张牌：九十八个字母和两个百搭。你的棋架、棋盘以及对手打出的一切都已经离开了袋子。数清你能看见的牌，从分布里减掉，剩下的就是确切答案。这个计算不需要电脑，但需要在终局之前做，而不是在终局之中。</p><h2>数量告诉了你什么</h2><ul><li><b>元音。</b> 十二张 E 和九张 A 消失得比新手想象的快。它们没了之后，全辅音的棋架很可能出现，而百搭的价值远高于它的零分。</li><li><b>S。</b> 只有四张。如果已经看见三张，你打算用的那个复数大概不存在，依赖它的钩子也大多不存在。</li><li><b>百搭。</b> 一共两张。棋盘上每出现一张百搭，就是对手抽不到的一张，即使你自己用不上也值得记。</li><li><b>稀有字母。</b> 袋里剩下一张 Q 或 J 就是活威胁：抽到的人手里是一张难打的牌，但只要棋盘允许，也可能是高分词。</li></ul><h2>把数量换算成概率</h2><p>下一张是某个字母的概率，等于该字母的剩余数量除以袋中剩余的牌数。袋里还剩 40 张、E 还剩 4 张时，十次里有一次是 E。真正有用的不是绝对值，而是变化：开局时 E 是 12% 的一抽，到了终局可能是 30%，也可能是零。同一个字母，在每一局的不同阶段都是不同的牌。</p><h2>什么时候该换牌</h2><p>换牌要付出一个回合，所以必须换回点什么。三种情况值得换：棋架拼不出十分以上的词；袋子还够深，新抽的牌很可能改善局面；棋盘已经足够封闭，对手惩罚不了你失去的节奏。如果这三条里有两条不成立，就打那个难看的词，把回合留住。</p><p>用<a href="../tile-bag.html?lang=zh">字母袋追踪器</a>让数量保持准确——每出现一张牌就点一下，概率会一直更新。<a href="../letter-counter.html?lang=zh">字母计数</a>做的是相反的事：看你此刻的棋架上究竟有什么。<a href="scrabble-strategy-guide.html">策略指南</a>把两者放回整局棋的语境里。</p>
+</main>
+<footer class="ft"><nav aria-label="页脚链接"><a href="guides.html">工具与指南</a> <a href="about.html">关于我们</a> <a href="contact.html">联系我们</a> <a href="../word-lists.html?lang=zh">单词列表</a> <a href="../credits.html?lang=zh">致谢</a> <a href="privacy.html">隐私政策</a> <a href="cookies.html">Cookie 政策</a> <a href="terms.html">使用条款</a></nav><!-- ll:social:start --><nav class="ft-social" aria-label="分享"><span class="ft-social-label">分享</span><a href="https://github.com/burrell001-max/LetterLoom" data-net="GitHub" rel="noopener" target="_blank">GitHub</a><a href="https://x.com/intent/post?text=%E5%AD%97%E6%AF%8D%E8%A2%8B%E8%AE%A1%E7%AE%97%EF%BC%9A%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88%E3%80%81%E4%BC%9A%E6%8A%BD%E5%88%B0%E4%BB%80%E4%B9%88%20%7C%20LetterLoom&amp;url=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fzh%2Ftile-bag-probability.html" data-net="X" rel="noopener" target="_blank">X</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fzh%2Ftile-bag-probability.html" data-net="Facebook" rel="noopener" target="_blank">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fzh%2Ftile-bag-probability.html" data-net="LinkedIn" rel="noopener" target="_blank">LinkedIn</a><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fzh%2Ftile-bag-probability.html&amp;title=%E5%AD%97%E6%AF%8D%E8%A2%8B%E8%AE%A1%E7%AE%97%EF%BC%9A%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88%E3%80%81%E4%BC%9A%E6%8A%BD%E5%88%B0%E4%BB%80%E4%B9%88%20%7C%20LetterLoom" data-net="Reddit" rel="noopener" target="_blank">Reddit</a><a href="mailto:?subject=%E5%AD%97%E6%AF%8D%E8%A2%8B%E8%AE%A1%E7%AE%97%EF%BC%9A%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88%E3%80%81%E4%BC%9A%E6%8A%BD%E5%88%B0%E4%BB%80%E4%B9%88%20%7C%20LetterLoom&amp;body=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fzh%2Ftile-bag-probability.html" data-net="Email" rel="noopener">Email</a></nav><!-- ll:social:end --><p style="margin-top:.6rem">&copy; 2026 LetterLoom. 与 Scrabble、Hasbro、Mattel、Words With Friends、Wordfeud、Word Cookies 及 Wordscapes 均无关联；所有商标归其所有者所有。</p></footer></div>
+</body></html>

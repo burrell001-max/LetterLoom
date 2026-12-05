@@ -34,24 +34,54 @@ gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_persona
 html.ll-pending body{visibility:hidden}
 .ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 header{display:flex;align-items:center;gap:.5rem}
-.hdr-guides{display:inline-flex;align-items:center;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .55rem;border:1px solid transparent;border-radius:999px;color:var(--fg);text-decoration:none;white-space:nowrap;margin-inline-start:.15rem}
+.ll-hdr-end{display:flex;align-items:center;gap:.35rem;margin-inline-start:auto;min-width:0}
+.ll-nav{display:flex;align-items:center;gap:.3rem;min-width:0}
+.hdr-guides{display:inline-flex;align-items:center;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .55rem;border:1px solid transparent;border-radius:999px;color:var(--fg);text-decoration:none;white-space:nowrap}
 .hdr-guides:hover,.hdr-guides:focus-visible{border-color:var(--line);background:var(--card);color:var(--fg)}
-@media (max-width:480px){header{flex-wrap:wrap;row-gap:.4rem}.hdr-guides{order:9;flex-basis:100%;margin-inline-start:0;font-size:.78rem;padding:.2rem 0}}
-@media (min-width:481px){.hdr-guides{order:0}}
-.ll-lang{position:relative;margin-left:auto;z-index:40}
-.ll-lang>summary{display:inline-flex;align-items:center;gap:.35rem;list-style:none;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);white-space:nowrap}
-.ll-lang>summary::-webkit-details-marker{display:none}
-.ll-lang>summary::marker{content:""}
-.ll-lang>summary:hover,.ll-lang[open]>summary{border-color:var(--acc)}
-.ll-lang>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:480px){.hdr-guides,.ll-tools>summary,.ll-lang>summary{font-size:.78rem;padding:.28rem .5rem}}
+@media (max-width:430px){header{flex-wrap:wrap;row-gap:.4rem}.ll-hdr-end{flex:1 0 100%;justify-content:flex-end}.ll-tools-menu,.ll-lang-menu{min-width:11.5rem}}
+.ll-tools{position:relative;z-index:41}
+.ll-lang{position:relative;z-index:40}
+.ll-tools>summary,.ll-lang>summary{display:inline-flex;align-items:center;gap:.35rem;list-style:none;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.2;padding:.32rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);white-space:nowrap}
+.ll-tools>summary::-webkit-details-marker,.ll-lang>summary::-webkit-details-marker{display:none}
+.ll-tools>summary::marker,.ll-lang>summary::marker{content:""}
+.ll-tools>summary:hover,.ll-tools[open]>summary,.ll-lang>summary:hover,.ll-lang[open]>summary{border-color:var(--acc)}
+.ll-tools>summary:focus-visible,.ll-lang>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ll-arrow{width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .15s}
-.ll-lang[open] .ll-arrow{transform:rotate(-135deg) translate(-1px,-1px)}
-.ll-lang-menu{position:absolute;top:calc(100% + .35rem);right:0;min-width:11.5rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.ll-tools[open] .ll-arrow,.ll-lang[open] .ll-arrow{transform:rotate(-135deg) translate(-1px,-1px)}
+.ll-tools-menu,.ll-lang-menu{position:absolute;top:calc(100% + .35rem);inset-inline-end:0;min-width:13rem;max-width:calc(100vw - 2rem);max-height:70vh;overflow:auto;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
 .ll-lang-menu a{display:block;padding:.45rem .6rem;border-radius:8px;font-size:.875rem;line-height:1.25;color:var(--fg);text-decoration:none;white-space:nowrap}
+.ll-tools-menu a{display:block;padding:.45rem .6rem;border-radius:8px;font-size:.875rem;line-height:1.3;color:var(--fg);text-decoration:none}
+.ll-tools-menu a:hover,.ll-tools-menu a:focus-visible{background:var(--bg)}
 .ll-lang-menu a:hover,.ll-lang-menu a:focus-visible{background:var(--bg)}
 .ll-lang-menu a[aria-current="true"]{background:var(--acc);color:#fff;font-weight:700}
+@media (max-width:560px){.ll-tools-menu,.ll-lang-menu{position:fixed;top:auto;inset-inline:.7rem;min-width:0;max-width:none;max-height:min(70vh,26rem)}}
 @media(max-width:380px){.ll-brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
-</style>
+.ft-social{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin-top:.75rem;font-size:.8rem}
+.ft-social-label{color:var(--mut);font-weight:700}
+.ft-social a{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.12rem .55rem;color:var(--fg);text-decoration:none;line-height:1.6;margin:0}
+.ft-social a:hover,.ft-social a:focus-visible{border-color:var(--acc);color:var(--acc)}
+.ft-social a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style><script>
+(function(){
+function menus(){return document.querySelectorAll('details.ll-tools[open],details.ll-lang[open]');}
+function closeAll(keep){var o=menus();for(var i=0;i<o.length;i++){if(o[i]!==keep)o[i].open=false}}
+document.addEventListener('click',function(e){var o=menus();for(var i=0;i<o.length;i++){if(!o[i].contains(e.target))o[i].open=false}});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=menus();for(var i=0;i<o.length;i++){var s=o[i].querySelector('summary');if(s&&o[i].contains(document.activeElement))s.focus();o[i].open=false}});
+var fine=false;try{fine=matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){}
+if(!fine)return;
+var boxes=document.querySelectorAll('.ll-tools');
+function bind(box){
+  var timer,sum;
+  box.addEventListener('pointerenter',function(){clearTimeout(timer);closeAll(box);box.open=true;box.setAttribute('data-hover','1')});
+  box.addEventListener('pointerleave',function(){box.removeAttribute('data-hover');timer=setTimeout(function(){if(!box.contains(document.activeElement))box.open=false},180)});
+  box.addEventListener('focusout',function(){setTimeout(function(){if(!box.contains(document.activeElement)&&!box.matches(':hover')){box.open=false;box.removeAttribute('data-hover')}},20)});
+  sum=box.querySelector('summary');
+  if(sum)sum.addEventListener('click',function(e){if(e.detail>0&&box.getAttribute('data-hover')==='1'){e.preventDefault();box.open=true}});
+}
+for(var i=0;i<boxes.length;i++)bind(boxes[i]);
+})();
+</script>
 <style>
 *{box-sizing:border-box}:root{--bg:#e9eff1;--card:#fff;--fg:#12202b;--mut:#5b6b76;--line:#cfdae0;--acc:#0e7c86;--tile:#f2b544;--tt:#2a1d00}
 .dark{--bg:#0e1519;--card:#17222a;--fg:#e8eef1;--mut:#92a3ad;--line:#27363f;--acc:#43c0cb;--tile:#e8a93a}
@@ -63,10 +93,10 @@ h1{font-size:2rem;line-height:1.2;font-weight:800;margin:1.5rem 0 .5rem}h2{font-
 p,li{max-width:65ch;margin:.6rem 0}ul{padding-left:1.2rem}a{color:var(--acc);text-decoration:underline}.mut{color:var(--mut)}
 .ft{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.875rem;color:var(--mut)}.ft a{margin-right:1rem}
 </style></head>
-<body><div class="w"><header><a class="logo" href="./"><span class="tile">L</span>LetterLoom</a><a class="hdr-guides" href="guides.html" data-nolang="1" aria-label="ツールとガイド">ガイド</a><details class="ll-lang"><summary><span class="ll-sr">言語</span><span class="ll-cur" lang="ja">日本語</span><span class="ll-arrow" aria-hidden="true"></span></summary><nav class="ll-lang-menu" aria-label="言語"><a href="../terms.html?lang=en" hreflang="en" lang="en">English</a><a href="../es/terms.html" hreflang="es" lang="es">Español</a><a href="../fr/terms.html" hreflang="fr" lang="fr">Français</a><a href="../de/terms.html" hreflang="de" lang="de">Deutsch</a><a href="../pt/terms.html" hreflang="pt" lang="pt">Português</a><a href="../it/terms.html" hreflang="it" lang="it">Italiano</a><a href="../nl/terms.html" hreflang="nl" lang="nl">Nederlands</a><a href="../zh/terms.html" hreflang="zh" lang="zh">中文（简体）</a><a href="terms.html" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="../ko/terms.html" hreflang="ko" lang="ko">한국어</a><a href="../hi/terms.html" hreflang="hi" lang="hi">हिन्दी</a><a href="../ar/terms.html" hreflang="ar" lang="ar">العربية</a></nav></details></header>
+<body><div class="w"><header><a class="logo" href="./"><span class="tile">L</span>LetterLoom</a><div class="ll-hdr-end"><nav class="ll-nav" aria-label="ツールとガイド"><details class="ll-tools"><summary><span class="ll-lbl">ツール</span><span class="ll-arrow" aria-hidden="true"></span></summary><div class="ll-tools-menu" role="group" aria-label="ツール"><a href="../index.html?lang=ja" data-nolang="1" data-tool="index.html">単語アナグラム解除</a><a href="../word-checker.html?lang=ja" data-nolang="1" data-tool="word-checker.html">単語チェッカー</a><a href="../wordle-solver.html?lang=ja" data-nolang="1" data-tool="wordle-solver.html">Wordle ソルバー</a><a href="../quordle-solver.html?lang=ja" data-nolang="1" data-tool="quordle-solver.html">Quordle ソルバー</a><a href="../spelling-bee-solver.html?lang=ja" data-nolang="1" data-tool="spelling-bee-solver.html">Spelling Bee ソルバー</a><a href="../bingo-finder.html?lang=ja" data-nolang="1" data-tool="bingo-finder.html">ビンゴ検索</a><a href="../letter-counter.html?lang=ja" data-nolang="1" data-tool="letter-counter.html">文字カウンター</a><a href="../scrabble-score-calculator.html?lang=ja" data-nolang="1" data-tool="scrabble-score-calculator.html">Scrabble 得点計算</a><a href="../word-ladder.html?lang=ja" data-nolang="1" data-tool="word-ladder.html">単語しりとり</a><a href="../word-lists.html?lang=ja" data-nolang="1" data-tool="word-lists.html">単語リスト</a></div></details><a class="hdr-guides" href="guides.html" data-nolang="1" aria-label="ツールとガイド">ガイド</a></nav><details class="ll-lang"><summary><span class="ll-sr">言語</span><span class="ll-cur" lang="ja">日本語</span><span class="ll-arrow" aria-hidden="true"></span></summary><nav class="ll-lang-menu" aria-label="言語"><a href="../terms.html?lang=en" hreflang="en" lang="en">English</a><a href="../es/terms.html" hreflang="es" lang="es">Español</a><a href="../fr/terms.html" hreflang="fr" lang="fr">Français</a><a href="../de/terms.html" hreflang="de" lang="de">Deutsch</a><a href="../pt/terms.html" hreflang="pt" lang="pt">Português</a><a href="../it/terms.html" hreflang="it" lang="it">Italiano</a><a href="../nl/terms.html" hreflang="nl" lang="nl">Nederlands</a><a href="../zh/terms.html" hreflang="zh" lang="zh">中文（简体）</a><a href="terms.html" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="../ko/terms.html" hreflang="ko" lang="ko">한국어</a><a href="../hi/terms.html" hreflang="hi" lang="hi">हिन्दी</a><a href="../ar/terms.html" hreflang="ar" lang="ar">العربية</a></nav></details></div></header>
 <main>
 <p class="mut" style="margin-top:1.2rem"><a href="./">ホーム</a> / 利用規約</p><h1>利用規約</h1>
 <p class="mut">最終更新：2026年11月29日</p><p class="mut" style="margin-top:.8rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px">このページは英語版の翻訳です。相違がある場合は英語の原文が優先します。</p><p>本規約は LetterLoom に適用されます。サイトを利用することで本規約に同意したものとみなされます。同意できない場合はご利用をお控えください。</p><h2>許容される利用</h2><p>LetterLoom は個人利用のために無料で提供されています。単語ゲームの最中、指導中、パズルを解くときに使っていただけます。次の行為は行わないことに同意していただきます：</p><ul><li>サイトまたはそれが依存するサービスを妨害、過負荷にしようとしたり、不正にアクセスしようとすること。</li><li>他の訪問者の性能を損なう量のサイトファイルを収集・複製すること。</li><li>サイトが執筆したガイドをコピーし、自分のものとして提示すること。</li><li>お住まいの国の法律に違反する形でサイトを利用すること。</li></ul><p>競技中に単語補助ツールを使うことは、そのゲームのルールや大会の規約に違反する場合があります。それらのルールを守るのは当サイトではなくあなたの責任です。</p><h2>結果の正確性と無保証</h2><p>結果は、入力された文字を ENABLE 単語リストと照合し、公開されているタイルの点数を適用して生成されます。ENABLE は Scrabble、Words With Friends、Wordfeud、Wordscapes の公式辞書とは異なり、各ゲームは辞書を随時改訂しています。点数は便宜のために提供されるもので、ページに別段の記載がない限り、特別マスやボーナスは考慮していません。ここに表示される単語が特定のゲームで拒否されることや、ゲームが認める単語がここにないことがあります。</p><p>本サイトは「現状有姿」かつ「提供可能な範囲」で提供され、明示・黙示を問わずいかなる保証も行いません。正確性や特定目的への適合性に関する黙示の保証も含みません。法律で認められる最大限の範囲で、本サイトの利用に起因する損失や失望（ゲームに負けたこと、単語を疑われたこと、依拠した点数など）について責任を負いません。</p><h2>専門的助言ではありません</h2><p>LetterLoom の内容は、法律、金融、医療その他の専門的助言ではありません。本サイトは単語ゲームと言語のためのツールです。語義はプレイヤー向けに書かれた短い要約であり、学術・法律・業務の目的で依拠すべき辞書項目ではありません。</p><h2>商標と提携</h2><p>Scrabble、Words With Friends、Wordfeud、Wordscapes、Word Cookies、Wordle、Quordle は各所有者の商標です。LetterLoom は独立したプロジェクトであり、いずれとも提携、承認、後援の関係にありません。ゲーム名は、あるツールがどのタイル点数やルールに従っているかを示すためだけに使用しています。</p><h2>単語リストと第三者サービス</h2><p>単語リストはそれぞれのライセンスに基づいて使用され、その内容は <a href="../credits.html?lang=ja">クレジットページ</a> に記載しています。本サイトは、辞書の照会や広告配信など、第三者サービスに接続したりデータを要求したりすることがあります。これらのサービスを当サイトが管理することはなく、その内容、可用性、運用について責任を負いません。</p><h2>本規約の変更</h2><p>サイトの変化に応じて本規約を更新することがあります。上部の日付が最終改訂日を示します。変更後もサイトを利用し続ける場合、改訂後の規約に同意したものとみなされます。</p><h2>お問い合わせ</h2><p>本規約についてのご質問は <a href="mailto:LetterLoom@outlook.com">LetterLoom@outlook.com</a> まで。<a href="privacy.html">プライバシーポリシー</a> と <a href="cookies.html">Cookie ポリシー</a> もご覧ください。</p>
 </main>
-<footer class="ft"><nav aria-label="フッターのリンク"><a href="guides.html">ツールとガイド</a> <a href="about.html">運営者情報</a> <a href="contact.html">お問い合わせ</a> <a href="../word-lists.html?lang=ja">単語リスト</a> <a href="../credits.html?lang=ja">クレジット</a> <a href="privacy.html">プライバシーポリシー</a> <a href="cookies.html">クッキーポリシー</a> <a href="terms.html">利用規約</a></nav><p style="margin-top:.6rem">&copy; 2026 LetterLoom. Scrabble、Hasbro、Mattel、Words With Friends、Wordfeud、Word Cookies、Wordscapes とは提携していません。各商標はそれぞれの所有者に帰属します。</p></footer></div>
+<footer class="ft"><nav aria-label="フッターのリンク"><a href="guides.html">ツールとガイド</a> <a href="about.html">運営者情報</a> <a href="contact.html">お問い合わせ</a> <a href="../word-lists.html?lang=ja">単語リスト</a> <a href="../credits.html?lang=ja">クレジット</a> <a href="privacy.html">プライバシーポリシー</a> <a href="cookies.html">クッキーポリシー</a> <a href="terms.html">利用規約</a></nav><!-- ll:social:start --><nav class="ft-social" aria-label="共有"><span class="ft-social-label">共有</span><a href="https://github.com/burrell001-max/LetterLoom" data-net="GitHub" rel="noopener" target="_blank">GitHub</a><a href="https://x.com/intent/post?text=%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84%20%7C%20LetterLoom&amp;url=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fja%2Fterms.html" data-net="X" rel="noopener" target="_blank">X</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fja%2Fterms.html" data-net="Facebook" rel="noopener" target="_blank">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fja%2Fterms.html" data-net="LinkedIn" rel="noopener" target="_blank">LinkedIn</a><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fja%2Fterms.html&amp;title=%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84%20%7C%20LetterLoom" data-net="Reddit" rel="noopener" target="_blank">Reddit</a><a href="mailto:?subject=%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84%20%7C%20LetterLoom&amp;body=https%3A%2F%2Fburrell001-max.github.io%2FLetterLoom%2Fja%2Fterms.html" data-net="Email" rel="noopener">Email</a></nav><!-- ll:social:end --><p style="margin-top:.6rem">&copy; 2026 LetterLoom. Scrabble、Hasbro、Mattel、Words With Friends、Wordfeud、Word Cookies、Wordscapes とは提携していません。各商標はそれぞれの所有者に帰属します。</p></footer></div>
 </body></html>

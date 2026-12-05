@@ -1011,6 +1011,307 @@ ARTICLES.append(dict(
 ))
 
 
+ARTICLES.append(dict(
+    slug='boggle-strategy.html',
+    title='Boggle Strategy: Find More Words in Time',
+    desc='A scanning order that finds more words on a Boggle board, why '
+         'endings beat beginnings, and how to score the board while the clock '
+         'is still running.',
+    h1='Boggle Strategy: Find More Words Before the Clock Runs Out',
+    crumb='Boggle strategy',
+    lead='Boggle rewards the player who looks at the board in the right order. '
+         'Three minutes is enough to find most of what is there — if you stop '
+         'reading the grid left to right.',
+    body=(
+        '<h2>Why scanning order beats vocabulary</h2>'
+        '<p>Two players with the same dictionary can finish a round twenty '
+        'points apart, and the difference is almost never the long word. It is '
+        'the handful of three- and four-letter words one player never saw. A '
+        'board is a graph of sixteen nodes, and reading it like a sentence '
+        'means you only ever see the paths that run left to right.</p>'
+        '<p>The fix is mechanical. Pick a route through the board and repeat it '
+        'every round so your eyes stop deciding what to look at.</p>'
+        '<h2>Start from the endings</h2>'
+        '<p>Read the board looking for common tails: <b>-ER</b>, <b>-ED</b>, '
+        '<b>-ING</b>, <b>-LY</b>, <b>-TION</b>. When you find one, work '
+        'backwards: which starting letters can reach the E that begins it? This '
+        'turns the search around. Instead of asking “what can I build from this '
+        'letter”, you ask “what lands here”, which is a much smaller question.</p>'
+        '<p>Plurals work the same way. Any valid word can usually be extended if '
+        'an S touches its last letter, so finding S squares early pays twice: '
+        'once for the word and once for its plural.</p>'
+        '<h2>The three-minute plan</h2>'
+        '<ul>'
+        '<li><b>0:00–0:30 — corners and rare letters.</b> Find the Q, J, X and Z. '
+        'Rare letters force a short, specific list of words, and those are the '
+        'easiest points on the board.</li>'
+        '<li><b>0:30–1:30 — endings.</b> Sweep for the tails above and write '
+        'down every base word you can reach.</li>'
+        '<li><b>1:30–2:30 — three-letter words.</b> They are numerous, cheap and '
+        'easy to miss. Our <a href="two-letter-words.html">two-letter word '
+        'list</a> is the shortest possible reference.</li>'
+        '<li><b>2:30–3:00 — extend.</b> Add S, D and R to everything you already '
+        'wrote. This is the cheapest scoring minute in the game.</li>'
+        '</ul>'
+        '<h2>Score the board, not the word</h2>'
+        '<p>Official Boggle scores by length, so a five-letter word is worth '
+        'more than two three-letter words even when the short pair took less '
+        'time to find. In the last minute, check whether the words you have can '
+        'be joined into a longer path: a four-letter word plus one adjacent '
+        'letter often exists where you did not look.</p>'
+        '<p>When you are practising rather than playing, type the finished board '
+        'into the <a href="boggle-solver.html">Boggle solver</a> and compare. '
+        'The gap between your list and the solver’s is your training plan for '
+        'the next round: it is almost always made of plurals, endings and '
+        'three-letter words rather than obscure vocabulary.</p>'
+        '<h2>Boards worth practising on</h2>'
+        '<p>Vowel-heavy boards teach endings, because the consonants are the '
+        'scarce resource and every one of them matters. Consonant-heavy boards '
+        'teach the opposite lesson: the words are short, and spotting which '
+        'single vowel unlocks four of them is the whole skill. If you play '
+        'Scrabble too, the same instinct shows up in <a href="scrabble-hooks.html">hooks</a> '
+        '— the letter that turns one word into two.</p>'
+    ),
+    faqs=[
+        ('How many words should I find in a Boggle round?',
+         'On a typical 4×4 board our dictionary holds well over a hundred valid '
+         'words, but a good human round is usually fifteen to thirty. Aim to beat '
+         'your own last total rather than the solver’s.'),
+        ('Is it cheating to use a Boggle solver?',
+         'While a round is running, yes — it replaces the skill the game is '
+         'testing. Afterwards it is the best practice tool there is, because it '
+         'shows you exactly which words your scanning missed.'),
+        ('Why can I never find the long words?',
+         'Long paths usually start at an uncommon letter and cross the middle of '
+         'the board. Look for a rare letter with several common neighbours, then '
+         'grow the word from there instead of starting with a vowel.'),
+    ],
+    related=[('boggle-solver.html', 'the Boggle solver'),
+             ('two-letter-words.html', 'the two-letter word list'),
+             ('letter-counter.html', 'the letter counter')],
+    cta=('boggle-solver.html', 'Open the Boggle solver'),
+))
+
+ARTICLES.append(dict(
+    slug='word-ladder-guide.html',
+    title='Word Ladders: How to Solve One',
+    desc='What a word ladder is, why some pairs have no route at all, and a '
+         'reliable method for building one by hand, with practice pairs to try.',
+    h1='Word Ladders: How to Get From One Word to Another',
+    crumb='Word ladders',
+    lead='A word ladder changes one letter at a time and never leaves the '
+         'dictionary. The rules are simple; the interesting part is that some '
+         'pairs are impossible, and knowing why makes you much faster at the '
+         'ones that are not.',
+    body=(
+        '<h2>The rules in one paragraph</h2>'
+        '<p>Start with a word. Change exactly one letter to make another valid '
+        'word of the same length. Repeat until you reach the target. Letters keep '
+        'their positions, so <i>cold</i> → <i>cord</i> is a legal rung and '
+        '<i>cold</i> → <i>clod</i> is not, even though both use the same letters. '
+        'You may not add or remove letters, and you may not pass through a word '
+                'that is not in the dictionary — which is what makes the puzzle a '
+        'search problem rather than a spelling exercise.</p>'
+        '<h2>Why some pairs have no ladder</h2>'
+        '<p>Words of the same length split into islands. Two words are in the '
+        'same island when a chain of one-letter changes joins them; if they are '
+        'not, no amount of cleverness will help. Short words are usually in one '
+        'big island, which is why three- and four-letter ladders nearly always '
+        'work. Five- and six-letter words fragment, and a pair like one that '
+        'shares no vowels at all may simply have no route.</p>'
+        '<p>This is also why the puzzle is a fair classroom task: when a pair '
+        'fails, the honest answer is that there is no ladder, and that is a '
+        'result worth teaching.</p>'
+        '<h2>A method that works by hand</h2>'
+        '<ul>'
+        '<li><b>Change the vowels last.</b> Consonant changes produce many more '
+        'real words, so they give you more rungs to work with.</li>'
+        '<li><b>Work from both ends.</b> Build two short lists, one growing from '
+        'the start and one growing backwards from the target, and look for a '
+        'word that appears in both.</li>'
+        '<li><b>Prefer common letters.</b> A rung through a rare letter such as Q '
+        'or J usually dead-ends; a rung through T, R or S rarely does.</li>'
+        '<li><b>Keep the length.</b> If a change would need a letter added, it is '
+        'not a rung — try a different position.</li>'
+        '</ul>'
+        '<h2>Practice pairs</h2>'
+        '<p>Four letters is the sweet spot for learning: enough words to be '
+        'interesting, few enough to hold in your head. Try <i>cold</i> to '
+        '<i>warm</i>, <i>hand</i> to <i>foot</i>, and <i>lead</i> to '
+        '<i>gold</i>. The last one is the instructive case, because the obvious '
+        'route through <i>load</i> and <i>goad</i> is not always the shortest.</p>'
+        '<p>When a ladder refuses to come together, the <a href="word-ladder.html">word '
+        'ladder finder</a> runs a breadth-first search and returns a shortest '
+        'route, or tells you plainly that none exists. Check any doubtful rung '
+        'with the <a href="word-checker.html">word checker</a> first: one word '
+        'that is not in the dictionary breaks the chain even if it looks right.</p>'
+    ),
+    faqs=[
+        ('Can a word ladder repeat a word?',
+         'It can, but a shortest ladder never does. Repeating a word means you '
+         'have walked in a circle, and dropping the loop gives a shorter answer.'),
+        ('Do all word ladders have a solution?',
+         'No. Two words of the same length can sit in different islands of the '
+         'dictionary, joined by no chain of one-letter changes. Three- and '
+         'four-letter pairs almost always connect; longer words often do not.'),
+        ('Who invented the word ladder?',
+         'Lewis Carroll published the puzzle in 1877 as “doublets”. The modern '
+         'name came later, along with the classroom habit of using the puzzle to '
+         'practise spelling patterns.'),
+    ],
+    related=[('word-ladder.html', 'the word ladder finder'),
+             ('word-checker.html', 'the word checker'),
+             ('two-letter-words.html', 'the two-letter word list')],
+    cta=('word-ladder.html', 'Open the word ladder finder'),
+))
+
+ARTICLES.append(dict(
+    slug='scrabble-scoring-mistakes.html',
+    title='Seven Scrabble Scoring Mistakes to Avoid',
+    desc='The scoring errors that quietly lose points — bonus order, blanks, '
+         'bingos and premium squares — with the correct arithmetic for each one.',
+    h1='Seven Scrabble Scoring Mistakes That Cost You Points',
+    crumb='Scoring mistakes',
+    lead='Most lost points are not lost to bad tiles. They are lost to arithmetic '
+         'done in the wrong order, or to a bonus nobody counted. Here are the '
+         'seven that come up again and again.',
+    body=(
+        '<h2>1. Applying the word bonus too early</h2>'
+        '<p>A double word square doubles the finished word, after the letter '
+        'bonuses have been applied. Adding the letters, doubling, and then adding '
+        'a double-letter tile gives a smaller number than the rules do. The order '
+        'is always: letter values, letter bonuses, word bonuses, then the bingo. '
+        'A triple letter inside a triple word is worth nine times the tile, and '
+        'nothing else reaches that.</p>'
+        '<h2>2. Giving a blank a letter bonus</h2>'
+        '<p>A blank scores zero points whatever square it sits on. A blank on a '
+        'double letter square is still zero, and it does not multiply anything. '
+        'Only the other tiles in the word benefit from their own squares.</p>'
+        '<h2>3. Counting a bingo on the wrong number of tiles</h2>'
+        '<p>The seven-tile bonus applies to a play that uses all seven tiles from '
+        'the rack at once. Eight tiles is not a bingo, and a play that empties a '
+        'six-tile rack is not either. In Scrabble the bonus is 50; in Words With '
+        'Friends it is 35.</p>'
+        '<h2>4. Forgetting the second word</h2>'
+        '<p>A play that touches tiles already on the board usually makes more '
+        'than one word. Each crossing word scores in full, with its own premium '
+        'squares, and those points are added to the main word. A modest play that '
+        'forms three short crossing words routinely beats a longer word played '
+        'alone.</p>'
+        '<h2>5. Using the wrong tile values</h2>'
+        '<p>Scrabble and Words With Friends disagree about several letters. H is 4 '
+        'in Scrabble and 3 in Words With Friends; U is 1 and 2; the Q is 10 in '
+        'both but the Z is 10 and 12. Mixing the tables is the most common cause '
+        'of a score that is close but wrong.</p>'
+        '<h2>6. Missing the premium square under the first tile</h2>'
+        '<p>The opening play covers the centre star, which is a double word '
+        'square. It is easy to forget because it is under the word rather than '
+        'part of it. The same applies to any play that covers a bonus square with '
+        'its first or last tile.</p>'
+        '<h2>7. Rounding the wrong way</h2>'
+        '<p>There is nothing to round: every Scrabble score is a whole number. If '
+        'your total has a decimal point, a multiplier has been applied to the '
+        'wrong thing. Rebuild it tile by tile.</p>'
+        '<h2>Check a disputed play</h2>'
+        '<p>Score the word with the <a href="scrabble-score-calculator.html">score '
+        'calculator</a>, which applies the bonuses in the right order and shows '
+        'the breakdown, then confirm the word itself with the <a href="word-checker.html">word '
+        'checker</a>. The <a href="scrabble-tile-values-explained.html">tile value '
+        'guide</a> has both tables side by side if the argument is about a single '
+        'letter.</p>'
+    ),
+    faqs=[
+        ('Does a blank tile score on a double word square?',
+         'The blank itself is worth zero, but a double word square it sits on '
+         'still doubles the whole word. The square applies to the word, not to '
+         'the tile.'),
+        ('Is a seven-letter play always a bingo?',
+         'Only if it uses all seven tiles from your rack in one turn. Seven '
+         'letters made by extending a word already on the board is not a bingo.'),
+        ('Do crossing words get the word bonus?',
+         'Each word is scored separately. A double word square under a crossing '
+         'word doubles that word, not the main one, unless the square falls under '
+         'both.'),
+    ],
+    related=[('scrabble-score-calculator.html', 'the score calculator'),
+             ('word-checker.html', 'the word checker'),
+             ('scrabble-tile-values-explained.html', 'the tile value guide')],
+    cta=('scrabble-score-calculator.html', 'Open the score calculator'),
+))
+
+ARTICLES.append(dict(
+    slug='tile-bag-probability.html',
+    title='Tile Bag Maths: What Is Left and What to Draw',
+    desc='How the tile bag decides the endgame: reading the remaining counts, '
+         'working out drawing odds, and knowing when to exchange instead of play.',
+    h1='Tile Bag Maths: What Is Left and What to Draw',
+    crumb='Tile bag maths',
+    lead='Every tile you can see is a tile nobody can draw. That single fact is '
+         'the most useful piece of arithmetic in a word game, and most players '
+         'never use it.',
+    body=(
+        '<h2>The bag is a subtraction problem</h2>'
+        '<p>The English bag holds 100 tiles: 98 letters and 2 blanks. Your rack, '
+         'the board and everything your opponent plays has left the bag. Count '
+         'what you can see, subtract it from the distribution, and you know '
+         'exactly what remains. Nothing about that calculation needs a computer, '
+         'but it does need to be done before the endgame rather than during it.</p>'
+        '<h2>What the counts tell you</h2>'
+        '<ul>'
+        '<li><b>Vowels.</b> Twelve E and nine A disappear faster than beginners '
+        'expect. When they are gone, an all-consonant rack is likely and a blank '
+        'is worth much more than its zero.</li>'
+        '<li><b>S.</b> There are only four. If three are visible, the plural you '
+        'were planning probably does not exist, and neither do most of the hooks '
+        'that depend on it.</li>'
+        '<li><b>Blanks.</b> Two exist. Every blank on the board is a blank your '
+        'opponent cannot draw, which is worth tracking even when you cannot use '
+        'it.</li>'
+        '<li><b>Rare letters.</b> A single Q or J left in the bag is a live '
+        'threat: whoever draws it has a difficult tile, but also a high-scoring '
+        'word if the board allows it.</li>'
+        '</ul>'
+        '<h2>Turning counts into odds</h2>'
+        '<p>The chance that the next tile is a particular letter is that letter’s '
+        'remaining count divided by the tiles still in the bag. With 40 tiles '
+        'left and 4 E remaining, one draw in ten is an E. The useful comparison '
+        'is not the absolute number but the change: on the first turn an E is a '
+        '12% draw, and late in the game it can be 30% or zero. The same letter '
+        'is a different proposition at each point in the game.</p>'
+        '<h2>When to exchange</h2>'
+        '<p>An exchange costs a turn, so it has to buy something. Three cases '
+        'justify it: the rack cannot make a word worth more than about ten '
+        'points, the bag is still deep enough that a fresh draw is likely to '
+        'improve things, and the board is closed enough that your opponent cannot '
+        'punish the lost tempo. If two of those three are false, play the ugly '
+        'word and keep the turn.</p>'
+        '<p>Use the <a href="tile-bag.html">tile bag tracker</a> to keep the '
+        'counts honest — tap each tile as it appears and the odds stay current. '
+        'The <a href="letter-counter.html">letter counter</a> does the opposite '
+        'job on your own rack, and the <a href="scrabble-strategy-guide.html">strategy '
+        'guide</a> puts both in the context of the whole game.</p>'
+    ),
+    faqs=[
+        ('How many tiles are in a Scrabble bag?',
+         'One hundred: 98 letters and 2 blanks. The common letters are repeated '
+         'often — 12 E, 9 A, 9 I and 9 O — while J, K, Q, X and Z appear once '
+         'each.'),
+        ('Does counting tiles actually help?',
+         'Yes, mostly in the endgame. Knowing that no S is left removes a whole '
+         'category of plays from consideration, which makes the remaining choices '
+         'faster and usually better.'),
+        ('Should I exchange or play a low-scoring word?',
+         'Play if the board is open or the bag is nearly empty. Exchange if your '
+         'rack is genuinely stuck, the bag is deep, and losing a turn will not '
+         'let your opponent close the board.'),
+    ],
+    related=[('tile-bag.html', 'the tile bag tracker'),
+             ('letter-counter.html', 'the letter counter'),
+             ('scrabble-strategy-guide.html', 'the strategy guide')],
+    cta=('tile-bag.html', 'Open the tile bag tracker'),
+))
+
+
 def main():
     slugs = set()
     for a in ARTICLES:

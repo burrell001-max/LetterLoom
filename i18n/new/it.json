@@ -1,0 +1,603 @@
+{
+ "articles": {
+  "boggle-strategy": {
+   "title": "Strategia Boggle: più parole prima che scada il tempo | LetterLoom",
+   "desc": "Un ordine di scansione che trova più parole su una plancia Boggle, perché i finali battono gli inizi e come valutare la plancia mentre il tempo scorre.",
+   "h1": "Strategia Boggle: più parole prima che scada il tempo",
+   "updated": "Di Kent Williams · Aggiornato il 1 dicembre 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Strumenti e guide"
+   },
+   "blocks": [
+    {
+     "lead": "Boggle premia chi guarda la plancia nell'ordine giusto. Tre minuti bastano per trovare quasi tutto quello che c'è, se smetti di leggere la griglia da sinistra a destra."
+    },
+    {
+     "h2": "Perché l'ordine di scansione batte il vocabolario"
+    },
+    {
+     "p": "Due giocatori con lo stesso dizionario possono chiudere un round a venti punti di distanza, e la differenza quasi mai è la parola lunga. È la manciata di parole di tre e quattro lettere che uno dei due non ha visto. Una plancia è un grafo di sedici nodi: leggerla come una frase significa vedere solo i percorsi che vanno da sinistra a destra."
+    },
+    {
+     "p": "La soluzione è meccanica. Scegli un percorso attraverso la plancia e ripetilo a ogni round, così sono i tuoi occhi a smettere di decidere cosa guardare."
+    },
+    {
+     "h2": "Parti dai finali"
+    },
+    {
+     "p": "Leggi la plancia cercando le code comuni: <b>-ER</b>, <b>-ED</b>, <b>-ING</b>, <b>-LY</b>, <b>-TION</b>. Quando ne trovi una, vai all'indietro: quali lettere iniziali possono raggiungere la E che la apre? Così la ricerca si ribalta. Invece di chiederti «cosa posso costruire con questa lettera», ti chiedi «cosa arriva qui», che è una domanda molto più piccola."
+    },
+    {
+     "p": "I plurali funzionano allo stesso modo. Ogni parola valida si allunga di solito se una S tocca la sua ultima lettera, quindi trovare presto le caselle con la S paga due volte: una per la parola e una per il suo plurale."
+    },
+    {
+     "h2": "Il piano dei tre minuti"
+    },
+    {
+     "ul": [
+      "<b>0:00–0:30 — angoli e lettere rare.</b> Trova Q, J, X e Z. Le lettere rare impongono un elenco corto e preciso di parole, e sono i punti più facili della plancia.",
+      "<b>0:30–1:30 — finali.</b> Passa in rassegna le code qui sopra e scrivi ogni parola di base che riesci a raggiungere.",
+      "<b>1:30–2:30 — parole di tre lettere.</b> Sono numerose, economiche e facili da dimenticare. La nostra [lista di parole di due lettere](/two-letter-words.html) è il riferimento più breve da cui partire.",
+      "<b>2:30–3:00 — allunga.</b> Aggiungi S, D e R a tutto ciò che hai già scritto. È il minuto più redditizio della partita."
+     ]
+    },
+    {
+     "h2": "Valuta la plancia, non la parola"
+    },
+    {
+     "p": "Il Boggle ufficiale assegna i punti in base alla lunghezza, quindi una parola di cinque lettere vale più di due parole di tre lettere anche quando la coppia corta è arrivata prima. Nell'ultimo minuto controlla se le parole che hai possono unirsi in un percorso più lungo: una parola di quattro lettere più una lettera adiacente esiste spesso dove non hai guardato."
+    },
+    {
+     "p": "Quando ti alleni invece di giocare, digita la plancia finita nel [solutore Boggle](/boggle-solver.html) e confronta. La distanza tra la tua lista e quella del solutore è il tuo piano di allenamento per il round successivo: quasi sempre è fatta di plurali, finali e parole di tre lettere, non di vocaboli oscuri."
+    },
+    {
+     "h2": "Plance su cui vale la pena esercitarsi"
+    },
+    {
+     "p": "Le plance ricche di vocali insegnano i finali, perché le consonanti sono la risorsa scarsa e ognuna conta. Le plance ricche di consonanti insegnano il contrario: le parole sono corte e riconoscere quale singola vocale ne sblocca quattro è tutta l'abilità. Se giochi anche a Scrabble, lo stesso istinto compare nei [ganci](/scrabble-hooks.html), la lettera che trasforma una parola in due."
+    },
+    {
+     "h2": "Domande"
+    },
+    {
+     "h3": "Quante parole dovrei trovare in un round di Boggle?"
+    },
+    {
+     "p": "Su una plancia 4×4 tipica il nostro dizionario contiene ben più di cento parole valide, ma un buon round umano è di solito tra quindici e trenta. Punta a battere il tuo totale precedente, non quello del solutore."
+    },
+    {
+     "h3": "È barare usare un solutore Boggle?"
+    },
+    {
+     "p": "Durante un round sì: sostituisce l'abilità che il gioco misura. Dopo, invece, è il miglior strumento di allenamento che esista, perché ti mostra esattamente quali parole la tua scansione ha mancato."
+    },
+    {
+     "h3": "Perché non trovo mai le parole lunghe?"
+    },
+    {
+     "p": "I percorsi lunghi partono di solito da una lettera poco comune e attraversano il centro della plancia. Cerca una lettera rara con diversi vicini comuni, poi fai crescere la parola da lì invece di partire da una vocale."
+    }
+   ],
+   "faq": [
+    [
+     "Quante parole dovrei trovare in un round di Boggle?",
+     "Su una plancia 4×4 tipica il nostro dizionario contiene ben più di cento parole valide, ma un buon round umano è di solito tra quindici e trenta. Punta a battere il tuo totale precedente, non quello del solutore."
+    ],
+    [
+     "È barare usare un solutore Boggle?",
+     "Durante un round sì: sostituisce l'abilità che il gioco misura. Dopo, invece, è il miglior strumento di allenamento che esista, perché ti mostra esattamente quali parole la tua scansione ha mancato."
+    ],
+    [
+     "Perché non trovo mai le parole lunghe?",
+     "I percorsi lunghi partono di solito da una lettera poco comune e attraversano il centro della plancia. Cerca una lettera rara con diversi vicini comuni, poi fai crescere la parola da lì invece di partire da una vocale."
+    ]
+   ]
+  },
+  "word-ladder-guide": {
+   "title": "Scale di parole: come risolverne una | LetterLoom",
+   "desc": "Cos'è una scala di parole, perché alcune coppie non hanno alcun percorso e un metodo affidabile per costruirne una a mano, con coppie di pratica.",
+   "h1": "Scale di parole: come passare da una parola all'altra",
+   "updated": "Di Kent Williams · Aggiornato il 1 dicembre 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Strumenti e guide"
+   },
+   "blocks": [
+    {
+     "lead": "Una scala di parole cambia una lettera alla volta e non esce mai dal dizionario. Le regole sono semplici; la parte interessante è che alcune coppie sono impossibili, e sapere perché ti rende molto più veloce su quelle che non lo sono."
+    },
+    {
+     "h2": "Le regole in un paragrafo"
+    },
+    {
+     "p": "Parti da una parola. Cambia esattamente una lettera per formare un'altra parola valida della stessa lunghezza. Ripeti fino ad arrivare all'obiettivo. Le lettere mantengono la posizione, quindi <i>cold</i> → <i>cord</i> è un gradino legale e <i>cold</i> → <i>clod</i> non lo è, anche se usano le stesse lettere. Non puoi aggiungere o togliere lettere e non puoi passare da una parola che non è nel dizionario: è questo che rende il gioco un problema di ricerca e non un esercizio di ortografia."
+    },
+    {
+     "h2": "Perché alcune coppie non hanno scala"
+    },
+    {
+     "p": "Le parole della stessa lunghezza si dividono in isole. Due parole stanno nella stessa isola quando una catena di cambi di una lettera le unisce; se non è così, nessuna astuzia aiuta. Le parole corte sono di solito in un'unica grande isola, ed è per questo che le scale di tre e quattro lettere funzionano quasi sempre. Le parole di cinque e sei lettere si frammentano, e una coppia che non condivide nessuna vocale può semplicemente non avere percorso."
+    },
+    {
+     "p": "È anche il motivo per cui il gioco funziona bene in classe: quando una coppia fallisce, la risposta onesta è che non esiste una scala, e questo è un risultato che vale la pena insegnare."
+    },
+    {
+     "h2": "Un metodo che funziona a mano"
+    },
+    {
+     "ul": [
+      "<b>Cambia le vocali per ultime.</b> I cambi di consonante producono molte più parole reali, quindi ti danno più gradini con cui lavorare.",
+      "<b>Lavora dalle due estremità.</b> Costruisci due liste corte, una che cresce dall'inizio e una che cresce all'indietro dall'obiettivo, e cerca una parola che compaia in entrambe.",
+      "<b>Preferisci le lettere comuni.</b> Un gradino che passa da una lettera rara come Q o J finisce spesso in un vicolo cieco; uno che passa da T, R o S quasi mai.",
+      "<b>Mantieni la lunghezza.</b> Se un cambio richiederebbe una lettera in più, non è un gradino: prova un'altra posizione."
+     ]
+    },
+    {
+     "h2": "Coppie di pratica"
+    },
+    {
+     "p": "Quattro lettere è il punto giusto per imparare: abbastanza parole per essere interessante, poche abbastanza da tenerle a mente. Prova da <i>cold</i> a <i>warm</i>, da <i>hand</i> a <i>foot</i> e da <i>lead</i> a <i>gold</i>. L'ultima è il caso istruttivo, perché la strada ovvia attraverso <i>load</i> e <i>goad</i> non sempre è la più corta."
+    },
+    {
+     "p": "Quando una scala non vuole comporsi, il [cercatore di scale di parole](/word-ladder.html) esegue una ricerca in ampiezza e restituisce un percorso minimo, oppure ti dice chiaramente che non esiste. Controlla ogni gradino dubbio con il [controllo parole](/word-checker.html): una sola parola che non è nel dizionario spezza la catena anche se sembra giusta."
+    },
+    {
+     "h2": "Domande"
+    },
+    {
+     "h3": "Una scala di parole può ripetere una parola?"
+    },
+    {
+     "p": "Può, ma una scala minima non lo fa mai. Ripetere una parola significa aver girato in cerchio, e togliere l'anello dà una risposta più corta."
+    },
+    {
+     "h3": "Tutte le scale di parole hanno una soluzione?"
+    },
+    {
+     "p": "No. Due parole della stessa lunghezza possono stare in isole diverse del dizionario, senza nessuna catena di cambi di una lettera che le unisca. Le coppie di tre e quattro lettere si collegano quasi sempre; quelle più lunghe spesso no."
+    },
+    {
+     "h3": "Chi ha inventato la scala di parole?"
+    },
+    {
+     "p": "Lewis Carroll pubblicò il gioco nel 1877 con il nome di «doublets». Il nome moderno arrivò dopo, insieme all'abitudine scolastica di usare il gioco per esercitarsi sulle forme ortografiche."
+    }
+   ],
+   "faq": [
+    [
+     "Una scala di parole può ripetere una parola?",
+     "Può, ma una scala minima non lo fa mai. Ripetere una parola significa aver girato in cerchio, e togliere l'anello dà una risposta più corta."
+    ],
+    [
+     "Tutte le scale di parole hanno una soluzione?",
+     "No. Due parole della stessa lunghezza possono stare in isole diverse del dizionario, senza nessuna catena di cambi di una lettera che le unisca. Le coppie di tre e quattro lettere si collegano quasi sempre; quelle più lunghe spesso no."
+    ],
+    [
+     "Chi ha inventato la scala di parole?",
+     "Lewis Carroll pubblicò il gioco nel 1877 con il nome di «doublets». Il nome moderno arrivò dopo, insieme all'abitudine scolastica di usare il gioco per esercitarsi sulle forme ortografiche."
+    ]
+   ]
+  },
+  "scrabble-scoring-mistakes": {
+   "title": "Sette errori di punteggio a Scrabble | LetterLoom",
+   "desc": "Gli errori che fanno perdere punti in silenzio: ordine dei bonus, jolly, bingo e caselle premio, con l'aritmetica corretta per ciascuno.",
+   "h1": "Sette errori di punteggio a Scrabble che ti costano punti",
+   "updated": "Di Kent Williams · Aggiornato il 1 dicembre 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Strumenti e guide"
+   },
+   "blocks": [
+    {
+     "lead": "La maggior parte dei punti persi non si perde per tessere sbagliate, ma per aritmetica fatta nell'ordine sbagliato o per un bonus che nessuno ha contato. Ecco i sette casi che tornano sempre."
+    },
+    {
+     "h2": "1. Applicare il bonus parola troppo presto"
+    },
+    {
+     "p": "Una casella doppia parola raddoppia la parola finita, dopo che i bonus delle lettere sono stati applicati. Sommare le lettere, raddoppiare e poi aggiungere una tessera doppia lettera dà un numero più basso di quello delle regole. L'ordine è sempre: valori delle lettere, bonus delle lettere, bonus della parola, poi il bingo. Una tripla lettera dentro una tripla parola vale nove volte la tessera, e nient'altro arriva a tanto."
+    },
+    {
+     "h2": "2. Dare un bonus lettera a un jolly"
+    },
+    {
+     "p": "Un jolly vale zero punti su qualunque casella stia. Un jolly su una doppia lettera è comunque zero e non moltiplica nulla. Solo le altre tessere della parola traggono vantaggio dalle proprie caselle."
+    },
+    {
+     "h2": "3. Contare un bingo sul numero sbagliato di tessere"
+    },
+    {
+     "p": "Il bonus da sette tessere si applica a una giocata che usa tutte e sette le tessere del rastrello in una volta. Otto tessere non sono un bingo, e nemmeno una giocata che svuota un rastrello da sei. In Scrabble il bonus è 50; in Words With Friends è 35."
+    },
+    {
+     "h2": "4. Dimenticare la seconda parola"
+    },
+    {
+     "p": "Una giocata che tocca tessere già sul tabellone di solito forma più di una parola. Ogni parola che si incrocia vale per intero, con le proprie caselle premio, e quei punti si sommano alla parola principale. Una giocata modesta che forma tre brevi parole incrociate batte regolarmente una parola più lunga giocata da sola."
+    },
+    {
+     "h2": "5. Usare i valori sbagliati delle tessere"
+    },
+    {
+     "p": "Scrabble e Words With Friends non sono d'accordo su diverse lettere. La H vale 4 in Scrabble e 3 in Words With Friends; la U vale 1 e 2; la Q vale 10 in entrambi ma la Z vale 10 e 12. Mescolare le tabelle è la causa più comune di un punteggio vicino ma sbagliato."
+    },
+    {
+     "h2": "6. Dimenticare la casella premio sotto la prima tessera"
+    },
+    {
+     "p": "La giocata di apertura copre la stella centrale, che è una doppia parola. È facile scordarlo perché sta sotto la parola invece di farne parte. Lo stesso vale per ogni giocata che copre una casella bonus con la prima o l'ultima tessera."
+    },
+    {
+     "h2": "7. Arrotondare dalla parte sbagliata"
+    },
+    {
+     "p": "Non c'è niente da arrotondare: ogni punteggio di Scrabble è un numero intero. Se il tuo totale ha una virgola, un moltiplicatore è stato applicato alla cosa sbagliata. Ricostruiscilo tessera per tessera."
+    },
+    {
+     "h2": "Controllare una giocata contestata"
+    },
+    {
+     "p": "Calcola la parola con il [calcolatore di punti](/scrabble-score-calculator.html), che applica i bonus nell'ordine giusto e mostra il dettaglio, poi conferma la parola stessa con il [controllo parole](/word-checker.html). La [guida ai valori delle tessere](/scrabble-tile-values-explained.html) ha entrambe le tabelle affiancate se la discussione riguarda una singola lettera."
+    },
+    {
+     "h2": "Domande"
+    },
+    {
+     "h3": "Un jolly segna punti su una doppia parola?"
+    },
+    {
+     "p": "Il jolly vale zero, ma una casella doppia parola su cui sta raddoppia comunque tutta la parola. La casella si applica alla parola, non alla tessera."
+    },
+    {
+     "h3": "Una giocata da sette lettere è sempre un bingo?"
+    },
+    {
+     "p": "Solo se usa tutte e sette le tessere del rastrello in un turno. Sette lettere ottenute allungando una parola già sul tabellone non sono un bingo."
+    },
+    {
+     "h3": "Le parole incrociate ricevono il bonus parola?"
+    },
+    {
+     "p": "Ogni parola si valuta separatamente. Una doppia parola sotto una parola incrociata raddoppia quella parola, non la principale, a meno che la casella non stia sotto entrambe."
+    }
+   ],
+   "faq": [
+    [
+     "Un jolly segna punti su una doppia parola?",
+     "Il jolly vale zero, ma una casella doppia parola su cui sta raddoppia comunque tutta la parola. La casella si applica alla parola, non alla tessera."
+    ],
+    [
+     "Una giocata da sette lettere è sempre un bingo?",
+     "Solo se usa tutte e sette le tessere del rastrello in un turno. Sette lettere ottenute allungando una parola già sul tabellone non sono un bingo."
+    ],
+    [
+     "Le parole incrociate ricevono il bonus parola?",
+     "Ogni parola si valuta separatamente. Una doppia parola sotto una parola incrociata raddoppia quella parola, non la principale, a meno che la casella non stia sotto entrambe."
+    ]
+   ]
+  },
+  "tile-bag-probability": {
+   "title": "La matematica del sacchetto: cosa resta | LetterLoom",
+   "desc": "Come il sacchetto decide il finale: leggere le tessere rimaste, calcolare le probabilità di pesca e capire quando cambiare invece di giocare.",
+   "h1": "La matematica del sacchetto: cosa resta e cosa pescare",
+   "updated": "Di Kent Williams · Aggiornato il 1 dicembre 2026",
+   "parent": {
+    "slug": "guides",
+    "label": "Strumenti e guide"
+   },
+   "blocks": [
+    {
+     "lead": "Ogni tessera che vedi è una tessera che nessuno può pescare. Questo singolo fatto è il calcolo più utile in un gioco di parole, e la maggior parte dei giocatori non lo usa mai."
+    },
+    {
+     "h2": "Il sacchetto è un problema di sottrazione"
+    },
+    {
+     "p": "Il sacchetto inglese contiene 100 tessere: 98 lettere e 2 jolly. Il tuo rastrello, il tabellone e tutto ciò che gioca l'avversario sono usciti dal sacchetto. Conta quello che vedi, sottrailo dalla distribuzione e sai esattamente cosa resta. Nessuno di questi calcoli richiede un computer, ma va fatto prima del finale, non durante."
+    },
+    {
+     "h2": "Cosa ti dicono i conteggi"
+    },
+    {
+     "ul": [
+      "<b>Vocali.</b> Dodici E e nove A spariscono più in fretta di quanto i principianti si aspettino. Quando non ci sono più, un rastrello di sole consonanti è probabile e un jolly vale molto più del suo zero.",
+      "<b>S.</b> Ce ne sono solo quattro. Se ne vedi tre, il plurale che avevi in mente probabilmente non esiste, e nemmeno la maggior parte dei ganci che ne dipendono.",
+      "<b>Jolly.</b> Ne esistono due. Ogni jolly sul tabellone è un jolly che l'avversario non può pescare: vale la pena seguirlo anche quando non puoi usarlo.",
+      "<b>Lettere rare.</b> Una sola Q o J rimasta nel sacchetto è una minaccia viva: chi la pesca ha una tessera difficile, ma anche una parola di alto punteggio se il tabellone lo permette."
+     ]
+    },
+    {
+     "h2": "Trasformare i conteggi in probabilità"
+    },
+    {
+     "p": "La probabilità che la prossima tessera sia una certa lettera è il numero di copie rimaste di quella lettera diviso le tessere ancora nel sacchetto. Con 40 tessere rimaste e 4 E, una pesca su dieci è una E. Il confronto utile non è il numero assoluto ma il cambiamento: al primo turno una E è una pesca al 12%, e nel finale può essere al 30% o zero. La stessa lettera è una proposta diversa in ogni momento della partita."
+    },
+    {
+     "h2": "Quando cambiare"
+    },
+    {
+     "p": "Un cambio costa un turno, quindi deve comprare qualcosa. Tre casi lo giustificano: il rastrello non riesce a fare una parola che valga più di una decina di punti, il sacchetto è ancora profondo abbastanza perché una pesca nuova migliori le cose, e il tabellone è chiuso abbastanza perché l'avversario non possa punire il tempo perso. Se due delle tre condizioni sono false, gioca la parola brutta e tieni il turno."
+    },
+    {
+     "p": "Usa il [gestore del sacchetto](/tile-bag.html) per tenere onesti i conteggi: tocca ogni tessera quando compare e le probabilità restano aggiornate. Il [contatore di lettere](/letter-counter.html) fa il lavoro opposto sul tuo rastrello, e la [guida strategica](/scrabble-strategy-guide.html) mette entrambi nel contesto della partita intera."
+    },
+    {
+     "h2": "Domande"
+    },
+    {
+     "h3": "Quante tessere ci sono in un sacchetto di Scrabble?"
+    },
+    {
+     "p": "Cento: 98 lettere e 2 jolly. Le lettere comuni si ripetono spesso — 12 E, 9 A, 9 I e 9 O — mentre J, K, Q, X e Z compaiono una volta ciascuna."
+    },
+    {
+     "h3": "Contare le tessere serve davvero?"
+    },
+    {
+     "p": "Sì, soprattutto nel finale. Sapere che non resta nessuna S elimina un'intera categoria di giocate, il che rende le scelte rimanenti più rapide e di solito migliori."
+    },
+    {
+     "h3": "Meglio cambiare o giocare una parola di pochi punti?"
+    },
+    {
+     "p": "Gioca se il tabellone è aperto o il sacchetto è quasi vuoto. Cambia se il rastrello è davvero bloccato, il sacchetto è profondo e perdere un turno non permette all'avversario di chiudere il tabellone."
+    }
+   ],
+   "faq": [
+    [
+     "Quante tessere ci sono in un sacchetto di Scrabble?",
+     "Cento: 98 lettere e 2 jolly. Le lettere comuni si ripetono spesso — 12 E, 9 A, 9 I e 9 O — mentre J, K, Q, X e Z compaiono una volta ciascuna."
+    ],
+    [
+     "Contare le tessere serve davvero?",
+     "Sì, soprattutto nel finale. Sapere che non resta nessuna S elimina un'intera categoria di giocate, il che rende le scelte rimanenti più rapide e di solito migliori."
+    ],
+    [
+     "Meglio cambiare o giocare una parola di pochi punti?",
+     "Gioca se il tabellone è aperto o il sacchetto è quasi vuoto. Cambia se il rastrello è davvero bloccato, il sacchetto è profondo e perdere un turno non permette all'avversario di chiudere il tabellone."
+    ]
+   ]
+  }
+ },
+ "tools": {
+  "boggle-solver": {
+   "h1": "Solutore Boggle: ogni parola nascosta nella tua griglia",
+   "desc": "Riempi una griglia 4×4 e vedi ogni parola Boggle che puoi tracciare, ordinata per lunghezza, con i punti Scrabble e il numero di risultati per misura.",
+   "t": {
+    "p": "<a href='./'>Home</a> / <a href='guides.html'>Strumenti e guide</a>",
+    "h1": "Solutore Boggle: ogni parola nascosta nella tua griglia",
+    "p2": "Digita le sedici lettere di una plancia Boggle. Il solutore percorre ogni cammino, da una casella a una delle otto vicine, ed elenca ogni parola che puoi tracciare.",
+    "lblGrid": "La plancia",
+    "aria": "Plancia Boggle, quattro righe da quattro lettere",
+    "c0": "Riga 1, colonna 1",
+    "c1": "Riga 1, colonna 2",
+    "c2": "Riga 1, colonna 3",
+    "c3": "Riga 1, colonna 4",
+    "c4": "Riga 2, colonna 1",
+    "c5": "Riga 2, colonna 2",
+    "c6": "Riga 2, colonna 3",
+    "c7": "Riga 2, colonna 4",
+    "c8": "Riga 3, colonna 1",
+    "c9": "Riga 3, colonna 2",
+    "c10": "Riga 3, colonna 3",
+    "c11": "Riga 3, colonna 4",
+    "c12": "Riga 4, colonna 1",
+    "c13": "Riga 4, colonna 2",
+    "c14": "Riga 4, colonna 3",
+    "c15": "Riga 4, colonna 4",
+    "btnSolve": "Trova le parole",
+    "btnClear": "Cancella",
+    "st0": "Riempi tutte e sedici le caselle, poi premi Trova le parole.",
+    "h2how": "Come funziona il solutore Boggle",
+    "phow": "Una parola Boggle parte da una casella qualsiasi e si sposta su una casella che la tocca — di lato, in alto o in basso, oppure in diagonale — senza usare due volte la stessa casella. Il solutore prova ogni cammino di questo tipo fino a otto lettere e tiene quelli che sono parole reali nella nostra lista. Poiché controlla tutta la plancia invece di leggerla come farebbe un giocatore, trova le parole corte nascoste negli angoli, quelle facili da perdere con il tempo che scorre.",
+    "ulhow": "<li><b>Digita la plancia come si legge.</b> Riga per riga, da sinistra a destra: le prime quattro caselle sono la riga in alto.</li><li><b>Nessuna casella QU.</b> Il Boggle classico stampa QU su una faccia; inserisci Q e U nelle due caselle che la parola usa davvero, così QUEEN viene tracciata correttamente.</li><li><b>I punti sono valori Scrabble.</b> Servono a ordinare i risultati; il Boggle ufficiale assegna i punti in base alla lunghezza. Usa la lista per vedere cosa c'è, poi conta come fa la tua versione del gioco.</li><li><b>I risultati sono raggruppati per lunghezza.</b> Le parole più lunghe valgono di più a Boggle, quindi parti da lì e scendi.</li>",
+    "h2tips": "Consigli per una plancia più veloce",
+    "ptips": "Cerca i finali comuni — -ER, -ING, -ED, -TION — e leggi all'indietro da una casella per trovare la parola che arriva lì. I plurali sono il guadagno più economico: ogni parola valida che finisce in S di solito si allunga se una S è adiacente. Anche le parole di due e tre lettere contano, e la nostra <a href='two-letter-words.html'>lista di parole di due lettere</a> è il punto di partenza più breve. Se stai scegliendo tra plance o ti stai allenando, la <a href='boggle-strategy.html'>guida strategica per Boggle</a> spiega l'ordine di scansione in dettaglio.",
+    "h2rel": "Strumenti correlati"
+   },
+   "ui": {
+    "Fill all sixteen squares with letters first.": "Riempi prima tutte e sedici le caselle con delle lettere.",
+    "Searching the board…": "Sto cercando nella plancia…",
+    "No words of that length on this board.": "Nessuna parola di quella lunghezza su questa plancia.",
+    "Cleared. Type the next board.": "Cancellato. Digita la prossima plancia.",
+    "Try a lower minimum length, or check that every square holds a letter.": "Prova una lunghezza minima più bassa o controlla che ogni casella contenga una lettera."
+   },
+   "uix": [
+    [
+     "^(\\d+) words on this board\\.$",
+     "$1 parole su questa plancia."
+    ],
+    [
+     "^(\\d+) letters · (\\d+)$",
+     "$1 lettere · $2"
+    ]
+   ]
+  },
+  "word-ladder": {
+   "h1": "Cercatore di scale di parole: una lettera alla volta",
+   "desc": "Trova la scala di parole più corta tra due parole della stessa lunghezza: ogni gradino cambia una lettera e resta una parola reale del nostro dizionario.",
+   "t": {
+    "p": "<a href='./'>Home</a> / <a href='guides.html'>Strumenti e guide</a>",
+    "h1": "Cercatore di scale di parole: una lettera alla volta",
+    "p2": "Una scala di parole passa da una parola all'altra cambiando una sola lettera a ogni gradino, e ogni gradino deve essere una parola vera. Inserisci due parole della stessa lunghezza e il solutore trova la scala più corta che le unisce.",
+    "ariaFrom": "Parola iniziale",
+    "ariaTo": "Parola finale",
+    "btnFind": "Trova la scala",
+    "btnExample": "Prova un esempio",
+    "st0": "Due parole della stessa lunghezza, per favore: quattro lettere ciascuna per impostazione predefinita.",
+    "h2how": "Come viene trovata la scala",
+    "phow": "Il solutore carica la lista di parole, tiene solo quelle della lunghezza scelta e avvia una ricerca in ampiezza. Parte dalla tua prima parola, raggruppa ogni parola secondo lo schema che forma con una lettera sostituita da un segnaposto ed espande prima i percorsi più corti. Poiché la ricerca in ampiezza raggiunge ogni parola con il minor numero possibile di mosse, la prima scala che trova è una delle più corte.",
+    "ulhow": "<li><b>Ogni gradino è una parola del dizionario.</b> Niente nomi propri e niente parole che esistono solo nel dizionario di un gioco che il tuo avversario non usa.</li><li><b>Si cambia una lettera per gradino.</b> Le altre restano al loro posto, quindi <i>cold</i> → <i>cord</i> è una mossa e <i>cold</i> → <i>clod</i> non lo è.</li><li><b>La lunghezza conta.</b> Una scala non cambia mai la lunghezza delle parole: per questo entrambe devono corrispondere alla lunghezza scelta.</li><li><b>Nessuna scala è una risposta vera.</b> Alcune coppie stanno in isole separate del dizionario; lo strumento lo dice invece di inventare un percorso.</li>",
+    "h2tips": "Dove servono le scale",
+    "ptips": "Le scale sono un riscaldamento per chi gioca con le parole, perché ogni gradino ti obbliga a mantenere una forma e cambiare una cosa sola, la stessa abilità che serve per agganciare una lettera a una parola già sul tabellone. Sono anche un buon esercizio in classe: chiedi la scala, poi chiedi perché una più corta non può esistere. Per le parole più corte, la nostra <a href='two-letter-words.html'>lista di parole di due lettere</a> mostra quali gradini sono possibili. La <a href='word-ladder-guide.html'>guida alle scale di parole</a> spiega la ricerca più a fondo e offre coppie di pratica.",
+    "h2rel": "Strumenti correlati"
+   },
+   "ui": {
+    "Use letters only for both words.": "Usa solo lettere per entrambe le parole.",
+    "Both words must be the same length.": "Le due parole devono avere la stessa lunghezza.",
+    "That length is outside this tool — use 3 to 6 letters.": "Questa lunghezza è fuori da questo strumento: usa da 3 a 6 lettere.",
+    "Searching…": "Sto cercando…",
+    "No ladder found between these two words in our list.": "Nessuna scala trovata tra queste due parole nella nostra lista.",
+    "That is the same word twice.": "È la stessa parola due volte.",
+    "Try a different pair, or check the spelling of both words with the ": "Prova un'altra coppia o controlla l'ortografia di entrambe le parole con il ",
+    "word checker": "controllo parole",
+    "start": "inizio"
+   },
+   "uix": [
+    [
+     "^(\\d+) moves, (\\d+) words\\.$",
+     "$1 mosse, $2 parole."
+    ],
+    [
+     "^(\\d+) points$",
+     "$1 punti"
+    ]
+   ]
+  },
+  "scrabble-score-calculator": {
+   "h1": "Calcolatore di punti Scrabble con bonus",
+   "desc": "Calcola una parola con bonus doppia o tripla lettera e doppia o tripla parola, guarda il dettaglio per lettera e aggiungi il bonus da sette tessere.",
+   "t": {
+    "p": "<a href='./'>Home</a> / <a href='guides.html'>Strumenti e guide</a>",
+    "h1": "Calcolatore di punti Scrabble con bonus",
+    "p2": "Digita una parola, poi tocca ogni tessera per segnare le caselle doppia e tripla lettera che copre. Scegli il bonus parola e il calcolatore mostra il punteggio come farebbe il tabellone.",
+    "ariaWord": "Parola da calcolare",
+    "lblBingo": "Bonus da sette tessere",
+    "stTiles": "Tocca una tessera per cambiare la sua casella: nessuna → doppia lettera → tripla lettera.",
+    "ariaChips": "Lettere e le loro caselle",
+    "h2how": "Come si calcola il punteggio",
+    "phow": "Ogni tessera vale il valore stampato. Una casella doppia o tripla lettera moltiplica quella singola tessera, poi la casella parola moltiplica tutta la parola e il bonus da sette tessere si aggiunge per ultimo. È l'ordine usato dalle regole, ed è il motivo per cui una tripla lettera dentro una tripla parola vale nove volte la tessera, non tre.",
+    "ulhow": "<li><b>Solo lettere.</b> Spazi e punteggiatura sono ignorati, quindi puoi incollare una frase e calcolarla come un'unica parola.</li><li><b>I jolly valgono zero.</b> Scrivi la lettera che il jolly sostituisce; se è il jolly, toccalo e lascia il valore a zero applicando a mente la regola del tuo gioco: il calcolatore conta quello che hai scritto.</li><li><b>I bonus cambiano da gioco a gioco.</b> Una giocata da sette tessere aggiunge 50 punti in Scrabble e 35 in Words With Friends. Spuntando la casella si aggiunge quello giusto per il gioco scelto.</li><li><b>Questa è una giocata, non tutto il turno.</b> Gli incroci formati dalle stesse tessere valgono di nuovo su un tabellone reale; aggiungili a parte.</li>",
+    "h2tips": "Errori di calcolo comuni",
+    "ptips": "Gli errori abituali sono applicare il bonus parola prima dei bonus lettera (il risultato è troppo basso), dimenticare che un jolly non riceve mai un bonus lettera e contare un bingo su una giocata da otto tessere. La nostra guida agli <a href='scrabble-scoring-mistakes.html'>errori di punteggio a Scrabble</a> li ripercorre tutti con i numeri, e la <a href='scrabble-tile-values-explained.html'>tabella dei valori delle tessere</a> mostra da dove viene ogni numero.",
+    "h2rel": "Strumenti correlati"
+   },
+   "ui": {
+    "Type a word to score it.": "Scrivi una parola per calcolarne i punti.",
+    "Letter": "Lettera",
+    "Value": "Valore",
+    "Square": "Casella",
+    "Counts as": "Conta come",
+    "Letters": "Lettere",
+    "Word bonus": "Bonus parola",
+    "Seven-tile bonus": "Bonus sette tessere",
+    "Total": "Totale",
+    "no letter bonus": "nessun bonus lettera",
+    "times ": "per "
+   },
+   "uix": [
+    [
+     "^(\\d+) letters · Scrabble values\\.$",
+     "$1 lettere · valori Scrabble."
+    ],
+    [
+     "^(\\d+) letters · Words With Friends values\\.$",
+     "$1 lettere · valori Words With Friends."
+    ],
+    [
+     "^([A-Z]), (\\d+) points, no letter bonus$",
+     "$1, $2 punti, nessun bonus lettera"
+    ],
+    [
+     "^([A-Z]), (\\d+) points, times (\\d+)$",
+     "$1, $2 punti, per $3"
+    ]
+   ]
+  },
+  "tile-bag": {
+   "h1": "Gestore del sacchetto di tessere Scrabble",
+   "desc": "Segui le 100 tessere del sacchetto: togli quelle che vedi, controlla cosa resta e le probabilità di ogni lettera, oppure pesca una tessera a caso.",
+   "t": {
+    "p": "<a href='./'>Home</a> / <a href='guides.html'>Strumenti e guide</a>",
+    "h1": "Gestore del sacchetto di tessere Scrabble",
+    "p2": "Tocca una tessera ogni volta che esce dal sacchetto: dal tuo rastrello, dal tabellone, da una giocata dell'avversario. I conteggi scendono come devono, così vedi cosa resta e le probabilità reali di pescarlo.",
+    "ariaBag": "Tessere rimaste nel sacchetto",
+    "btnDraw": "Pesca una tessera",
+    "btnBack": "Rimettine una",
+    "btnReset": "Ripristina il sacchetto",
+    "st0": "Il sacchetto inglese completo contiene 100 tessere: 98 lettere e 2 jolly.",
+    "h2how": "Come usare il gestore",
+    "phow": "Questa è la distribuzione standard del Scrabble inglese su 100 tessere. Ogni pulsante toglie una tessera di quella lettera, che è quello che succede quando compare su un rastrello o sul tabellone. La percentuale sotto ogni lettera è la probabilità che la prossima tessera pescata sia quella lettera, calcolata su ciò che resta davvero e non sul sacchetto pieno.",
+    "ulhow": "<li><b>Segui quello che vedi.</b> Il tuo rastrello, ogni tessera sul tabellone e tutto ciò che gioca l'avversario sono usciti dal sacchetto.</li><li><b>Osserva le vocali.</b> Quando i conteggi di E e A scendono, un rastrello di sole consonanti è più probabile e tenere un jolly diventa più prezioso.</li><li><b>I jolly sono gli ultimi due pulsanti.</b> Trattali come tessere normali: ne esistono due, e ogni jolly che spendi è uno che l'avversario non può usare.</li><li><b>Pesca una tessera è una simulazione.</b> Toglie una tessera casuale dal sacchetto, così puoi provare i finali senza toccare un set vero.</li>",
+    "h2tips": "Leggere i numeri",
+    "ptips": "Nel finale è il sacchetto, non il tabellone, a decidere il risultato. Se tre delle quattro S sono sparite, il gancio su cui contavi potrebbe non esistere; se entrambi i jolly sono ancora in gioco, ogni cambio è un rischio. La <a href='tile-bag-probability.html'>guida alla matematica del sacchetto</a> sviluppa i calcoli con esempi, e il <a href='letter-counter.html'>contatore di lettere</a> risponde alla domanda opposta: cosa c'è esattamente sul tuo rastrello adesso.",
+    "h2rel": "Strumenti correlati"
+   },
+   "ui": {
+    "tiles left": "tessere rimaste",
+    "next tile is a vowel": "la prossima è una vocale",
+    "blanks left": "jolly rimasti",
+    "tiles seen": "tessere viste",
+    "The bag is empty. Reset it to draw again.": "Il sacchetto è vuoto. Ripristinalo per pescare di nuovo.",
+    "Nothing to put back yet.": "Non c'è ancora niente da rimettere.",
+    "Bag reset: 100 tiles, 2 of them blanks.": "Sacchetto ripristinato: 100 tessere, 2 delle quali jolly.",
+    "Blank": "Jolly",
+    "blank": "jolly",
+    "blanks": "jolly"
+   },
+   "uix": [
+    [
+     "^There are no (.+) left in the bag\\.$",
+     "Nel sacchetto non ci sono più $1."
+    ],
+    [
+     "^(.+) removed — (\\d+) tiles left\\.$",
+     "$1 rimosso — $2 tessere rimaste."
+    ],
+    [
+     "^You drew (.+)\\. (\\d+) tiles left\\.$",
+     "Hai pescato $1. $2 tessere rimaste."
+    ],
+    [
+     "^Put one (.+) back\\. (\\d+) tiles left\\.$",
+     "Hai rimesso $1. $2 tessere rimaste."
+    ],
+    [
+     "^(.+), (\\d+) left, ([\\d.]+)% chance of the next draw$",
+     "$1, $2 rimaste, $3% di probabilità alla prossima pesca"
+    ]
+   ]
+  },
+  "letter-counter": {
+   "h1": "Contatore di lettere e analisi del rastrello",
+   "desc": "Incolla lettere o una parola e vedi il conteggio per lettera, vocali e consonanti, duplicati e il valore del rastrello in Scrabble e Words With Friends.",
+   "t": {
+    "p": "<a href='./'>Home</a> / <a href='guides.html'>Strumenti e guide</a>",
+    "h1": "Contatore di lettere e analisi del rastrello",
+    "p2": "Incolla il tuo rastrello, una parola o un'intera riga di lettere. Il contatore mostra quante lettere hai per ciascun tipo, quante sono vocali e quanto vale il rastrello nei due sistemi di punteggio, prima di qualsiasi bonus del tabellone.",
+    "ariaText": "Lettere da contare",
+    "st0": "Scrivi o incolla lettere: spazi e punteggiatura vengono ignorati.",
+    "h2how": "Cosa riporta il contatore",
+    "phow": "Ogni lettera nella casella viene contata una volta, indipendentemente dal maiuscolo o minuscolo, e tutto il resto viene scartato. La tabella ordina le lettere per quante ne hai, poi per valore, così i duplicati che decidono un turno stanno in alto. I valori del rastrello sono i valori semplici delle tessere senza bonus di casella: ti dicono quanto valgono le lettere, non quanto segna una particolare giocata.",
+    "ulhow": "<li><b>Vocali e consonanti.</b> La causa abituale di un rastrello bloccato è troppe consonanti, oppure tre copie della stessa vocale.</li><li><b>Duplicati.</b> Le ripetizioni sono contate insieme e mostrate in tabella, così vedi a colpo d'occhio che hai due U e una Q.</li><li><b>Valore del rastrello.</b> Scrabble e Words With Friends danno punti alla lettera, non alla parola, quindi i totali differiscono ogni volta che i valori differiscono: la H vale 4 in un gioco e 3 nell'altro.</li><li><b>Jolly.</b> Scrivi <code>?</code> o <code>*</code> per un jolly; conta come una tessera che vale zero.</li>",
+    "h2tips": "Cosa fare con i numeri",
+    "ptips": "Un rastrello da sette tessere con cinque vocali è un brutto rastrello in quasi tutti i giochi: cerca una parola corta che ne scarichi tre invece di aspettare un bingo. Due copie della stessa tessera alta di solito sono peggio di una, perché ogni copia limita ciò che può fare l'altra. Quando il conteggio sembra scarso, controlla cosa è ancora disponibile con il <a href='tile-bag.html'>gestore del sacchetto</a>, poi trasforma il rastrello in parole con il <a href='./'>risolutore di parole</a>. La <a href='wordfeud-tile-values.html'>guida ai valori delle tessere</a> copre il terzo sistema di punteggio.",
+    "h2rel": "Strumenti correlati"
+   },
+   "ui": {
+    "tiles": "tessere",
+    "different letters": "lettere diverse",
+    "vowels": "vocali",
+    "consonants": "consonanti",
+    "blanks": "jolly",
+    "Scrabble value": "valore Scrabble",
+    "Letter": "Lettera",
+    "How many": "Quante",
+    "Duplicate": "Duplicato",
+    "yes": "sì",
+    "Type or paste letters — spaces and punctuation are ignored.": "Scrivi o incolla lettere: spazi e punteggiatura vengono ignorati."
+   },
+   "uix": [
+    [
+     "^(\\d+) blanks?, no letters\\.$",
+     "$1 jolly, nessuna lettera."
+    ],
+    [
+     "^(\\d+) tiles · (\\d+) different letters · (\\d+) vowels\\.$",
+     "$1 tessere · $2 lettere diverse · $3 vocali."
+    ]
+   ]
+  }
+ }
+}

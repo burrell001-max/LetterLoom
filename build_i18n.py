@@ -17,6 +17,8 @@ import re
 import subprocess
 import sys
 
+import seo_build
+
 BASE = 'https://burrell001-max.github.io/LetterLoom/'
 LANGS = [('en', 'English'), ('es', 'Español'), ('fr', 'Français'),
          ('de', 'Deutsch'), ('pt', 'Português'), ('it', 'Italiano'),
@@ -128,8 +130,11 @@ def build(code, d, chrome, src, solver):
     t = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>',
                schema(code, canon, d), t, count=1)
 
-    # 6. language dropdown
+    # 6. language dropdown, and the tools menu that sits beside it
     t = re.sub(r'<details class="ll-lang">[\s\S]*?</details>', lang_dd(code, d), t, count=1)
+    t = re.sub(r'<nav class="ll-nav">[\s\S]*?</nav>',
+               lambda m: seo_build.nav_html(dict(chrome, all=chrome['foot'][0])),
+               t, count=1)
 
     # 7. visible copy
     t = re.sub(r'(<h1 id="ll-h1"[^>]*>)[\s\S]*?(</h1>)',
@@ -151,6 +156,7 @@ def build(code, d, chrome, src, solver):
     foot = ' '.join(f'<a href="{h}">{chrome["foot"][i]}</a>' for i, h in enumerate(FOOT_ORDER))
     t = re.sub(r'<footer class="ft">[\s\S]*?</footer>',
                '<footer class="ft"><nav aria-label="' + chrome['nav'] + '">' + foot + '</nav>' +
+               seo_build.social_row(canon, d['title'], chrome.get('share', 'Share')) +
                '<p style="margin-top:.6rem">&copy; 2026 LetterLoom. ' + d['foot'] + '</p></footer>', t, count=1)
     t = t.replace('aria-label="Toggle dark mode">Theme</button>',
                   'aria-label="' + chrome['themeLabel'] + '">' + chrome['theme'] + '</button>', 1)
