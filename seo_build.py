@@ -45,6 +45,10 @@ REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE'
 START = '<!-- ll:head:start -->'
 END = '<!-- ll:head:end -->'
 
+# GoatCounter pageview counter: added once, just before </head>, on every page.
+GOATCOUNTER = ('<script data-goatcounter="https://letterloom.goatcounter.com/count"\n'
+               '        async src="//gc.zgo.at/count.js"></script>')
+
 BASE = 'https://burrell001-max.github.io/LetterLoom/'
 
 # Languages in the header dropdown, in menu order. Every entry except English
@@ -351,6 +355,17 @@ def strip_head_block(t):
     return t
 
 
+def add_goatcounter(t):
+    """The GoatCounter loader, exactly once, just before </head>.
+
+    Idempotent: a page that already carries the loader is left alone, so a
+    re-run or a second generator pass cannot add it twice.
+    """
+    if 'letterloom.goatcounter.com' in t or '</head>' not in t:
+        return t
+    return t.replace('</head>', '\n' + GOATCOUNTER + '\n</head>', 1)
+
+
 def add_og(t, title, desc, canon):
     """Complete the social block, adding only what a page is missing.
 
@@ -579,6 +594,9 @@ def process(path):
     # language tab bar (real links, no JS needed) and hreflang for translated pages
     t = add_alternates(t, path)
     t = add_lang(t, path)
+
+    # pageview counter, last in the head, once per page
+    t = add_goatcounter(t)
 
     # language module (the home-page bundle must load first so lang.js can merge it)
     if 'lang.js' not in t:

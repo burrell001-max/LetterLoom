@@ -364,6 +364,8 @@ def render(code, slug, d, C, T, loc, sheet):
            seo_build.social_row(canon, d['title'], C[code].get('share', 'Share')),
            T[code].get('foot', ''))
     )
+    # pageview counter, once, just before the closing </head>
+    doc = doc.replace('</head>', '\n' + seo_build.GOATCOUNTER + '\n</head>', 1)
     return doc
 
 
