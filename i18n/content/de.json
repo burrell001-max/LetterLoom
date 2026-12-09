@@ -68,7 +68,7 @@
         "h2": "Analyse"
       },
       {
-        "p": "LetterLoom verwendet kein Google Analytics und lädt keinen Google Tag Manager. Wir zählen Besuche nicht mit einem Analyseprodukt eines Drittanbieters, daher setzen wir keine Analyse-Cookies."
+        "p": "LetterLoom verwendet kein Google Analytics und lädt keinen Google Tag Manager. Wir nutzen GoatCounter, einen datenschutzfreundlichen Analysedienst, um Seitenaufrufe zu zählen. GoatCounter setzt keine Cookies und erhebt keine personenbezogenen Daten. Der Dienst speichert Ihre IP-Adresse nicht, erstellt keinen Tracker und folgt Ihnen nicht auf andere Websites. Gespeichert werden nur anonyme Summen, etwa welche Seite aufgerufen wurde und aus welchem Land. Aus diesen Zahlen können wir Sie nicht erkennen. Einzelheiten finden Sie in der [Datenschutzerklärung von GoatCounter](https://www.goatcounter.com/help/privacy)."
       },
       {
         "h2": "Kinder"

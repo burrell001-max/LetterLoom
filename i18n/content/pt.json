@@ -68,7 +68,7 @@
         "h2": "Análise"
       },
       {
-        "p": "O LetterLoom não usa o Google Analytics nem carrega o Google Tag Manager. Não contamos visitas com qualquer produto de análise de terceiros, por isso não definimos cookies de análise."
+        "p": "O LetterLoom não usa o Google Analytics nem carrega o Google Tag Manager. Usamos o GoatCounter, um serviço de análise que respeita a privacidade, para contar as visualizações de páginas. O GoatCounter não define cookies e não recolhe dados pessoais. Não guarda o seu endereço IP, não cria um identificador de rastreamento e não o segue noutros sites. Guarda apenas totais anónimos, como a página vista e o país de origem. Com esses números não conseguimos identificá-lo. Veja a [política de privacidade do GoatCounter](https://www.goatcounter.com/help/privacy) para mais detalhes."
       },
       {
         "h2": "Crianças"

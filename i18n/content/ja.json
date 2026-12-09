@@ -68,7 +68,7 @@
         "h2": "アクセス解析"
       },
       {
-        "p": "LetterLoom は Google Analytics を使用せず、Google Tag Manager も読み込みません。第三者の解析製品で訪問数を数えることもないため、当サイトが解析 Cookie を設定することはありません。"
+        "p": "LetterLoom は Google Analytics を使用せず、Google Tag Manager も読み込みません。プライバシーに配慮した解析サービス GoatCounter を使って、ページの表示回数を数えています。GoatCounter は Cookie を設定せず、個人データも収集しません。IP アドレスを保存せず、トラッカー ID も作成せず、他のサイトであなたを追跡することもありません。保存するのは、どのページが閲覧されたか、どの国からかといった匿名の集計値だけです。この数字からあなたを特定することはできません。詳しくは [GoatCounter のプライバシーポリシー](https://www.goatcounter.com/help/privacy) をご覧ください。"
       },
       {
         "h2": "子どもについて"

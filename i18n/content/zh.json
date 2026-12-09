@@ -68,7 +68,7 @@
         "h2": "统计分析"
       },
       {
-        "p": "LetterLoom 不使用 Google Analytics，也不加载 Google Tag Manager。我们不使用任何第三方分析产品统计访问量，因此不会由我们设置分析 Cookie。"
+        "p": "LetterLoom 不使用 Google Analytics，也不加载 Google Tag Manager。我们使用注重隐私的分析服务 GoatCounter 来统计页面浏览量。GoatCounter 不设置 Cookie，也不收集个人数据。它不保存你的 IP 地址，不创建跟踪标识符，也不会在其他网站上跟踪你。它只保存匿名汇总数据，例如访问了哪个页面、来自哪个国家。我们无法通过这些数字识别你。详情请参阅 [GoatCounter 隐私政策](https://www.goatcounter.com/help/privacy)。"
       },
       {
         "h2": "儿童"

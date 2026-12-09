@@ -68,7 +68,7 @@
         "h2": "Mesure d'audience"
       },
       {
-        "p": "LetterLoom n'utilise pas Google Analytics et ne charge pas Google Tag Manager. Nous ne comptons pas les visites avec un produit de mesure tiers, donc aucun cookie de mesure d'audience n'est déposé par nous."
+        "p": "LetterLoom n'utilise pas Google Analytics et ne charge pas Google Tag Manager. Nous utilisons GoatCounter, un service de mesure d'audience respectueux de la vie privée, pour compter les pages vues. GoatCounter ne dépose aucun cookie et ne collecte aucune donnée personnelle. Il ne conserve pas votre adresse IP, ne crée pas d'identifiant de suivi et ne vous suit pas sur d'autres sites. Il n'enregistre que des totaux anonymes, par exemple la page consultée et le pays d'origine. Ces chiffres ne nous permettent pas de vous identifier. Voir la [politique de confidentialité de GoatCounter](https://www.goatcounter.com/help/privacy) pour plus de détails."
       },
       {
         "h2": "Enfants"

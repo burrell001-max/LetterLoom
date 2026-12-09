@@ -68,7 +68,7 @@
         "h2": "Analytics"
       },
       {
-        "p": "LetterLoom gebruikt geen Google Analytics en laadt Google Tag Manager niet. We tellen bezoeken niet met een analysedienst van derden, dus wij plaatsen geen analysecookies."
+        "p": "LetterLoom gebruikt geen Google Analytics en laadt Google Tag Manager niet. We gebruiken GoatCounter, een privacyvriendelijke analysedienst, om paginaweergaven te tellen. GoatCounter plaatst geen cookies en verzamelt geen persoonsgegevens. De dienst bewaart je IP-adres niet, maakt geen tracerings-ID aan en volgt je niet naar andere sites. Alleen anonieme totalen worden opgeslagen, zoals welke pagina is bekeken en uit welk land. Met die cijfers kunnen we je niet identificeren. Zie het [privacybeleid van GoatCounter](https://www.goatcounter.com/help/privacy) voor details."
       },
       {
         "h2": "Kinderen"
