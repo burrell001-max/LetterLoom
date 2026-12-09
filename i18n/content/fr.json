@@ -180,7 +180,7 @@
         "h2": "Mesure d'audience"
       },
       {
-        "p": "LetterLoom ne charge ni Google Analytics ni Google Tag Manager, donc aucun cookie de mesure d'audience n'est déposé par ce site."
+        "p": "LetterLoom ne charge ni Google Analytics ni Google Tag Manager, donc aucun cookie de mesure d'audience n'est déposé par ce site. Nous utilisons aussi GoatCounter pour compter les pages vues. GoatCounter ne dépose aucun cookie et ne collecte aucune donnée personnelle."
       },
       {
         "h2": "Modifications et contact"

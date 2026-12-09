@@ -180,7 +180,7 @@
         "h2": "アクセス解析"
       },
       {
-        "p": "LetterLoom は Google Analytics も Google Tag Manager も読み込まないため、このサイトは解析 Cookie を設定しません。"
+        "p": "LetterLoom は Google Analytics も Google Tag Manager も読み込まないため、このサイトは解析 Cookie を設定しません。 ページの表示回数を数えるために GoatCounter も使用しています。GoatCounter は Cookie を設定せず、個人データも収集しません。"
       },
       {
         "h2": "変更とお問い合わせ"
