@@ -48,6 +48,29 @@ END = '<!-- ll:head:end -->'
 # GoatCounter pageview counter: added once, just before </head>, on every page.
 GOATCOUNTER = ('<script data-goatcounter="https://letterloom.goatcounter.com/count"\n'
                '        async src="//gc.zgo.at/count.js"></script>')
+GOATCOUNTER_RE = re.compile(
+    r'<script\b[^>]*\bdata-goatcounter="https://letterloom\.goatcounter\.com/count"[^>]*>',
+    re.S)
+
+
+def goatcounter_problem(t):
+    """None when the page has exactly one counter script before </head>.
+
+    The audit uses this so a template change cannot drop the counter, add a
+    second one, or move it into the body without failing the build check.
+    """
+    n = t.count('letterloom.goatcounter.com')
+    m = GOATCOUNTER_RE.search(t)
+    if n != 1 or not m:
+        return f'goatcounter={n}'
+    head = t.find('</head>')
+    if head < 0:
+        return 'no </head>'
+    if m.start() > head:
+        return 'goatcounter after </head>'
+    if t.count('data-goatcounter') != 1:
+        return f"data-goatcounter={t.count('data-goatcounter')}"
+    return None
 
 BASE = 'https://burrell001-max.github.io/LetterLoom/'
 
@@ -645,6 +668,7 @@ def audit():
             ogurl=bool(re.search(r'property=["\']og:url["\']', t)),
             lang='lang.js' in t,
             foot='aria-label="Footer"' in t and 'cookies.html' in t,
+            gc=goatcounter_problem(t),
         ))
     return rows
 
@@ -706,6 +730,9 @@ def audit_localized():
                     break
             if t.count('pagead2.googlesyndication.com') != 1:
                 probs.append('ads script')
+            gc = goatcounter_problem(t)
+            if gc:
+                probs.append(gc)
             if '<footer class="ft"' not in t or 'privacy.html' not in t:
                 probs.append('footer')
             if 'class="ll-lang"' not in t:
@@ -764,6 +791,8 @@ def collections_bad(rows):
             probs.append('no og:url')
         if r['file'] != '404.html' and not r['schemas']:
             probs.append('no json-ld')
+        if r['gc']:
+            probs.append(r['gc'])
         if not r['lang']:
             probs.append('no lang.js')
         if r['file'] != '404.html':

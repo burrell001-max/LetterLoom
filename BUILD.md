@@ -49,7 +49,8 @@ alone must never leave pages without a head block, which is why
 
    Read-only check: AdSense meta and loader exactly once on every indexable
    page, no Google tag at all on a noindex page, both consent defaults,
-   canonical, OG tags, one `<h1>`, title/description lengths, footer nav.
+   canonical, OG tags, one `<h1>`, title/description lengths, footer nav, and
+   the GoatCounter script exactly once and before `</head>` on every page.
    Expect `0 with issues`.
 
 7. `python check_links.py`
@@ -114,8 +115,9 @@ same way once its prose is in `i18n/content/<code>.json`.
   and `dir` (including RTL), a self-canonical, the full hreflang cluster, one
   `<h1>`, valid JSON-LD with `inLanguage`, one ad loader, the footer and
   switcher, no English-only notice, no unrendered markup, a closed `<main>`, a
-  body substantial enough for its language, and body text that differs from
-  the English page. A missing or half-translated page fails the build check.
+  body substantial enough for its language, body text that differs from the
+  English page, and one GoatCounter script before `</head>`. A missing or
+  half-translated page fails the build check.
 
 ## Languages
 
