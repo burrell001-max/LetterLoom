@@ -1,5 +1,5 @@
 # Usage: python build_pages.py [https://yourdomain.com/]   (re-run any time; also rewrites URLs in index.html)
-import re,sys,os,base64,datetime,json
+import re,sys,os,base64,datetime,json,subprocess
 from collections import Counter
 import seo_build
 from i18n.pages import EN,T as PT
@@ -188,7 +188,30 @@ page('word-lists.html','Word Lists: Words by Length, Start and End',
      [('h1','h1_lists',{}),('intro','lists_intro',lkw)]+[(f'c{i}',CATK[k],{}) for i,(k,v) in enumerate(cat.items())])
 
 ex={'404.html'};urls=[f for f in sorted(os.listdir('.')) if f.endswith('.html') and f not in ex and not f.startswith('google') and not gen(f)]
-d=datetime.date.today().isoformat()
+
+# Per-page <lastmod>: the date the page itself last changed, not the build date.
+# One `git log` pass maps each path to the commit that last touched it (newest
+# first), and `git diff HEAD` marks the pages this build changed or added.
+def _g(*a):
+    try:
+        r=subprocess.run(('git',)+a,capture_output=True,text=True,encoding='utf-8',errors='replace')
+    except OSError:
+        return ''
+    return r.stdout if r.returncode==0 else ''
+TODAY=datetime.date.today().isoformat()
+DATES={};_cur=TODAY
+for _line in _g('log','--pretty=format:%cs','--name-only').splitlines():
+    _line=_line.strip()
+    if not _line:continue
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}',_line):_cur=_line;continue
+    DATES.setdefault(_line,_cur)
+DIRTY={l.strip() for l in _g('diff','--name-only','HEAD').splitlines() if l.strip()}
+def lastmod(p):
+    """Today while the page is uncommitted, else the commit that changed it."""
+    if p in DIRTY:return TODAY
+    if p in DATES:return DATES[p]
+    try:return datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat()
+    except OSError:return TODAY
 LC=seo_build.CONTENT_LANGS
 ALTC=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{B}{"" if c == "en" else c+"/"}"/>' for c in LC)
 # Pages with static translations carry their own alternate cluster in the
@@ -197,10 +220,10 @@ LOC={}
 if os.path.exists('i18n/localized.json'):
     LOC=json.load(open('i18n/localized.json',encoding='utf-8'))
 ALT_PAGE={s:''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{B}{c+"/" if c!="en" else ""}{s}.html"/>' for c in ['en']+codes)+f'<xhtml:link rel="alternate" hreflang="x-default" href="{B}{s}.html"/>' for s,codes in LOC.items()}
-HOME=f'<url><loc>{B}</loc><lastmod>{d}</lastmod>{ALTC}</url>'
-rest=''.join(f'<url><loc>{B}{f}</loc><lastmod>{d}</lastmod>{ALT_PAGE.get(f[:-5],"")}</url>' for f in urls if f!='index.html')
-VAR=''.join(f'<url><loc>{B}{c}/</loc><lastmod>{d}</lastmod>{ALTC}</url>' for c in LC if c!='en')
-LOCURLS=''.join(f'<url><loc>{B}{c}/{s}.html</loc><lastmod>{d}</lastmod>{ALT_PAGE[s]}</url>' for s,codes in sorted(LOC.items()) for c in codes)
+HOME=f'<url><loc>{B}</loc><lastmod>{lastmod("index.html")}</lastmod>{ALTC}</url>'
+rest=''.join(f'<url><loc>{B}{f}</loc><lastmod>{lastmod(f)}</lastmod>{ALT_PAGE.get(f[:-5],"")}</url>' for f in urls if f!='index.html')
+VAR=''.join(f'<url><loc>{B}{c}/</loc><lastmod>{lastmod(c+"/index.html")}</lastmod>{ALTC}</url>' for c in LC if c!='en')
+LOCURLS=''.join(f'<url><loc>{B}{c}/{s}.html</loc><lastmod>{lastmod(c+"/"+s+".html")}</lastmod>{ALT_PAGE[s]}</url>' for s,codes in sorted(LOC.items()) for c in codes)
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+HOME+rest+VAR+LOCURLS+'</urlset>')
 open('robots.txt','w').write(
     'User-agent: *\nAllow: /\n\n'

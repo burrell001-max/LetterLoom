@@ -230,7 +230,11 @@ It adds, once per page and idempotently:
 `Mediapartners-Google` explicitly so ad review is never blocked, then points at
 `sitemap.xml`. The sitemap lists the 40 indexable URLs (29 English pages and 11
 translated home pages) with `<lastmod>` and the full hreflang cluster for the
-homes. The 472 per-letter and per-word pages are `noindex, follow` on purpose:
+homes. `<lastmod>` is the date of the last commit that touched each page; a page
+that is changed but not yet committed gets the build date. So a rebuild does not
+claim that every URL changed, and an edited page still looks fresh to crawlers.
+The per-page dates come from one `git log` pass in `build_pages.py`; without a
+git history it falls back to the file time. The 472 per-letter and per-word pages are `noindex, follow` on purpose:
 they stay reachable from the lists and keep the site free of near-duplicate
 pages in the index, but they do not compete with the hubs.
 
