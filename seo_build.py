@@ -128,6 +128,13 @@ COOKIE_RE = re.compile(
     r'cookie|\u0915\u0941\u0915\u0940|\ucfe0\ud0a4|\u0645\u0644\u0641\u0627\u062a \u062a\u0639\u0631\u064a\u0641',
     re.I)
 SENTENCE_RE = re.compile(r'[^.!?\u3002\uff01\uff1f\u0964]+[.!?\u3002\uff01\uff1f\u0964]?')
+# A bare "No." answer to a question about a server is the same claim.
+BARE_NO_RE = re.compile(
+    r'^\s*(?:no|nein|non|nee|n\u00e3o|nessuna|niente|\u3044\u3044\u3048|\uc544\ub2c8\uc694|'
+    r'\u4e0d\u4f1a|\u0928\u0939\u0940\u0902|\u0644\u0627)[.!\u3002?]?\s*$', re.I)
+SERVER_RE = re.compile(
+    r'server|servidor|serveur|Server|\u30b5\u30fc\u30d0\u30fc|\uc11c\ubc84|\u670d\u52a1\u5668|'
+    r'\u0938\u0930\u094d\u0935\u0930|\u062e\u0627\u062f\u0645', re.I)
 
 
 def page_text(t):
@@ -142,12 +149,15 @@ def page_text(t):
 def claim_problem(t):
     """None unless a sentence claims no sending, no tracking or no analytics
     without naming GoatCounter in the same sentence."""
+    prev = ''
     for m in SENTENCE_RE.finditer(page_text(t)):
-        s = m.group(0)
-        if 'GoatCounter' in s or COOKIE_RE.search(s) or not CLAIM_RE.search(s):
-            continue
-        s = s.strip()
-        return 'claim: ' + (s[:70] + '...' if len(s) > 70 else s)
+        s = m.group(0).strip()
+        if 'GoatCounter' not in s and not COOKIE_RE.search(s):
+            if CLAIM_RE.search(s):
+                return 'claim: ' + (s[:70] + '...' if len(s) > 70 else s)
+            if (BARE_NO_RE.match(s) and '?' in prev and SERVER_RE.search(prev)):
+                return 'claim: bare "' + s + '" answer about a server'
+        prev = s
     return None
 
 BASE = 'https://burrell001-max.github.io/LetterLoom/'
