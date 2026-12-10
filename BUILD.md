@@ -51,6 +51,9 @@ alone must never leave pages without a head block, which is why
    page, no Google tag at all on a noindex page, both consent defaults,
    canonical, OG tags, one `<h1>`, title/description lengths, footer nav, and
    the GoatCounter script exactly once and before `</head>` on every page.
+   It also fails any sentence that says nothing is sent, that the site does no
+   tracking or that it has no analytics, unless the same sentence names
+   GoatCounter. Sentences about cookies are left to the Cookie Policy.
    Expect `0 with issues`.
 
 7. `python check_links.py`
@@ -117,7 +120,8 @@ same way once its prose is in `i18n/content/<code>.json`.
   switcher, no English-only notice, no unrendered markup, a closed `<main>`, a
   body substantial enough for its language, body text that differs from the
   English page, and one GoatCounter script before `</head>`. A missing or
-  half-translated page fails the build check.
+  half-translated page fails the build check. The tracking-claim rule applies
+  to the translations as well, in each language.
 
 ## Languages
 

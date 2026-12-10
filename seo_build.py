@@ -27,7 +27,7 @@ import os
 import re
 import sys
 import glob
-from html import escape
+from html import escape, unescape
 from urllib.parse import quote
 
 # The single source of truth for the tool list (see tools.py).
@@ -70,6 +70,84 @@ def goatcounter_problem(t):
         return 'goatcounter after </head>'
     if t.count('data-goatcounter') != 1:
         return f"data-goatcounter={t.count('data-goatcounter')}"
+    return None
+
+
+# Claims the pageview counter now makes wrong unless the same sentence names
+# GoatCounter: that nothing is sent, that the site does no tracking, or that it
+# has no analytics. The audit fails on these so they cannot come back.
+CLAIM_RE = re.compile(
+    r'nothing is (?:ever )?(?:sent|stored|logged|recorded|tracked|uploaded)|'
+    r'nothing (?:ever )?(?:leaves|goes) (?:your|to a server|to the server)|'
+    r'\bno (?:analytics|tracking|statistics)\b|'
+    r"(?:does not|do not|doesn't|don't|never) (?:track|log|record)\b|"
+    r'nichts (?:wird )?(?:an einen Server|gesendet|hochgeladen|gespeichert)|'
+    r'keine[nr]? (?:Tracking|Analyse|Analytik|Statistik)|'
+    r'wir (?:verfolgen|tracken) (?:Sie )?nicht|'
+    r'nada (?:se )?(?:env\u00eda|sale|sube|guarda|registra)|'
+    r'\bsin (?:anal\u00edtica|an\u00e1lisis|rastreo|seguimiento|estad\u00edsticas)|'
+    r'no (?:te )?(?:rastreamos|seguimos|analizamos)|'
+    r"rien n['\u2019]est (?:envoy\u00e9|stock\u00e9|enregistr\u00e9|transmis)|"
+    r'rien ne quitte|'
+    r'aucun(?:e)? (?:suivi|tra\u00e7age|pistage|mesure d)|'
+    r'pas de (?:suivi|tra\u00e7age|pistage)|'
+    r'(?:nulla|niente) (?:viene )?(?:inviato|caricato|salvato|esce)|'
+    r'nessun(?:a)? (?:tracciamento|tracciatura|monitoraggio|analisi|statistica)|'
+    r'non (?:tracciamo|monitoriamo|analizziamo)|'
+    r'nada (?:\u00e9|e) (?:enviad[ao]|guardad[ao]|registad[ao])|'
+    r'nada sai|'
+    r'nenhum(?:a)? (?:rastreamento|seguimento|monitoriza\u00e7\u00e3o|an\u00e1lise|estat\u00edstica)|'
+    r'sem (?:rastreamento|rastreio|an\u00e1lise|estat\u00edsticas)|'
+    r'niets (?:wordt )?(?:verstuurd|verzonden|opgeslagen|verlaat)|'
+    r'geen (?:tracking|analyse|analytics|statistieken)|'
+    r'we (?:tracken|volgen) (?:je )?niet|'
+    r'niet (?:getrackt|gevolgd)|'
+    r'\u4f55\u3082(?:\u9001\u4fe1|\u4fdd\u5b58|\u8a18\u9332|\u53ce\u96c6)\u3055\u308c|'
+    r'\u30b5\u30fc\u30d0\u30fc(?:\u306b\u306f|\u306b)\u4f55\u3082|'
+    r'\u8ffd\u8de1(?:\u306f)?(?:\u3057\u307e\u305b\u3093|\u3055\u308c\u307e\u305b\u3093|\u3057\u3066\u3044\u307e\u305b\u3093)|'
+    r'(?:\u30a2\u30af\u30bb\u30b9)?\u89e3\u6790(?:\u306f)?(?:\u3057\u307e\u305b\u3093|\u884c\u3044\u307e\u305b\u3093)|'
+    r'\u30c8\u30e9\u30c3\u30ad\u30f3\u30b0(?:\u306f)?(?:\u3057\u307e\u305b\u3093|\u884c\u3044\u307e\u305b\u3093)|'
+    r'\uc544\ubb34\uac83\ub3c4 (?:\uc804\uc1a1|\uc800\uc7a5|\uae30\ub85d|\uc218\uc9d1)\ub418\uc9c0|'
+    r'\ucd94\uc801(?:\ud558\uc9c0|\uc740 \ud558\uc9c0|\ub3c4 \ud558\uc9c0|\uc744 \ud558\uc9c0) \uc54a|'
+    r'\ubd84\uc11d(?:\ud558\uc9c0|\uc740 \ud558\uc9c0|\ub3c4 \ud558\uc9c0) \uc54a|'
+    r'\u4e0d(?:\u4f1a)?(?:\u5411\u670d\u52a1\u5668)?(?:\u53d1\u9001|\u5b58\u50a8|\u8bb0\u5f55)\u4efb\u4f55|'
+    r'\u4e0d(?:\u8fdb\u884c|\u505a|\u4f1a)(?:\u8ddf\u8e2a|\u8ffd\u8e2a|\u7edf\u8ba1|\u5206\u6790)|'
+    r'\u65e0(?:\u8ddf\u8e2a|\u8ffd\u8e2a|\u7edf\u8ba1|\u5206\u6790)|'
+    r'\u4e0d\u6536\u96c6\u4efb\u4f55(?:\u6570\u636e|\u8d44\u6599|\u4fe1\u606f)|'
+    r'\u0915\u0941\u091b \u092d\u0940 (?:\u0938\u0930\u094d\u0935\u0930 \u092a\u0930 )?\u0928\u0939\u0940\u0902 '
+    r'(?:\u092d\u0947\u091c\u093e|\u0938\u0939\u0947\u091c\u093e|\u092d\u0947\u091c\u0947|\u0930\u0916\u093e)|'
+    r'(?:\u0915\u094b\u0908 )?(?:\u091f\u094d\u0930\u0948\u0915\u093f\u0902\u0917|\u0935\u093f\u0936\u094d\u0932\u0947\u0937\u0923) \u0928\u0939\u0940\u0902|'
+    r'\u091f\u094d\u0930\u0948\u0915 \u0928\u0939\u0940\u0902|'
+    r'\u0644\u0627 (?:\u064a\u064f\u0631\u0633\u0644|\u064a\u062a\u0645 \u0625\u0631\u0633\u0627\u0644|\u0646\u0631\u0633\u0644|\u064a\u064f\u0631\u064e\u0633\u064e\u0644) '
+    r'(?:\u0634\u064a\u0621|\u0623\u064a \u0628\u064a\u0627\u0646\u0627\u062a|\u0623\u064a \u0645\u0639\u0644\u0648\u0645\u0627\u062a)|'
+    r'\u0644\u0627 (?:\u0646\u062a\u062a\u0628\u0639|\u0646\u062a\u062a\u0628\u0651\u0639|\u064a\u062a\u062a\u0628\u0639|\u062a\u062a\u0628\u0639)|'
+    r'\u0644\u0627 (?:\u0646\u0633\u062a\u062e\u062f\u0645|\u064a\u0633\u062a\u062e\u062f\u0645) (?:\u0623\u062f\u0648\u0627\u062a )?\u062a\u062d\u0644\u064a\u0644',
+    re.I)
+# Cookie wording is answered on its own pages and stays true, so skip it here.
+COOKIE_RE = re.compile(
+    r'cookie|\u0915\u0941\u0915\u0940|\ucfe0\ud0a4|\u0645\u0644\u0641\u0627\u062a \u062a\u0639\u0631\u064a\u0641',
+    re.I)
+SENTENCE_RE = re.compile(r'[^.!?\u3002\uff01\uff1f\u0964]+[.!?\u3002\uff01\uff1f\u0964]?')
+
+
+def page_text(t):
+    """Visible text plus JSON-LD strings, with tags removed."""
+    t = re.sub(r'(?is)<style[^>]*>.*?</style>', ' ', t)
+    t = re.sub(r'(?is)<script(?![^>]*application/ld\+json)[^>]*>.*?</script>',
+               ' ', t)
+    t = re.sub(r'(?s)<[^>]+>', ' ', t)
+    return re.sub(r'\s+', ' ', unescape(t))
+
+
+def claim_problem(t):
+    """None unless a sentence claims no sending, no tracking or no analytics
+    without naming GoatCounter in the same sentence."""
+    for m in SENTENCE_RE.finditer(page_text(t)):
+        s = m.group(0)
+        if 'GoatCounter' in s or COOKIE_RE.search(s) or not CLAIM_RE.search(s):
+            continue
+        s = s.strip()
+        return 'claim: ' + (s[:70] + '...' if len(s) > 70 else s)
     return None
 
 BASE = 'https://burrell001-max.github.io/LetterLoom/'
@@ -669,6 +747,7 @@ def audit():
             lang='lang.js' in t,
             foot='aria-label="Footer"' in t and 'cookies.html' in t,
             gc=goatcounter_problem(t),
+            claim=claim_problem(t),
         ))
     return rows
 
@@ -733,6 +812,9 @@ def audit_localized():
             gc = goatcounter_problem(t)
             if gc:
                 probs.append(gc)
+            claim = claim_problem(t)
+            if claim:
+                probs.append(claim)
             if '<footer class="ft"' not in t or 'privacy.html' not in t:
                 probs.append('footer')
             if 'class="ll-lang"' not in t:
@@ -793,6 +875,8 @@ def collections_bad(rows):
             probs.append('no json-ld')
         if r['gc']:
             probs.append(r['gc'])
+        if r['claim']:
+            probs.append(r['claim'])
         if not r['lang']:
             probs.append('no lang.js')
         if r['file'] != '404.html':
