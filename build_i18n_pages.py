@@ -349,7 +349,8 @@ def render(code, slug, d, C, T, loc, sheet):
         '%s<p style="margin-top:.6rem">&copy; 2026 LetterLoom. %s</p></footer></div>\n'
         '</body></html>\n'
         % (lang, ' dir="%s"' % ('rtl' if code in RTL else 'ltr'),
-           ','.join('"%s"' % r for r in seo_build.REGIONS), ADS, code, code, slug, code,
+           ','.join('"%s"' % r for r in seo_build.REGIONS),
+           '' if slug in seo_build.NO_AD_SLUGS else ADS, code, code, slug, code,
            html.escape(d['title']), html.escape(d['desc'], quote=True), canon,
            alternates(slug, loc), ICON, THEME,
            html.escape(d['title'], quote=True), html.escape(d['desc'], quote=True),

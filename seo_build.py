@@ -444,15 +444,22 @@ def page_id_for(path):
     return name[:-5]
 
 
+NO_AD_SLUGS = ('privacy', 'cookies', 'terms', 'contact', 'credits')
+
+
 def serves_ads(t, pid):
-    """Ads belong on indexed pages only.
+    """Ads belong on indexed content pages only.
 
     A page we deliberately keep out of the index is a page we have judged not
     worth a search result; serving a unit on it puts an ad in front of a reviewer
     on the weakest content on the site. Keeping the two decisions in one place
     means the robots tag and the ad tag cannot drift apart.
+
+    Legal, contact and credits pages carry no ads: the AdSense program policies
+    do not allow ad units on pages that exist only for legal notices or contact
+    details, and a reviewer checks those pages first.
     """
-    if pid == '404':
+    if pid == '404' or pid in NO_AD_SLUGS:
         return False
     m = ROBOTS_RE.search(t)
     return not (m and 'noindex' in m.group(1).lower())
@@ -817,7 +824,8 @@ def audit_localized():
                 except ValueError:
                     probs.append('invalid json-ld')
                     break
-            if t.count('pagead2.googlesyndication.com') != 1:
+            want_ads = 0 if slug in NO_AD_SLUGS else 1
+            if t.count('pagead2.googlesyndication.com') != want_ads:
                 probs.append('ads script')
             gc = goatcounter_problem(t)
             if gc:
@@ -865,9 +873,9 @@ def collections_bad(rows):
     seen_titles, seen_desc = {}, {}
     for r in rows:
         probs = []
-        if r['noindex']:
+        if r['noindex'] or page_id_for(r['file']) in NO_AD_SLUGS:
             if r['ads'] or r['script'] or r['consent']:
-                probs.append('google tag on noindex page')
+                probs.append('google tag on no-ads page')
         else:
             if r['ads'] != 1:
                 probs.append(f"adsense={r['ads']}")
