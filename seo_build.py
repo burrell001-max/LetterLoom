@@ -45,6 +45,14 @@ REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE'
 START = '<!-- ll:head:start -->'
 END = '<!-- ll:head:end -->'
 
+# The Google tag, first in the head of every page, added once.
+GTM = ('<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHP7NT33"></script>\n'
+       '<script>\n'
+       '  window.dataLayer = window.dataLayer || [];\n'
+       '  function gtag(){dataLayer.push(arguments);}\n'
+       "  gtag('js', new Date());\n"
+       '</script>')
+
 # GoatCounter pageview counter: added once, just before </head>, on every page.
 GOATCOUNTER = ('<script data-goatcounter="https://letterloom.goatcounter.com/count"\n'
                '        async src="//gc.zgo.at/count.js"></script>')
@@ -301,6 +309,7 @@ gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_person
     # to a translated page, the loader is never requested, so the abandoned
     # document cannot leave a half-initialised ad script behind.
     return f"""{START}
+{GTM}
 <script>
 (function(){{try{{
 {mapjs}

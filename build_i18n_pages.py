@@ -311,7 +311,7 @@ def render(code, slug, d, C, T, loc, sheet):
                        '../' + c + '.html?lang=' + code, C[code]['foot'][i])
                     for i, c in enumerate([f[:-5] for f in FOOT_ORDER]))
     doc = (
-        '<!DOCTYPE html>\n<html lang="%s"%s><head><meta charset="utf-8">\n'
+        '<!DOCTYPE html>\n<html lang="%s"%s><head><meta charset="utf-8">\n%s\n'
         '<script>\nwindow.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n'
         "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',"
         "ad_personalization:'denied',analytics_storage:'denied',region:[%s]});\n"
@@ -348,7 +348,7 @@ def render(code, slug, d, C, T, loc, sheet):
         '<footer class="ft"><nav aria-label="%s">%s</nav>'
         '%s<p style="margin-top:.6rem">&copy; 2026 LetterLoom. %s</p></footer></div>\n'
         '</body></html>\n'
-        % (lang, ' dir="%s"' % ('rtl' if code in RTL else 'ltr'),
+        % (lang, ' dir="%s"' % ('rtl' if code in RTL else 'ltr'), seo_build.GTM,
            ','.join('"%s"' % r for r in seo_build.REGIONS), ADS, code, code, slug, code,
            html.escape(d['title']), html.escape(d['desc'], quote=True), canon,
            alternates(slug, loc), ICON, THEME,
