@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# Local scratch logs and scripts
+.*.log
+.*.py
