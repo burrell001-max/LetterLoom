@@ -19,7 +19,7 @@ import sys
 
 import seo_build
 
-BASE = 'https://burrell001-max.github.io/LetterLoom/'
+BASE = 'https://letterloom.work/'
 LANGS = [('en', 'English'), ('es', 'Español'), ('fr', 'Français'),
          ('de', 'Deutsch'), ('pt', 'Português'), ('it', 'Italiano'),
          ('nl', 'Nederlands'), ('zh', '中文（简体）'), ('ja', '日本語'),

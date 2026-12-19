@@ -59,8 +59,11 @@ locs = re.findall(r'<loc>(.*?)</loc>', sm)
 
 
 def loc_path(u):
-    path = urlparse(u).path.replace('/LetterLoom/', '')
-    if path in ('', '/') or path.endswith('/'):
+    path = urlparse(u).path
+    if path.startswith('/LetterLoom/'):
+        path = path[len('/LetterLoom/'):]
+    path = path.lstrip('/')
+    if path == '' or path.endswith('/'):
         path += 'index.html'
     return path
 

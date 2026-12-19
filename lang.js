@@ -18,7 +18,7 @@
 (function () {
   'use strict';
 
-  var BASE = 'https://burrell001-max.github.io/LetterLoom/';
+  var BASE = 'https://letterloom.work/';
   var LANGS = [
     { code: 'en', label: 'English' },
     { code: 'es', label: 'Español' },

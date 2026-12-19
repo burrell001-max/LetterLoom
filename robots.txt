@@ -1,10 +1,16 @@
 User-agent: *
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
+User-agent: msnbot
+Allow: /
+
 User-agent: AdsBot-Google
 Allow: /
 
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://burrell001-max.github.io/LetterLoom/sitemap.xml
+Sitemap: https://letterloom.work/sitemap.xml

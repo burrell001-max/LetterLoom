@@ -5,17 +5,17 @@ accept a single POST here instead of waiting for a recrawl.
 
 Setup (already done in the repo): a key file named <key>.txt sits next to the
 site's pages, holding the key itself. Browsers and crawlers can read it at
-https://burrell001-max.github.io/LetterLoom/<key>.txt
+https://letterloom.work/<key>.txt
 
 Usage
     python indexnow.py                   # every URL in sitemap.xml
     python indexnow.py about.html ...    # only the pages you changed
 
-GitHub Pages serves project sites from a sub-path, so the key is not at the
-host root (burrell001-max.github.io/<key>.txt). The keyLocation field below
-tells the engines where it actually is. If a particular engine rejects the
-sub-path, verify the host in Bing Webmaster Tools and use its URL submission
-API instead; the sitemap reference in robots.txt covers discovery either way.
+The custom domain serves the site from the host root, so the key file is at
+https://letterloom.work/<key>.txt and the keyLocation field below points there.
+Verify the host in Bing Webmaster Tools and use its URL submission API if an
+engine rejects the request; the sitemap reference in robots.txt covers
+discovery either way.
 """
 import glob
 import json
@@ -25,8 +25,8 @@ import sys
 import urllib.error
 import urllib.request
 
-BASE = 'https://burrell001-max.github.io/LetterLoom/'
-HOST = 'burrell001-max.github.io'
+BASE = 'https://letterloom.work/'
+HOST = 'letterloom.work'
 ENDPOINT = 'https://api.indexnow.org/indexnow'
 
 

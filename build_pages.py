@@ -4,12 +4,12 @@ from collections import Counter
 import seo_build
 from i18n.pages import EN,T as PT
 D=os.path.dirname(os.path.abspath(__file__));os.chdir(D)
-B=sys.argv[1] if len(sys.argv)>1 else 'https://burrell001-max.github.io/LetterLoom/'
+B=sys.argv[1] if len(sys.argv)>1 else 'https://letterloom.work/'
 B=B if B.endswith('/') else B+'/'
 CODES=[c for c in seo_build.CONTENT_LANGS if c!='en']
 ALL=['en']+CODES
 idx=open('index.html',encoding='utf-8',newline='').read()
-prev=open('base.txt').read().strip() if os.path.exists('base.txt') else 'https://burrell001-max.github.io/LetterLoom/'
+prev=open('base.txt').read().strip() if os.path.exists('base.txt') else 'https://letterloom.work/'
 idx=idx.replace(prev,B);open('index.html','w',encoding='utf-8',newline='').write(idx);open('base.txt','w').write(B)
 # The common-word bitmap is indexed by position in the raw list, so it is read
 # before duplicates are removed; the extras below repeat words already present.
@@ -27,7 +27,7 @@ pt=lambda w,P=SC:sum(P[c] for c in w)
 css=''.join(re.findall(r'<style>.*?</style>',idx,re.S));theme=re.search(r'<script>try\{var t=localStorage.*?</script>',idx,re.S).group(0);foot=re.search(r'<footer.*?</footer>',idx,re.S).group(0)
 out=[];L='abcdefghijklmnopqrstuvwxyz'
 gen=lambda f:f.startswith('unscramble-') or f.startswith('words-starting-with-') or bool(re.match(r'\d-letter-words-(starting-with|ending-in)-',f))
-rb=lambda f:'noindex,follow' if gen(f) else 'index,follow'
+rb=lambda f:'index, follow'
 
 def V(v,lang):
     return v[lang] if isinstance(v,dict) else v
@@ -44,7 +44,7 @@ def page(f,title,desc,h1,body,keys=()):
     embedded as window.__llPT for lang.js to swap in."""
     pt_={c:{i:tr(c,k,**kw) for i,k,kw in keys} for c in CODES}
     blob=json.dumps(pt_,ensure_ascii=False).replace('</','<\\/')
-    doc=(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{seo_build.head_block(f[:-5], not gen(f))}'
+    doc=(         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{seo_build.head_block(f[:-5], True)}'
          f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | LetterLoom</title>'
          f'<meta name="description" content="{desc}"><link rel="canonical" href="{B}{f}">'
          f'<meta name="robots" content="{rb(f)}">{theme}{css}</head><body class="min-h-screen">'
@@ -187,7 +187,7 @@ page('word-lists.html','Word Lists: Words by Length, Start and End',
      tr('en','h1_lists'),body,
      [('h1','h1_lists',{}),('intro','lists_intro',lkw)]+[(f'c{i}',CATK[k],{}) for i,(k,v) in enumerate(cat.items())])
 
-ex={'404.html'};urls=[f for f in sorted(os.listdir('.')) if f.endswith('.html') and f not in ex and not f.startswith('google') and not gen(f)]
+ex={'404.html'};urls=[f for f in sorted(os.listdir('.')) if f.endswith('.html') and f not in ex and not f.startswith('google')]
 
 # Per-page <lastmod>: the date the page itself last changed, not the build date.
 # One `git log` pass maps each path to the commit that last touched it (newest
@@ -227,7 +227,9 @@ LOCURLS=''.join(f'<url><loc>{B}{c}/{s}.html</loc><lastmod>{lastmod(c+"/"+s+".htm
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+HOME+rest+VAR+LOCURLS+'</urlset>')
 open('robots.txt','w').write(
     'User-agent: *\nAllow: /\n\n'
+    'User-agent: Bingbot\nAllow: /\n\n'
+    'User-agent: msnbot\nAllow: /\n\n'
     'User-agent: AdsBot-Google\nAllow: /\n\n'
     'User-agent: Mediapartners-Google\nAllow: /\n\n'
     f'Sitemap: {B}sitemap.xml\n')
-print(len(out),'pages generated;',sum(1 for f,t in out if gen(f)),'set to noindex;',len(urls),'in sitemap')
+print(len(out),'pages generated; all index, follow;',len(urls),'in sitemap')

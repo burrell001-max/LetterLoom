@@ -232,17 +232,17 @@ It adds, once per page and idempotently:
 - the footer trust nav: About, Contact, Privacy Policy, Cookie Policy,
   Terms of Use, Credits.
 
-`robots.txt` allows every crawler, and names `AdsBot-Google` and
-`Mediapartners-Google` explicitly so ad review is never blocked, then points at
-`sitemap.xml`. The sitemap lists the 40 indexable URLs (29 English pages and 11
-translated home pages) with `<lastmod>` and the full hreflang cluster for the
-homes. `<lastmod>` is the date of the last commit that touched each page; a page
-that is changed but not yet committed gets the build date. So a rebuild does not
+`robots.txt` allows every crawler, and names `Bingbot`, `msnbot`,
+`AdsBot-Google` and `Mediapartners-Google` explicitly so search and ad review
+are never blocked, then points at `sitemap.xml`. The sitemap lists every
+indexable English page, the 11 translated home pages and the localized info and
+guide pages, with `<lastmod>` and the full hreflang cluster for the homes.
+`<lastmod>` is the date of the last commit that touched each page; a page that
+is changed but not yet committed gets the build date. So a rebuild does not
 claim that every URL changed, and an edited page still looks fresh to crawlers.
 The per-page dates come from one `git log` pass in `build_pages.py`; without a
-git history it falls back to the file time. The 472 per-letter and per-word pages are `noindex, follow` on purpose:
-they stay reachable from the lists and keep the site free of near-duplicate
-pages in the index, but they do not compete with the hubs.
+git history it falls back to the file time. The 472 per-letter and per-word
+pages are `index, follow` and included in the sitemap.
 
 ### IndexNow (Bing, Yahoo, Yandex, Seznam, Naver)
 
@@ -257,10 +257,10 @@ in one request instead of waiting for a recrawl.
       python indexnow.py
       python indexnow.py about.html word-lists.html
 
-GitHub Pages serves this project from a sub-path, so the key is not at the host
-root. `indexnow.py` sends `keyLocation` for that reason. If an engine rejects
-the sub-path, verify the host in Bing Webmaster Tools and use its URL
-submission API; the sitemap reference in `robots.txt` still covers discovery.
+The custom domain `https://letterloom.work/` serves the site from the host root.
+`indexnow.py` sends `keyLocation` at that root. If an engine rejects the
+request, verify the host in Bing Webmaster Tools and use its URL submission API;
+the sitemap reference in `robots.txt` still covers discovery.
 
 ### Manual steps outside the repo
 
@@ -275,5 +275,5 @@ submission API; the sitemap reference in `robots.txt` still covers discovery.
 - AdSense: `ads.txt` is deployed at the site root. Confirm it reads
   `google.com, pub-5783852883880667, DIRECT, f08c47fec0942fa0`.
 - AdSense Policy Center: after the first crawl, review any "low value content"
-  or consent findings. The list pages are noindexed and carry no Google tag, so
-  a reviewer sees the hubs, the guides and the trust pages only.
+  or consent findings. The list pages are indexable and carry the Google tag
+like the rest of the site.

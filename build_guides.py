@@ -25,7 +25,7 @@ from itertools import combinations
 D = os.path.dirname(os.path.abspath(__file__))
 os.chdir(D)
 
-B = 'https://burrell001-max.github.io/LetterLoom/'
+B = 'https://letterloom.work/'
 TODAY = datetime.date.today()
 ISO = TODAY.isoformat()
 HUMAN = '%s %d, %d' % (TODAY.strftime('%B'), TODAY.day, TODAY.year)

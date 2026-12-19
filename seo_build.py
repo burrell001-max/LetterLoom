@@ -37,7 +37,7 @@ PUB = 'ca-pub-5783852883880667'
 ADSENSE_SRC = ('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                '?client=' + PUB)
 SITE = 'LetterLoom'
-OG_IMAGE = 'https://burrell001-max.github.io/LetterLoom/og-image.png'
+OG_IMAGE = 'https://letterloom.work/og-image.png'
 REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE',
            'IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS',
            'LI','NO','GB','CH']
@@ -168,7 +168,7 @@ def claim_problem(t):
         prev = s
     return None
 
-BASE = 'https://burrell001-max.github.io/LetterLoom/'
+BASE = 'https://letterloom.work/'
 
 # Languages in the header dropdown, in menu order. Every entry except English
 # has a static translated home page at /<code>/; inner pages stay English with
@@ -877,7 +877,7 @@ def collections_bad(rows):
         if r['noindex']:
             if r['ads'] or r['script'] or r['consent']:
                 probs.append('google tag on noindex page')
-        else:
+        elif r['file'] != '404.html':
             if r['ads'] != 1:
                 probs.append(f"adsense={r['ads']}")
             if r['script'] != 1:
