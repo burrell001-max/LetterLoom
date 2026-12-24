@@ -299,8 +299,6 @@ def head_block(page_id, ads=True):
     if ads:
         google = f"""<script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
-gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:[{regions}]}});
-gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});
 </script>
 <meta name="google-adsense-account" content="{PUB}">
 <script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>
