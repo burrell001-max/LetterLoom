@@ -68,7 +68,7 @@
         "h2": "Mesure d'audience"
       },
       {
-        "p": "LetterLoom n'utilise pas Google Analytics et ne charge pas Google Tag Manager. Nous utilisons GoatCounter, un service de mesure d'audience respectueux de la vie privée, pour compter les pages vues. GoatCounter ne dépose aucun cookie et ne collecte aucune donnée personnelle. Il ne conserve pas votre adresse IP, ne crée pas d'identifiant de suivi et ne vous suit pas sur d'autres sites. Il n'enregistre que des totaux anonymes, par exemple la page consultée et le pays d'origine. Ces chiffres ne nous permettent pas de vous identifier. Voir la [politique de confidentialité de GoatCounter](https://www.goatcounter.com/help/privacy) pour plus de détails."
+        "p": "LetterLoom charge Google Tag Manager (GTM-NHP7NT33) sur chaque page. Les balises Google de ce conteneur peuvent déposer des cookies de mesure d'audience. Nous utilisons GoatCounter, un service de mesure d'audience respectueux de la vie privée, pour compter les pages vues. GoatCounter ne dépose aucun cookie et ne collecte aucune donnée personnelle. Il ne conserve pas votre adresse IP, ne crée pas d'identifiant de suivi et ne vous suit pas sur d'autres sites. Il n'enregistre que des totaux anonymes, par exemple la page consultée et le pays d'origine. Ces chiffres ne nous permettent pas de vous identifier. Voir la [politique de confidentialité de GoatCounter](https://www.goatcounter.com/help/privacy) pour plus de détails."
       },
       {
         "h2": "Enfants"
@@ -180,7 +180,7 @@
         "h2": "Mesure d'audience"
       },
       {
-        "p": "LetterLoom ne charge ni Google Analytics ni Google Tag Manager, donc aucun cookie de mesure d'audience n'est déposé par ce site. Nous utilisons aussi GoatCounter pour compter les pages vues. GoatCounter ne dépose aucun cookie et ne collecte aucune donnée personnelle."
+        "p": "LetterLoom charge Google Tag Manager (GTM-NHP7NT33) sur chaque page. Les balises Google de ce conteneur peuvent déposer des cookies de mesure d'audience. Nous utilisons aussi GoatCounter pour compter les pages vues. GoatCounter ne dépose aucun cookie et ne collecte aucune donnée personnelle."
       },
       {
         "h2": "Modifications et contact"

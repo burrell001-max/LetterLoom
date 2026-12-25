@@ -311,13 +311,8 @@ def render(code, slug, d, C, T, loc, sheet):
                        '../' + c + '.html?lang=' + code, C[code]['foot'][i])
                     for i, c in enumerate([f[:-5] for f in FOOT_ORDER]))
     doc = (
-        '<!DOCTYPE html>\n<html lang="%s"%s><head><meta charset="utf-8">\n%s\n'
-        '<script>\nwindow.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n'
-        "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',"
-        "ad_personalization:'denied',analytics_storage:'denied',region:[%s]});\n"
-        "gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',"
-        "ad_personalization:'granted',analytics_storage:'granted'});\n"
-        '</script>\n%s'
+        '<!DOCTYPE html>\n<html lang="%s"%s><head>\n'
+        '<script src="/gfc-consent.js"></script><meta charset="utf-8">\n%s\n%s'
         "<script>window.__llLang='%s';try{localStorage.setItem('ll-lang','%s')}catch(e){}"
         "document.documentElement.setAttribute('data-page','%s');"
         "document.documentElement.setAttribute('data-lang','%s');</script>\n"
@@ -349,7 +344,7 @@ def render(code, slug, d, C, T, loc, sheet):
         '%s<p style="margin-top:.6rem">&copy; 2026 LetterLoom. %s</p></footer></div>\n'
         '</body></html>\n'
         % (lang, ' dir="%s"' % ('rtl' if code in RTL else 'ltr'), seo_build.GTM,
-           ','.join('"%s"' % r for r in seo_build.REGIONS), ADS, code, code, slug, code,
+           ADS, code, code, slug, code,
            html.escape(d['title']), html.escape(d['desc'], quote=True), canon,
            alternates(slug, loc), ICON, THEME,
            html.escape(d['title'], quote=True), html.escape(d['desc'], quote=True),

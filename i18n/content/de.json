@@ -68,7 +68,7 @@
         "h2": "Analyse"
       },
       {
-        "p": "LetterLoom verwendet kein Google Analytics und lädt keinen Google Tag Manager. Wir nutzen GoatCounter, einen datenschutzfreundlichen Analysedienst, um Seitenaufrufe zu zählen. GoatCounter setzt keine Cookies und erhebt keine personenbezogenen Daten. Der Dienst speichert Ihre IP-Adresse nicht, erstellt keinen Tracker und folgt Ihnen nicht auf andere Websites. Gespeichert werden nur anonyme Summen, etwa welche Seite aufgerufen wurde und aus welchem Land. Aus diesen Zahlen können wir Sie nicht erkennen. Einzelheiten finden Sie in der [Datenschutzerklärung von GoatCounter](https://www.goatcounter.com/help/privacy)."
+        "p": "LetterLoom lädt Google Tag Manager (GTM-NHP7NT33) auf jeder Seite. Die Google-Tags in diesem Container können Analyse-Cookies setzen. Wir nutzen GoatCounter, einen datenschutzfreundlichen Analysedienst, um Seitenaufrufe zu zählen. GoatCounter setzt keine Cookies und erhebt keine personenbezogenen Daten. Der Dienst speichert Ihre IP-Adresse nicht, erstellt keinen Tracker und folgt Ihnen nicht auf andere Websites. Gespeichert werden nur anonyme Summen, etwa welche Seite aufgerufen wurde und aus welchem Land. Aus diesen Zahlen können wir Sie nicht erkennen. Einzelheiten finden Sie in der [Datenschutzerklärung von GoatCounter](https://www.goatcounter.com/help/privacy)."
       },
       {
         "h2": "Kinder"
@@ -180,7 +180,7 @@
         "h2": "Analyse"
       },
       {
-        "p": "LetterLoom lädt weder Google Analytics noch Google Tag Manager, daher setzt diese Website keine Analyse-Cookies. Wir nutzen außerdem GoatCounter, um Seitenaufrufe zu zählen. GoatCounter setzt keine Cookies und erhebt keine personenbezogenen Daten."
+        "p": "LetterLoom lädt Google Tag Manager (GTM-NHP7NT33) auf jeder Seite. Die Google-Tags in diesem Container können Analyse-Cookies setzen. Wir nutzen außerdem GoatCounter, um Seitenaufrufe zu zählen. GoatCounter setzt keine Cookies und erhebt keine personenbezogenen Daten."
       },
       {
         "h2": "Änderungen und Kontakt"

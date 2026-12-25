@@ -68,7 +68,7 @@
         "h2": "Analisi"
       },
       {
-        "p": "LetterLoom non usa Google Analytics e non carica Google Tag Manager. Usiamo GoatCounter, un servizio di analisi rispettoso della privacy, per contare le visualizzazioni delle pagine. GoatCounter non imposta cookie e non raccoglie dati personali. Non conserva il tuo indirizzo IP, non crea un identificatore di tracciamento e non ti segue su altri siti. Salva solo totali anonimi, ad esempio quale pagina è stata vista e da quale paese. Con questi numeri non possiamo identificarti. Vedi la [informativa sulla privacy di GoatCounter](https://www.goatcounter.com/help/privacy) per i dettagli."
+        "p": "LetterLoom carica Google Tag Manager (GTM-NHP7NT33) su ogni pagina. I tag Google di quel contenitore possono impostare cookie analitici. Usiamo GoatCounter, un servizio di analisi rispettoso della privacy, per contare le visualizzazioni delle pagine. GoatCounter non imposta cookie e non raccoglie dati personali. Non conserva il tuo indirizzo IP, non crea un identificatore di tracciamento e non ti segue su altri siti. Salva solo totali anonimi, ad esempio quale pagina è stata vista e da quale paese. Con questi numeri non possiamo identificarti. Vedi la [informativa sulla privacy di GoatCounter](https://www.goatcounter.com/help/privacy) per i dettagli."
       },
       {
         "h2": "Minori"
@@ -180,7 +180,7 @@
         "h2": "Analisi"
       },
       {
-        "p": "LetterLoom non carica Google Analytics né Google Tag Manager, quindi questo sito non imposta cookie analitici. Usiamo anche GoatCounter per contare le visualizzazioni delle pagine. GoatCounter non imposta cookie e non raccoglie dati personali."
+        "p": "LetterLoom carica Google Tag Manager (GTM-NHP7NT33) su ogni pagina. I tag Google di quel contenitore possono impostare cookie analitici. Usiamo anche GoatCounter per contare le visualizzazioni delle pagine. GoatCounter non imposta cookie e non raccoglie dati personali."
       },
       {
         "h2": "Modifiche e contatti"
