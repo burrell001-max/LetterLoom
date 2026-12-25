@@ -60,6 +60,44 @@ THEME = ("<script>try{var t=localStorage.t;if(t=='d'||(!t&&matchMedia("
          "classList.add('dark')}catch(e){}</script>")
 FOOT_ORDER = ['guides.html', 'about.html', 'contact.html', 'word-lists.html',
               'credits.html', 'privacy.html', 'cookies.html', 'terms.html']
+# Each translated guide is a short summary of the longer English article. The
+# box at the top points the reader at the full guide, in the reader's own
+# language: (label, sentence, link text).
+FULL_GUIDE = {
+    'es': ('Resumen breve',
+           'Esta página es un resumen en español. La guía completa está en inglés:',
+           'Leer la guía completa en inglés'),
+    'fr': ('Résumé court',
+           'Cette page est un résumé en français. Le guide complet est en anglais :',
+           'Lire le guide complet en anglais'),
+    'de': ('Kurze Zusammenfassung',
+           'Diese Seite ist eine Zusammenfassung auf Deutsch. Der vollständige Ratgeber ist auf Englisch:',
+           'Den vollständigen Ratgeber auf Englisch lesen'),
+    'pt': ('Resumo curto',
+           'Esta página é um resumo em português. O guia completo está em inglês:',
+           'Ler o guia completo em inglês'),
+    'it': ('Riassunto breve',
+           'Questa pagina è un riassunto in italiano. La guida completa è in inglese:',
+           'Leggi la guida completa in inglese'),
+    'nl': ('Korte samenvatting',
+           'Deze pagina is een samenvatting in het Nederlands. De volledige gids is in het Engels:',
+           'Lees de volledige gids in het Engels'),
+    'zh': ('简短摘要',
+           '本页是中文摘要。完整指南为英文：',
+           '阅读完整的英文指南'),
+    'ja': ('短い要約',
+           'このページは日本語の要約です。完全なガイドは英語にあります：',
+           '英語の完全なガイドを読む'),
+    'ko': ('짧은 요약',
+           '이 페이지는 한국어 요약입니다. 전체 가이드는 영어로 있습니다:',
+           '영어로 된 전체 가이드 읽기'),
+    'hi': ('संक्षिप्त सारांश',
+           'यह पृष्ठ हिंदी में एक सारांश है। पूरा गाइड अंग्रेज़ी में है:',
+           'पूरा गाइड अंग्रेज़ी में पढ़ें'),
+    'ar': ('ملخص قصير',
+           'هذه الصفحة ملخص بالعربية. الدليل الكامل متوفر بالإنجليزية:',
+           'اقرأ الدليل الكامل بالإنجليزية'),
+}
 ADS = ('<meta name="google-adsense-account" content="%s">\n'
        '<script async src="%s" crossorigin="anonymous"></script>\n'
        % (seo_build.PUB, seo_build.ADSENSE_SRC))
@@ -305,6 +343,14 @@ def render(code, slug, d, C, T, loc, sheet):
         legal = ('<p class="mut" style="margin-top:.8rem;padding:.7rem .9rem;'
                  'border:1px solid var(--line);border-radius:10px">%s</p>'
                  % html.escape(d['legal']))
+    full = ''
+    if kind(slug) == 'guide' and code in FULL_GUIDE:
+        label, sentence, link = FULL_GUIDE[code]
+        full = ('<p class="mut" style="margin-top:.8rem;padding:.7rem .9rem;'
+                'border:1px solid var(--line);border-radius:10px">'
+                '<b>%s.</b> %s <a href="../%s.html">%s</a></p>'
+                % (html.escape(label), html.escape(sentence), slug,
+                   html.escape(link)))
     # Each footer link goes to the translated copy of *that* page when it exists.
     foot = ' '.join('<a href="%s">%s</a>'
                     % (c + '.html' if code in loc.get(c, []) else
@@ -339,7 +385,7 @@ def render(code, slug, d, C, T, loc, sheet):
         '%s\n%s\n<style>%s</style></head>\n'
         '<body>%s\n'
         '<p class="mut" style="margin-top:1.2rem">%s</p>'
-        '<h1>%s</h1>\n%s%s%s\n</main>\n'
+        '<h1>%s</h1>\n%s%s%s%s\n</main>\n'
         '<footer class="ft"><nav aria-label="%s">%s</nav>'
         '%s<p style="margin-top:.6rem">&copy; 2026 LetterLoom. %s</p></footer></div>\n'
         '</body></html>\n'
@@ -354,7 +400,7 @@ def render(code, slug, d, C, T, loc, sheet):
            seo_build.LANG_CSS + seo_build.DROPDOWN_JS, sheet,
            header, crumb, d['h1'],
            ('<p class="mut">%s</p>' % html.escape(d['updated'])) if d.get('updated') else '',
-           legal, relink(blocks(d, code, loc), code, loc),
+           legal, full, relink(blocks(d, code, loc), code, loc),
            html.escape(C[code]['nav']), foot,
            seo_build.social_row(canon, d['title'], C[code].get('share', 'Share')),
            T[code].get('foot', ''))

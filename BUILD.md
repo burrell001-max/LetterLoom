@@ -106,6 +106,7 @@ same way once its prose is in `i18n/content/<code>.json`.
   canonical, the hreflang cluster (English, every translated language and
   `x-default`), JSON-LD in that language, the AdSense block, and a switcher that
   points at the same page in each language where it exists.
+- A translated guide is a short summary of the English article. `render()` puts a box under the title, in the reader's language (`FULL_GUIDE` in `build_i18n_pages.py`), that names it as a summary and links to the full English guide.
 - `i18n/localized.json` is the manifest `{slug: [codes]}`. `seo_build.py` reads
   it to redirect a visitor whose stored language has a translation to it before
   paint, to point the English language menu at the translation, and to publish
