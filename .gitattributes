@@ -1,0 +1,11 @@
+* text=auto
+words.txt text eol=lf
+defs.txt text eol=lf
+uk.txt text eol=lf
+popular.txt text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.xml text eol=lf

@@ -9,8 +9,8 @@ It is idempotent: the block it inserts is wrapped in markers and replaced on
 every run, so re-running never duplicates tags.
 
 What it does to every .html file
-  1. Consent Mode defaults (denied for the EEA/UK/CH region list, then a
-     global granted default) BEFORE any Google script.
+  1. Consent Mode defaults live in gfc-consent.js, which every page loads
+     before any Google script; the audit checks that it is present once.
   2. On pages meant to be indexed, <meta name="google-adsense-account"> plus
      the AdSense loader, exactly once. Pages marked noindex get no Google tag
      at all: they are not worth a place in search, so they are not worth an ad.
@@ -664,6 +664,14 @@ def process(path):
     pid = page_id_for(path)
     t = strip_head_block(t)
 
+    # Google-certified consent loader: first script in the head, before any
+    # Google tag. Added once, so a template that omits it is still safe.
+    if 'src="/gfc-consent.js"' not in t:
+        cm = CHARSET_RE.search(t)
+        if cm:
+            t = (t[:cm.start()] + '<script src="/gfc-consent.js"></script>'
+                 + t[cm.start():])
+
     # retired custom consent banner
     t = re.sub(r'<script\s+src=["\']consent\.js["\'][^>]*>\s*</script>\s*', '', t)
     t = re.sub(r'<button[^>]*id=["\']cc-reopen["\'][^>]*>.*?</button>', '', t, flags=re.S)
@@ -756,7 +764,7 @@ def audit():
                                        if ROBOTS_RE.search(t) else '')),
             ads=t.count('google-adsense-account'),
             script=t.count('pagead2.googlesyndication.com'),
-            consent=t.count("gtag('consent'"),
+            consent=t.count('src="/gfc-consent.js"'),
             canon=bool(CANON_RE.search(t)),
             og=t.count('og:title'),
             schemas=t.count('application/ld+json'),
@@ -853,6 +861,9 @@ def main():
         rows = audit()
         bad = collections_bad(rows)
         loc_n, loc_bad = audit_localized()
+        gfc = open('gfc-consent.js', encoding='utf-8').read() if os.path.exists('gfc-consent.js') else ''
+        if gfc.count("gtag('consent', 'default'") != 2:
+            bad.append('gfc-consent.js: expected two consent defaults')
         for r in bad + loc_bad:
             print(r)
         print(f'\n{len(rows) + loc_n} pages ({loc_n} localized); '
@@ -873,15 +884,15 @@ def collections_bad(rows):
     for r in rows:
         probs = []
         if r['noindex']:
-            if r['ads'] or r['script'] or r['consent']:
+            if r['ads'] or r['script']:
                 probs.append('google tag on noindex page')
         elif r['file'] != '404.html':
             if r['ads'] != 1:
                 probs.append(f"adsense={r['ads']}")
             if r['script'] != 1:
                 probs.append(f"adsScript={r['script']}")
-            if r['consent'] != 2:
-                probs.append(f"consent={r['consent']}")
+            if r['consent'] != 1:
+                probs.append(f"gfcConsent={r['consent']}")
         if r['file'] != '404.html' and not r['canon']:
             probs.append('no canonical')
         if r['file'] != '404.html' and r['og'] != 1:

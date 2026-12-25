@@ -36,15 +36,15 @@ VOWELS = set('aeiou')
 
 # ---------------------------------------------------------------- word data
 # Same common-word bitmap build_pages.py uses for the "everyday words" lists.
-WORDS = [w for w in open('words.txt', encoding='utf-8').read().split('\n') if w]
+WORDS = [w for w in open('words.txt', encoding='utf-8').read().replace('\r', '').split('\n') if w]
 WSET = set(WORDS)
-RAW = open('words.txt', encoding='utf-8').read().split('\n') + [
+RAW = open('words.txt', encoding='utf-8').read().replace('\r', '').split('\n') + [
     'qi', 'za', 'ki', 'zo', 'fe', 'gi', 'ok', 'ew', 'da', 'po', 'te',
     'qis', 'zas', 'kis', 'zos', 'gis']
 BM = base64.b64decode(open('common.b64').read().strip())
 COM = {w for i, w in enumerate(RAW)
        if i >> 3 < len(BM) and BM[i >> 3] >> (i & 7) & 1}
-POP = {w for w in open('popular.txt', encoding='utf-8').read().split('\n') if w}
+POP = {w for w in open('popular.txt', encoding='utf-8').read().replace('\r', '').split('\n') if w}
 
 
 def _mk(spec):
@@ -225,7 +225,7 @@ def render(a):
             ' and <a href="%s">%s</a>.</p>' % a['related'][-1]
             if len(a['related']) > 1 else
             '<p>Related: <a href="%s">%s</a>.</p>' % a['related'][0])
-    doc = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n'
+    doc = ('<!DOCTYPE html>\n<html lang="en"><head><script src="/gfc-consent.js"></script><meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
            '<title>%s | LetterLoom</title>\n'
            '<meta name="description" content="%s">\n'
@@ -245,7 +245,8 @@ def render(a):
            '<p class="lead">%s</p>%s%s'
            '<p><a class="cta" href="%s">%s</a></p></main>%s</div>%s</body></html>\n'
            % (a['title'], a['desc'], canon, ICON, THEME, ld, CSS, a['crumb'],
-              a['h1'], HUMAN, a['lead'], a['body'], faq_html + related,
+              a['h1'], HUMAN, a['lead'], a['body'] + EXPAND.get(a['slug'], ''),
+              faq_html + related,
               a['cta'][0], a['cta'][1], FOOT, SW))
     with open(a['slug'], 'w', encoding='utf-8', newline='') as f:
         f.write(doc)
@@ -1310,6 +1311,140 @@ ARTICLES.append(dict(
              ('scrabble-strategy-guide.html', 'the strategy guide')],
     cta=('tile-bag.html', 'Open the tile bag tracker'),
 ))
+
+
+# Longer, standalone sections appended to each guide. The prose is hand-written;
+# keeping it in one map makes the additions easy to review without touching the
+# existing articles.
+EXPAND = {
+    'best-wordle-starting-words.html': '''
+<h2>Five different letters, or a repeated letter?</h2>
+<p>Every letter in a Wordle score is either right, in the wrong place, or absent. That means a guess with five different letters can return up to five separate pieces of information. A guess with a repeated letter returns fewer, because the second copy of a letter cannot tell you anything new about that letter. This is why the top of the table is full of words like CRANE, SLATE and TRACE rather than words with a friendly double letter.</p>
+<p>There is one exception worth knowing. Early in a game a repeated letter can confirm a count: if you guess EERIE and get one yellow E, you know the answer has exactly one E, not two. That is useful, but it costs you a whole guess to learn a fact that a single-letter guess would have shown you anyway. Save repeated-letter guesses for when you already suspect the answer has a pair.</p>
+<h2>Changing your second guess to fit the answer</h2>
+<p>The best opener is not the best second word. After the first guess, the remaining answers share most of their letters, so the second guess should test the letters that are still common among those answers and avoid the ones you have already ruled out. The solver does this automatically: it counts how often each unused letter appears in the remaining matches and ranks the candidates by that total.</p>
+<p>A practical sequence helps. Suppose CRANE returns a yellow R and a grey N. Your next guess should move R to a new position and test two or three fresh, common letters. Words such as TROPE, TRIED or ROAST do that well. If CRANE returns only grey letters, you have learned that none of C, R, A, N or E is in the answer; the remaining pool is much smaller, and a word built from O, I, S, T and L will usually leave only a handful of possibilities.</p>
+<h2>When to stop optimising</h2>
+<p>After three guesses most players are choosing between a small number of words, and a clever guess that tests more letters is not always better than simply trying to win. If the solver shows two or three likely answers, guessing one of them directly is often right: getting it wrong still rules out the other candidates, and getting it right ends the game. Use the ranked list as a shortlist, not as a script, and keep an eye on the number of guesses you have left.</p>
+''',
+    'bingo-stems.html': '''
+<h2>Building a stem routine that sticks</h2>
+<p>You do not need to memorise every bingo for every stem. Start with one stem a week and learn the four or five bingos it makes most often. Write the stem at the top of a page, list the letters A to Z down the side, and try to complete a seven-letter word for each one before you look at the answer. The ones you miss are the ones to review the next day. Ten minutes of this on three days beats an hour of reading a list once.</p>
+<p>A good first week is SATIRE, RETINA and SATINE, because together they cover a large share of the common seven-letter words you will actually draw. In the second week add STAINER, SENORI and TISANE. Say each word out loud as you write it; the sound helps you recall it at the board, when you have only a minute to decide.</p>
+<h2>Stems in Words With Friends and other tile games</h2>
+<p>The idea of a stem travels to any game that gives a bonus for using a whole rack. Words With Friends uses its own dictionary, so a few of the bingos listed here will be rejected and a few local spellings will be accepted. The shape of the task is the same: six letters, one gap, several possible words. Wordfeud works the same way, with a 40-point rack bonus and its own list. Check a doubtful bingo in the game's own checker before you rely on it, or in our <a href="word-checker.html">word checker</a> for the list this site uses.</p>
+<h2>When the stem is not on your rack</h2>
+<p>Most racks are not one letter away from a bingo, and that is fine. A near-stem still tells you which letter would complete it, and that letter is the one to keep if you have it. If your rack is SATIRE plus a K, you do not have a bingo, but you do know that drawing one of the completing letters next turn creates a threat. Plan a small score that keeps the stem intact rather than breaking it up for a few extra points.</p>
+<p>To test any seven-letter rack, type it into the <a href="bingo-finder.html">bingo finder</a> and read the eight-letter section: it lists the letters already on the board that would complete a bingo through your rack. The <a href="scrabble-strategy-guide.html">strategy guide</a> covers the rest of the turn.</p>
+''',
+    'boggle-strategy.html': '''
+<h2>Set the board up so it reads in chunks</h2>
+<p>Before the timer starts, copy the board carefully and check it twice. A single misread letter costs you every word that depends on that square. Then draw a light line between the second and third rows and columns, or simply rest a pencil along the middle. Four small 2x2 squares are much easier to scan than one sixteen-square block, and most of the short words hide inside one of those quarters.</p>
+<p>Give each quarter a quick pass in a fixed order: top left, top right, bottom left, bottom right. Within each one, read the letters aloud in a different direction from last round. Saying them aloud slows you down just enough to stop your eye skipping over a vowel that is hiding between two consonants.</p>
+<h2>Qu, blanks and unusual boards</h2>
+<p>Some Boggle sets print QU on a single face. The solver expects one letter per square, so enter Q and U in the two touching squares the word uses, or type the Q square as Q and place the U in the neighbour that completes the word. The same approach works for tiles printed with a two-letter combination in other languages.</p>
+<p>If your version has a blank face, decide before you start what letter you want it to be and keep that choice for the round. Changing it halfway through makes the list impossible to compare. Very large boards, such as 5x5 variants, do not fit this tool's sixteen boxes; use the standard 4x4 grid here, or enter the corner of the board that holds the words you care about. For a list of the shortest words worth hunting first, see our <a href="two-letter-words.html">two-letter word list</a>.</p>
+''',
+    'how-to-unscramble-letters.html': '''
+<h2>Longer racks and harder puzzles</h2>
+<p>Once a rack has more than seven letters, the number of possible combinations grows quickly and brute force stops working. Change the method instead of trying harder. Split the letters into two groups of roughly equal size, often one group of vowels plus common consonants and one group of rarer letters, and look for words inside each group separately. A six-letter word made from a seven-letter rack is usually two short words glued together, so solving the halves first gives you material to build with.</p>
+<p>When a puzzle gives you a long line of letters, cover the line with a finger and reveal three letters at a time. Your eye is much better at spotting a word in a short chunk than in a wall of letters. Write down every word you see, even the obvious ones; having a partial list on paper frees your memory to look for longer answers instead of holding on to what you already found.</p>
+<h2>Unscrambling when the clock is running</h2>
+<p>Timed rounds reward a fixed routine. Spend the first third of the time on short words and common endings, the middle third on words built from the letters you have already used, and the last third checking that you have not missed a plural or a different vowel combination. Do not chase a single long word and ignore the short ones; in most word games the short words are the reliable points, and the long word appears while you work through them.</p>
+<p>If you are stuck for more than a minute, change something physical. Sort the tiles by value, stack them by vowel, or turn the page upside down. A fresh view breaks the pattern your brain has locked onto. The <a href="how-to-solve-anagrams.html">anagram guide</a> covers letter-set recognition, and the <a href="./">word unscrambler</a> lists everything your letters can make when you want to check your work.</p>
+''',
+    'scrabble-blank-tile-strategy.html': '''
+<h2>Two blanks on one rack</h2>
+<p>Drawing both blanks together happens rarely but changes the game completely. With two blanks you can make a seven-letter word out of almost any five letters, and the bonus is the same 50 points. Do not treat the pair as a reason to hold out for a huge play when a steady 30-point word is available: two blanks on your rack are two blanks your opponent cannot draw, which is already an advantage. Play one blank when it improves the turn and keep the other for the endgame.</p>
+<p>If the board is crowded, two blanks let you place a word that opens several premium squares for you next turn. Look for a play that uses one blank on an awkward letter and leaves the second blank in your hand. That keeps your flexibility while still cashing in part of the value.</p>
+<h2>How a blank behaves in the endgame</h2>
+<p>At the end of the game the blank is worth nothing on the board but everything in the hand. If you can go out with a blank, you do not lose its face value from your remaining tiles, and you force your opponent to keep whatever is left. Count the tiles first, then decide whether to spend the blank now or hold it to make the final out play. A blank in the last two draws is often the difference between going out and giving the game away.</p>
+<p>When you record a score or check a play, remember that the blank counts as the letter it represents for the word's shape but as zero for points, and it never doubles or triples under a letter square. The <a href="scrabble-score-calculator.html">score calculator</a> lets you set a tile to the blank's value, and the <a href="scrabble-scoring-mistakes.html">scoring mistakes guide</a> lists the common blank errors.</p>
+''',
+    'scrabble-hooks.html': '''
+<h2>Hooks worth learning by heart</h2>
+<p>You cannot memorise every hook, but a small set covers most situations. Learn the front hooks on the common two-letter words first: A-, B-, F-, H-, K-, M-, P-, W- and Y- hooks turn many of them into three-letter words, and an S turns almost any allowed noun into a plural. Then learn the back hooks that take an S on the words you see most often in play, such as CAT, DOG, HAT, PIN and TAP.</p>
+<p>Next, pick one three-letter word each week and list its hooks. Small words with many extensions pay the most: ATE, ONE, EAR, ORE, ARE, TEN and TIN each turn into a family of longer words. Write them on a card and test yourself before your next game. A player who knows ten hooked families well will outscore one who half-remembers a hundred lists.</p>
+<h2>Hooks when the board is tight</h2>
+<p>Late in the game, when most premium squares are covered, hooks are the main way to score. A hook that also lands on a double or triple letter square can turn a two-letter word into a decent turn. Look for a word on the board whose last letter can take an S or an R on the square you want, then check whether the new word is in the dictionary. The <a href="word-checker.html">word checker</a> shows every front and back hook for a word in one view.</p>
+<p>Hooks also matter on defence. Before you play a word, look at the squares it opens at each end. If it leaves an S hook on a triple word square, your opponent will find it. Sometimes adding an S yourself or choosing a different word shape closes the board and keeps the lead. The <a href="scrabble-strategy-guide.html">strategy guide</a> explains how hooks fit into the rest of the game, and the <a href="two-letter-words.html">two-letter word list</a> is the place to start learning them.</p>
+''',
+    'scrabble-scoring-mistakes.html': '''
+<h2>Keeping score without losing track</h2>
+<p>Most disputes are not about the rules but about a total that was added twice or missed entirely. Get into the habit of writing each turn on paper in a column, with the letter total, the word multiplier and the bingo separately, then adding them in one step. If you are playing online the game keeps score for you, but writing the breakdown anyway helps you check a close game and learn from your own plays.</p>
+<p>When a play forms two or more words, list every word it touches before you add the score. A play that crosses two existing words is easy to undercount, because only the word you meant to make is obvious. The extra words use the same tiles and the same premium squares, so each one is scored in full.</p>
+<h2>Checking a score with the calculator</h2>
+<p>Our <a href="scrabble-score-calculator.html">score calculator</a> applies the rules in the right order for you: letter bonuses on the tile, then the word bonus, then the seven-tile bonus. Tap each tile to cycle it between no bonus, double letter and triple letter, choose the word bonus and tick the bingo box if you used all seven tiles. The breakdown table underneath shows each letter and the total, which is useful when you want to explain a score to the other player.</p>
+<p>Remember that the calculator covers one play as a line of letters. Cross-words that share the same tiles still have to be scored separately and added. The <a href="scrabble-tile-values-explained.html">tile value guide</a> shows where every number comes from, and the <a href="scrabble-vs-words-with-friends.html">game comparison</a> explains why the same word can be worth more in one game than another.</p>
+''',
+    'scrabble-strategy-guide.html': '''
+<h2>Opening moves and the first ten turns</h2>
+<p>The opening is about information and position, not about scoring the most points on the first turn. A play that uses common letters, keeps a vowel and avoids leaving a high-value square open is usually better than a flashy word that leaves you with four consonants and a Q. Try to put your first word slightly off-centre so the premium squares around it stay available to you as well as to your opponent.</p>
+<p>In the first ten turns, aim for three things: keep your rack close to three vowels and four consonants, learn which letters are already gone, and avoid opening a line to a triple word square. A steady stream of 20- to 35-point turns builds a lead without giving your opponent the big play. The player who wins is often the one who made fewer mistakes, not the one who found the most spectacular word.</p>
+<h2>Reading the board before you play</h2>
+<p>Before each turn, spend ten seconds looking at the board as a whole. Find the open premium squares and the lines that feed them. Find the hooks already sitting on the board. Then look at your rack and ask which word does the most with both. This pause is the difference between a play that scores points and a play that also sets up the next turn.</p>
+<p>It also helps to notice what your opponent is collecting. If they keep playing words with R, E and S, they may be building toward a bingo. A small defensive play that blocks the obvious square can be worth more than the points it scores. The <a href="scrabble-hooks.html">hooks guide</a>, the <a href="bingo-stems.html">bingo stems guide</a> and the <a href="tile-bag-probability.html">tile bag guide</a> each cover one part of this in more depth. When you want to test a rack, the <a href="./">unscrambler</a> shows every word it can make.</p>
+''',
+    'scrabble-tile-values-explained.html': '''
+<h2>Why a blank is the most valuable tile</h2>
+<p>A blank scores zero, so it never appears at the top of a points table, and yet almost every experienced player would rather draw a blank than a Z. The reason is flexibility: a blank turns a stuck rack into a seven-letter word, and seven letters mean the 50-point bonus. Treat its value as the bonus it unlocks, not the zero printed on it. Our <a href="scrabble-blank-tile-strategy.html">blank tile guide</a> covers when to spend it and when to hold.</p>
+<h2>Memory aids for the value table</h2>
+<p>Most tiles fall into four groups. The one-point group is the nine common letters, A, E, I, L, N, O, R, S, T, plus U. The two-point group is D and G. The three-point group is B, C, M and P. The four-point group is F, H, V, W and Y. Above those sit K at 5, J and X at 8, and Q and Z at 10. Remember the groups and you can rebuild the table in your head. The <a href="scrabble-vs-words-with-friends.html">Words With Friends comparison</a> lists the handful of values that differ in that game.</p>
+<h2>What the bag says about the values</h2>
+<p>High-value letters are rare for a reason: there are only one each of J, K, Q, X and Z, and two each of B, C, F, H, M, P, V, W and Y. Four S tiles, twelve E tiles and nine each of A and I keep the game moving. When you see a J or a Z on the board, you know it is gone for the rest of the game. That matters more than its points, because it tells you which hooks and comebacks are no longer possible. Use the <a href="tile-bag.html">tile bag tracker</a> to keep the counts straight.</p>
+''',
+    'spelling-bee-pangrams.html': '''
+<h2>Pangram patterns that come up again and again</h2>
+<p>Most pangrams look alike underneath. They use one of the seven letters twice and the others once, which makes eight or nine letters in total. The repeated letter is usually a vowel or a common consonant such as T, N or R, never a rare letter such as J or Q. Look for words with a familiar prefix or suffix built from the hive letters: -ING, -TION, -ER, -ED, RE-, UN- and PRO- are common ways to stretch a seven-letter set into a pangram.</p>
+<p>Another pattern is a word that is already a common shorter word with one extra letter inserted. If the hive makes TRAIN, adding an E and an S suggests RETAINS, and adding an L suggests RATLINE. Work from the longest word you can already see and ask which single letter would turn it into a word that uses all seven. The <a href="spelling-bee-solver.html">Spelling Bee solver</a> lists the pangrams separately for every set you enter.</p>
+<h2>When there is more than one pangram</h2>
+<p>Some hives have two or three pangrams, and finding one does not mean you have found them all. Once you spot a pangram, note which letter is repeated and which letter is missing from your shorter words, then look for a different word shape with the same letters. Changing the ending is the quickest route: if one pangram is a plural or an -ED word, try an -ING or -ER form of the same root.</p>
+<h2>Practising pangram spotting</h2>
+<p>Before each game, write a familiar pangram family on paper, such as RETAINS, ANESTRI and RETSINA, and say which hive letters they belong to. Then try a new set of seven letters from the paper or from the puzzle page and give yourself two minutes to find the pangram without the solver. The solver is there to check your answer and show what you missed, not to think for you. The <a href="word-list-explained.html">word list guide</a> explains why a rare word may be missing from one game's list and present in another.</p>
+''',
+    'tile-bag-probability.html': '''
+<h2>Two worked examples you can do at the table</h2>
+<p>Suppose 30 tiles remain, including all four S tiles, two blanks and nine vowels. The chance of drawing an S is 4 in 30, about 13%. The chance of drawing a blank is 2 in 30, about 7%. The chance of drawing either is 6 in 30, or 20%. If your opponent plays a word showing three of the S tiles, the chance of drawing an S falls to 1 in 27 from the next draw, under 4%. Numbers like these are easy enough to estimate without a calculator once you have practised a few.</p>
+<p>The second example is the endgame decision. With 10 tiles left and a rack worth 12 points against a mixed leave, going out now is often better than exchanging, because the exchange lets your opponent control the last draws. When the bag is full, the opposite is usually true: a bad rack has plenty of time to improve. The <a href="tile-bag.html">tile bag tracker</a> does the subtraction and the percentages for you as you tap the tiles you can see.</p>
+<h2>Keeping a simple count during play</h2>
+<p>You do not need to track all 100 tiles to gain an edge. Track four things: how many S tiles are left, how many blanks are left, whether any vowels are exhausted, and whether a J, Q, X or Z is still unseen. These four facts answer most of the tactical questions that come up in the middle game. When the game is close, start tracking the total instead: subtract the tiles on the board from 100 and compare that with the number left on both racks.</p>
+<p>The most common error is counting the board but forgetting the tiles on your own rack and in your opponent's. Every tile you can see has left the bag, wherever it is. The <a href="letter-counter.html">letter counter</a> is a quick way to count your own rack, and the <a href="scrabble-strategy-guide.html">strategy guide</a> explains how the counts change the rest of your decisions.</p>
+''',
+    'two-letter-words-by-game.html': '''
+<h2>Learning them in small groups</h2>
+<p>Do not try to memorise the whole list in one sitting. Split it into groups of about twenty and test yourself on one group a day. Sort them by the hook they take, or by the vowel they use, or alphabetically by the second letter. Write each one in a sentence of your own so it means something; a list of letters is easy to forget, a phrase with the word in it stays.</p>
+<p>Once a group feels familiar, play a few practice turns that use only two-letter words. The aim is to see the small plays on a real board, not just to recall them on paper. The <a href="word-checker.html">word checker</a> will confirm hooks and points for any word you are unsure of, and the <a href="scrabble-hooks.html">hooks guide</a> shows which two-letter words extend into three-letter words most often.</p>
+<h2>Two-letter words in other tile games</h2>
+<p>Wordfeud and Words With Friends each accept their own list, and both are closer to each other than to the ENABLE list this site uses. Wordscapes, Word Cookies and similar puzzle games usually ignore two-letter words altogether, because their grids start at three letters. Our <a href="wordfeud-tile-values.html">Wordfeud guide</a> and <a href="scrabble-vs-words-with-friends.html">Scrabble vs Words With Friends</a> comparison explain the differences, and the <a href="wordscapes-tips.html">Wordscapes tips</a> cover the games where short words start at three.</p>
+''',
+    'wordle-letter-frequency.html': '''
+<h2>Repeated letters change the arithmetic</h2>
+<p>The tables above count how often a letter appears at least once in a word, not how many copies of it you will see. A word with two Es still counts as one E for most of these figures. That matters when you are choosing between a guess with five different letters and one with a repeat. Five different letters test more of the alphabet in a single turn, so they usually narrow the list faster. A repeat is worth guessing only when you already suspect the answer has a pair of that letter.</p>
+<h2>Updating your list after each guess</h2>
+<p>Frequency is a starting point, not a rule. After each guess, the useful question is not which letter is common overall but which letter is common among the words that still fit. When you enter green and yellow clues into our <a href="wordle-solver.html">Wordle solver</a>, it recalculates the frequency from the remaining matches and ranks the best guesses for the exact position you are in. That is why the best second word often looks different from the best opener.</p>
+<h2>Frequency in Hard mode</h2>
+<p>In Hard mode you must reuse every green and yellow letter you have found, so a guess that tests five brand-new letters is often impossible. Frequency still helps, but now you are looking for words that use your confirmed letters in new positions alongside one or two fresh ones. This makes common endings and common vowel patterns more valuable than raw letter counts. If you are stuck, list the remaining words first and then choose the one that is closest to them in shape, rather than the one with the highest score.</p>
+<p>The <a href="best-wordle-starting-words.html">best starting words guide</a> ranks openers from the same data, and the <a href="how-to-solve-anagrams.html">anagram guide</a> helps with letter rearrangement when a guess looks almost right.</p>
+''',
+    'words-with-no-vowels.html': '''
+<h2>Which vowel-free words are worth memorising</h2>
+<p>You do not need the whole list. Learn the short ones that turn up in ordinary games first: BY, MY, SHY, TRY, FLY, DRY, SKY, WHY, GYM, RHYTHM, NYMPH and CRYPT. Then add the ones with a Y that extend into longer words, such as MYTH, Hymn and SYNC. The technical words without a Y, such as CRWTH, CWM and NTH, are useful in rare situations but are not worth your first hour of study.</p>
+<p>A good habit is to look at the two-letter and three-letter vowel-free words as hooks rather than as plays in their own right. Adding a Y to a word already on the board can turn a dead rack into a scoring turn, and many of the plurals simply add S. The <a href="word-checker.html">word checker</a> shows the front and back hooks for any of them, and the <a href="scrabble-hooks.html">hooks guide</a> explains how to use them next to existing tiles.</p>
+<h2>Why they are useful in puzzles and crosswords</h2>
+<p>Anagram puzzles and crossword clues often use a vowel-free word as the awkward answer, because the letters look impossible until you see them. If a rack seems to contain no vowels, do not assume it is an error: check for Y and treat it as a vowel. A set such as RHYTHM or NYMPHS can look like noise on the tiles and turn into a high-scoring play once the Y is in the right place. The <a href="./">unscrambler</a> handles these sets the same way as any other, so enter the letters as they are and look at the longer results first.</p>
+<h2>Are they accepted everywhere?</h2>
+<p>Words With Friends and Scrabble both accept the ordinary Y-words, and their official dictionaries contain most of the technical ones too. The exact list changes with each dictionary edition, and puzzle games such as Wordscapes use a smaller curated list. When a vowel-free word is rejected in your game, it is usually a difference in the game's list rather than a spelling error. Our <a href="word-list-explained.html">word list guide</a> explains which list this site uses.</p>
+''',
+    'word-ladder-guide.html': '''
+<h2>Ladders with longer words</h2>
+<p>Four-letter ladders are the classic version, but the same rules work at three, five and six letters. Three-letter ladders are quick and a good way to learn the shape of the dictionary, because almost every step changes one vowel or one final consonant. Five- and six-letter ladders take longer to search by hand but are more satisfying to solve, and they are much closer to the words you play in Scrabble and Words With Friends.</p>
+<p>At any length, start by comparing the first and last word position by position. The number of positions that differ is the minimum number of moves, because only one letter can change per rung. If COLD and WARM differ in all four positions, no ladder can be shorter than four moves. A ladder that matches that minimum is called optimal; a ladder that takes five moves is still a valid answer, but there may be a shorter one. Our <a href="word-ladder.html">word ladder finder</a> always returns a shortest path and tells you how many moves it used.</p>
+<h2>Checking a rung by hand</h2>
+<p>When you are solving on paper, it is easy to accept a word that is not actually in the dictionary. Check each rung with a word that you are sure is valid, or look it up in the <a href="word-checker.html">word checker</a>. A single invented word breaks the whole chain. It also helps to write each rung as a column so the changed letter lines up; seeing the pattern vertically makes it obvious when two letters moved at once.</p>
+<h2>Why ladders are a good warm-up</h2>
+<p>Word ladders train exactly the skill a tile player needs: hold the other letters steady and change one thing. In a game that is the same as hooking a letter onto a word already on the board, or swapping one vowel to turn a low play into a high one. A five-minute ladder before a game wakes up that habit. For the shortest rungs, see our <a href="two-letter-words.html">two-letter word list</a>, and for hooks on longer words see the <a href="scrabble-hooks.html">hooks guide</a>.</p>
+''',
+}
 
 
 def main():

@@ -13,7 +13,7 @@ prev=open('base.txt').read().strip() if os.path.exists('base.txt') else 'https:/
 idx=idx.replace(prev,B);open('index.html','w',encoding='utf-8',newline='').write(idx);open('base.txt','w').write(B)
 # The common-word bitmap is indexed by position in the raw list, so it is read
 # before duplicates are removed; the extras below repeat words already present.
-W0=open('words.txt').read().split('\n')+['qi','za','ki','zo','fe','gi','ok','ew','da','po','te','qis','zas','kis','zos','gis'];bm=base64.b64decode(open('common.b64').read().strip())
+W0=open('words.txt').read().replace('\r','').split('\n')+['qi','za','ki','zo','fe','gi','ok','ew','da','po','te','qis','zas','kis','zos','gis'];bm=base64.b64decode(open('common.b64').read().strip())
 com={w for i,w in enumerate(W0) if i>>3<len(bm) and bm[i>>3]>>(i&7)&1}
 W=list(dict.fromkeys(w for w in W0 if w))
 def mk(s):
@@ -44,7 +44,7 @@ def page(f,title,desc,h1,body,keys=()):
     embedded as window.__llPT for lang.js to swap in."""
     pt_={c:{i:tr(c,k,**kw) for i,k,kw in keys} for c in CODES}
     blob=json.dumps(pt_,ensure_ascii=False).replace('</','<\\/')
-    doc=(         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{seo_build.head_block(f[:-5], True)}'
+    doc=(         f'<!DOCTYPE html><html lang="en"><head><script src="/gfc-consent.js"></script><meta charset="utf-8">{seo_build.head_block(f[:-5], True)}'
          f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | LetterLoom</title>'
          f'<meta name="description" content="{desc}"><link rel="canonical" href="{B}{f}">'
          f'<meta name="robots" content="{rb(f)}">{theme}{css}</head><body class="min-h-screen">'
@@ -153,7 +153,7 @@ for c in L:
           ('related','related_words',rkw),('tool','tool',{})]+gk)
 
 M=[(sum(1<<(ord(x)-97) for x in set(w)),len(w),w) for w in W]
-pop=[w for w in open('popular.txt').read().split('\n') if w];seen=set();pw=[]
+pop=[w for w in open('popular.txt').read().replace('\r','').split('\n') if w];seen=set();pw=[]
 for w in pop:
     s=''.join(sorted(w))
     if s not in seen:seen.add(s);pw.append(w)
