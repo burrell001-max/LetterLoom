@@ -356,6 +356,8 @@ def render(code, slug, d, C, T, loc, sheet):
                     % (c + '.html' if code in loc.get(c, []) else
                        '../' + c + '.html?lang=' + code, C[code]['foot'][i])
                     for i, c in enumerate([f[:-5] for f in FOOT_ORDER]))
+    author_meta = ('<meta name="author" content="Kent Williams">\n'
+                   if kind(slug) == 'guide' else '')
     doc = (
         '<!DOCTYPE html>\n<html lang="%s"%s><head>\n'
         '<script src="/gfc-consent.js"></script><meta charset="utf-8">\n%s\n%s'
@@ -364,7 +366,7 @@ def render(code, slug, d, C, T, loc, sheet):
         "document.documentElement.setAttribute('data-lang','%s');</script>\n"
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
         '<title>%s</title>\n'
-        '<meta name="description" content="%s">\n'
+        '<meta name="description" content="%s">\n%s'
         '<link rel="canonical" href="%s">\n%s'
         '<meta name="robots" content="index,follow">\n'
         '<link rel="manifest" href="../manifest.webmanifest">\n'
@@ -391,7 +393,8 @@ def render(code, slug, d, C, T, loc, sheet):
         '</body></html>\n'
         % (lang, ' dir="%s"' % ('rtl' if code in RTL else 'ltr'), seo_build.GTM,
            ADS, code, code, slug, code,
-           html.escape(d['title']), html.escape(d['desc'], quote=True), canon,
+           html.escape(d['title']), html.escape(d['desc'], quote=True),
+           author_meta, canon,
            alternates(slug, loc), ICON, THEME,
            html.escape(d['title'], quote=True), html.escape(d['desc'], quote=True),
            canon, BASE, html.escape(d['title'], quote=True),

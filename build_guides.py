@@ -187,6 +187,15 @@ FOOT = ('<footer class="ft"><nav aria-label="Footer">'
         'trademarks belong to their owners.</p></footer>')
 SW = ("<script>if('serviceWorker' in navigator)addEventListener('load',"
       "()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>")
+AUTHOR = (
+    '<aside class="author" style="margin-top:1.8rem;padding:.8rem 1rem;'
+    'border:1px solid var(--line);border-radius:10px;background:var(--card);'
+    'font-size:.92rem;color:var(--mut)">'
+    '<p style="margin:0"><b>Written by <a href="about.html">Kent Williams'
+    '</a></b>, who builds and maintains LetterLoom. He writes each guide by '
+    'hand and checks its numbers against the word list the solver uses. '
+    '<a href="about.html">More about the author and the site</a> &middot; '
+    '<a href="contact.html">Send a correction</a></p></aside>')
 
 
 def render(a):
@@ -229,6 +238,7 @@ def render(a):
            '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
            '<title>%s | LetterLoom</title>\n'
            '<meta name="description" content="%s">\n'
+           '<meta name="author" content="Kent Williams">\n'
            '<link rel="canonical" href="%s">\n'
            '<meta name="robots" content="index,follow">\n'
            '<link rel="manifest" href="manifest.webmanifest">\n'
@@ -243,11 +253,11 @@ def render(a):
            '<h1>%s</h1>\n'
            '<p class="meta">By Kent Williams &middot; Updated %s</p>\n'
            '<p class="lead">%s</p>%s%s'
-           '<p><a class="cta" href="%s">%s</a></p></main>%s</div>%s</body></html>\n'
+           '<p><a class="cta" href="%s">%s</a></p>%s</main>%s</div>%s</body></html>\n'
            % (a['title'], a['desc'], canon, ICON, THEME, ld, CSS, a['crumb'],
               a['h1'], HUMAN, a['lead'], a['body'] + EXPAND.get(a['slug'], ''),
               faq_html + related,
-              a['cta'][0], a['cta'][1], FOOT, SW))
+              a['cta'][0], a['cta'][1], AUTHOR, FOOT, SW))
     with open(a['slug'], 'w', encoding='utf-8', newline='') as f:
         f.write(doc)
     return doc
